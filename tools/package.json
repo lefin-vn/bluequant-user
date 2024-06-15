@@ -1,0 +1,20 @@
+{
+  "name": "ngp-fe-tool",
+  "version": "1.0.0",
+  "description": "javascript tool for ngp",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "ngp-fe"
+  ],
+  "author": "dulh181199@gmail.com",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "fs": "^0.0.1-security",
+    "google-auth-library": "^9.7.0",
+    "google-spreadsheet": "^4.1.1"
+  }
+}
