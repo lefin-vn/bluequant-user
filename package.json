@@ -5,9 +5,9 @@
   "scripts": {
     "prepare": "husky install",
     "ts": "ts-node",
-    "dev": "next dev",
+    "dev": "next dev -p 8080",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -p 8080",
     "lint": "next lint",
     "format": "prettier --write \"{src,__tests__}/**/*.{js,ts,tsx}\"",
     "type-check": "tsc"
@@ -23,7 +23,6 @@
     "@mui/x-date-pickers": "^6.18.6",
     "@reduxjs/toolkit": "^2.1.0",
     "axios": "^1.6.2",
-    "bignumber.js": "^9.1.2",
     "clsx": "^2.1.0",
     "currency-formatter": "^1.5.9",
     "dayjs": "^1.11.10",

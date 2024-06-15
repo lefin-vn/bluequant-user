@@ -6,16 +6,16 @@ This is the codebase for the client side in BlueQuant.
 
 - Prerequisite
 
-  > NodeJS 16+ (20.11.1)
-
+  > NodeJS 20+ (20.11.1)
+  >
 - Step 1: Install the node modules
 
   > `npm install`
-
+  >
 - Step 2: Copy the env file
 
   > `cp .env.example  .env`
-
+  >
 - Step 3: Run the development server:
 
   ```bash
@@ -31,7 +31,6 @@ This is the codebase for the client side in BlueQuant.
   ```bash
   cp .env.tool.example  .env
   ```
-
 - Step 2: Run main script this tool
 
   ```bash
