@@ -1,0 +1,44 @@
+'use client';
+
+import { CardWhiteShadow } from '@/common/Card';
+import { Button, Typography } from '@mui/material';
+import { useTranslations } from 'next-intl';
+import { useContext } from 'react';
+import { ModalBuyAlpha } from '@/common/modal/ModalBuyAlpha';
+import { useVisible } from '@/hooks/UseVisible';
+import { ServerSideContext } from '@/context/ServerSideContext';
+
+export function AlphaDetailPrice() {
+  const t = useTranslations('index');
+  const {
+    open: openModalPrice,
+    handleOpen: handleOpenModalPrice,
+    handleClose: handleCloseModalPrice,
+  } = useVisible();
+
+  const { alpha } = useContext(ServerSideContext);
+  const alphaPerformance = alpha?.alphaPerformance;
+
+  return (
+    <CardWhiteShadow sx={{ mt: 2 }}>
+      <Typography variant={'body2Semi' as any} sx={{ color: '#6F767E' }}>
+        {t('title')}
+      </Typography>
+      <Typography variant={'h4' as any} sx={{ mt: 0.5 }}>
+        {`${alphaPerformance?.currentPrice} USDT`}
+      </Typography>
+      <Button
+        className='custom'
+        variant='contained'
+        sx={{ mt: 3, width: '100%' }}
+        onClick={handleOpenModalPrice}
+      >
+        {t('button_buy_alpha')}
+      </Button>
+      <ModalBuyAlpha
+        open={openModalPrice}
+        handleClose={handleCloseModalPrice}
+      />
+    </CardWhiteShadow>
+  );
+}

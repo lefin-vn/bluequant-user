@@ -1,0 +1,18 @@
+import { PayloadName } from '@/dto/common.dto';
+import { ModalLayout, SnackBarMessage } from '../slices/layout-slice';
+
+export type OpenModalFullLayout = Record<
+  PayloadName,
+  {
+    modalLayout: ModalLayout;
+    visible: boolean;
+  }
+>;
+
+export type OpenSnackBarMessage = Record<
+  PayloadName,
+  {
+    snackbarMessage: SnackBarMessage;
+    visible: boolean;
+  }
+>;

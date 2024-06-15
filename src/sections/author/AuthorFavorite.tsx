@@ -1,0 +1,30 @@
+import { AuthorCard } from '@/common/card/AuthorCard';
+import { ChildPaddingContainer } from '@/common/Container';
+import { EmptyData } from '@/common/EmptyData';
+import { AppPagination } from '@/common/Pagination';
+import { AuthorData } from '@/data/author-data';
+import { Box, Grid } from '@mui/material';
+import React from 'react';
+
+export const AuthorFavorite = () => {
+  return (
+    <Box pt={2}>
+      <ChildPaddingContainer>
+        {AuthorData && AuthorData?.length > 0 ? (
+          <Grid container columnSpacing='14px' rowSpacing='40px'>
+            {React.Children.toArray(
+              AuthorData.map((item) => (
+                <Grid item xs={12} sm={3}>
+                  <AuthorCard author={item} />
+                </Grid>
+              ))
+            )}
+          </Grid>
+        ) : (
+          <EmptyData />
+        )}
+        <AppPagination count={10} callbackChangePage={() => {}} />
+      </ChildPaddingContainer>
+    </Box>
+  );
+};

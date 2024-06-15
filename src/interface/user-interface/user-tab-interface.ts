@@ -1,0 +1,9 @@
+export enum IUserPageTab {
+  OVERVIEW = 'OVERVIEW',
+  BOT = 'BOT',
+  ALPHA = 'ALPHA',
+  FAVORITE = 'FAVORITE',
+  WALLET = 'WALLET',
+  INVESTMENT = 'INVESTMENT',
+  API = 'API',
+}

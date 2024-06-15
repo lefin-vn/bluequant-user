@@ -1,0 +1,18 @@
+a:hover,
+.hv:hover {
+  opacity: 0.7;
+}
+
+.hv {
+  cursor: pointer;
+}
+
+.disabled-pointer {
+  pointer-events: none;
+}
+
+.ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

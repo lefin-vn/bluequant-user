@@ -1,0 +1,20 @@
+import {
+  AppBreadCrumbsNav,
+  BreadCrumbsNavLink,
+} from '@/common/AppBreadCrumbsNav';
+import HomeIcon from '@mui/icons-material/Home';
+import { useTranslations } from 'next-intl';
+
+export const BotListBreadCrumbsNav = () => {
+  const t = useTranslations('index');
+
+  return (
+    <AppBreadCrumbsNav>
+      <BreadCrumbsNavLink href='/'>
+        <HomeIcon sx={{ mr: 0.5 }} fontSize='inherit' />
+        {t('label_home_page')}
+      </BreadCrumbsNavLink>
+      <BreadCrumbsNavLink href='/'>{t('label_bot_list')}</BreadCrumbsNavLink>
+    </AppBreadCrumbsNav>
+  );
+};

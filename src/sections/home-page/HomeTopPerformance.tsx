@@ -1,0 +1,87 @@
+'use client';
+
+import { SwiperAlphaCardMobile } from '@/common/swiper/BoxSwiperAlphaCardMobile';
+import { AppContainer, ChildPaddingContainer } from '@/common/Container';
+import { AppGrid } from '@/common/Grid';
+import { NavigationLink } from '@/common/NavigationLink';
+import { BotAlphaToggle } from '@/common/toggle/BotAlphaToggle';
+import { RangeTimeToggle } from '@/common/toggle/RangeTimeToggle';
+import { HomePageTitle, HomepageDescription } from '@/common/Typography';
+import { GetBotPStatisticsSort } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
+import { Sort } from '@/dto/common.dto';
+import { getBotSlice } from '@/redux/slices/bot-slice';
+import { useAppSelector } from '@/redux/store';
+import {
+  Box,
+  Button,
+  Hidden,
+  Stack,
+  Theme,
+  useMediaQuery,
+} from '@mui/material';
+import { useTranslations } from 'next-intl';
+import React, { useState } from 'react';
+import { BotCard } from '../bot-list/BotCard';
+import { getAlphaSlice } from '@/redux/slices/alpha-slice';
+import { AlphaCard } from '@/common/card/AlphaCard';
+
+export const HomeTopPerformance = () => {
+  const t = useTranslations('index');
+  const [orderBy, setOrderBy] = useState<string>('botAum');
+  const [sortBy, setSortBy] = useState<Sort>(Sort.DESC);
+
+  const { alphaMarketplace } = useAppSelector(getAlphaSlice);
+  const [stateToggle, setStateToggle] = useState<string | null>('bot');
+  const isSmDown = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down('sm')
+  );
+
+  return (
+    <AppContainer sx={{ pt: 10 }} maxWidth='xl'>
+      <ChildPaddingContainer>
+        <HomePageTitle>{t('title')}</HomePageTitle>
+        <HomepageDescription>{t('description')}</HomepageDescription>
+        <Stack mt={3} mb={{ xs: 1.5, sm: 3 }} justifyContent='space-between'>
+          <BotAlphaToggle
+            width={isSmDown ? 181 : 297}
+            setStateToggle={setStateToggle}
+          />
+          <Stack sx={{ flex: 1 }} spacing={2} justifyContent='flex-end'>
+            <Hidden smDown>
+              <RangeTimeToggle lastMonth sinceDob totalSelect={2} width={297} />
+            </Hidden>
+            <NavigationLink
+              href={`/${stateToggle}?sortBy=${GetBotPStatisticsSort.topReturns}`}
+            >
+              <Button sx={{ width: 82 }} variant='outlined'>
+                {t('btn_see_all')}
+              </Button>
+            </NavigationLink>
+          </Stack>
+        </Stack>
+        <Hidden smUp>
+          <Box mb={3}>
+            <RangeTimeToggle lastMonth sinceDob totalSelect={2} />
+          </Box>
+        </Hidden>
+        <Hidden smDown>
+          <AppGrid container spacing={2.5}>
+            {React.Children.toArray(
+              alphaMarketplace?.data?.map((item, index) => (
+                <AppGrid xs={3}>
+                  <AlphaCard
+                    alphaPerformance={item}
+                    haveOwned={index % 3 === 0}
+                  />
+                </AppGrid>
+              ))
+            )}
+          </AppGrid>
+        </Hidden>
+        <Hidden smUp>
+          <SwiperAlphaCardMobile alphas={alphaMarketplace?.data} />
+        </Hidden>
+      </ChildPaddingContainer>
+    </AppContainer>
+  );
+};

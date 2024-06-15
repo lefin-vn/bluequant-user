@@ -1,0 +1,13 @@
+import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { GetAlphaPStatisticsDto } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { PageDto, PayloadName } from '@/dto/common.dto';
+
+export type GetAlphaPStatisticsStart = Record<
+  PayloadName,
+  GetAlphaPStatisticsDto
+>;
+
+export type GetAlphaPStatisticsSuccess = Record<
+  PayloadName,
+  PageDto<AlphaPerformanceDto>
+>;

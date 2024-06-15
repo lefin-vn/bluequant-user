@@ -1,0 +1,195 @@
+'use client';
+
+import { CardWhiteShadow } from '@/common/Card';
+import { AlphaPnlChart } from '@/common/chart/AlphaPnlChart';
+import { AppCheckbox } from '@/common/Checkbox';
+import { AppGrid } from '@/common/Grid';
+import { AppSvgIcon } from '@/common/icon/SvgIcon';
+import { NavigationLink } from '@/common/NavigationLink';
+import { HeartBorderSvg } from '@/common/svgs/HeartBorder';
+import { IThemeCustom } from '@/sections/theme/theme';
+import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { UserDto } from '@/dto/user-dto/user-dto';
+import {
+  SnackBarMessage,
+  setSnackBarMessage,
+} from '@/redux/slices/layout-slice';
+import { useAppDispatch } from '@/redux/store';
+import userRequest from '@/request/user.request';
+import { FormatUtils } from '@/utils/format';
+import { Box, Button, Divider, Stack, Typography, styled } from '@mui/material';
+import { useTranslations } from 'next-intl';
+import { useEffect, useState } from 'react';
+
+const StyleAlphaCard = styled(CardWhiteShadow)(
+  ({ theme }) => ({})
+) as typeof Box;
+
+const AlphaNameTypography = styled(Typography)(({ theme }) => ({
+  ...(theme as IThemeCustom).typography.body2Semi,
+  color: (theme as IThemeCustom).palette.body,
+  maxWidth: 150,
+})) as typeof Typography;
+
+const CreatorNameTypography = styled(Typography)(({ theme }) => ({
+  ...(theme as IThemeCustom).typography.sub,
+  color: (theme as IThemeCustom).palette.neutral[400],
+})) as typeof Typography;
+
+const AlphaValueTypography = styled(Typography)(({ theme }) => ({
+  ...(theme as IThemeCustom).typography.title1Semi,
+  letterSpacing: '-0.5px',
+  color: (theme as IThemeCustom).palette.body,
+  '&.green': {
+    color: (theme as IThemeCustom).palette.green,
+  },
+  '&.red': {
+    color: (theme as IThemeCustom).palette.error.main,
+  },
+})) as typeof Typography;
+
+const AlphaValueDesTypography = styled(Typography)(({ theme }) => ({
+  fontWeight: 400,
+  fontSize: 10,
+  color: (theme as IThemeCustom).palette.neutral[400],
+  display: 'block',
+})) as typeof Typography;
+
+const AlphaInfo = ({ alpha }: { alpha: AlphaDto }) => {
+  const [creator, setCreator] = useState<UserDto>();
+
+  const getCreator = async (creatorId: number) => {
+    const user = await userRequest.getInfoById(creatorId);
+    setCreator(user);
+  };
+
+  useEffect(() => {
+    if (alpha.creatorId) {
+      getCreator(alpha.creatorId);
+    }
+  }, [alpha.creatorId]);
+
+  return (
+    <Stack alignItems='center' spacing={1}>
+      <img
+        src='/images/robot-avatar.png'
+        width={38}
+        height={38}
+        alt='robot avatar'
+      />
+      <Box>
+        <NavigationLink
+          href={`/alpha-detail?alphaName=${alpha.name}`}
+          style={{
+            textDecoration: 'none',
+          }}
+        >
+          <AlphaNameTypography
+            title={alpha.name}
+            className='ellipsis'
+            component='h2'
+          >
+            {alpha.name}
+          </AlphaNameTypography>
+        </NavigationLink>
+        <CreatorNameTypography component='h3'>
+          {creator?.name}
+        </CreatorNameTypography>
+      </Box>
+    </Stack>
+  );
+};
+
+export interface IAlphaCardProps {
+  enableCheckBox?: boolean;
+  enableFollowHeart?: boolean;
+  isChecked?: boolean;
+  showBtnBuy?: boolean;
+}
+
+export function BotTemporaryAlphaCard({
+  alphaPerformance,
+  enableCheckBox = false,
+  enableFollowHeart = true,
+  showBtnBuy = true,
+  isChecked,
+}: { alphaPerformance: AlphaPerformanceDto } & IAlphaCardProps) {
+  const isRedMode = (alphaPerformance?.rOneYear as number) < 0;
+  const t = useTranslations('index');
+
+  const dispatch = useAppDispatch();
+
+  return (
+    <StyleAlphaCard>
+      <Stack justifyContent='space-between'>
+        {alphaPerformance?.alpha && (
+          <AlphaInfo alpha={alphaPerformance.alpha} />
+        )}
+        {enableCheckBox && <AppCheckbox noMarginRight isChecked={isChecked} />}
+        {enableFollowHeart && (
+          <AppSvgIcon
+            height={24}
+            width={24}
+            icon={<HeartBorderSvg />}
+            onClick={() => {
+              dispatch(
+                setSnackBarMessage({
+                  visible: true,
+                  snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
+                })
+              );
+            }}
+          />
+        )}
+        {/* <AppSvgIcon height={24} width={24} icon={<HeartFillSvg />} /> */}
+      </Stack>
+      <AppGrid mt={2} mb={1} container>
+        <AppGrid xs={6}>
+          <AlphaValueTypography
+            className={isRedMode ? 'red' : 'green'}
+            component='div'
+          >
+            {alphaPerformance.rOneYear}%
+          </AlphaValueTypography>
+          <AlphaValueDesTypography component='label'>
+            {t('label_monthly_returns')}
+          </AlphaValueDesTypography>
+        </AppGrid>
+        <AppGrid xs={6}>
+          <AlphaValueTypography component='div'>
+            {FormatUtils.formatCurrency(alphaPerformance.currentAum)} USDT
+          </AlphaValueTypography>
+          <AlphaValueDesTypography component='label'>
+            {t('label_estimated_monthly_earnings')}
+          </AlphaValueDesTypography>
+        </AppGrid>
+      </AppGrid>
+      <AlphaPnlChart
+        isRedMode={true}
+        dataFilePath={alphaPerformance?.alpha?.pnlUrl}
+      />
+      <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
+        <Typography variant={'body' as any} component='div'>
+          <span>{t('label_price')}: </span>
+          {FormatUtils.formatCurrency(alphaPerformance.currentPrice)} USDT
+        </Typography>
+        {showBtnBuy && (
+          <NavigationLink href={`/alpha/${alphaPerformance.alphaId}`}>
+            <Button sx={{ height: 30 }} className='custom' variant='contained'>
+              {t('button_buy')}
+            </Button>
+          </NavigationLink>
+        )}
+      </Stack>
+      <Divider sx={{ my: 1.5 }} />
+      <Stack>
+        <Box
+          sx={{ width: '6px', borderRadius: '2px', background: '#B1BCFF' }}
+        />
+        <Typography variant={'body' as any} sx={{ pl: 1 }}>
+          {t('label_structure', { percentage: 12 })}
+        </Typography>
+      </Stack>
+    </StyleAlphaCard>
+  );
+}

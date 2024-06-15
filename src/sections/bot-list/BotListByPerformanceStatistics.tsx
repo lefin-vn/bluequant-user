@@ -1,0 +1,41 @@
+'use client';
+
+import { AppGrid } from '@/common/Grid';
+import { BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
+import { PageDto } from '@/dto/common.dto';
+import { Box } from '@mui/material';
+import { memo, useContext } from 'react';
+import { BotCard } from './BotCard';
+import React from 'react';
+import { EmptyData } from '@/common/EmptyData';
+import { BotContext } from '@/context/BotContext';
+
+const BotListByPStatisticsBase = ({
+  data: { data: botPStatistics },
+}: {
+  data: PageDto<BotPStatisticDto>;
+}) => {
+  const { isCreation } = useContext(BotContext);
+
+  if (!botPStatistics || botPStatistics?.length == 0) {
+    return <EmptyData />;
+  }
+  return (
+    <Box>
+      <AppGrid container spacing={2}>
+        {React.Children.toArray(
+          botPStatistics.map((item, index) => (
+            <AppGrid xs={12} sm={4}>
+              <BotCard
+                botPStatistic={item}
+                haveOwned={!isCreation ? true : index % 3 === 0}
+              />
+            </AppGrid>
+          ))
+        )}
+      </AppGrid>
+    </Box>
+  );
+};
+
+export const BotListByPStatistics = memo(BotListByPStatisticsBase);

@@ -1,0 +1,352 @@
+'use client';
+
+import { IconButtonSvg } from '@/common/button/IconButtonSvg';
+import { AppContainer } from '@/common/Container';
+import { AppGrid } from '@/common/Grid';
+import { AppSvgIcon } from '@/common/icon/SvgIcon';
+import {
+  InputIconSearch,
+  InputSearch,
+  SearchIconWrapper,
+} from '@/common/InputSearch';
+import { NavigationLink } from '@/common/NavigationLink';
+
+import { ProfileSvg } from '@/common/svgs/Profile';
+import { SearchSvg } from '@/common/svgs/Search';
+import { SettingSvg } from '@/common/svgs/Setting';
+import { useVisible } from '@/hooks/UseVisible';
+import {
+  WalletStatus,
+  disconnectWallet,
+  getWalletSlice,
+} from '@/redux/slices/wallet-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { FormatUtils } from '@/utils/format';
+import {
+  Badge,
+  Box,
+  Button,
+  Divider,
+  Hidden,
+  ListItemIcon,
+  ListItemText,
+  Popover,
+  Stack,
+  SxProps,
+  Typography,
+  badgeClasses,
+  inputBaseClasses,
+  popoverClasses,
+  styled,
+  typographyClasses,
+} from '@mui/material';
+import MenuItem from '@mui/material/MenuItem';
+import { useTranslations } from 'next-intl';
+import { useState } from 'react';
+import { IThemeCustom } from '../theme/theme';
+import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
+import { HeaderMenuSvg } from '@/common/svgs/HeaderMenu';
+import { MetamaskLogoSvg } from '@/common/svgs/Metamask';
+
+const NavLinkTopTypography = styled(NavigationLink)(({ theme }) => ({
+  ...(theme as IThemeCustom).typography.body,
+  color: (theme as IThemeCustom).palette.neutral['600'],
+  textDecoration: 'unset',
+}));
+
+const BadgeComingSoon = styled(Badge)(({ theme }) => ({
+  height: 40,
+  [`& .${badgeClasses.standard}`]: {
+    fontSize: 10,
+    fontWeight: 400,
+    lineHeight: 12,
+    right: 40,
+    width: 'max-content',
+    top: 5,
+  },
+}));
+
+const HeaderApp = styled('header')(({ theme }) => ({
+  position: 'fixed',
+  zIndex: 10,
+  boxShadow: `0px 6px 30px 0 #ADADAD1A`,
+  width: '100%',
+  background: `#ffffff`,
+}));
+
+const WalletInfoContainer = styled(Stack)(({ theme }) => ({
+  alignItems: 'center',
+  height: 40,
+  border: `1px solid #E7E7E1`,
+  borderRadius: 8,
+}));
+
+const AvatarImage = styled('img')(({ theme }) => ({
+  width: 38,
+  height: 38,
+  cursor: 'pointer',
+  '&:hover': {
+    opacity: 0.7,
+  } as SxProps,
+}));
+
+const BoxMetamask = styled(Stack)(({ theme }) => ({
+  height: '100%',
+  width: 40,
+  alignItems: 'center',
+  justifyContent: 'center',
+  borderRight: 'solid 1px #E7E7E1',
+}));
+
+const PopoverUserAnchor = styled(Popover)(({ theme }) => ({
+  zIndex: `1000 !important`,
+  [`& .${popoverClasses.paper}`]: {
+    width: 312,
+    top: `70px !important`,
+    left: 'calc(100vw - 440px) !important',
+    boxShadow: 'rgba(0, 0, 0, 0.2) 0px 6px 32px',
+    borderRadius: 12,
+    [`${theme.breakpoints.down('sm')}`]: {
+      left: 'unset !important',
+      right: 30,
+    },
+  } as SxProps,
+}));
+
+const PopoverUserMenuItem = styled(MenuItem)(({ theme }) => ({
+  padding: 10,
+  [`& .${typographyClasses.root}`]: {
+    ...(theme as IThemeCustom).typography.bodyRegular,
+    color: '#282736',
+  },
+}));
+
+const LogoImage = styled('img')(({ theme }) => ({
+  width: 40,
+  height: 40,
+}));
+
+export function Header({ height }) {
+  const [openAccountMenu, setOpenDrawer] = useState<HTMLButtonElement | null>(
+    null
+  );
+
+  const {
+    open: visibleExpandMenuMobile,
+    handleOpen: openExpandMenuMobile,
+    handleClose: closeExpandMenuMobile,
+  } = useVisible();
+
+  const handleClick = (event: any) => {
+    setOpenDrawer(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setOpenDrawer(null);
+  };
+
+  const t = useTranslations('index');
+
+  const { wallet, status } = useAppSelector(getWalletSlice);
+  const dispatch = useAppDispatch();
+  const isConnected =
+    status != WalletStatus.PAGE_NOT_LOADED && typeof wallet === 'string';
+
+  const showConnectButton = status != WalletStatus.PAGE_NOT_LOADED && !wallet;
+
+  const open = Boolean(openAccountMenu);
+  const id = open ? 'account-popover' : undefined;
+
+  return (
+    <>
+      <HeaderApp>
+        <AppContainer sx={{ height }} maxWidth='xl'>
+          <AppGrid
+            alignItems='center'
+            container
+            justifyContent={{ xs: 'space-between' }}
+            sx={{
+              height: '100%',
+            }}
+          >
+            <AppGrid
+              display='flex'
+              justifyContent='space-between'
+              lg={7}
+              md={8}
+            >
+              <Stack alignItems='center' spacing={8}>
+                <NavigationLink href='/'>
+                  <LogoImage src='/images/logo-80x80.png' />
+                </NavigationLink>
+                <Hidden smDown>
+                  <Stack justifyContent='space-between' spacing={5}>
+                    <NavLinkTopTypography href='/author-list'>
+                      {t('nav_author')}
+                    </NavLinkTopTypography>
+                    <NavLinkTopTypography href='/alpha-list'>
+                      {t('nav_alpha')}
+                    </NavLinkTopTypography>
+                    <NavLinkTopTypography href='/bot'>
+                      {t('nav_bot')}
+                    </NavLinkTopTypography>
+                  </Stack>
+                </Hidden>
+              </Stack>
+              <Hidden smDown>
+                <Box>
+                  <InputSearch sx={{ width: 350 }}>
+                    <SearchIconWrapper>
+                      <AppSvgIcon width={24} height={24} icon={<SearchSvg />} />
+                    </SearchIconWrapper>
+                    <InputIconSearch
+                      sx={{
+                        [`& .${inputBaseClasses.input}`]: {
+                          height: 42,
+                        },
+                      }}
+                      placeholder={t('placeholder_search')}
+                      inputProps={{ 'aria-label': 'search' }}
+                    />
+                  </InputSearch>
+                </Box>
+              </Hidden>
+            </AppGrid>
+            {status != WalletStatus.LOADING && (
+              <AppGrid lg={5} md={4} display='flex' justifyContent='flex-end'>
+                <Stack alignItems='center' spacing={1}>
+                  <Hidden smDown>
+                    <BadgeComingSoon color='error' badgeContent='Coming soon'>
+                      <Button disabled sx={{ width: 102 }} variant='outlined'>
+                        {t('button_create')}
+                      </Button>
+                    </BadgeComingSoon>
+                  </Hidden>
+                  {isConnected && (
+                    <>
+                      <Hidden smDown>
+                        <WalletInfoContainer>
+                          <BoxMetamask>
+                            <AppSvgIcon
+                              width={32}
+                              height={32}
+                              icon={<MetamaskLogoSvg />}
+                            />
+                          </BoxMetamask>
+                          <Box>
+                            <Typography
+                              px={1.5}
+                              variant={'body2Semi' as any}
+                              component='span'
+                            >
+                              {FormatUtils.ellipsisCenter(
+                                wallet as string,
+                                6,
+                                6
+                              )}
+                            </Typography>
+                          </Box>
+                        </WalletInfoContainer>
+                      </Hidden>
+                      <Box>
+                        <AvatarImage
+                          src='/images/robot-avatar.png'
+                          alt='robot avatar'
+                          onClick={handleClick}
+                        />
+                        <PopoverUserAnchor
+                          id={id}
+                          open={open}
+                          anchorEl={openAccountMenu}
+                          onClose={handleClose}
+                          disableScrollLock
+                          anchorOrigin={{
+                            vertical: 'bottom',
+                            horizontal: 'center',
+                          }}
+                        >
+                          <Box p={2}>
+                            <PopoverUserMenuItem onClick={handleClose}>
+                              <ListItemIcon>
+                                <AppSvgIcon
+                                  width={24}
+                                  height={24}
+                                  icon={<ProfileSvg />}
+                                />
+                              </ListItemIcon>
+                              <ListItemText>{t('menu_profile')}</ListItemText>
+                            </PopoverUserMenuItem>
+                            {/* <PopoverUserMenuItem onClick={handleClose}>
+                              <ListItemIcon>
+                                <AppSvgIcon
+                                  width={24}
+                                  height={24}
+                                  icon={<HeartOutlineSvg />}
+                                />
+                              </ListItemIcon>
+                              <ListItemText>
+                                {t('menu_favorite_list')}
+                              </ListItemText>
+                            </PopoverUserMenuItem> */}
+                            <PopoverUserMenuItem onClick={handleClose}>
+                              <ListItemIcon>
+                                <AppSvgIcon
+                                  width={24}
+                                  height={24}
+                                  icon={<SettingSvg />}
+                                />
+                              </ListItemIcon>
+                              <ListItemText>{t('menu_setting')}</ListItemText>
+                            </PopoverUserMenuItem>
+                            <Divider />
+                            <PopoverUserMenuItem onClick={handleClose}>
+                              <ListItemText>{t('menu_lang')}</ListItemText>
+                              <Stack spacing={1}>
+                                <img
+                                  width={24}
+                                  height={24}
+                                  src='/images/english-flag.png'
+                                  alt='english flag'
+                                />
+                                <Typography>EN</Typography>
+                              </Stack>
+                            </PopoverUserMenuItem>
+                            <Divider />
+                            <PopoverUserMenuItem
+                              onClick={() => dispatch(disconnectWallet())}
+                            >
+                              <ListItemText>{t('menu_log_out')}</ListItemText>
+                            </PopoverUserMenuItem>
+                          </Box>
+                        </PopoverUserAnchor>
+                      </Box>
+                    </>
+                  )}
+                  {showConnectButton && (
+                    <NavigationLink href='/login'>
+                      <Button className='custom' variant='contained'>
+                        {t('button_connect_wallet')}
+                      </Button>
+                    </NavigationLink>
+                  )}
+                  <Hidden smUp>
+                    <IconButtonSvg
+                      onClick={openExpandMenuMobile}
+                      icon={<HeaderMenuSvg />}
+                      width={24}
+                      height={24}
+                    />
+                  </Hidden>
+                </Stack>
+              </AppGrid>
+            )}
+          </AppGrid>
+        </AppContainer>
+        <HeaderExpandMenu
+          visible={visibleExpandMenuMobile}
+          onClose={closeExpandMenuMobile}
+        />
+      </HeaderApp>
+    </>
+  );
+}

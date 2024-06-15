@@ -1,0 +1,112 @@
+import {
+  GetBotPStatisticsDto,
+  GetBotPStatisticsSort,
+} from '@/dto/bot-dto/get-bot-performance-statistics-dto';
+import { Sort } from '@/dto/common.dto';
+import { getBotPStatsStart, getBotSlice } from '@/redux/slices/bot-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { FilterUtils } from '@/utils/filter';
+import { useFormik } from 'formik';
+import { useEffect } from 'react';
+import * as Yup from 'yup';
+
+export function useFetchBotList({ take }: { take?: number }) {
+  const dispatch = useAppDispatch();
+  const { paramsGetBotPStatsList } = useAppSelector(getBotSlice);
+
+  useEffect(() => {
+    fetchBotList({
+      page: 0,
+      take: take || 12,
+      orderBy: GetBotPStatisticsSort.topReturns as any,
+      sortBy: Sort.DESC,
+    });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const fetchBotList = (params: GetBotPStatisticsDto, filterReset = false) => {
+    let requestParams: GetBotPStatisticsDto = {
+      ...(!filterReset && { ...paramsGetBotPStatsList }),
+      ...params,
+    };
+    requestParams = FilterUtils.cleanObject(requestParams);
+    dispatch(getBotPStatsStart(requestParams));
+  };
+
+  const handleFilter = (data: GetBotPStatisticsDto) => {
+    fetchBotList({
+      ...data,
+      page: 0,
+    });
+  };
+
+  const handleResetFilter = () => {
+    fetchBotList(
+      {
+        orderBy: paramsGetBotPStatsList?.orderBy,
+      },
+      true
+    );
+  };
+
+  const handleChangeSort = (orderBy: GetBotPStatisticsSort) => {
+    fetchBotList({
+      orderBy,
+      sortBy: Sort.DESC,
+      page: 0,
+    });
+  };
+
+  const handleChangePage = (page: number) => {
+    fetchBotList({
+      ...paramsGetBotPStatsList,
+      page: page - 1,
+    });
+  };
+
+  const formik = useFormik({
+    initialValues: {
+      botName: '',
+      cAumFrom: '' as any,
+      cAumTo: '' as any,
+      // PRICE
+      cPriceFrom: '' as any,
+      cPriceTo: '' as any,
+      // SINCE_DOB
+      sinceDOBFrom: '' as any,
+      sinceDOBTo: '' as any,
+      // RETURN
+      rSinceDOBFrom: '' as any,
+      rSinceDOBTo: '' as any,
+      rOneWeekFrom: '' as any,
+      rOneWeekTo: '' as any,
+      rOneMonthFrom: '' as any,
+      rOneMonthTo: '' as any,
+      rThreeMonthsFrom: '' as any,
+      rThreeMonthsTo: '' as any,
+      rOneYearFrom: '' as any,
+      rOneYearTo: '' as any,
+      // SHARPE
+      sSinceDOBFrom: '' as any,
+      sSinceDOBTo: '' as any,
+      sOneWeekFrom: '' as any,
+      sOneWeekTo: '' as any,
+      sOneMonthFrom: '' as any,
+      sOneMonthTo: '' as any,
+      sThreeMonthsFrom: '' as any,
+      sThreeMonthsTo: '' as any,
+      sOneYearFrom: '' as any,
+      sOneYearTo: '' as any,
+      // TURN_OVER
+      tSinceDOBFrom: '' as any,
+      tSinceDOBTo: '' as any,
+      // DRAWDOWN
+      ddSinceDOBFrom: '' as any,
+      ddSinceDOBTo: '' as any,
+    },
+    validationSchema: Yup.object({}),
+    onSubmit: handleFilter,
+    onReset: handleResetFilter,
+  });
+
+  return { formik, handleChangePage, handleChangeSort };
+}

@@ -1,0 +1,58 @@
+import { BotTabName } from '@/interface/bot-interface/bot-tab-interface';
+import { TabContext } from '@mui/lab';
+import { useTranslations } from 'next-intl';
+import {
+  TabElement,
+  TabsContainer,
+  TabsList,
+} from '../user/styles/bot-tab-style';
+import { Stack } from '@mui/material';
+import { useSearchParams } from 'next/navigation';
+import { useRouter } from '@/navigation';
+
+export function BotDetailTab() {
+  const t = useTranslations('index');
+
+  const router = useRouter();
+  const search = useSearchParams();
+  const isBotTemporary = !!search?.get('bot_temporary');
+  const tabSearch = search?.get('bot_tab');
+  const tab = BotTabName[tabSearch || ''] || BotTabName.CHART;
+
+  return (
+    <Stack
+      sx={{
+        background: '#FCFCFC',
+        borderRadius: '8px',
+      }}
+    >
+      <TabsContainer>
+        <TabContext value={tab}>
+          <TabsList
+            TabIndicatorProps={{ children: <span /> }}
+            onChange={(_, value) => {
+              if (value === BotTabName.CHART) {
+                isBotTemporary
+                  ? router.push(`/bot-detail?bot_temporary=example`)
+                  : router.push(`/bot-detail`);
+              } else {
+                isBotTemporary
+                  ? router.push(
+                      `/bot-detail?bot_temporary=example&bot_tab=${value}`
+                    )
+                  : router.push(`/bot-detail?bot_tab=${value}`);
+              }
+            }}
+            variant='fullWidth'
+          >
+            <TabElement label={t('tab_chart')} value={BotTabName.CHART} />
+            <TabElement
+              label={t('tab_bot_structure')}
+              value={BotTabName.BOT_STRUCTURE}
+            />
+          </TabsList>
+        </TabContext>
+      </TabsContainer>
+    </Stack>
+  );
+}

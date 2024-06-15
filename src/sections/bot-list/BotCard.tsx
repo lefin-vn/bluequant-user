@@ -1,0 +1,219 @@
+'use client';
+
+import { CardWhiteShadow } from '@/common/Card';
+import { AppSvgIcon } from '@/common/icon/SvgIcon';
+import { ModalCopyBot } from '@/common/modal/ModalCopyBot';
+import { NavigationLink } from '@/common/NavigationLink';
+import { HeartBorderSvg } from '@/common/svgs/HeartBorder';
+import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
+import { UserDto } from '@/dto/user-dto/user-dto';
+import { useVisible } from '@/hooks/UseVisible';
+import {
+  SnackBarMessage,
+  setSnackBarMessage,
+} from '@/redux/slices/layout-slice';
+import { useAppDispatch } from '@/redux/store';
+import userRequest from '@/request/user.request';
+import { FormatUtils } from '@/utils/format';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import {
+  Box,
+  Button,
+  Stack,
+  SxProps,
+  Typography,
+  styled,
+  svgIconClasses,
+  typographyClasses,
+} from '@mui/material';
+import { useTranslations } from 'next-intl';
+import { useEffect, useState } from 'react';
+import { BotPnlChart } from '../../common/chart/BotPnlChart';
+import { AppGrid } from '../../common/Grid';
+import { IThemeCustom } from '../theme/theme';
+
+const StyleBotCard = styled(CardWhiteShadow)(({ theme }) => ({
+  height: '100%',
+})) as typeof Box;
+
+const BotNameTypography = styled(Typography)(({ theme }) => ({
+  ...(theme as IThemeCustom).typography.body2Semi,
+  color: (theme as IThemeCustom).palette.body,
+  maxWidth: 150,
+})) as typeof Typography;
+
+const OwnerNameTypography = styled(Typography)(({ theme }) => ({
+  ...(theme as IThemeCustom).typography.sub,
+  color: (theme as IThemeCustom).palette.neutral[400],
+})) as typeof Typography;
+
+const BotValueTypography = styled(Typography)(({ theme }) => ({
+  ...(theme as IThemeCustom).typography.title1Semi,
+  letterSpacing: '-0.5px',
+  color: (theme as IThemeCustom).palette.body,
+  '&.green': {
+    color: (theme as IThemeCustom).palette.green,
+  },
+  '&.red': {
+    color: (theme as IThemeCustom).palette.error.main,
+  },
+})) as typeof Typography;
+
+const BotValueDesTypography = styled(Typography)(({ theme }) => ({
+  fontWeight: 400,
+  fontSize: 10,
+  color: (theme as IThemeCustom).palette.neutral[400],
+  display: 'block',
+})) as typeof Typography;
+
+const HaveOwnerBox = styled(Box)(({ theme }) => ({
+  width: 'max-content',
+  margin: 'auto',
+  marginTop: 20,
+  [`& .${typographyClasses.root}`]: {
+    color: '#0F8A6F',
+  } as SxProps,
+
+  [`& .${svgIconClasses.root}`]: {
+    fontSize: 16,
+    color: '#0F8A6F',
+  } as SxProps,
+}));
+
+export const BotInfo = ({ bot }: { bot?: BotDto }) => {
+  const [owner, setOwner] = useState<UserDto>();
+
+  const getOwner = async (ownerId: number) => {
+    const user = await userRequest.getInfoById(ownerId);
+    setOwner(user);
+  };
+
+  useEffect(() => {
+    if (bot?.ownerId && !bot?.owner) {
+      getOwner(bot?.ownerId);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bot?.ownerId]);
+
+  return (
+    <Stack alignItems='center' spacing={1}>
+      <img
+        src='/images/robot-avatar.png'
+        width={38}
+        height={38}
+        alt='robot avatar'
+      />
+      <Box>
+        <NavigationLink
+          href={`/bot-detail?botname=${bot?.name}`}
+          style={{ textDecoration: 'none' }}
+        >
+          <BotNameTypography
+            title={bot?.name}
+            className='ellipsis'
+            component='h2'
+          >
+            {bot?.name}
+          </BotNameTypography>
+        </NavigationLink>
+        <OwnerNameTypography component='h3'>
+          {owner?.name || bot?.owner?.name || ''}
+        </OwnerNameTypography>
+      </Box>
+    </Stack>
+  );
+};
+
+export function BotCard({
+  botPStatistic,
+  haveOwned = false,
+}: {
+  botPStatistic: BotPStatisticDto;
+  haveOwned?: boolean;
+}) {
+  const t = useTranslations('index');
+  const {
+    open: visibleModalCopyBot,
+    handleOpen: openModalCopyBot,
+    handleClose: closeModalCopyBot,
+  } = useVisible();
+
+  const isRedMode = botPStatistic.rOneYear < 0;
+
+  const dispatch = useAppDispatch();
+
+  return (
+    <StyleBotCard>
+      <Stack justifyContent='space-between'>
+        <BotInfo bot={botPStatistic?.bot} />
+        <AppSvgIcon
+          width={24}
+          height={24}
+          icon={<HeartBorderSvg />}
+          onClick={() => {
+            dispatch(
+              setSnackBarMessage({
+                visible: true,
+                snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
+              })
+            );
+          }}
+        />
+        {/* <AppSvgIcon width={24} height={24} icon={<HeartFillSvg />} /> */}
+      </Stack>
+      <AppGrid mt={2} mb={1} container>
+        <AppGrid xs={6}>
+          <BotValueTypography
+            className={isRedMode ? 'red' : 'green'}
+            component='div'
+          >
+            {botPStatistic.rOneYear}%
+          </BotValueTypography>
+          <BotValueDesTypography component='label'>
+            {t('label_monthly_returns')}
+          </BotValueDesTypography>
+        </AppGrid>
+        <AppGrid xs={6}>
+          <BotValueTypography component='div'>
+            {FormatUtils.formatCurrency(botPStatistic.currentAum)} USDT
+          </BotValueTypography>
+          <BotValueDesTypography component='label'>
+            {t('label_estimated_monthly_earnings')}
+          </BotValueDesTypography>
+        </AppGrid>
+      </AppGrid>
+      <BotPnlChart isRedMode={isRedMode} dataFilePath={''} />
+      {haveOwned ? (
+        <HaveOwnerBox>
+          <Stack alignItems='center' spacing={0.5}>
+            <CheckCircleIcon />
+            <Typography variant='body2' component='span'>
+              Have copied
+            </Typography>
+          </Stack>
+        </HaveOwnerBox>
+      ) : (
+        <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
+          <Typography variant={'body' as any} component='div'>
+            <span>{t('label_price')}: </span>
+            {FormatUtils.formatCurrency(botPStatistic.currentPrice)} USDT
+          </Typography>
+
+          <Button
+            sx={{ height: 30 }}
+            className='custom'
+            variant='contained'
+            onClick={openModalCopyBot}
+          >
+            {t('button_copy')}
+          </Button>
+        </Stack>
+      )}
+      <ModalCopyBot
+        totalAlpha={0}
+        open={visibleModalCopyBot}
+        handleClose={closeModalCopyBot}
+      />
+    </StyleBotCard>
+  );
+}

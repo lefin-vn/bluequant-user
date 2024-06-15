@@ -1,0 +1,149 @@
+'use client';
+
+import { CardWhiteShadow } from '@/common/Card';
+import { BotPnlChart } from '@/common/chart/BotPnlChart';
+import { AppGrid } from '@/common/Grid';
+import { AppSvgIcon } from '@/common/icon/SvgIcon';
+import { HeartBorderSvg } from '@/common/svgs/HeartBorder';
+import { IThemeCustom } from '@/sections/theme/theme';
+import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
+import { UserDto } from '@/dto/user-dto/user-dto';
+import {
+  setSnackBarMessage,
+  SnackBarMessage,
+} from '@/redux/slices/layout-slice';
+import { useAppDispatch } from '@/redux/store';
+import userRequest from '@/request/user.request';
+import { FormatUtils } from '@/utils/format';
+import { Box, Button, Stack, Typography, styled } from '@mui/material';
+import { useTranslations } from 'next-intl';
+import { useEffect, useState } from 'react';
+
+const StyleBotCard = styled(CardWhiteShadow)(({ theme }) => ({})) as typeof Box;
+
+const BotNameTypography = styled(Typography)(({ theme }) => ({
+  ...(theme as IThemeCustom).typography.body2Semi,
+  color: (theme as IThemeCustom).palette.body,
+  maxWidth: 150,
+})) as typeof Typography;
+
+const OwnerNameTypography = styled(Typography)(({ theme }) => ({
+  ...(theme as IThemeCustom).typography.sub,
+  color: (theme as IThemeCustom).palette.neutral[400],
+})) as typeof Typography;
+
+const BotValueTypography = styled(Typography)(({ theme }) => ({
+  ...(theme as IThemeCustom).typography.title1Medium,
+  color: (theme as IThemeCustom).palette.body,
+  '&.green': {
+    color: (theme as IThemeCustom).palette.green,
+  },
+  '&.red': {
+    color: (theme as IThemeCustom).palette.error.main,
+  },
+})) as typeof Typography;
+
+const BotValueDesTypography = styled(Typography)(({ theme }) => ({
+  fontWeight: 400,
+  fontSize: 10,
+  color: (theme as IThemeCustom).palette.neutral[400],
+  display: 'block',
+})) as typeof Typography;
+
+export const BotInfo = ({ bot }: { bot: BotDto }) => {
+  const [owner, setOwner] = useState<UserDto>();
+
+  const getOwner = async (ownerId: number) => {
+    const user = await userRequest.getInfoById(ownerId);
+    setOwner(user);
+  };
+
+  useEffect(() => {
+    if (bot.ownerId && !bot?.owner) {
+      getOwner(bot.ownerId);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bot.ownerId]);
+
+  return (
+    <Stack alignItems='center' spacing={1}>
+      <img
+        src='/images/robot-avatar.png'
+        width={38}
+        height={38}
+        alt='robot avatar'
+      />
+      <Box>
+        <BotNameTypography title={bot.name} className='ellipsis' component='h2'>
+          {bot.name}
+        </BotNameTypography>
+        <OwnerNameTypography component='h3'>
+          {bot?.owner?.name || ''}
+        </OwnerNameTypography>
+      </Box>
+    </Stack>
+  );
+};
+
+export function UserRegularBotCard({
+  botPStatistic,
+}: {
+  botPStatistic: BotPStatisticDto;
+}) {
+  const t = useTranslations('index');
+  const isRedMode = botPStatistic.rOneYear < 0;
+  const dispatch = useAppDispatch();
+
+  return (
+    <StyleBotCard>
+      <Stack justifyContent='space-between'>
+        <BotInfo bot={botPStatistic?.bot} />
+        <AppSvgIcon
+          width={24}
+          height={24}
+          icon={<HeartBorderSvg />}
+          onClick={() => {
+            dispatch(
+              setSnackBarMessage({
+                visible: true,
+                snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
+              })
+            );
+          }}
+        />
+        {/* <AppSvgIcon width={24} height={24} icon={<HeartFillSvg />} /> */}
+      </Stack>
+      <AppGrid mt={2} mb={1} container>
+        <AppGrid xs={6}>
+          <BotValueTypography
+            className={isRedMode ? 'red' : 'green'}
+            component='div'
+          >
+            {botPStatistic.rOneYear}%
+          </BotValueTypography>
+          <BotValueDesTypography component='label'>
+            Monthly returns
+          </BotValueDesTypography>
+        </AppGrid>
+        <AppGrid xs={6}>
+          <BotValueTypography component='div'>
+            {FormatUtils.formatCurrency(botPStatistic.currentAum)} USDT
+          </BotValueTypography>
+          <BotValueDesTypography component='label'>
+            {t('label_estimated_monthly_earnings')}
+          </BotValueDesTypography>
+        </AppGrid>
+      </AppGrid>
+      <BotPnlChart isRedMode={isRedMode} dataFilePath={''} />
+      <Stack
+        sx={{ width: '100%', mt: 1.8 }}
+        justifyContent='flex-end'
+        alignItems='center'
+      >
+        <Button sx={{ height: 30 }} className='custom' variant='contained'>
+          {t('button_run')}
+        </Button>
+      </Stack>
+    </StyleBotCard>
+  );
+}
