@@ -14,5 +14,4 @@ COPY --from=builder /bluequant-user-space/.next ./.next
 COPY --from=builder /bluequant-user-space/messages ./messages
 COPY --from=builder /bluequant-user-space/public ./public
 
-EXPOSE 8080
 CMD npm run start
