@@ -1,10 +1,10 @@
 'use client';
 
-import { CardWhiteShadow } from '@/common/Card';
+import { CardWhiteShadow } from '@/components/Card';
 import { Button, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useContext } from 'react';
-import { ModalBuyAlpha } from '@/common/modal/ModalBuyAlpha';
+import { ModalBuyAlpha } from '@/components/modal/ModalBuyAlpha';
 import { useVisible } from '@/hooks/UseVisible';
 import { ServerSideContext } from '@/context/ServerSideContext';
 

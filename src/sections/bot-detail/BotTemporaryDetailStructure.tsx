@@ -1,9 +1,9 @@
 'use client';
 
-import { SwiperAlphaCardMobile } from '@/common/swiper/BoxSwiperAlphaCardMobile';
-import { CardTopItem } from '@/common/Card';
-import { AppGrid } from '@/common/Grid';
-import { BlackEditIconSvg } from '@/common/svgs/BlackEditIcon';
+import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
+import { CardTopItem } from '@/components/Card';
+import { AppGrid } from '@/components/Grid';
+import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { Button, Hidden, Stack, Typography } from '@mui/material';

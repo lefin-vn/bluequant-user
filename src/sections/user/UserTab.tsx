@@ -1,10 +1,10 @@
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import {
   InputIconSearch,
   InputSearch,
   SearchIconWrapper,
-} from '@/common/InputSearch';
-import { SearchSvg } from '@/common/svgs/Search';
+} from '@/components/InputSearch';
+import { SearchSvg } from '@/components/svgs/Search';
 import { IUserPageTab } from '@/interface/user-interface/user-tab-interface';
 import { TabContext } from '@mui/lab';
 import { Stack } from '@mui/material';

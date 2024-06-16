@@ -1,12 +1,12 @@
 'use client';
 
-import { CardWhiteShadow } from '@/common/Card';
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
-import { ModalBackTest } from '@/common/modal/ModalBackTest';
-import { ModalCopyBot } from '@/common/modal/ModalCopyBot';
-import { ModalSubmitBot } from '@/common/modal/ModalSubmitBot';
-import { BotDetailTemporaryMoreInfoPopover } from '@/common/popover/BotDetailTemporaryPopoverActionInfo';
-import { Info24Svg } from '@/common/svgs/Info24';
+import { CardWhiteShadow } from '@/components/Card';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { ModalBackTest } from '@/components/modal/ModalBackTest';
+import { ModalCopyBot } from '@/components/modal/ModalCopyBot';
+import { ModalSubmitBot } from '@/components/modal/ModalSubmitBot';
+import { BotDetailTemporaryMoreInfoPopover } from '@/components/popover/BotDetailTemporaryPopoverActionInfo';
+import { Info24Svg } from '@/components/svgs/Info24';
 import { useVisible } from '@/hooks/UseVisible';
 import { BotAction } from '@/interface/bot-interface/bot-action-interface';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';

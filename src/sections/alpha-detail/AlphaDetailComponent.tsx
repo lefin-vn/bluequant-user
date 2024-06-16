@@ -1,7 +1,7 @@
 'use client';
 
-import { AppContainer, ChildPaddingContainer } from '@/common/Container';
-import { AppGrid } from '@/common/Grid';
+import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import { AppGrid } from '@/components/Grid';
 import { AlphaDetailAumChart } from '@/sections/alpha-detail/AlphaDetailAumChart';
 import { AlphaDetailBreadCrumbsNav } from '@/sections/alpha-detail/AlphaDetailBreadCrumbsNav';
 import { AlphaDetailCorrelation } from '@/sections/alpha-detail/AlphaDetailCorrelation';

@@ -1,12 +1,12 @@
 'use client';
 
-import { SwiperAlphaCardMobile } from '@/common/swiper/BoxSwiperAlphaCardMobile';
-import { AppContainer, ChildPaddingContainer } from '@/common/Container';
-import { AppGrid } from '@/common/Grid';
-import { NavigationLink } from '@/common/NavigationLink';
-import { BotAlphaToggle } from '@/common/toggle/BotAlphaToggle';
-import { RangeTimeToggle } from '@/common/toggle/RangeTimeToggle';
-import { HomePageTitle, HomepageDescription } from '@/common/Typography';
+import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
+import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import { AppGrid } from '@/components/Grid';
+import { NavigationLink } from '@/components/NavigationLink';
+import { BotAlphaToggle } from '@/components/toggle/BotAlphaToggle';
+import { RangeTimeToggle } from '@/components/toggle/RangeTimeToggle';
+import { HomePageTitle, HomepageDescription } from '@/components/Typography';
 import { GetBotPStatisticsSort } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
 import { Sort } from '@/dto/common.dto';
 import { getBotSlice } from '@/redux/slices/bot-slice';
@@ -23,7 +23,7 @@ import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 import { BotCard } from '../bot-list/BotCard';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
-import { AlphaCard } from '@/common/card/AlphaCard';
+import { AlphaCard } from '@/components/card/AlphaCard';
 
 export const HomeTopPerformance = () => {
   const t = useTranslations('index');

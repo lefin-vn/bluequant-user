@@ -1,10 +1,10 @@
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import {
   InputIconSearch,
   InputSearch,
   SearchIconWrapper,
-} from '@/common/InputSearch';
-import { SearchSvg } from '@/common/svgs/Search';
+} from '@/components/InputSearch';
+import { SearchSvg } from '@/components/svgs/Search';
 import { AuthorPageTabName } from '@/interface/author-interface/author-tab-interface';
 import { TabContext, TabList } from '@mui/lab';
 import { Stack, SxProps, Tab, styled } from '@mui/material';

@@ -1,9 +1,9 @@
 'use client';
 
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
-import { CoinBaseSvg } from '@/common/svgs/Coinbase';
-import { MetamaskLogoSvg } from '@/common/svgs/Metamask';
-import { LogoHorizontalSvg } from '@/common/svgs/LogoHorizontal';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { CoinBaseSvg } from '@/components/svgs/Coinbase';
+import { MetamaskLogoSvg } from '@/components/svgs/Metamask';
+import { LogoHorizontalSvg } from '@/components/svgs/LogoHorizontal';
 import { useMetamaskListen } from '@/hooks/UseMetamaskListen';
 import { useMetamaskPage } from '@/hooks/UseMetamaskPage';
 import { Link, useRouter } from '@/navigation';

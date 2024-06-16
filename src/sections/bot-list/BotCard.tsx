@@ -1,10 +1,10 @@
 'use client';
 
-import { CardWhiteShadow } from '@/common/Card';
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
-import { ModalCopyBot } from '@/common/modal/ModalCopyBot';
-import { NavigationLink } from '@/common/NavigationLink';
-import { HeartBorderSvg } from '@/common/svgs/HeartBorder';
+import { CardWhiteShadow } from '@/components/Card';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { ModalCopyBot } from '@/components/modal/ModalCopyBot';
+import { NavigationLink } from '@/components/NavigationLink';
+import { HeartBorderSvg } from '@/components/svgs/HeartBorder';
 import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useVisible } from '@/hooks/UseVisible';
@@ -28,8 +28,8 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
-import { BotPnlChart } from '../../common/chart/BotPnlChart';
-import { AppGrid } from '../../common/Grid';
+import { BotPnlChart } from '../../components/chart/BotPnlChart';
+import { AppGrid } from '../../components/Grid';
 import { IThemeCustom } from '../theme/theme';
 
 const StyleBotCard = styled(CardWhiteShadow)(({ theme }) => ({

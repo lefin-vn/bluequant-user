@@ -1,7 +1,7 @@
 'use client';
 
-import { CardWhiteShadow } from '@/common/Card';
-import { SwapArrow } from '@/common/svgs/SwapArrow';
+import { CardWhiteShadow } from '@/components/Card';
+import { SwapArrow } from '@/components/svgs/SwapArrow';
 import { dataUsage } from '@/data/alpha-detail-data';
 import { FormatUtils } from '@/utils/format';
 import {

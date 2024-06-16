@@ -1,11 +1,11 @@
 'use client';
 
-import { SwiperAlphaCardMobile } from '@/common/swiper/BoxSwiperAlphaCardMobile';
-import { CardTopItem } from '@/common/Card';
+import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
+import { CardTopItem } from '@/components/Card';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { CardAlphaGridShare } from '@/share/alpha/CardAlphaGrid';
+import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import { Box, Button, Hidden, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';

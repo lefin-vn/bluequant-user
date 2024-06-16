@@ -1,18 +1,18 @@
 'use client';
 
-import { CardWhiteShadow } from '@/common/Card';
-import { AppGrid } from '@/common/Grid';
+import { CardWhiteShadow } from '@/components/Card';
+import { AppGrid } from '@/components/Grid';
 import { Box, Typography } from '@mui/material';
 import { AumChartInterface } from '@/interface/chart-interface/chart-interface';
 import { useState } from 'react';
 import { ChartUtils } from '@/utils/chart';
 import { StorageUtils } from '@/utils/storage';
 import { useTranslations } from 'next-intl';
-import { LineChart } from '@/common/chart/LineChart';
+import { LineChart } from '@/components/chart/LineChart';
 import { aumBotDetailData, botPStatsData } from '@/data/bot-detail-data';
 import { ITime } from '@/interface/time-interface/time-interface';
-import { BtnTime } from '@/common/button/BtnTime';
-import { ValueDirectionChartShare } from '@/share/value-direction/ValueDirectionChart';
+import { BtnTime } from '@/components/button/BtnTime';
+import { ValueDirectionChartShare } from '@/common/value-direction/ValueDirectionChart';
 
 export function BotDetailAumChart() {
   const t = useTranslations('index');

@@ -1,6 +1,6 @@
 'use client';
 
-import { AppCheckbox } from '@/common/Checkbox';
+import { AppCheckbox } from '@/components/Checkbox';
 import {
   Button,
   InputBase,

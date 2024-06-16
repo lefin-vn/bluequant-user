@@ -1,7 +1,7 @@
 import {
   AppBreadCrumbsNav,
   BreadCrumbsNavLink,
-} from '@/common/AppBreadCrumbsNav';
+} from '@/components/AppBreadCrumbsNav';
 import HomeIcon from '@mui/icons-material/Home';
 import { useTranslations } from 'next-intl';
 

@@ -1,7 +1,7 @@
-import { AppContainer, ChildPaddingContainer } from '@/common/Container';
-import { AppGrid } from '@/common/Grid';
-import { ModalBlog } from '@/common/modal/ModalBlog';
-import { DownloadIcon } from '@/common/svgs/Download';
+import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import { AppGrid } from '@/components/Grid';
+import { ModalBlog } from '@/components/modal/ModalBlog';
+import { DownloadIcon } from '@/components/svgs/Download';
 import { ListMemberTeam } from '@/data/about-listmembers';
 import { useVisible } from '@/hooks/UseVisible';
 import { Box, Button, Stack, SxProps, Typography, styled } from '@mui/material';

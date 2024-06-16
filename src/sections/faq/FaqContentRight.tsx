@@ -1,6 +1,6 @@
 'use client';
 
-import { AppCollapse } from '@/common/Collapse';
+import { AppCollapse } from '@/components/Collapse';
 import { SxProps, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
 

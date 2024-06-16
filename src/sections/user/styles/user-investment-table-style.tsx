@@ -1,4 +1,4 @@
-import { ChipInvestmentStatus } from '@/common/chip/ChipInvestStatus';
+import { ChipInvestmentStatus } from '@/components/chip/ChipInvestStatus';
 import { IThemeCustom } from '@/sections/theme/theme';
 import {
   Button,

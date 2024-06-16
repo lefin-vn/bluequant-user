@@ -1,7 +1,7 @@
-import { AppGrid } from '@/common/Grid';
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
-import { UserWalletMetamask } from '@/common/svgs/MypageWalletMetamask';
-import { FormikInputDate } from '@/common/formik/FormikInputDate';
+import { AppGrid } from '@/components/Grid';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { UserWalletMetamask } from '@/components/svgs/MypageWalletMetamask';
+import { FormikInputDate } from '@/components/formik/FormikInputDate';
 import {
   Box,
   Button,

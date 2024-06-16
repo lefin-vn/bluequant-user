@@ -1,18 +1,18 @@
 'use client';
 
-import { CardWhiteShadow } from '@/common/Card';
-import { AppGrid } from '@/common/Grid';
+import { CardWhiteShadow } from '@/components/Card';
+import { AppGrid } from '@/components/Grid';
 import { StorageUtils } from '@/utils/storage';
 import { Box, Theme, Typography, useMediaQuery } from '@mui/material';
 import { PnlChartInterface } from '@/interface/chart-interface/chart-interface';
 import { useState } from 'react';
 import { ChartUtils } from '@/utils/chart';
 import { useTranslations } from 'next-intl';
-import { LineChart } from '@/common/chart/LineChart';
+import { LineChart } from '@/components/chart/LineChart';
 import { botPStatsData, pnlBotDetailData } from '@/data/bot-detail-data';
-import { BtnTime } from '@/common/button/BtnTime';
+import { BtnTime } from '@/components/button/BtnTime';
 import { ITime } from '@/interface/time-interface/time-interface';
-import { ValueDirectionChartShare } from '@/share/value-direction/ValueDirectionChart';
+import { ValueDirectionChartShare } from '@/common/value-direction/ValueDirectionChart';
 
 export const BotDetailPnlChart = () => {
   const t = useTranslations('index');

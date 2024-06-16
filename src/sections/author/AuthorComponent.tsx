@@ -1,11 +1,11 @@
 'use client';
 
-import { AppContainer, ChildPaddingContainer } from '@/common/Container';
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
-import { FacebookSvg } from '@/common/svgs/Facebook';
-import { InstagramSvg } from '@/common/svgs/Instagram';
-import { LinkedinSvg } from '@/common/svgs/Linkedin';
-import { TwitterSvg } from '@/common/svgs/Twitter';
+import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { FacebookSvg } from '@/components/svgs/Facebook';
+import { InstagramSvg } from '@/components/svgs/Instagram';
+import { LinkedinSvg } from '@/components/svgs/Linkedin';
+import { TwitterSvg } from '@/components/svgs/Twitter';
 import { AuthorBreadCrumbsNav } from '@/sections/author/AuthorBreadCrumbsNav';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
 import { useFetchUserInfo } from '@/hooks/UseFetchUser';
@@ -13,9 +13,9 @@ import { AuthorPageTabName } from '@/interface/author-interface/author-tab-inter
 import { useRouter } from '@/navigation';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { AlphaListShare } from '@/share/alpha/AlphaList';
-import { BotListShare } from '@/share/bot/BotList';
-import { UserOverview } from '@/share/overview/Index';
+import { AlphaListShare } from '@/common/alpha/AlphaList';
+import { BotListShare } from '@/common/bot/BotList';
+import { UserOverview } from '@/common/overview/Index';
 import {
   Avatar,
   Box,

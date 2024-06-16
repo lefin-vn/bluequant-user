@@ -1,7 +1,7 @@
 'use client';
 
-import { CardDarkGrey, CardWhiteShadow } from '@/common/Card';
-import { AppGrid } from '@/common/Grid';
+import { CardDarkGrey, CardWhiteShadow } from '@/components/Card';
+import { AppGrid } from '@/components/Grid';
 import { botPStatsByRangeData } from '@/data/bot-detail-data';
 import { Box, SxProps, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';

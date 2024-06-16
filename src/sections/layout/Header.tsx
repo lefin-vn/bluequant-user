@@ -1,19 +1,19 @@
 'use client';
 
-import { IconButtonSvg } from '@/common/button/IconButtonSvg';
-import { AppContainer } from '@/common/Container';
-import { AppGrid } from '@/common/Grid';
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
+import { IconButtonSvg } from '@/components/button/IconButtonSvg';
+import { AppContainer } from '@/components/Container';
+import { AppGrid } from '@/components/Grid';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import {
   InputIconSearch,
   InputSearch,
   SearchIconWrapper,
-} from '@/common/InputSearch';
-import { NavigationLink } from '@/common/NavigationLink';
+} from '@/components/InputSearch';
+import { NavigationLink } from '@/components/NavigationLink';
 
-import { ProfileSvg } from '@/common/svgs/Profile';
-import { SearchSvg } from '@/common/svgs/Search';
-import { SettingSvg } from '@/common/svgs/Setting';
+import { ProfileSvg } from '@/components/svgs/Profile';
+import { SearchSvg } from '@/components/svgs/Search';
+import { SettingSvg } from '@/components/svgs/Setting';
 import { useVisible } from '@/hooks/UseVisible';
 import {
   WalletStatus,
@@ -45,8 +45,8 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { IThemeCustom } from '../theme/theme';
 import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
-import { HeaderMenuSvg } from '@/common/svgs/HeaderMenu';
-import { MetamaskLogoSvg } from '@/common/svgs/Metamask';
+import { HeaderMenuSvg } from '@/components/svgs/HeaderMenu';
+import { MetamaskLogoSvg } from '@/components/svgs/Metamask';
 
 const NavLinkTopTypography = styled(NavigationLink)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,

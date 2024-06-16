@@ -1,13 +1,13 @@
 'use client';
 
-import { AppContainer, ChildPaddingContainer } from '@/common/Container';
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
+import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import {
   InputIconSearch,
   InputSearch,
   SearchIconWrapper,
-} from '@/common/InputSearch';
-import { SearchSvg } from '@/common/svgs/Search';
+} from '@/components/InputSearch';
+import { SearchSvg } from '@/components/svgs/Search';
 import {
   InputBase,
   Stack,

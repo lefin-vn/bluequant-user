@@ -1,7 +1,7 @@
 'use client';
 
-import { CardWhiteShadow } from '@/common/Card';
-import { AppGrid } from '@/common/Grid';
+import { CardWhiteShadow } from '@/components/Card';
+import { AppGrid } from '@/components/Grid';
 import { StorageUtils } from '@/utils/storage';
 import { Box, Typography } from '@mui/material';
 import { PnlChartInterface } from '@/interface/chart-interface/chart-interface';
@@ -9,9 +9,9 @@ import { useState } from 'react';
 import { ChartUtils } from '@/utils/chart';
 import { useTranslations } from 'next-intl';
 import { pnlAlphaDetailData } from '@/data/alpha-detail-data';
-import { LineChart } from '@/common/chart/LineChart';
+import { LineChart } from '@/components/chart/LineChart';
 import { ITime } from '@/interface/time-interface/time-interface';
-import { BtnTime } from '@/common/button/BtnTime';
+import { BtnTime } from '@/components/button/BtnTime';
 
 export function AlphaDetailPnlChart() {
   const t = useTranslations('index');

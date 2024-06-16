@@ -1,7 +1,7 @@
-import { AuthorCard } from '@/common/card/AuthorCard';
-import { ChildPaddingContainer } from '@/common/Container';
-import { EmptyData } from '@/common/EmptyData';
-import { AppPagination } from '@/common/Pagination';
+import { AuthorCard } from '@/components/card/AuthorCard';
+import { ChildPaddingContainer } from '@/components/Container';
+import { EmptyData } from '@/components/EmptyData';
+import { AppPagination } from '@/components/Pagination';
 import { AuthorData } from '@/data/author-data';
 import { Box, Grid } from '@mui/material';
 import React from 'react';

@@ -1,7 +1,7 @@
 'use client';
 
-import { CardWhiteShadow } from '@/common/Card';
-import { AppCheckbox } from '@/common/Checkbox';
+import { CardWhiteShadow } from '@/components/Card';
+import { AppCheckbox } from '@/components/Checkbox';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import {
   Box,

@@ -1,12 +1,12 @@
 'use client';
 
-import { CardWhiteShadow } from '@/common/Card';
-import { AlphaPnlChart } from '@/common/chart/AlphaPnlChart';
-import { AppCheckbox } from '@/common/Checkbox';
-import { AppGrid } from '@/common/Grid';
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
-import { NavigationLink } from '@/common/NavigationLink';
-import { HeartBorderSvg } from '@/common/svgs/HeartBorder';
+import { CardWhiteShadow } from '@/components/Card';
+import { AlphaPnlChart } from '@/components/chart/AlphaPnlChart';
+import { AppCheckbox } from '@/components/Checkbox';
+import { AppGrid } from '@/components/Grid';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { NavigationLink } from '@/components/NavigationLink';
+import { HeartBorderSvg } from '@/components/svgs/HeartBorder';
 import { IThemeCustom } from '@/sections/theme/theme';
 import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';

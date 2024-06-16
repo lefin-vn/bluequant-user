@@ -1,0 +1,96 @@
+'use client';
+
+import { CardWhiteShadow } from '@/components/Card';
+import { BotPnlChart } from '@/components/chart/BotPnlChart';
+import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
+import { UserDto } from '@/dto/user-dto/user-dto';
+import userRequest from '@/request/user.request';
+import { Box, Stack, Typography, styled } from '@mui/material';
+import { useTranslations } from 'next-intl';
+import { useEffect, useState } from 'react';
+import { IThemeCustom } from '../../sections/theme/theme';
+import { useRouter } from '@/navigation';
+
+const StyleBotCard = styled(CardWhiteShadow)(({ theme }) => ({})) as typeof Box;
+
+const BotNameTypography = styled(Typography)(({ theme }) => ({
+  ...(theme as IThemeCustom).typography.body2Semi,
+  color: (theme as IThemeCustom).palette.body,
+  maxWidth: 150,
+})) as typeof Typography;
+
+const OwnerNameTypography = styled(Typography)(({ theme }) => ({
+  ...(theme as IThemeCustom).typography.sub,
+  color: (theme as IThemeCustom).palette.neutral[400],
+})) as typeof Typography;
+
+export const BotInfo = ({ bot }: { bot: BotDto }) => {
+  const [owner, setOwner] = useState<UserDto>();
+
+  const getOwner = async (ownerId: number) => {
+    const user = await userRequest.getInfoById(ownerId);
+    setOwner(user);
+  };
+
+  const router = useRouter();
+
+  useEffect(() => {
+    if (bot.ownerId && !bot?.owner) {
+      getOwner(bot.ownerId);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bot.ownerId]);
+
+  return (
+    <Stack alignItems='center' spacing={1}>
+      <img
+        src='/images/robot-avatar.png'
+        width={38}
+        height={38}
+        alt='robot avatar'
+      />
+      <Box>
+        <BotNameTypography
+          title={bot.name}
+          className='ellipsis'
+          component='h2'
+          sx={{ cursor: 'pointer' }}
+          onClick={() => router.push('/bot-detail?bot_temporary=example')}
+        >
+          {bot.name}
+        </BotNameTypography>
+        <OwnerNameTypography component='h3'>
+          {bot?.owner?.name || 'John'}
+        </OwnerNameTypography>
+      </Box>
+    </Stack>
+  );
+};
+
+export function TemporaryBotCard({
+  botPStatistic,
+}: {
+  botPStatistic: BotPStatisticDto;
+}) {
+  const t = useTranslations('index');
+  const isRedMode = botPStatistic.rOneYear < 0;
+  return (
+    <StyleBotCard>
+      <BotInfo bot={botPStatistic?.bot} />
+      <Stack direction='column' sx={{ mt: 3, mb: 1.5 }}>
+        <Typography
+          sx={{
+            color: '#6F767E',
+            fontWeight: 400,
+            fontSize: 10,
+            lineHeight: '11.73px',
+          }}
+        >
+          {t('label_structure')}
+        </Typography>
+        <Typography variant={'body' as any}>{'12 Alphas'}</Typography>
+      </Stack>
+      <BotPnlChart isRedMode={isRedMode} dataFilePath={''} />
+    </StyleBotCard>
+  );
+}

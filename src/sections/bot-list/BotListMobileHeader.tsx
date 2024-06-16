@@ -1,7 +1,7 @@
-import { FormSearchBots } from '@/common/form/FormSearchBot';
-import { AppGrid } from '@/common/Grid';
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
-import { FilterSvg } from '@/common/svgs/Filter';
+import { FormSearchBots } from '@/components/form/FormSearchBot';
+import { AppGrid } from '@/components/Grid';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { FilterSvg } from '@/components/svgs/Filter';
 import { GetBotPStatisticsSort } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
 import { useVisible } from '@/hooks/UseVisible';
 import {

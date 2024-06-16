@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CardWhiteShadow } from '@/common/Card';
+import { CardWhiteShadow } from '@/components/Card';
 import {
   Stack,
   Typography,
@@ -14,7 +14,7 @@ import { useTranslations } from 'next-intl';
 import React from 'react';
 import { IThemeCustom } from '../../theme/theme';
 import { useVisible } from '@/hooks/UseVisible';
-import { AppModal } from '@/common/modal/AppModal';
+import { AppModal } from '@/components/modal/AppModal';
 import { RenderStatusContent } from './UserInvestmentStatusContent';
 import { ListInvestData } from '@/data/my-page-wallet-data';
 import {

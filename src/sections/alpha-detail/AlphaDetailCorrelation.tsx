@@ -1,9 +1,9 @@
 'use client';
 
-import { SwiperAlphaCardMobile } from '@/common/swiper/BoxSwiperAlphaCardMobile';
+import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
-import { CardAlphaGridShare } from '@/share/alpha/CardAlphaGrid';
+import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import { Box, Hidden, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { Fragment } from 'react';

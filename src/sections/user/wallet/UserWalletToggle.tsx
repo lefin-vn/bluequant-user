@@ -1,6 +1,6 @@
 'use client';
 
-import { AppGrid } from '@/common/Grid';
+import { AppGrid } from '@/components/Grid';
 import { Box, ToggleButtonGroup } from '@mui/material';
 import ToggleButton from '@mui/material/ToggleButton';
 import { useTranslations } from 'next-intl';

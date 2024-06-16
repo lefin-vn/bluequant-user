@@ -1,8 +1,8 @@
 'use client';
 
-import { CardWhiteShadow } from '@/common/Card';
-import { BarChart } from '@/common/chart/BarChart';
-import { AppGrid } from '@/common/Grid';
+import { CardWhiteShadow } from '@/components/Card';
+import { BarChart } from '@/components/chart/BarChart';
+import { AppGrid } from '@/components/Grid';
 import { feesAlphaDetailData } from '@/data/alpha-detail-data';
 import { FeeChartInterface } from '@/interface/chart-interface/chart-interface';
 import { ChartUtils } from '@/utils/chart';
@@ -11,7 +11,7 @@ import { Box, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { ITime } from '@/interface/time-interface/time-interface';
-import { BtnTime } from '@/common/button/BtnTime';
+import { BtnTime } from '@/components/button/BtnTime';
 
 export function AlphaDetailFeesChart() {
   const t = useTranslations('index');

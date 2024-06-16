@@ -1,10 +1,10 @@
 'use client';
 
-import { CardDarkGrey, CardWhiteShadow } from '@/common/Card';
-import { AppGrid } from '@/common/Grid';
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
-import { BiggerHeartBorderSvg } from '@/common/svgs/BiggerHeartBorder';
-import { BiggerRedHeartBorder } from '@/common/svgs/BiggerRedHeartBorder';
+import { CardDarkGrey, CardWhiteShadow } from '@/components/Card';
+import { AppGrid } from '@/components/Grid';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';
+import { BiggerRedHeartBorder } from '@/components/svgs/BiggerRedHeartBorder';
 import { botPStatsData } from '@/data/bot-detail-data';
 import { useRouter } from '@/navigation';
 import {
@@ -12,7 +12,7 @@ import {
   SnackBarMessage,
 } from '@/redux/slices/layout-slice';
 import { useAppDispatch } from '@/redux/store';
-import { ValueDirectionMonthLabelShare } from '@/share/value-direction/ValueDirectionMonthLabel';
+import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDirectionMonthLabel';
 import {
   Divider,
   Hidden,

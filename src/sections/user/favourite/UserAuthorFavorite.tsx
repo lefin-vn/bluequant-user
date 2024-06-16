@@ -1,6 +1,6 @@
-import { AuthorCard } from '@/common/card/AuthorCard';
-import { ChildPaddingContainer } from '@/common/Container';
-import { AppPagination } from '@/common/Pagination';
+import { AuthorCard } from '@/components/card/AuthorCard';
+import { ChildPaddingContainer } from '@/components/Container';
+import { AppPagination } from '@/components/Pagination';
 import { AuthorData } from '@/data/author-data';
 import { Card, Grid, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';

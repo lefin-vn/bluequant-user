@@ -1,7 +1,7 @@
 'use client';
 
-import { AppContainer, ChildPaddingContainer } from '@/common/Container';
-import { AppGrid } from '@/common/Grid';
+import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import { AppGrid } from '@/components/Grid';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
 import { useFetchAlphaList } from '@/hooks/UseFetchAlphaList';
 import { BotAction } from '@/interface/bot-interface/bot-action-interface';

@@ -1,5 +1,5 @@
-import { AppContainer, ChildPaddingContainer } from '@/common/Container';
-import { BadgeCameraSvg } from '@/common/svgs/BadgeCamera';
+import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import { BadgeCameraSvg } from '@/components/svgs/BadgeCamera';
 import {
   Badge,
   Box,
@@ -12,11 +12,11 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { UserAvatar } from './styles/user-component-style';
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
-import { FacebookSvg } from '@/common/svgs/Facebook';
-import { LinkedinSvg } from '@/common/svgs/Linkedin';
-import { TwitterSvg } from '@/common/svgs/Twitter';
-import { InstagramSvg } from '@/common/svgs/Instagram';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { FacebookSvg } from '@/components/svgs/Facebook';
+import { LinkedinSvg } from '@/components/svgs/Linkedin';
+import { TwitterSvg } from '@/components/svgs/Twitter';
+import { InstagramSvg } from '@/components/svgs/Instagram';
 
 const UserAvatarInfo = ({
   userInfo,

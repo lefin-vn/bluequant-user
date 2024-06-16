@@ -1,14 +1,14 @@
-import { CardWhiteShadow } from '@/common/Card';
-import { AppGrid } from '@/common/Grid';
+import { CardWhiteShadow } from '@/components/Card';
+import { AppGrid } from '@/components/Grid';
 import { getBotSlice } from '@/redux/slices/bot-slice';
 import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React from 'react';
-import { EmptyCard } from '@/common/card/EmptyCard';
-import { EmptyData } from '@/common/EmptyData';
-import { TemporaryBotCard } from '@/common/card/TemporaryBotCard';
+import { EmptyCard } from '@/components/card/EmptyCard';
+import { EmptyData } from '@/components/EmptyData';
+import { TemporaryBotCard } from '@/components/card/TemporaryBotCard';
 
 export function UserBotTemporaryList() {
   const { botPStatsList } = useAppSelector(getBotSlice);

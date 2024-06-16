@@ -1,13 +1,13 @@
 'use client';
 
-import { AppGrid } from '@/common/Grid';
+import { AppGrid } from '@/components/Grid';
 import { BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
 import { PageDto } from '@/dto/common.dto';
 import { Box } from '@mui/material';
 import { memo, useContext } from 'react';
 import { BotCard } from './BotCard';
 import React from 'react';
-import { EmptyData } from '@/common/EmptyData';
+import { EmptyData } from '@/components/EmptyData';
 import { BotContext } from '@/context/BotContext';
 
 const BotListByPStatisticsBase = ({

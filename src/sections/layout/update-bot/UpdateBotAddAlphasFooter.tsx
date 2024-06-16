@@ -1,6 +1,6 @@
 'use client';
 
-import { AppContainer, ChildPaddingContainer } from '@/common/Container';
+import { AppContainer, ChildPaddingContainer } from '@/components/Container';
 import { UpdateBotState } from '@/redux/slices/bot-slice';
 
 import { Button, Stack, styled } from '@mui/material';

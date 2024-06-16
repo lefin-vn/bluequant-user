@@ -1,10 +1,10 @@
 'use client';
 
-import { CardWhiteShadow } from '@/common/Card';
-import { BotPnlChart } from '@/common/chart/BotPnlChart';
-import { AppGrid } from '@/common/Grid';
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
-import { HeartBorderSvg } from '@/common/svgs/HeartBorder';
+import { CardWhiteShadow } from '@/components/Card';
+import { BotPnlChart } from '@/components/chart/BotPnlChart';
+import { AppGrid } from '@/components/Grid';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { HeartBorderSvg } from '@/components/svgs/HeartBorder';
 import { IThemeCustom } from '@/sections/theme/theme';
 import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';

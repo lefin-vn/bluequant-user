@@ -1,9 +1,9 @@
 'use client';
 
-import { AppContainer, ChildPaddingContainer } from '@/common/Container';
-import { FormSearchBots } from '@/common/form/FormSearchBot';
-import { AppGrid } from '@/common/Grid';
-import { AppPagination } from '@/common/Pagination';
+import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import { FormSearchBots } from '@/components/form/FormSearchBot';
+import { AppGrid } from '@/components/Grid';
+import { AppPagination } from '@/components/Pagination';
 import { GetBotPStatisticsSort } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
 import { useFetchBotList } from '@/hooks/UseFetchBotList';
 import { getBotSlice } from '@/redux/slices/bot-slice';

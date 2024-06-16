@@ -1,6 +1,6 @@
-import { CardWhiteShadow } from '@/common/Card';
-import { ChipWalletStatus } from '@/common/chip/ChipWalletStatus';
-import { FormikInputDate } from '@/common/formik/FormikInputDate';
+import { CardWhiteShadow } from '@/components/Card';
+import { ChipWalletStatus } from '@/components/chip/ChipWalletStatus';
+import { FormikInputDate } from '@/components/formik/FormikInputDate';
 import { ListWalletData } from '@/data/my-page-wallet-data';
 import {
   Box,

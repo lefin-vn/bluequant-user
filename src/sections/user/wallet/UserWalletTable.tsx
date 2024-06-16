@@ -20,8 +20,8 @@ import React from 'react';
 import { FormatUtils } from '@/utils/format';
 import { IThemeCustom } from '../../theme/theme';
 import { ListWalletData } from '@/data/my-page-wallet-data';
-import { ChipWalletStatus } from '@/common/chip/ChipWalletStatus';
-import { EmptyData } from '@/common/EmptyData';
+import { ChipWalletStatus } from '@/components/chip/ChipWalletStatus';
+import { EmptyData } from '@/components/EmptyData';
 
 const TitleTableCell = styled(TableCell)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2,

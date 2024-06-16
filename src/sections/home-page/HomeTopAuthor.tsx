@@ -1,10 +1,10 @@
 'use client';
 
-import { AppContainer, ChildPaddingContainer } from '@/common/Container';
-import { NavigationLink } from '@/common/NavigationLink';
-import { TopAuthorTable } from '@/common/table/TopAuthorTable';
-import { TopAuthorToggle } from '@/common/toggle/TopAuthorToggle';
-import { HomePageTitle } from '@/common/Typography';
+import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import { NavigationLink } from '@/components/NavigationLink';
+import { TopAuthorTable } from '@/components/table/TopAuthorTable';
+import { TopAuthorToggle } from '@/components/toggle/TopAuthorToggle';
+import { HomePageTitle } from '@/components/Typography';
 import { Button, Stack, Theme, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 

@@ -1,8 +1,8 @@
 'use client';
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
-import { NavigationLink } from '@/common/NavigationLink';
-import { IconAddSvg } from '@/common/svgs/IconAdd';
-import { Metamask20Svg } from '@/common/svgs/Metamask-20';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { NavigationLink } from '@/components/NavigationLink';
+import { IconAddSvg } from '@/components/svgs/IconAdd';
+import { Metamask20Svg } from '@/components/svgs/Metamask-20';
 import { useVisible } from '@/hooks/UseVisible';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppSelector } from '@/redux/store';

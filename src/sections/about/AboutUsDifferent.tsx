@@ -1,4 +1,4 @@
-import { AppContainer, ChildPaddingContainer } from '@/common/Container';
+import { AppContainer, ChildPaddingContainer } from '@/components/Container';
 import { Box, Stack, SxProps, Typography, styled } from '@mui/material';
 import { IThemeCustom } from '../theme/theme';
 import { useTranslations } from 'next-intl';

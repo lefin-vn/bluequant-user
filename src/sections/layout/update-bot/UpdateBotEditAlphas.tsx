@@ -1,10 +1,10 @@
 'use client';
 
-import { AppContainer, ChildPaddingContainer } from '@/common/Container';
-import { FormSearchAlphas } from '@/common/form/FormSearchAlpha';
-import { AppGrid } from '@/common/Grid';
-import { ModalReviewSelectAlpha } from '@/common/modal/ModalReviewSelectAlpha';
-import { AppPagination } from '@/common/Pagination';
+import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
+import { AppGrid } from '@/components/Grid';
+import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlpha';
+import { AppPagination } from '@/components/Pagination';
 import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { useFetchAlphaList } from '@/hooks/UseFetchAlphaList';
@@ -12,7 +12,7 @@ import { useVisible } from '@/hooks/UseVisible';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { UpdateBotState } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
-import { CardAlphaGridShare } from '@/share/alpha/CardAlphaGrid';
+import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import {
   Button,

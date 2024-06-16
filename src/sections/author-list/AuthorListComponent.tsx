@@ -1,11 +1,11 @@
 'use client';
 
-import { AuthorCard } from '@/common/card/AuthorCard';
-import { AppContainer, ChildPaddingContainer } from '@/common/Container';
-import { EmptyData } from '@/common/EmptyData';
-import { FormSearchAuthor } from '@/common/form/FormSearchAuthor';
-import { AppGrid } from '@/common/Grid';
-import { AppPagination } from '@/common/Pagination';
+import { AuthorCard } from '@/components/card/AuthorCard';
+import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import { EmptyData } from '@/components/EmptyData';
+import { FormSearchAuthor } from '@/components/form/FormSearchAuthor';
+import { AppGrid } from '@/components/Grid';
+import { AppPagination } from '@/components/Pagination';
 import { AuthorData } from '@/data/author-data';
 import { GetBotPStatisticsSort } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
 import { useFetchBotList } from '@/hooks/UseFetchBotList';

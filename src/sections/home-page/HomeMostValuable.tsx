@@ -1,17 +1,17 @@
 'use client';
 
-import { SwiperAlphaCardMobile } from '@/common/swiper/BoxSwiperAlphaCardMobile';
-import { AppContainer, ChildPaddingContainer } from '@/common/Container';
-import { NavigationLink } from '@/common/NavigationLink';
-import { ValuableToggle } from '@/common/toggle/ValuableToggle';
-import { RangeTimeToggle } from '@/common/toggle/RangeTimeToggle';
-import { HomePageTitle, HomepageDescription } from '@/common/Typography';
+import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
+import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import { NavigationLink } from '@/components/NavigationLink';
+import { ValuableToggle } from '@/components/toggle/ValuableToggle';
+import { RangeTimeToggle } from '@/components/toggle/RangeTimeToggle';
+import { HomePageTitle, HomepageDescription } from '@/components/Typography';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { GetBotPStatisticsSort } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
 import { Sort } from '@/dto/common.dto';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
-import { CardAlphaGridShare } from '@/share/alpha/CardAlphaGrid';
+import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import {
   Box,
   Button,

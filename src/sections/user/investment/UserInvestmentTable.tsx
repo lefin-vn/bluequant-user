@@ -12,7 +12,7 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
-import { AppModal } from '@/common/modal/AppModal';
+import { AppModal } from '@/components/modal/AppModal';
 import { ListInvestData } from '@/data/my-page-wallet-data';
 import { useVisible } from '@/hooks/UseVisible';
 import {
@@ -28,7 +28,7 @@ import {
   TitleTableCell,
 } from '../styles/user-investment-table-style';
 import { RenderStatusContent } from './UserInvestmentStatusContent';
-import { EmptyData } from '@/common/EmptyData';
+import { EmptyData } from '@/components/EmptyData';
 
 export function UserInvestmentTable() {
   const [inputValueCapital, setInputValueCapital] = useState('');

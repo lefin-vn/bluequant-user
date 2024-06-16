@@ -11,7 +11,7 @@ import {
 import { useTranslations } from 'next-intl';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { ContactBreadCrumbsNav } from './ContactBreadCrumbsNav';
-import { AppGrid } from '@/common/Grid';
+import { AppGrid } from '@/components/Grid';
 
 const TitleContactUs = styled('h1')(({ theme }) => ({
   marginTop: 80,

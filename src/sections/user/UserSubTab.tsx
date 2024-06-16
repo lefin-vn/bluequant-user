@@ -1,5 +1,5 @@
-import { AppGrid } from '@/common/Grid';
-import { RangeUserTabToggle } from '@/common/toggle/RangeUserTabToggle';
+import { AppGrid } from '@/components/Grid';
+import { RangeUserTabToggle } from '@/components/toggle/RangeUserTabToggle';
 import { IUserAlphaBtn } from '@/interface/user-interface/user-alpha-btn-interface';
 import {
   IUserBotBtn,

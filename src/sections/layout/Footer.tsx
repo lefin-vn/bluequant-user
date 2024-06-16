@@ -1,14 +1,14 @@
 /* eslint-disable react/no-unescaped-entities */
 'use client';
 
-import { AppContainer, ChildPaddingContainer } from '@/common/Container';
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
-import { NavigationLink } from '@/common/NavigationLink';
-import { FacebookSvg } from '@/common/svgs/Facebook';
-import { IconSvg } from '@/common/svgs/Icon';
-import { InstagramSvg } from '@/common/svgs/Instagram';
-import { LinkedinSvg } from '@/common/svgs/Linkedin';
-import { TwitterSvg } from '@/common/svgs/Twitter';
+import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { NavigationLink } from '@/components/NavigationLink';
+import { FacebookSvg } from '@/components/svgs/Facebook';
+import { IconSvg } from '@/components/svgs/Icon';
+import { InstagramSvg } from '@/components/svgs/Instagram';
+import { LinkedinSvg } from '@/components/svgs/Linkedin';
+import { TwitterSvg } from '@/components/svgs/Twitter';
 import {
   Grid,
   Stack,

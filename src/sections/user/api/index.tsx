@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react';
 
-import { CardWhiteShadow } from '@/common/Card';
-import { FormikInputDate } from '@/common/formik/FormikInputDate';
+import { CardWhiteShadow } from '@/components/Card';
+import { FormikInputDate } from '@/components/formik/FormikInputDate';
 import {
   Box,
   MenuItem,
@@ -22,10 +22,10 @@ import {
 import { useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
 import { TopAuthorData } from '@/data/top-author-data';
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
-import { DeleteIconSvg } from '@/common/svgs/DeleteIcon';
-import { AppPagination } from '@/common/Pagination';
-import { EmptyData } from '@/common/EmptyData';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { DeleteIconSvg } from '@/components/svgs/DeleteIcon';
+import { AppPagination } from '@/components/Pagination';
+import { EmptyData } from '@/components/EmptyData';
 
 export const UserApi = () => {
   const t = useTranslations('index');

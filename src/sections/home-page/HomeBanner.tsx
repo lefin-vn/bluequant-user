@@ -1,4 +1,4 @@
-import { ChildPaddingContainer } from '@/common/Container';
+import { ChildPaddingContainer } from '@/components/Container';
 import { Box, Stack, SxProps, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { Fragment } from 'react';

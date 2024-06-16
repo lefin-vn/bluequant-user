@@ -1,10 +1,10 @@
 'use client';
 
-import { CardDarkGrey, CardWhiteShadow } from '@/common/Card';
-import { AppGrid } from '@/common/Grid';
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
-import { BiggerHeartBorderSvg } from '@/common/svgs/BiggerHeartBorder';
-import { BiggerRedHeartBorder } from '@/common/svgs/BiggerRedHeartBorder';
+import { CardDarkGrey, CardWhiteShadow } from '@/components/Card';
+import { AppGrid } from '@/components/Grid';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';
+import { BiggerRedHeartBorder } from '@/components/svgs/BiggerRedHeartBorder';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { useRouter } from '@/navigation';
 import {

@@ -1,7 +1,7 @@
-import { FormSearchAlphas } from '@/common/form/FormSearchAlpha';
-import { AppGrid } from '@/common/Grid';
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
-import { FilterSvg } from '@/common/svgs/Filter';
+import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
+import { AppGrid } from '@/components/Grid';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { FilterSvg } from '@/components/svgs/Filter';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { useVisible } from '@/hooks/UseVisible';
 import {

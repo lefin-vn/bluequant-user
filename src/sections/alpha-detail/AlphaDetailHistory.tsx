@@ -15,7 +15,7 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
-import { CardWhiteShadow } from '@/common/Card';
+import { CardWhiteShadow } from '@/components/Card';
 
 const TableMain = styled(TableContainer)(({ theme }) => ({
   '& th': {

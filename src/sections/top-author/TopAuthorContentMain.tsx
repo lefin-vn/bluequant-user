@@ -1,18 +1,18 @@
 'use client';
-import { TopAuthorToggle } from '@/common/toggle/TopAuthorToggle';
-import { AppContainer, ChildPaddingContainer } from '@/common/Container';
-import { FormikInputField } from '@/common/formik/FormikInputField';
-import { AppSvgIcon } from '@/common/icon/SvgIcon';
+import { TopAuthorToggle } from '@/components/toggle/TopAuthorToggle';
+import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import { FormikInputField } from '@/components/formik/FormikInputField';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import {
   InputIconSearch,
   InputSearch,
   SearchIconWrapper,
-} from '@/common/InputSearch';
-import { AppPagination } from '@/common/Pagination';
-import { SearchSvg } from '@/common/svgs/Search';
-import { TopAuthorTable } from '@/common/table/TopAuthorTable';
+} from '@/components/InputSearch';
+import { AppPagination } from '@/components/Pagination';
+import { SearchSvg } from '@/components/svgs/Search';
+import { TopAuthorTable } from '@/components/table/TopAuthorTable';
 
-import { HomePageTitle } from '@/common/Typography';
+import { HomePageTitle } from '@/components/Typography';
 import { useFetchAlphaList } from '@/hooks/UseFetchAlphaList';
 import {
   Box,

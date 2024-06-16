@@ -1,7 +1,7 @@
 'use client';
 
 import { DefaultLayout } from '../layout/DefaultLayout';
-import { AppContainer, ChildPaddingContainer } from '@/common/Container';
+import { AppContainer, ChildPaddingContainer } from '@/components/Container';
 import { Box, Stack, SxProps, Typography, styled } from '@mui/material';
 import { AboutUsDifferent } from './AboutUsDifferent';
 import { AboutOurTeam } from './AboutOurTeam';
