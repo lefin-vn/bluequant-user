@@ -12,7 +12,7 @@ import { AppPagination } from '@/components/Pagination';
 import { SearchSvg } from '@/components/svgs/Search';
 import { TopAuthorTable } from '@/components/table/TopAuthorTable';
 
-import { HomePageTitle } from '@/components/Typography';
+import { HomePageTitle } from '@/sections/home-page/HomeTypography';
 import { useFetchAlphaList } from '@/hooks/UseFetchAlphaList';
 import {
   Box,

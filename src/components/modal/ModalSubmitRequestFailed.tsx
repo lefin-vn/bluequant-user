@@ -25,7 +25,7 @@ export function ModalSubmitRequestFailed() {
   return (
     <div>
       <Button onClick={openModalSubmitRequestFailed}>
-        Submit Request Failed
+        {t('submit_request_failed')}
       </Button>
       <AppModal
         open={visibleModalSubmitRequestFailed}
@@ -45,19 +45,18 @@ export function ModalSubmitRequestFailed() {
             component='h1'
             style={{ fontSize: 24 }}
           >
-            {t('title')}
+            {t('submit_request_failed')}
           </Typography>
           <Stack
             direction={'column'}
             alignItems={'center'}
             justifyContent={'center'}
           >
-            {' '}
             <Typography style={{ fontSize: '14px' }}>
-              {t('label_looks')}
+              {t('looks_like_there_description')}
             </Typography>
             <Typography style={{ fontSize: '14px' }}>
-              {t('label_your_network')}
+              {t('your_network_connection_description')}
             </Typography>
           </Stack>
         </Stack>
@@ -67,14 +66,14 @@ export function ModalSubmitRequestFailed() {
           style={{ marginTop: '24px' }}
         >
           <ButtonCancel onClick={closeModalSubmitRequestFailed}>
-            {t('btn_cancel')}
+            {t('cancel')}
           </ButtonCancel>
           <ButtonTryAgain
             className='custom'
             variant='contained'
             onClick={openModalSubmitRequestFailed}
           >
-            {t('btn_try')}
+            {t('try_again')}
           </ButtonTryAgain>
         </Stack>
       </AppModal>

@@ -86,7 +86,7 @@ export function TemporaryBotCard({
             lineHeight: '11.73px',
           }}
         >
-          {t('label_structure')}
+          {t('structure_val', { value: 50 })}
         </Typography>
         <Typography variant={'body' as any}>{'12 Alphas'}</Typography>
       </Stack>

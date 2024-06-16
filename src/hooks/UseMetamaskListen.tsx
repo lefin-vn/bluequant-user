@@ -9,11 +9,11 @@ export const useMetamaskListen = () => {
       if (newAccounts.length > 0) {
         // // uppon receiving a new wallet, we'll request again the balance to synchronize the UI.
         // const newBalance = await window.ethereum!.request({
-        //   method: 'eth_getBalance',
+        //   method: 'egetBalance',
         //   params: [newAccounts[0], 'latest'],
         // });
         const chainId = await window.ethereum.request({
-          method: 'eth_chainId',
+          method: 'echainId',
         });
 
         dispatch(

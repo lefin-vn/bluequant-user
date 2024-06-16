@@ -1,16 +1,9 @@
 'use client';
 
 import { ITime } from '@/interface/time-interface/time-interface';
-import {
-  Box,
-  MenuItem,
-  Select,
-  Theme,
-  Typography,
-  useMediaQuery,
-} from '@mui/material';
+import { Box, Theme, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React, { Fragment, useState } from 'react';
+import React, { useState } from 'react';
 import { AppGrid } from '../Grid';
 
 export const BtnTime = ({
@@ -57,7 +50,7 @@ export const BtnTime = ({
                   variant={'body2Semi' as any}
                   sx={{ color: '#494E5B' }}
                 >
-                  {t(`btn_${cTime}`)}
+                  {t(cTime)}
                 </Typography>
               </Box>
             </AppGrid>

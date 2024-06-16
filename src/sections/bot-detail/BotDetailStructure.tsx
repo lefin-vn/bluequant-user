@@ -32,7 +32,7 @@ export const BotDetailStructure = () => {
         sx={(theme) => ({ [theme.breakpoints.down('sm')]: { mt: 2 } })}
       >
         <Typography variant={'body2' as any}>
-          {t('label_total_alphas', { totalAlpha: 8 })}
+          {t('total_alphas_val', { value: 8 })}
         </Typography>
       </Stack>
       <Box

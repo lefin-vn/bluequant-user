@@ -32,8 +32,8 @@ export const AppPagination = (
         renderItem={(item) => (
           <PaginationItem
             slots={{
-              previous: () => <div>{t('prev_label')}</div>,
-              next: () => <div>{t('next_label')}</div>,
+              previous: () => <div>{t('prev')}</div>,
+              next: () => <div>{t('next')}</div>,
             }}
             {...item}
           />

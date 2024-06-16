@@ -47,15 +47,13 @@ export const UserApi = () => {
         alignItems={'center'}
         sx={{ mb: 1 }}
       >
-        <Typography variant={'title1Semi' as any}>
-          {t('label_title')}
-        </Typography>
+        <Typography variant={'title1Semi' as any}>{t('api_list')}</Typography>
         <Button
           sx={{ height: 40, fontWeight: 600 }}
           className='custom'
           variant='contained'
         >
-          {t('label_add_btn')}
+          {t('create_api')}
         </Button>
       </Stack>
       <Box sx={{ display: 'flex', marginBottom: '16px' }}>
@@ -64,20 +62,20 @@ export const UserApi = () => {
             <Box sx={{ flex: '1 0 100px' }}>
               <FormikInputDate
                 name='from'
-                placeholder={t('label_from')}
+                placeholder={t('from')}
                 formik={formik}
               />
             </Box>
             <Box sx={{ flex: '1 0 100px' }}>
               <FormikInputDate
                 name='to'
-                placeholder={t('label_to')}
+                placeholder={t('to')}
                 formik={formik}
               />
             </Box>
             <Box sx={{ flex: '1 0 200px' }}>
               <Select value={'all'} onChange={() => {}}>
-                <MenuItem value={'all'}>{t('label_all_status')}</MenuItem>
+                <MenuItem value={'all'}>{t('all_status')}</MenuItem>
               </Select>
             </Box>
           </Stack>
@@ -91,20 +89,20 @@ export const UserApi = () => {
               <TableHead>
                 <TableRow>
                   <TableCell align='left' sx={{ width: '20%' }}>
-                    {t('th_name')}
+                    {t('name')}
                   </TableCell>
 
                   <TableCell align='left' sx={{ width: '15%' }}>
-                    {t('th_api_key')}
+                    {t('api_key')}
                   </TableCell>
                   <TableCell align='left' sx={{ width: '20%' }}>
-                    {t('th_api_secret')}
+                    {t('api_secret')}
                   </TableCell>
                   <TableCell align='left' sx={{ width: '20%' }}>
-                    {t('th_passphrase')}
+                    {t('passphrase')}
                   </TableCell>
                   <TableCell align='left' sx={{ width: '15%' }}>
-                    {t('th_status')}
+                    {t('status')}
                   </TableCell>
                   <TableCell
                     align={alginNumber}

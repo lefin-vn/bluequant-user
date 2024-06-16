@@ -28,7 +28,7 @@ export const UserAuthorFavorite = () => {
           color={'body' as any}
           component='span'
         >
-          {t('label_total_authors', { totalAuthor: 10 })}
+          {t('total_authors_val', { value: 10 })}
         </Typography>
         <Grid
           container

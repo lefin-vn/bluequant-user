@@ -100,7 +100,7 @@ export const ContactComponent = () => {
   return (
     <DefaultLayout background={isSmDOwn ? '#ffffff' : ''}>
       <ContactBreadCrumbsNav />
-      <TitleContactUs>{t('title_contact_us')}</TitleContactUs>
+      <TitleContactUs>{t('contact_us')}</TitleContactUs>
       <BoxFirst>
         <AppGrid container sx={{ background: 'white' }}>
           <Hidden smDown>
@@ -118,25 +118,23 @@ export const ContactComponent = () => {
           <AppGrid xs={12} sm={8}>
             <Boxthird>
               <LabelWhatDo>
-                <b>{t('label_what_do')}</b>
+                <b>{t('what_do_we_can_you')}</b>
               </LabelWhatDo>
-              <PlaceholderEnterName placeholder={t('placeholder_enter_name')} />
+              <PlaceholderEnterName placeholder={t('enter_your_name')} />
               <LabelHowDo>
-                <b>{t('label_how_do')}</b>
+                <b>{t('how_can_we_contact_you')}</b>
               </LabelHowDo>
-              <PlaceholderEnterEmail
-                placeholder={t('placeholder_enter_email')}
-              />
+              <PlaceholderEnterEmail placeholder={t('enter_your_email')} />
               <LabelWhatProblems>
-                <b> {t('label_what_problems')}</b>
+                <b> {t('what_problems')}</b>
               </LabelWhatProblems>
               <PlaceholderWriteSomething
                 multiline
                 rows={5}
-                placeholder={t('placeholder_write_something')}
+                placeholder={t('write_something') + '...'}
               />
               <ButtonSend className='custom' variant='contained'>
-                {t('buttom_send')}
+                {t('send')}
               </ButtonSend>
             </Boxthird>
           </AppGrid>

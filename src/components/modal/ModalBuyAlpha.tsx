@@ -64,17 +64,17 @@ export function ModalBuyAlpha({
         <TitleCreateApi>{t('title')}</TitleCreateApi>
         <Box1>
           <LabelAlphaName>
-            <b>{t('label_alpha')}</b>
+            <b>{t('alpha_name')}</b>
           </LabelAlphaName>
           <Stack alignItems='center' spacing={1}>
             <img src='/images/background/avatar-default2.png' alt='' />
-            <LabelCreatorName>{t('label_creator')}</LabelCreatorName>
+            <LabelCreatorName>{t('creator_name')}</LabelCreatorName>
           </Stack>
         </Box1>
         <Box2>
           <Stack justifyContent={'space-between'} style={{ fontSize: '14px' }}>
             <div>
-              <b>{t('label_price')}</b>
+              <b>{t('price')}</b>
             </div>
             <div style={{ marginTop: '12px' }}>
               <b>500 USDT</b>
@@ -82,7 +82,7 @@ export function ModalBuyAlpha({
           </Stack>
           <Stack justifyContent={'space-between'} style={{ fontSize: '14px' }}>
             <div>
-              <b>{t('label_service')}</b>
+              <b>{t('service_fee')}</b>
             </div>
             <div>
               <b>0.00</b>
@@ -96,7 +96,7 @@ export function ModalBuyAlpha({
           ></div>
           <Stack justifyContent={'space-between'} style={{ fontSize: '18px' }}>
             <div>
-              <b>{t('label_total_alphas')}</b>
+              <b>{t('total')}</b>
             </div>
             <div>
               <b>500 USDT</b>
@@ -122,7 +122,7 @@ export function ModalBuyAlpha({
                 icon={<UserWalletMetamask />}
               />
             </div>
-            <div>{t('label_metamask')}</div>
+            <div>{t('metamask')}</div>
             <div>0x1234...1234</div>
           </Stack>
           <div
@@ -142,9 +142,9 @@ export function ModalBuyAlpha({
           control={<Checkbox defaultChecked />}
           label={
             <span>
-              <span style={{ fontWeight: 'bold' }}>{t('label_i_agree')}</span>
+              <span style={{ fontWeight: 'bold' }}>{t('i_agree_with')}</span>
               <span style={{ fontWeight: 'bold', color: '#336AEA' }}>
-                {t('label_i_agree1')}
+                {t('term_&_policy')}
               </span>
             </span>
           }
@@ -154,7 +154,7 @@ export function ModalBuyAlpha({
           spacing={2}
           style={{ marginTop: '24px' }}
         >
-          <ButtonCancel onClick={handleClose}>{t('btn_cancel')}</ButtonCancel>
+          <ButtonCancel onClick={handleClose}>{t('cancel')}</ButtonCancel>
           <ButtonCreateApi
             className='custom'
             variant='contained'
@@ -162,7 +162,7 @@ export function ModalBuyAlpha({
               openModalBuyAlphaSuccessfully(), handleClose();
             }}
           >
-            {t('btn_buy_alpha')}
+            {t('buy_alpha')}
           </ButtonCreateApi>
         </Stack>
       </AppModal>

@@ -51,7 +51,7 @@ export function BotListMobileHeader({
     <Fragment>
       <AppGrid xs={12}>
         <Typography variant={'body2' as any} color='#6F767E' component='span'>
-          {t('label_total_bots', { totalBot })}
+          {t('total_bots', { totalBot })}
         </Typography>
         <StackFilter spacing={2}>
           <FilterBtn variant='outlined' onClick={() => toggleBtnFilter()}>

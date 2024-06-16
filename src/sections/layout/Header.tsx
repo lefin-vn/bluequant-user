@@ -182,13 +182,13 @@ export function Header({ height }) {
                 <Hidden smDown>
                   <Stack justifyContent='space-between' spacing={5}>
                     <NavLinkTopTypography href='/author-list'>
-                      {t('nav_author')}
+                      {t('author')}
                     </NavLinkTopTypography>
                     <NavLinkTopTypography href='/alpha-list'>
-                      {t('nav_alpha')}
+                      {t('alpha')}
                     </NavLinkTopTypography>
                     <NavLinkTopTypography href='/bot'>
-                      {t('nav_bot')}
+                      {t('bot')}
                     </NavLinkTopTypography>
                   </Stack>
                 </Hidden>
@@ -205,7 +205,7 @@ export function Header({ height }) {
                           height: 42,
                         },
                       }}
-                      placeholder={t('placeholder_search')}
+                      placeholder={`${t('search')}...`}
                       inputProps={{ 'aria-label': 'search' }}
                     />
                   </InputSearch>
@@ -218,7 +218,7 @@ export function Header({ height }) {
                   <Hidden smDown>
                     <BadgeComingSoon color='error' badgeContent='Coming soon'>
                       <Button disabled sx={{ width: 102 }} variant='outlined'>
-                        {t('button_create')}
+                        + {t('create')}
                       </Button>
                     </BadgeComingSoon>
                   </Hidden>
@@ -274,7 +274,7 @@ export function Header({ height }) {
                                   icon={<ProfileSvg />}
                                 />
                               </ListItemIcon>
-                              <ListItemText>{t('menu_profile')}</ListItemText>
+                              <ListItemText>{t('profile')}</ListItemText>
                             </PopoverUserMenuItem>
                             {/* <PopoverUserMenuItem onClick={handleClose}>
                               <ListItemIcon>
@@ -285,7 +285,7 @@ export function Header({ height }) {
                                 />
                               </ListItemIcon>
                               <ListItemText>
-                                {t('menu_favorite_list')}
+                                {t('favorite_list')}
                               </ListItemText>
                             </PopoverUserMenuItem> */}
                             <PopoverUserMenuItem onClick={handleClose}>
@@ -296,11 +296,11 @@ export function Header({ height }) {
                                   icon={<SettingSvg />}
                                 />
                               </ListItemIcon>
-                              <ListItemText>{t('menu_setting')}</ListItemText>
+                              <ListItemText>{t('setting')}</ListItemText>
                             </PopoverUserMenuItem>
                             <Divider />
                             <PopoverUserMenuItem onClick={handleClose}>
-                              <ListItemText>{t('menu_lang')}</ListItemText>
+                              <ListItemText>{t('language')}</ListItemText>
                               <Stack spacing={1}>
                                 <img
                                   width={24}
@@ -315,7 +315,7 @@ export function Header({ height }) {
                             <PopoverUserMenuItem
                               onClick={() => dispatch(disconnectWallet())}
                             >
-                              <ListItemText>{t('menu_log_out')}</ListItemText>
+                              <ListItemText>{t('log_out')}</ListItemText>
                             </PopoverUserMenuItem>
                           </Box>
                         </PopoverUserAnchor>
@@ -325,7 +325,7 @@ export function Header({ height }) {
                   {showConnectButton && (
                     <NavigationLink href='/login'>
                       <Button className='custom' variant='contained'>
-                        {t('button_connect_wallet')}
+                        {t('connect_wallet')}
                       </Button>
                     </NavigationLink>
                   )}

@@ -55,7 +55,7 @@ export function AlphaListMobileHeader({
       <AppGrid xs={12}>
         {!isFormBotProcess && (
           <Typography variant={'body2' as any} color='#6F767E' component='span'>
-            {t('label_total_alphas', { totalAlpha })}
+            {t('total_alphas_val', { value: totalAlpha })}
           </Typography>
         )}
 

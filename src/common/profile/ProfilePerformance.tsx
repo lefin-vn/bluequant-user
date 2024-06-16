@@ -21,12 +21,12 @@ export function ProfilePerformanceShare() {
         spacing={2}
       >
         <Typography variant={'title1Semi' as any}>
-          {t('label_performance')}
+          {t('performance')}
         </Typography>
         <Box>
           <AppGrid container>
             <AppGrid xs={6}>
-              <Typography variant={'body2' as any}>{t('label_aum')}</Typography>
+              <Typography variant={'body2' as any}>{t('AUM')}</Typography>
             </AppGrid>
             <AppGrid xs={6}>
               <Typography
@@ -35,7 +35,7 @@ export function ProfilePerformanceShare() {
             </AppGrid>
             <AppGrid xs={6}>
               <Typography variant={'body2' as any}>
-                {t('label_last_month_returns')}
+                {t('last_monreturns')}
               </Typography>
             </AppGrid>
             <AppGrid xs={6} textAlign='end'>
@@ -45,7 +45,7 @@ export function ProfilePerformanceShare() {
             </AppGrid>
             <AppGrid xs={6}>
               <Typography variant={'body2' as any}>
-                {t('label_monthly_returns')}
+                {t('monthly_returns')}
               </Typography>
             </AppGrid>
             <AppGrid xs={6} textAlign='end'>

@@ -1,10 +1,9 @@
 import { AppModal } from '@/components/modal/AppModal';
 import { useVisible } from '@/hooks/UseVisible';
-import { Checkbox, FormControlLabel, Stack, styled } from '@mui/material';
+import { Stack, styled } from '@mui/material';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useTranslations } from 'next-intl';
-import * as React from 'react';
 
 const BoxBotName = styled('div')(({ theme }) => ({
   width: '100%',
@@ -39,7 +38,9 @@ export function ModalListOfInvestments() {
   } = useVisible();
   return (
     <div>
-      <Button onClick={openModalListOfInvestments}>List of investments</Button>
+      <Button onClick={openModalListOfInvestments}>
+        {t('list_of_investments')}
+      </Button>
       <AppModal
         open={visibleModalListOfInvestments}
         width={371}
@@ -51,12 +52,12 @@ export function ModalListOfInvestments() {
           component='h1'
           style={{ fontSize: 24, textAlign: 'center' }}
         >
-          {t('title')}
+          {t('list_of_investments')}
         </Typography>
         <BoxBotName>
           <div style={{ width: '100%', padding: '12px' }}>
             <Stack justifyContent='space-between'>
-              <LabelBotName> {t('label_bot_name')}</LabelBotName>
+              <LabelBotName> {t('bot_name')}</LabelBotName>
               <LabelUsdt>
                 <b>USDT 50,000</b>
               </LabelUsdt>
@@ -71,7 +72,7 @@ export function ModalListOfInvestments() {
             }}
           >
             <Stack justifyContent='space-between'>
-              <LabelBotName> {t('label_bot_name')}</LabelBotName>{' '}
+              <LabelBotName> {t('bot_name')}</LabelBotName>{' '}
               <LabelUsdt>
                 <b>USDT 50,000</b>{' '}
               </LabelUsdt>
@@ -79,7 +80,7 @@ export function ModalListOfInvestments() {
           </div>
           <div style={{ width: '100%', padding: '12px' }}>
             <Stack justifyContent='space-between'>
-              <LabelBotName> {t('label_bot_name')}</LabelBotName>{' '}
+              <LabelBotName> {t('bot_name')}</LabelBotName>{' '}
               <LabelUsdt>
                 <b>USDT 50,000</b>{' '}
               </LabelUsdt>
@@ -87,7 +88,7 @@ export function ModalListOfInvestments() {
           </div>
           <div style={{ width: '100%', padding: '12px' }}>
             <Stack justifyContent='space-between'>
-              <LabelBotName> {t('label_bot_name')}</LabelBotName>{' '}
+              <LabelBotName> {t('bot_name')}</LabelBotName>{' '}
               <LabelUsdt>
                 <b>USDT 50,000</b>{' '}
               </LabelUsdt>
@@ -95,7 +96,7 @@ export function ModalListOfInvestments() {
           </div>
           <div style={{ width: '100%', padding: '12px' }}>
             <Stack justifyContent='space-between'>
-              <LabelBotName> {t('label_bot_name')}</LabelBotName>{' '}
+              <LabelBotName> {t('bot_name')}</LabelBotName>{' '}
               <LabelUsdt>
                 <b>USDT 50,000</b>{' '}
               </LabelUsdt>
@@ -107,7 +108,7 @@ export function ModalListOfInvestments() {
             onClick={closeModalListOfInvestments}
             style={{ fontSize: '14' }}
           >
-            <b> {t('btn_close')}</b>
+            <b> {t('close')}</b>
           </ButtonClose>
         </Stack>
       </AppModal>

@@ -4,20 +4,20 @@ import { Stack } from '@mui/material';
 import Button from '@mui/material/Button';
 import { useTranslations } from 'next-intl';
 
-export function ModalSubmiting() {
+export function ModalSubmitting() {
   const t = useTranslations('index');
   const {
-    open: visibleModalSubmiting,
-    handleOpen: openModalSubmiting,
-    handleClose: closeModalSubmiting,
+    open: visibleModalSubmitting,
+    handleOpen: openModalSubmitting,
+    handleClose: closeModalSubmitting,
   } = useVisible();
   return (
     <div>
-      <Button onClick={openModalSubmiting}>Submiting</Button>
+      <Button onClick={openModalSubmitting}>{t('submitting')}</Button>
       <AppModal
-        open={visibleModalSubmiting}
+        open={visibleModalSubmitting}
         width={341}
-        onClose={closeModalSubmiting}
+        onClose={closeModalSubmitting}
       >
         <Stack
           direction={'column'}
@@ -31,9 +31,9 @@ export function ModalSubmiting() {
             alt=''
           />
           <div style={{ fontSize: '24px' }}>
-            <b>{t('title')}</b>
+            <b>{t('submitting')}...</b>
           </div>
-          <div>{t('label_wait')}</div>
+          <div>{t('wait_a_second')}</div>
         </Stack>
       </AppModal>
     </div>

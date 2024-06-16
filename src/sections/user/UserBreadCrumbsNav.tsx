@@ -12,11 +12,9 @@ export const UserBreadCrumbsNav = () => {
     <AppBreadCrumbsNav>
       <BreadCrumbsNavLink href='/'>
         <HomeIcon sx={{ mr: 0.5 }} fontSize='inherit' />
-        {t('label_home_page')}
+        {t('home_page')}
       </BreadCrumbsNavLink>
-      <BreadCrumbsNavLink href={'/author'}>
-        {t('label_user')}
-      </BreadCrumbsNavLink>
+      <BreadCrumbsNavLink href={'/author'}>{t('user')}</BreadCrumbsNavLink>
     </AppBreadCrumbsNav>
   );
 };

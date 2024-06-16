@@ -212,7 +212,7 @@ export const AuthorComponent = () => {
                           );
                         }}
                       >
-                        {t('label_add_favorite_button')}
+                        {t('add_to_favorite')}
                       </Button>
                     </Box>
                   </SocialNetworkList>

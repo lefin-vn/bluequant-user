@@ -1,5 +1,5 @@
 import { IThemeCustom } from '@/sections/theme/theme';
-import { Box, Typography, styled } from '@mui/material';
+import { Typography, styled } from '@mui/material';
 
 export const BotNameTypography = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,

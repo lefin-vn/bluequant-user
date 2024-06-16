@@ -1,6 +1,9 @@
 import { Avatar, Box, Stack } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { TypographyBody, TypographySub } from '../Typography';
+import {
+  TypographyBody,
+  TypographySub,
+} from '../../sections/home-page/HomeTypography';
 import { Router } from 'next/router';
 import { useRouter } from '@/navigation';
 
@@ -34,7 +37,7 @@ export const AvatarNameFollower = ({
           {title}
         </TypographyBody>
         <TypographySub component='span'>
-          {t('label_num_followers', { num: numOfFollower })}
+          {t('followers_val', { value: numOfFollower })}
         </TypographySub>
       </Box>
     </Stack>

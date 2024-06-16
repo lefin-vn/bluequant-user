@@ -34,7 +34,7 @@ export function BotListTopWrap({
           color={'body' as any}
           component='span'
         >
-          {t('label_total_bots', { totalBot })}
+          {t('total_bots', { totalBot })}
         </Typography>
         <Stack spacing={2} alignItems='center'>
           <Typography
@@ -42,7 +42,7 @@ export function BotListTopWrap({
             color={'body' as any}
             component='label'
           >
-            {t('label_sort_by')}
+            {t('sort_by')}
           </Typography>
           <Select
             sx={{

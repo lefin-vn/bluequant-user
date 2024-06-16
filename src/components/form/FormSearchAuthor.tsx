@@ -1,17 +1,14 @@
 import { CardWhiteShadow } from '@/components/Card';
-import { FormikInputDate } from '@/components/formik/FormikInputDate';
-import { FormikInputField } from '@/components/formik/FormikInputField';
-import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import {
   InputIconSearch,
   InputSearch,
   SearchIconWrapper,
 } from '@/components/InputSearch';
-import { CloseSquareSvg } from '../svgs/CloseFilter';
+import { FormikInputField } from '@/components/formik/FormikInputField';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { FilterSvg } from '@/components/svgs/Filter';
 import { SearchSvg } from '@/components/svgs/Search';
 import { IThemeCustom } from '@/sections/theme/theme';
-import { useVisible } from '@/hooks/UseVisible';
 import {
   Box,
   Button,
@@ -25,8 +22,8 @@ import {
 } from '@mui/material';
 import { FormikProps } from 'formik';
 import { useTranslations } from 'next-intl';
-import { Fragment } from 'react';
 import { AppScroll } from '../Scroll';
+import { CloseSquareSvg } from '../svgs/CloseFilter';
 
 const debounce = require('lodash.debounce');
 
@@ -91,13 +88,13 @@ export const FormSearchAuthor = ({
           <Stack spacing={1} alignItems='center'>
             <AppSvgIcon height={16} width={22} icon={<FilterSvg />} />
             <Typography variant={'body' as any} component='span'>
-              {t('label_filter')}
+              {t('filter')}
             </Typography>
           </Stack>
           <Hidden smUp>
             <CloseBtn onClick={toggleBtnFilter}>
               <AppSvgIcon width={24} height={24} icon={<CloseSquareSvg />} />
-              {t('button_close')}
+              {t('close')}
             </CloseBtn>
           </Hidden>
         </Stack>
@@ -117,21 +114,21 @@ export const FormSearchAuthor = ({
         <ScrollSearchAuthor>
           <Box>
             <TypeFilterLabel component='label'>
-              Asset under Managment (USDT)
+              {t('asset_under_management_usdt')}
             </TypeFilterLabel>
             <Box>
               <FilterLabel component='label'>Bot AUM</FilterLabel>
               <Stack spacing={1}>
                 <FormikInputField
                   name='rSinceDOBFrom'
-                  placeholder={t('label_from')}
+                  placeholder={t('from')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
                 />
                 <FormikInputField
                   name='rSinceDOBTo'
-                  placeholder={t('label_to')}
+                  placeholder={t('to')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
@@ -143,14 +140,14 @@ export const FormSearchAuthor = ({
               <Stack spacing={1}>
                 <FormikInputField
                   name='rOneWeekFrom'
-                  placeholder={t('label_from')}
+                  placeholder={t('from')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
                 />
                 <FormikInputField
                   name='rOneWeekTo'
-                  placeholder={t('label_to')}
+                  placeholder={t('to')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
@@ -166,14 +163,14 @@ export const FormSearchAuthor = ({
               <Stack spacing={1}>
                 <FormikInputField
                   name='sSinceDOBFrom'
-                  placeholder={t('label_from')}
+                  placeholder={t('from')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
                 />
                 <FormikInputField
                   name='sSinceDOBTo'
-                  placeholder={t('label_to')}
+                  placeholder={t('to')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
@@ -185,20 +182,18 @@ export const FormSearchAuthor = ({
           <Box>
             <TypeFilterLabel component='label'>Returns (%)</TypeFilterLabel>
             <Box>
-              <FilterLabel component='label'>
-                {t('label_since_dob')}
-              </FilterLabel>
+              <FilterLabel component='label'>{t('since_dob')}</FilterLabel>
               <Stack spacing={1}>
                 <FormikInputField
                   name='tSinceDOBFrom'
-                  placeholder={t('label_from')}
+                  placeholder={t('from')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
                 />
                 <FormikInputField
                   name='tSinceDOBTo'
-                  placeholder={t('label_to')}
+                  placeholder={t('to')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
@@ -210,20 +205,18 @@ export const FormSearchAuthor = ({
           <Box>
             <TypeFilterLabel component='label'>Sharpe (%)</TypeFilterLabel>
             <Box>
-              <FilterLabel component='label'>
-                {t('label_since_dob')}
-              </FilterLabel>
+              <FilterLabel component='label'>{t('since_dob')}</FilterLabel>
               <Stack spacing={1}>
                 <FormikInputField
                   name='ddSinceDOBFrom'
-                  placeholder={t('label_from')}
+                  placeholder={t('from')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
                 />
                 <FormikInputField
                   name='ddSinceDOBTo'
-                  placeholder={t('label_to')}
+                  placeholder={t('to')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
@@ -244,7 +237,7 @@ export const FormSearchAuthor = ({
             variant='outlined'
           >
             <AppSvgIcon width={22} height={16} icon={<FilterSvg />} />
-            {t('button_clear')}
+            {t('clear')}
           </ClearBtn>
           <Button
             fullWidth
@@ -252,7 +245,7 @@ export const FormSearchAuthor = ({
             variant='contained'
             onClick={debounce(() => formik.handleSubmit(), 300)}
           >
-            {t('button_apply')}
+            {t('apply')}
           </Button>
         </Stack>
       </form>

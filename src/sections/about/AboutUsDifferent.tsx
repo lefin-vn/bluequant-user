@@ -1,7 +1,7 @@
 import { AppContainer, ChildPaddingContainer } from '@/components/Container';
 import { Box, Stack, SxProps, Typography, styled } from '@mui/material';
-import { IThemeCustom } from '../theme/theme';
 import { useTranslations } from 'next-intl';
+import { IThemeCustom } from '../theme/theme';
 
 const LabelDifferent = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.title1Big,
@@ -45,7 +45,9 @@ export function AboutUsDifferent() {
     <AppContainer maxWidth='xl' sx={{ position: 'relative' }}>
       <ChildPaddingContainer paddingY={{ sm: 15, xs: 5 }}>
         <Box width={{ sm: '60%' }}>
-          <LabelTitleDifferent>{t('label_different')}</LabelTitleDifferent>
+          <LabelTitleDifferent>
+            {t('what_makes_us_different')}
+          </LabelTitleDifferent>
           <MainDifferent>
             <Box>
               <LabelDifferent>Different title #1</LabelDifferent>

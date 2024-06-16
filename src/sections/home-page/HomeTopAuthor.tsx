@@ -4,7 +4,7 @@ import { AppContainer, ChildPaddingContainer } from '@/components/Container';
 import { NavigationLink } from '@/components/NavigationLink';
 import { TopAuthorTable } from '@/components/table/TopAuthorTable';
 import { TopAuthorToggle } from '@/components/toggle/TopAuthorToggle';
-import { HomePageTitle } from '@/components/Typography';
+import { HomePageTitle } from '@/sections/home-page/HomeTypography';
 import { Button, Stack, Theme, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 
@@ -18,12 +18,12 @@ export const HomeTopAuthor = () => {
   return (
     <AppContainer sx={{ pt: isSmDown ? 10 : 32 }} maxWidth='xl'>
       <ChildPaddingContainer>
-        <HomePageTitle>{t('title')}</HomePageTitle>
+        <HomePageTitle>{t('top_author')}</HomePageTitle>
         <Stack my={3} justifyContent='space-between'>
           <TopAuthorToggle width={isSmDown ? 181 : 297} />
           <NavigationLink href='/top-author'>
             <Button sx={{ width: 82 }} variant='outlined'>
-              {t('btn_see_all')}
+              {t('see_all')}
             </Button>
           </NavigationLink>
         </Stack>

@@ -143,7 +143,7 @@ export const BotDetailInfo = () => {
             <AppGrid xs={6} sm={3.5}>
               <Stack direction='column' spacing={0.5}>
                 <Typography variant={'body' as any}>
-                  {t('label_total_aum')}
+                  {t('total_aum')}
                 </Typography>
                 <Typography variant={'title1Semi' as any}>
                   {botPStatsData?.currentAum}
@@ -158,7 +158,7 @@ export const BotDetailInfo = () => {
             <AppGrid xs={6} sm={3.5}>
               <Stack direction='column' spacing={0.5}>
                 <Typography variant={'body' as any}>
-                  {t('label_returns_since_dob')}
+                  {t('returns_since_dob')}
                 </Typography>
                 <Typography
                   variant={'title1Semi' as any}

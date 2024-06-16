@@ -32,7 +32,7 @@ export function ModalFaq() {
           <div>
             <Stack justifyContent='space-between'>
               <div style={{ fontSize: '18px' }}>
-                <b>{t('title')}</b>
+                <b>{t('member_name')}</b>
               </div>
               <AppSvgIcon
                 onClick={closeModalFaq}
@@ -41,10 +41,7 @@ export function ModalFaq() {
                 icon={<CloseIconSvg />}
               />
             </Stack>
-            <div style={{ fontSize: '12px', marginTop: 4 }}>
-              {' '}
-              {t('label_founder')}
-            </div>
+            <div style={{ fontSize: '12px', marginTop: 4 }}>{t('founder')}</div>
             <p style={{ fontSize: '14px', marginTop: 16 }}>
               Lorem Ipsum is simply dummy text of the printing and typesetting
               industry. Lorem Ipsum has been the industrys standard dummy text

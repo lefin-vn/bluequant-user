@@ -152,7 +152,7 @@ export function BotTemporaryAlphaCard({
             {alphaPerformance.rOneYear}%
           </AlphaValueTypography>
           <AlphaValueDesTypography component='label'>
-            {t('label_monthly_returns')}
+            {t('monthly_returns')}
           </AlphaValueDesTypography>
         </AppGrid>
         <AppGrid xs={6}>
@@ -160,7 +160,7 @@ export function BotTemporaryAlphaCard({
             {FormatUtils.formatCurrency(alphaPerformance.currentAum)} USDT
           </AlphaValueTypography>
           <AlphaValueDesTypography component='label'>
-            {t('label_estimated_monthly_earnings')}
+            {t('estimated_monthly_earnings')}
           </AlphaValueDesTypography>
         </AppGrid>
       </AppGrid>
@@ -170,13 +170,13 @@ export function BotTemporaryAlphaCard({
       />
       <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
         <Typography variant={'body' as any} component='div'>
-          <span>{t('label_price')}: </span>
+          <span>{t('price')}: </span>
           {FormatUtils.formatCurrency(alphaPerformance.currentPrice)} USDT
         </Typography>
         {showBtnBuy && (
           <NavigationLink href={`/alpha/${alphaPerformance.alphaId}`}>
             <Button sx={{ height: 30 }} className='custom' variant='contained'>
-              {t('button_buy')}
+              {t('buy')}
             </Button>
           </NavigationLink>
         )}
@@ -187,7 +187,7 @@ export function BotTemporaryAlphaCard({
           sx={{ width: '6px', borderRadius: '2px', background: '#B1BCFF' }}
         />
         <Typography variant={'body' as any} sx={{ pl: 1 }}>
-          {t('label_structure', { percentage: 12 })}
+          {t('structure_val', { value: 12 })}
         </Typography>
       </Stack>
     </StyleAlphaCard>

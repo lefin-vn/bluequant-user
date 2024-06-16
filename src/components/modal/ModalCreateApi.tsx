@@ -4,9 +4,9 @@ import { useVisible } from '@/hooks/UseVisible';
 import { InputBase, MenuItem, Select, Stack, styled } from '@mui/material';
 import Button from '@mui/material/Button';
 
+import { useTranslations } from 'next-intl';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { IconCopySvg } from '../svgs/IconCopy';
-import { useTranslations } from 'next-intl';
 
 const TitleCreateApi = styled('h1')(({ theme }) => ({
   fontSize: 24,
@@ -109,29 +109,29 @@ export function ModalCreateApi() {
     <div>
       <Button onClick={openModalCreateApi}>Create Api</Button>
       <AppModal open={visibleModalCreateApi} onClose={closeModalCreateApi}>
-        <TitleCreateApi>{t('title')}</TitleCreateApi>
+        <TitleCreateApi>{t('create_api_key')}</TitleCreateApi>
         <Box1>
           <LabelConnect>
-            <b>{t('label_connect')}</b>
+            <b>{t('connect_api_keys_securely')}</b>
           </LabelConnect>
           <Stack direction={'column'} spacing={1}>
-            <LabelLogIn style={{ marginTop: '8px' }}>
-              {t('label_log_in')}
+            <LabelLogIn style={{ marginTop: '8øpx' }}>
+              {t('create_api_key_login_suggest')}
             </LabelLogIn>
-            <LabelTurnOn>{t('label_turn_on')}</LabelTurnOn>
+            <LabelTurnOn>{t('create_api_key_ip_suggest')}</LabelTurnOn>
           </Stack>
           <Box2 style={{ marginTop: '11px', marginLeft: '19px' }}>
             <Stack alignItems='center' spacing={1}>
-              <LabelNumber>{t('label_number')}</LabelNumber>
+              <LabelNumber>192.10.145.102,35.177.78...</LabelNumber>
               <AppSvgIcon width={16} height={16} icon={<IconCopySvg />} />
             </Stack>
           </Box2>
           <LabelPaste style={{ marginTop: '8px' }}>
-            {t('label_paste')}
+            {t('create_api_key_paste_suggest')}
           </LabelPaste>
         </Box1>
         <LabelExchange>
-          <b>{t('label_exchange')}</b>
+          <b>{t('exchange')}</b>
         </LabelExchange>
         <Select
           MenuProps={{
@@ -151,33 +151,33 @@ export function ModalCreateApi() {
           <MenuItem value={GetAlphaPStatisticsSort.topGeneratedFee}>E</MenuItem>
         </Select>
         <LabelApiName>
-          <b>{t('label_api_name')}</b>
+          <b>{t('api_name')}</b>
         </LabelApiName>
         <PlaceholderEnterApiName
           style={{ fontWeight: 'bold' }}
-          placeholder={t('placedholer_enter_name')}
+          placeholder={t('enter_api_name')}
         />
         <LabelApiKey>
-          <b>{t('label_api_key')}</b>
+          <b>{t('api_key')}</b>
         </LabelApiKey>
         <PlaceholderEnterApiKey
           style={{ fontWeight: 'bold' }}
-          placeholder={t('placedholer_enter_key')}
+          placeholder={t('enter_api_key')}
         />
 
         <LabelApiSecret>
-          <b>{t('label_api_secret')}</b>
+          <b>{t('api_secret')}</b>
         </LabelApiSecret>
         <PlaceholderEnterApiSecret
           style={{ fontWeight: 'bold' }}
-          placeholder={t('placedholer_enter_secret')}
+          placeholder={t('enter_secret_key')}
         />
         <LabelPassphrase>
-          <b>{t('label_passphrase')}</b>
+          <b>{t('passphrase')}</b>
         </LabelPassphrase>
         <PlaceholderApiPassphrase
           style={{ fontWeight: 'bold' }}
-          placeholder={t('placedholer_passphrase')}
+          placeholder={t('enter_passphrase')}
         />
         <Stack
           justifyContent='center'
@@ -186,14 +186,14 @@ export function ModalCreateApi() {
           style={{ marginTop: 24 }}
         >
           <ButtonCancel variant='outlined' onClick={closeModalCreateApi}>
-            {t('btn_cancel')}
+            {t('cancel')}
           </ButtonCancel>
           <ButtonCreateApi
             variant='contained'
             className='custom'
             onClick={openModalCreateApi}
           >
-            {t('btn_create')}
+            {t('create_api')}
           </ButtonCreateApi>
         </Stack>
       </AppModal>

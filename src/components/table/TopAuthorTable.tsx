@@ -60,45 +60,45 @@ export function TopAuthorTable() {
         <TableHeadTopAuthor>
           <TableRow>
             <Hidden smDown>
-              <TableCell align='center'>{t('th_rank')}</TableCell>
+              <TableCell align='center'>{t('rank')}</TableCell>
             </Hidden>
             <TableCell align='left' sx={{ width: 2 }}>
-              {t('th_author')}
+              {t('author')}
             </TableCell>
             <TableCell
               align={alginNumber}
               className={renderClassSortAble('bot_aum')}
               onClick={changeOrder('bot_aum')}
             >
-              {t('th_bot_aum')}
+              {t('bot_aum')}
             </TableCell>
             <TableCell
               align={alginNumber}
               className={renderClassSortAble('alpha_aum')}
               onClick={changeOrder('alpha_aum')}
             >
-              {t('th_alpha_aum')}
+              {t('alpha_aum')}
             </TableCell>
             <TableCell
               align={alginNumber}
               className={renderClassSortAble('generated_fees')}
               onClick={changeOrder('generated_fees')}
             >
-              {t('th_generated_fees')}
+              {t('generated_fees')}
             </TableCell>
             <TableCell
               align={alginNumber}
               className={renderClassSortAble('since_dob')}
               onClick={changeOrder('since_dob')}
             >
-              {t('th_return_since_dob')}
+              {t('returns_since_dob')}
             </TableCell>
             <TableCell
               align={alginNumber}
               className={renderClassSortAble('sharpe_since_dob')}
               onClick={changeOrder('sharpe_since_dob')}
             >
-              {t('th_sharpe_since_dob')}
+              {t('sharpe_since_dob')}
             </TableCell>
             {/* <TableCell align={alginNumber}></TableCell> */}
           </TableRow>

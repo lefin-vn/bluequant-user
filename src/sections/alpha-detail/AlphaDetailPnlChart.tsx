@@ -41,7 +41,7 @@ export function AlphaDetailPnlChart() {
           sx={{ background: '#B1BCFF', borderRadius: 1 }}
         ></AppGrid>
         <AppGrid xs={11.4} sm={7.3} sx={{ pl: 2 }}>
-          <Typography variant={'title1Semi' as any}>{t('title')}</Typography>
+          <Typography variant={'title1Semi' as any}>{t('PNL')}</Typography>
         </AppGrid>
         <AppGrid xs={12} sm={4.5}>
           <BtnTime updateTime={(cTime) => updateChartData(cTime)} />
@@ -54,7 +54,7 @@ export function AlphaDetailPnlChart() {
         >
           {PNLPrice < 0 ? `-${Math.abs(PNLPrice)}%` : `+${Math.abs(PNLPrice)}%`}
         </Typography>
-        <Typography mt={0.5}>{t('span_return_thirty_days')}</Typography>
+        <Typography mt={0.5}>{t('return_from_30_days')}</Typography>
       </Box>
       <Box
         sx={{

@@ -1,7 +1,5 @@
 import { AppModal } from '@/components/modal/AppModal';
-import { IconArrowRightSvg } from '../svgs/IconArrowRight';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
-import { useVisible } from '@/hooks/UseVisible';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import {
   Checkbox,
@@ -16,6 +14,7 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useTranslations } from 'next-intl';
 import { AppSvgIcon } from '../icon/SvgIcon';
+import { IconArrowRightSvg } from '../svgs/IconArrowRight';
 
 import { NavigationLink } from '../NavigationLink';
 const LabelRental = styled('div')(({ theme }) => ({
@@ -109,10 +108,10 @@ export function ModalCopyBot({
         component='h1'
         style={{ textAlign: 'center' }}
       >
-        <b> {t('title')}</b>
+        <b> {t('copy_bot')}</b>
       </Typography>
       <LabelRental>
-        <b>{t('label_rental')}</b>
+        <b>{t('rental_period')}</b>
       </LabelRental>
       <Select
         MenuProps={{
@@ -143,7 +142,7 @@ export function ModalCopyBot({
         </MenuItem>
       </Select>
       <LabelApi>
-        <b>{t('label_api')} </b>
+        <b>{t('api_name')} </b>
       </LabelApi>
       <Select
         MenuProps={{
@@ -165,40 +164,40 @@ export function ModalCopyBot({
       </Select>
       <Stack justifyContent='space-between'>
         <LabelAmount>
-          <b>{t('label_amount')}</b>
+          <b>{t('amount')}</b>
         </LabelAmount>
-        <LabelBalance>{t('label_balance')}</LabelBalance>
+        <LabelBalance>Balance: 1,000 USDT</LabelBalance>
       </Stack>
       <Box1>
         <Stack>
-          <LabelUsdt>{t('label_usdt')}</LabelUsdt>
+          <LabelUsdt>USDT</LabelUsdt>
           <PlaceholderUsdt></PlaceholderUsdt>
         </Stack>
       </Box1>
       <BoxFour>
         <Stack alignItems='center' justifyContent='space-between'>
           <LabelThere style={{ fontWeight: 'bold', textAlign: 'center' }}>
-            {t('label_there')}
+            {t('there_is_no_api_available')}
           </LabelThere>
           <Stack spacing={1} alignItems='center'>
             <LabelCreate>
-              <b>{t('label_create')}</b>
+              <b>{t('create_new')}</b>
             </LabelCreate>
             <AppSvgIcon width={24} height={24} icon={<IconArrowRightSvg />} />
           </Stack>
         </Stack>
       </BoxFour>
       <div style={{ marginTop: 48 }}>
-        <b>{t('label_ performance')}</b>
-        <div>{t('label_only')}</div>
-        <div style={{ marginTop: 12 }}>{t('label_in')}</div>
+        <b>{t('performance_fee_val', { value: 20 })}</b>
+        <div>({t('only_if_positive_returns')})</div>
+        <div style={{ marginTop: 12 }}>{t('in_which')}</div>
         <Stack alignItems={'center'}>
           <FiberManualRecordIcon
             style={{ height: '6px', color: '#E45F35' }}
           ></FiberManualRecordIcon>
           <Stack spacing={1.3}>
-            <div style={{ color: '#E45F35' }}> {t('label_number')}</div>
-            <div>{t('label_the_bot')}</div>
+            <div style={{ color: '#E45F35' }}> 2%</div>
+            <div>{t('for_the_bot_owner')}</div>
           </Stack>
         </Stack>
         <Stack alignItems={'center'}>
@@ -206,8 +205,8 @@ export function ModalCopyBot({
             style={{ height: '6px', color: '#E45F35' }}
           ></FiberManualRecordIcon>
           <Stack spacing={0.5}>
-            <div style={{ color: '#E45F35' }}> {t('label_number1')}</div>
-            <div>{t('label_the_alpha')}</div>
+            <div style={{ color: '#E45F35' }}> 16%</div>
+            <div>{t('for_the_alpha_owner')}</div>
           </Stack>
         </Stack>
         <Stack alignItems={'center'}>
@@ -215,8 +214,8 @@ export function ModalCopyBot({
             style={{ height: '6px', color: '#E45F35' }}
           ></FiberManualRecordIcon>
           <Stack spacing={1.3}>
-            <div style={{ color: '#E45F35' }}> {t('label_number')}</div>
-            <div>{t('label_platform')}</div>
+            <div style={{ color: '#E45F35' }}> 2%</div>
+            <div>{t('for_bluequant_platform')}</div>
           </Stack>
         </Stack>
       </div>
@@ -227,7 +226,7 @@ export function ModalCopyBot({
         control={<Checkbox defaultChecked />}
         label={
           <span>
-            <span style={{ fontWeight: 'bold' }}>{t('label_i_agree')}</span>
+            <span style={{ fontWeight: 'bold' }}>{t('i_agree_with')}</span>
             <NavigationLink
               href={`/term-policy`}
               target='_blank'
@@ -236,7 +235,7 @@ export function ModalCopyBot({
               }}
             >
               <span style={{ fontWeight: 'bold', color: '#336AEA' }}>
-                {t('label_i_agree1')}
+                {t('term_&_policy')}
               </span>
             </NavigationLink>
           </span>
@@ -248,26 +247,15 @@ export function ModalCopyBot({
         spacing={2}
         style={{ marginTop: 24 }}
       >
-        <ButtonBack onClick={handleClose}>{t('btn_back')}</ButtonBack>
+        <ButtonBack onClick={handleClose}>{t('back')}</ButtonBack>
         <ButtonConfirm
           className='custom'
           variant='contained'
           onClick={handleClose}
         >
-          {t('btn_confirm')}
+          {t('confirm_&_copy')}
         </ButtonConfirm>
       </Stack>
-      {/* <Stack
-          justifyContent='center'
-          alignItems='center'
-          spacing={2}
-          style={{ marginTop: 24 }}
-        >
-          <ButtonBack1 onClick={handleClose}>{t('btn_back')}</ButtonBack1>
-          <ButtonConfirm1 onClick={handleClose}>
-            {t('btn_confirm')}
-          </ButtonConfirm1>
-        </Stack> */}
     </AppModal>
   );
 }

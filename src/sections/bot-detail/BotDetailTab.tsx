@@ -45,9 +45,9 @@ export function BotDetailTab() {
             }}
             variant='fullWidth'
           >
-            <TabElement label={t('tab_chart')} value={BotTabName.CHART} />
+            <TabElement label={t('chart')} value={BotTabName.CHART} />
             <TabElement
-              label={t('tab_bot_structure')}
+              label={t('bot_structure')}
               value={BotTabName.BOT_STRUCTURE}
             />
           </TabsList>

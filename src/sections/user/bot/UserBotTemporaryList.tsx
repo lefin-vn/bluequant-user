@@ -31,7 +31,7 @@ export function UserBotTemporaryList() {
       })}
     >
       <Typography variant={'body2' as any}>
-        {t('label_total_alphas', { totalAlpha: 3 })}
+        {t('total_alphas_val', { value: 3 })}
       </Typography>
       {temporaryBotPStatsList && temporaryBotPStatsList?.length > 0 ? (
         <AppGrid container spacing={2.5} sx={{ pt: 1.5 }}>

@@ -82,14 +82,14 @@ export default function LoginComponent() {
   const handleConnect = async () => {
     dispatch(loadingWallet());
     const accounts = await window.ethereum.request({
-      method: 'eth_requestAccounts',
+      method: 'erequestAccounts',
     });
 
-    const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+    const chainId = await window.ethereum.request({ method: 'echainId' });
 
     if (accounts.length > 0) {
       //   const balance = await window.ethereum!.request({
-      //     method: 'eth_getBalance',
+      //     method: 'egetBalance',
       //     params: [accounts[0], 'latest'],
       //   });
 
@@ -120,13 +120,13 @@ export default function LoginComponent() {
       <AppSvgIcon width={202} height={40} icon={<LogoHorizontalSvg />} />
       <Box sx={{ maxWidth: 420 }}>
         <Typography variant='h3' component='h1' mt={5}>
-          {t('title_connect_wallet')}
+          {t('connect_your_wallet')}
         </Typography>
         <DescriptionConnectTypo component='p' mt={1}>
           {t('description_connect_wallet')}
         </DescriptionConnectTypo>
         <LabelPopularTypo variant='h3' component='h1' mb={1} mt={4}>
-          {t('label_popular')}
+          {t('popular')}
         </LabelPopularTypo>
         {showConnectButton && (
           <MetaMaskButton
@@ -137,13 +137,13 @@ export default function LoginComponent() {
             endIcon={<ChevronRightIcon />}
             variant='outlined'
           >
-            {t('button_metamask')}
+            {t('metamask')}
           </MetaMaskButton>
         )}
 
         {status != WalletStatus.LOADING && showInstallMetamask && (
           <Link target='_blank' href='https://metamask.io/download'>
-            {t('label_install_metamask')}
+            {t('please_install_metamask')}
           </Link>
         )}
         <CoinBaseButton
@@ -153,7 +153,7 @@ export default function LoginComponent() {
           endIcon={<ChevronRightIcon />}
           variant='outlined'
         >
-          {t('button_coinbase')}
+          {t('coinbase')}
         </CoinBaseButton>
       </Box>
     </Stack>

@@ -38,21 +38,21 @@ export const AlphaDetailUsage = () => {
   const t = useTranslations('index');
   return (
     <CardWhiteShadow sx={{ padding: 2 }}>
-      <Typography variant={'body' as any}>{t('label_alpha_usage')}</Typography>
+      <Typography variant={'body' as any}>{t('alpha_usage')}</Typography>
       <TableMain className='app-table' component={Paper}>
         <Table aria-label='simple table'>
           <TableHead sx={{ marginBottom: '16px !important' }}>
             <TableRow>
-              <TableCell width={'40%'}>{t('label_name')}</TableCell>
+              <TableCell width={'40%'}>{t('bot_name')}</TableCell>
               <TableCell>
                 <Stack>
                   <Typography variant={'sub' as any} component='span'>
-                    {`AUM (USDT)`}
+                    {t('aum_usdt')}
                   </Typography>
                   <SwapArrow />
                 </Stack>
               </TableCell>
-              <TableCell>{t('label_usage')}</TableCell>
+              <TableCell>{t('usage')}</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>

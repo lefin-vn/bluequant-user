@@ -29,12 +29,12 @@ export const UserWalletToggle = ({ width }: { width?: number }) => {
         <AppGrid container>
           <AppGrid xs={2.4}>
             <ToggleButton value='All' aria-label='All'>
-              {t('btn_all')}
+              {t('all')}
             </ToggleButton>
           </AppGrid>
           <AppGrid xs={2.4}>
             <ToggleButton value='Buy' aria-label='Buy'>
-              {t('btn_buy')}
+              {t('buy')}
             </ToggleButton>
           </AppGrid>
           <AppGrid xs={2.4}>
@@ -44,7 +44,7 @@ export const UserWalletToggle = ({ width }: { width?: number }) => {
           </AppGrid>
           <AppGrid xs={2.4}>
             <ToggleButton value='Invest' aria-label='Invest'>
-              {t('btn_invest')}
+              {t('invest')}
             </ToggleButton>
           </AppGrid>
           <AppGrid xs={2.4}>

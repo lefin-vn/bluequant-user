@@ -12,9 +12,9 @@ export const AlphaListBreadCrumbsNav = () => {
     <AppBreadCrumbsNav>
       <BreadCrumbsNavLink href='/'>
         <HomeIcon sx={{ mr: 0.5 }} fontSize='inherit' />
-        {t('label_home_page')}
+        {t('home_page')}
       </BreadCrumbsNavLink>
-      <BreadCrumbsNavLink href='/'>{t('label_alpha_list')}</BreadCrumbsNavLink>
+      <BreadCrumbsNavLink href='/'>{t('alpha_list')}</BreadCrumbsNavLink>
     </AppBreadCrumbsNav>
   );
 };

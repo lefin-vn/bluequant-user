@@ -12,9 +12,9 @@ export const TermPolicyBreadCrumbsNav = () => {
     <AppBreadCrumbsNav>
       <BreadCrumbsNavLink href='/'>
         <HomeIcon sx={{ mr: 0.5 }} fontSize='inherit' />
-        {t('label_home_page')}
+        {t('home_page')}
       </BreadCrumbsNavLink>
-      <BreadCrumbsNavLink href='/'>{t('label_author')}</BreadCrumbsNavLink>
+      <BreadCrumbsNavLink href='/'>{t('author')}</BreadCrumbsNavLink>
     </AppBreadCrumbsNav>
   );
 };

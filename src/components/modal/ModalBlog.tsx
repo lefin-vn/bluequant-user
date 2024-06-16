@@ -56,10 +56,10 @@ export function ModalBlog({
 
         <Box>
           <Typography variant={'title2Semi' as any} component='p'>
-            {t('title')}
+            {t('member_name')}
           </Typography>
           <Typography variant={'sub' as any} mt={0.5} component='p'>
-            {t('label_founder')}
+            {t('founder')}
           </Typography>
           <Typography variant={'body2' as any} my={2}>
             Lorem Ipsum is simply dummy text of the printing and typesetting

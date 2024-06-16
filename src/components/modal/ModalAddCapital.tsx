@@ -75,18 +75,18 @@ export function ModalAddCapital() {
         </Typography>
         <BoxBotName>
           <LabelBotName>
-            <b>{t('label_bot_name')}</b>
+            <b>{t('bot_name')}</b>
           </LabelBotName>
         </BoxBotName>
         <Stack justifyContent='space-between'>
           <LabelAmount>
-            <b>{t('label_amount')}</b>
+            <b>{t('amount')}</b>
           </LabelAmount>
-          <LabelBalance>{t('label_balance')}</LabelBalance>
+          <LabelBalance>Balance: 1,000 USDT</LabelBalance>
         </Stack>
         <BoxFour>
           <Stack>
-            <LabelUsdt>{t('label_usdt')}</LabelUsdt>
+            <LabelUsdt>USDT</LabelUsdt>
             <PlaceholderUsdt></PlaceholderUsdt>
           </Stack>
         </BoxFour>
@@ -97,18 +97,18 @@ export function ModalAddCapital() {
           style={{ marginTop: 24 }}
         >
           <ButtonCancel variant='outlined' onClick={closeModalAddCapital}>
-            {t('btn_cancel')}
+            {t('cancel')}
           </ButtonCancel>
           <ButtonSave
             className='custom'
             variant='contained'
             onClick={openModalAddCapital}
           >
-            {t('btn_save')}
+            {t('save')}
           </ButtonSave>
         </Stack>
       </AppModal>
-      <Button onClick={openModalAddCapital}>Add more capital</Button>
+      <Button onClick={openModalAddCapital}>{t('add_more_capital')}</Button>
     </div>
   );
 }

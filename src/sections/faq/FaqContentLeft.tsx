@@ -35,9 +35,9 @@ export function FaqContentLeft() {
     <Box>
       <Underline />
       <Stack mt={{ sm: 3, xs: 6.4 }} alignItems={'center'} gap={1.5}>
-        <Description>{t('support')}</Description>
+        <Description>{t('did_not_find_your_problem')}</Description>
         <Button className='custom' variant='contained'>
-          {t('btn_contact_us')}
+          {t('contact_us')}
         </Button>
       </Stack>
     </Box>

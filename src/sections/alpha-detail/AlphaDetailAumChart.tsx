@@ -43,7 +43,7 @@ export function AlphaDetailAumChart() {
           sx={{ background: '#FFBCA7', borderRadius: 1 }}
         ></AppGrid>
         <AppGrid xs={11.4} sm={7.3} sx={{ pl: 2 }}>
-          <Typography variant={'title1Semi' as any}>{t('title')}</Typography>
+          <Typography variant={'title1Semi' as any}>{t('AUM')}</Typography>
         </AppGrid>
         <AppGrid xs={12} sm={4.5}>
           <BtnTime updateTime={(cTime) => updateChartData(cTime)} />

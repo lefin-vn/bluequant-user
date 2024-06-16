@@ -48,7 +48,7 @@ export function AlphaDetailComponent({
         <ChildPaddingContainer>
           <Hidden smDown>
             <Typography variant='h3' component='h1' mb={3}>
-              {t('title')}
+              {t('alpha_detail')}
             </Typography>
           </Hidden>
           <AlphaDetailInfo />

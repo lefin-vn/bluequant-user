@@ -1,7 +1,5 @@
 import { AppModal } from '@/components/modal/AppModal';
-import { useVisible } from '@/hooks/UseVisible';
 import { Stack, styled } from '@mui/material';
-import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useTranslations } from 'next-intl';
 
@@ -16,16 +14,8 @@ export function ModalBuyAlphaSuccessfully({
   handleClose: () => void;
 }) {
   const t = useTranslations('index');
-  // const {
-  //   open: visibleModalBuyAlphaSuccessfully,
-  //   handleOpen: openModalBuyAlphaSuccessfully,
-  //   handleClose: closeModalBuyAlphaSuccessfully,
-  // } = useVisible();
   return (
     <div>
-      {/* <Button onClick={openModalBuyAlphaSuccessfully}>
-        Buy Alpha Successfully
-      </Button> */}
       <AppModal open={open} width={395} onClose={handleClose}>
         <Stack
           direction={'column'}
@@ -43,19 +33,18 @@ export function ModalBuyAlphaSuccessfully({
             component='h1'
             style={{ fontSize: 24 }}
           >
-            {t('title')}
+            {t('buy_alpha_successfully')}
           </Typography>
           <Stack
             direction={'column'}
             alignItems={'center'}
             justifyContent={'center'}
           >
-            {' '}
             <Typography style={{ fontSize: '14px' }}>
-              {t('label_your_request')}
+              {t('your_request_has_sent')}
             </Typography>
             <Typography style={{ fontSize: '14px' }}>
-              {t('label_as_soon')}
+              {t('as_soon_as_notify')}
             </Typography>
           </Stack>
         </Stack>

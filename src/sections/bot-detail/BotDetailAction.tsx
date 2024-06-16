@@ -86,7 +86,7 @@ export function BotDetailAction({ action }: { action: BotAction }) {
         <>
           <Stack justifyContent='space-between' spacing={3}>
             <ButtonRunBacktest fullWidth onClick={openModalBackTest}>
-              {t('btn_run_backtest')}
+              {t('run_backtest')}
             </ButtonRunBacktest>
             <Button
               fullWidth
@@ -94,7 +94,7 @@ export function BotDetailAction({ action }: { action: BotAction }) {
               variant='contained'
               onClick={openModalSubmitBot}
             >
-              {t('btn_submit_bot')}
+              {t('submit_bot')}
             </Button>
           </Stack>
           <BotDetailTemporaryMoreInfoPopover mt={2} />
@@ -113,8 +113,8 @@ export function BotDetailAction({ action }: { action: BotAction }) {
               }
             }}
           >
-            {action === BotAction.COPY_BOT && t('btn_copy_bot')}
-            {action === BotAction.RUN_BOT && t('btn_run_bot')}
+            {action === BotAction.COPY_BOT && t('copy_bot')}
+            {action === BotAction.RUN_BOT && t('run_bot')}
           </Button>
           <AppSvgIcon
             onClick={handleClick}
@@ -147,15 +147,15 @@ export function BotDetailAction({ action }: { action: BotAction }) {
       >
         <Box sx={{ p: 1 }}>
           <Stack alignItems={'center'}>
-            <div>{t('label_in_which')}</div>
+            <div>{t('in_which')}</div>
           </Stack>
           <Stack alignItems={'center'}>
             <FiberManualRecordIcon
               style={{ height: '6px', color: '#E45F35' }}
             ></FiberManualRecordIcon>
             <Stack spacing={1.3}>
-              <div style={{ color: '#E45F35' }}>{t('label_bot_percent')}</div>
-              <div> {t('span_bot')}</div>
+              <div style={{ color: '#E45F35' }}>2%</div>
+              <div>{t('for_the_bot_owner')}</div>
             </Stack>
           </Stack>
           <Stack alignItems={'center'}>
@@ -163,8 +163,8 @@ export function BotDetailAction({ action }: { action: BotAction }) {
               style={{ height: '6px', color: '#E45F35' }}
             ></FiberManualRecordIcon>
             <Stack spacing={0.5}>
-              <div style={{ color: '#E45F35' }}>{t('label_alpha_percent')}</div>
-              <div>{t('span_alpha')}</div>
+              <div style={{ color: '#E45F35' }}>16%</div>
+              <div>{t('for_the_alpha_owner')}</div>
             </Stack>
           </Stack>
           <Stack alignItems={'center'}>
@@ -172,10 +172,8 @@ export function BotDetailAction({ action }: { action: BotAction }) {
               style={{ height: '6px', color: '#E45F35' }}
             ></FiberManualRecordIcon>
             <Stack spacing={1.3}>
-              <div style={{ color: '#E45F35' }}>
-                {t('label_bluequant_percent')}
-              </div>
-              <div>{t('span_bluequant')}</div>
+              <div style={{ color: '#E45F35' }}>2%</div>
+              <div>{t('for_bluequant_platform')}</div>
             </Stack>
           </Stack>
         </Box>

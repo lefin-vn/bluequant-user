@@ -44,9 +44,7 @@ export function UserOverviewTopBot({ isAuthorPage }) {
         }),
       }}
     >
-      <Typography variant={'title1Semi' as any}>
-        {t('label_top_bot')}
-      </Typography>
+      <Typography variant={'title1Semi' as any}>{t('top_bot')}</Typography>
       <Hidden smDown>
         <AppGrid container spacing={2} minWidth={600}>
           {botPStatsList?.data?.map((item, index) => (
@@ -84,7 +82,7 @@ export function UserOverviewTopBot({ isAuthorPage }) {
             sx={{ mt: 1.5, width: isSmDown ? '100%' : '100px' }}
             variant='outlined'
           >
-            {t('btn_see_all')}
+            {t('see_all')}
           </Button>
         </NavigationLink>
       </Box>

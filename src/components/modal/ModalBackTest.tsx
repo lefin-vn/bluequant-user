@@ -31,10 +31,10 @@ export function ModalBackTest({
         component='h1'
         style={{ textAlign: 'center', fontSize: 40 }}
       >
-        <b> {t('title_back_test')}</b>
+        <b> {t('backtest')}</b>
       </Typography>
       <LabelAlgorithm>
-        <b>{t('label_algorithm')}</b>
+        <b>{t('algorithm')}</b>
       </LabelAlgorithm>
       <Select
         MenuProps={{
@@ -61,14 +61,14 @@ export function ModalBackTest({
         style={{ marginTop: 40, padding: '9px 16px ' }}
       >
         <ButtonCancel variant='outlined' onClick={onClose}>
-          {t('btn_cancel')}
+          {t('cancel')}
         </ButtonCancel>
         <ButtonSave
           className='custom'
           variant='contained'
           style={{ padding: 0 }}
         >
-          {t('btn_run_bot')}
+          {t('run_bot')}
         </ButtonSave>
       </Stack>
     </AppModal>

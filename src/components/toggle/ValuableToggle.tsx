@@ -42,7 +42,7 @@ export const ValuableToggle = ({
               value={GetAlphaPStatisticsSort.topPrice}
               aria-label='price'
             >
-              {t('btn_price')}
+              {t('price')}
             </ToggleButton>
           </AppGrid>
           <AppGrid xs={6}>
@@ -50,7 +50,7 @@ export const ValuableToggle = ({
               value={GetAlphaPStatisticsSort.topGeneratedFee}
               aria-label='fee'
             >
-              {t('btn_fee')}
+              {t('fee')}
             </ToggleButton>
           </AppGrid>
         </AppGrid>
