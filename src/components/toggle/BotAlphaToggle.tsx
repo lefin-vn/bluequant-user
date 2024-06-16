@@ -36,12 +36,12 @@ export const BotAlphaToggle = ({
         <AppGrid container>
           <AppGrid xs={6}>
             <ToggleButton value='bot' aria-label='Bot'>
-              {t('btn_bot')}
+              {t('bot')}
             </ToggleButton>
           </AppGrid>
           <AppGrid xs={6}>
             <ToggleButton value='alpha-list' aria-label='Alpha'>
-              {t('btn_alpha')}
+              {t('alpha')}
             </ToggleButton>
           </AppGrid>
         </AppGrid>

@@ -22,7 +22,7 @@ export function AlphaDetailPrice() {
   return (
     <CardWhiteShadow sx={{ mt: 2 }}>
       <Typography variant={'body2Semi' as any} sx={{ color: '#6F767E' }}>
-        {t('title')}
+        {t('price')}
       </Typography>
       <Typography variant={'h4' as any} sx={{ mt: 0.5 }}>
         {`${alphaPerformance?.currentPrice} USDT`}
@@ -33,7 +33,7 @@ export function AlphaDetailPrice() {
         sx={{ mt: 3, width: '100%' }}
         onClick={handleOpenModalPrice}
       >
-        {t('button_buy_alpha')}
+        {t('buy_alpha')}
       </Button>
       <ModalBuyAlpha
         open={openModalPrice}

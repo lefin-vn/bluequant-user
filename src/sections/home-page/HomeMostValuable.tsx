@@ -5,7 +5,10 @@ import { AppContainer, ChildPaddingContainer } from '@/components/Container';
 import { NavigationLink } from '@/components/NavigationLink';
 import { ValuableToggle } from '@/components/toggle/ValuableToggle';
 import { RangeTimeToggle } from '@/components/toggle/RangeTimeToggle';
-import { HomePageTitle, HomepageDescription } from '@/components/Typography';
+import {
+  HomePageTitle,
+  HomepageDescription,
+} from '@/sections/home-page/HomeTypography';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { GetBotPStatisticsSort } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
 import { Sort } from '@/dto/common.dto';
@@ -39,8 +42,8 @@ export const HomeMostValuable = () => {
   return (
     <AppContainer sx={{ py: 10 }} maxWidth='xl'>
       <ChildPaddingContainer>
-        <HomePageTitle>{t('title')}</HomePageTitle>
-        <HomepageDescription>{t('description')}</HomepageDescription>
+        <HomePageTitle>{t('top_valuable')}</HomePageTitle>
+        <HomepageDescription>{t('top_by_price_earnings')}</HomepageDescription>
         <Stack mt={3} mb={{ xs: 1.5, sm: 3 }} justifyContent='space-between'>
           <ValuableToggle
             width={isSmDown ? 181 : 297}
@@ -52,7 +55,7 @@ export const HomeMostValuable = () => {
             </Hidden>
             <NavigationLink href={`/alpha-list?sortBy=${stateToggle}`}>
               <Button sx={{ width: 82 }} variant='outlined'>
-                {t('btn_see_all')}
+                {t('see_all')}
               </Button>
             </NavigationLink>
           </Stack>

@@ -18,7 +18,7 @@ export const ValueDirectionMonthLabelShare = ({
           <ArrowUpwardIcon sx={{ color: '#0F8A6F' }} fontSize='small' />
           <Typography variant={'sub' as any} align='center'>
             <span style={{ color: '#0F8A6F' }}>{`${percentage}% `}</span>
-            <span>{t('span_this_month')}</span>
+            <span>{t('this_month')}</span>
           </Typography>
         </Stack>
       ) : (
@@ -26,7 +26,7 @@ export const ValueDirectionMonthLabelShare = ({
           <ArrowDownwardIcon sx={{ color: '#D2311B' }} fontSize='small' />
           <Typography variant={'sub' as any} align='center'>
             <span style={{ color: '#D2311B' }}>{`${percentage}% `}</span>
-            <span>{t('span_this_month')}</span>
+            <span>{t('this_month')}</span>
           </Typography>
         </Stack>
       )}

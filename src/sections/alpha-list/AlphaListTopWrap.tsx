@@ -42,7 +42,7 @@ export function AlphaListTopWrap({
             color={'body' as any}
             component='span'
           >
-            {t('label_total_alphas', { totalAlpha })}
+            {t('total_alphas_val', { value: totalAlpha })}
           </Typography>
         </Box>
         <Stack spacing={2} alignItems='center'>
@@ -51,7 +51,7 @@ export function AlphaListTopWrap({
             color={'body' as any}
             component='label'
           >
-            {t('label_sort_by')}
+            {t('sort_by')}
           </Typography>
           <Select
             sx={{

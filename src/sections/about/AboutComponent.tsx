@@ -1,12 +1,12 @@
 'use client';
 
-import { DefaultLayout } from '../layout/DefaultLayout';
 import { AppContainer, ChildPaddingContainer } from '@/components/Container';
 import { Box, Stack, SxProps, Typography, styled } from '@mui/material';
-import { AboutUsDifferent } from './AboutUsDifferent';
-import { AboutOurTeam } from './AboutOurTeam';
-import { IThemeCustom } from '../theme/theme';
 import { useTranslations } from 'next-intl';
+import { DefaultLayout } from '../layout/DefaultLayout';
+import { IThemeCustom } from '../theme/theme';
+import { AboutOurTeam } from './AboutOurTeam';
+import { AboutUsDifferent } from './AboutUsDifferent';
 
 const TitleSlogan = styled(Typography)(({ theme }) => ({
   fontWeight: 600,
@@ -39,7 +39,9 @@ export function AboutComponent() {
         <ChildPaddingContainer paddingY={{ sm: 10, xs: 5 }}>
           <Stack gap={{ sm: 10, xs: 4 }} flexDirection='column'>
             <MainSlogan>
-              <TitleSlogan>{t('label_slogan')}</TitleSlogan>
+              <TitleSlogan>
+                {t('award_winning_consultants_architect_team')}
+              </TitleSlogan>
               <Typography variant={'body2' as any} width={{ sm: '65%' }}>
                 {`Lorem Ipsum is simply dummy text of the printing and typesetting
                 industry. Lorem Ipsum has been the industry's standard dummy
@@ -55,7 +57,7 @@ export function AboutComponent() {
               flexDirection={{ xs: 'column', sm: 'row' }}
             >
               <SubTitleSlogan variant={'h2' as any} flex={1}>
-                {t('label_subone_slogan')} <br /> {t('label_subtwo_slogan')}
+                {t('helping_you')} <br /> {t('grow_in_very_stage')}
               </SubTitleSlogan>
               <Box flex={1}>
                 <Typography variant={'body2' as any} component='p'>

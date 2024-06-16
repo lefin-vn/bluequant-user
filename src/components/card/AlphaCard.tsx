@@ -185,7 +185,7 @@ export function AlphaCard({
             {alphaPerformance.rOneYear}%
           </AlphaValueTypography>
           <AlphaValueDesTypography component='label'>
-            {t('label_monthly_returns')}
+            {t('monthly_returns')}
           </AlphaValueDesTypography>
         </AppGrid>
         <AppGrid xs={6}>
@@ -193,7 +193,7 @@ export function AlphaCard({
             {FormatUtils.formatCurrency(alphaPerformance.currentAum)} USDT
           </AlphaValueTypography>
           <AlphaValueDesTypography component='label'>
-            {t('label_estimated_monthly_earnings')}
+            {t('estimated_monthly_earnings')}
           </AlphaValueDesTypography>
         </AppGrid>
       </AppGrid>
@@ -213,7 +213,7 @@ export function AlphaCard({
       ) : (
         <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
           <Typography variant={'body' as any} component='div'>
-            <span>{t('label_price')}: </span>
+            <span>{t('price')}: </span>
             {FormatUtils.formatCurrency(alphaPerformance.currentPrice)} USDT
           </Typography>
           {showBtnBuy && (
@@ -223,7 +223,7 @@ export function AlphaCard({
               variant='contained'
               onClick={openModalBuyAlpha}
             >
-              {t('button_buy')}
+              {t('buy')}
             </Button>
           )}
         </Stack>

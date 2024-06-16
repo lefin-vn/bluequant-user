@@ -31,7 +31,7 @@ export const useMetamaskPage = () => {
         }
 
         const reloadChainId = await window?.ethereum?.request({
-          method: 'eth_chainId',
+          method: 'echainId',
         });
 
         dispatch(

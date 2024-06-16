@@ -108,7 +108,7 @@ export function UserWallet() {
               <StackHeader>
                 <Stack gap={1}>
                   <LabelAmount variant={'body' as any} component='span'>
-                    {t('label_total_amount')}
+                    {t('total_amount')}
                   </LabelAmount>
                   <BoxTotal>
                     <AppSvgIcon
@@ -118,7 +118,7 @@ export function UserWallet() {
                     />
                     <Divider orientation='vertical' flexItem />
                     <Typography variant={'body2Semi' as any} component='p'>
-                      {t('label_total_amount')}
+                      {t('total_amount')}
                     </Typography>
                   </BoxTotal>
                 </Stack>
@@ -137,14 +137,14 @@ export function UserWallet() {
                 <Stack justifyContent='space-between'>
                   <Stack flexDirection='column'>
                     <LabelItemTop variant={'body' as any} component='span'>
-                      {t('label_available')} (USDT)
+                      {t('available')} (USDT)
                     </LabelItemTop>
                     <Typography variant={'h4' as any} component='span'>
                       50,000
                     </Typography>
                   </Stack>
                   <Button className='custom' variant='contained'>
-                    {t('label_withdraw')}
+                    {t('withdraw')}
                   </Button>
                 </Stack>
               </CardWhiteShadow>
@@ -152,7 +152,7 @@ export function UserWallet() {
                 <Stack justifyContent='space-between'>
                   <Stack flexDirection='column'>
                     <LabelItemTop variant={'body' as any} component='span'>
-                      {t('label_invest')} (USDT)
+                      {t('invest')} (USDT)
                     </LabelItemTop>
                     <Typography variant={'h4' as any} component='span'>
                       50,000
@@ -168,7 +168,7 @@ export function UserWallet() {
           <CardWhiteShadow mt={1} sx={{ paddingY: 3 }}>
             <Stack gap={3} flexDirection='column'>
               <Typography variant={'h5' as any} component='span'>
-                {t('title_history')}
+                {t('history')}
               </Typography>
               <Stack justifyContent='space-between'>
                 <UserWalletToggle width={400} />
@@ -176,12 +176,12 @@ export function UserWallet() {
                   <Stack spacing={1} width={230}>
                     <FormikInputDate
                       name='sfrom'
-                      placeholder={t('label_from')}
+                      placeholder={t('from')}
                       formik={formik}
                     />
                     <FormikInputDate
                       name='sTo'
-                      placeholder={t('label_to')}
+                      placeholder={t('to')}
                       formik={formik}
                     />
                   </Stack>
@@ -193,10 +193,10 @@ export function UserWallet() {
                     onChange={handleChangeSelect}
                     defaultValue='Allstatus'
                   >
-                    <MenuItem value='Allstatus'>{t('select_all')}</MenuItem>
-                    <MenuItem value='Success'>{t('select_success')}</MenuItem>
-                    <MenuItem value='Pending'>{t('select_pending')}</MenuItem>
-                    <MenuItem value='Cencel'>{t('select_cencel')}</MenuItem>
+                    <MenuItem value='Allstatus'>{t('all_status')}</MenuItem>
+                    <MenuItem value='Success'>{t('success')}</MenuItem>
+                    <MenuItem value='Pending'>{t('pending')}</MenuItem>
+                    <MenuItem value='Cencel'>{t('cencel')}</MenuItem>
                   </Select>
                 </Stack>
               </Stack>

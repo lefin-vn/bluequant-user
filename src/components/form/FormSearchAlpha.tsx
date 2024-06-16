@@ -1,17 +1,16 @@
 import { CardWhiteShadow } from '@/components/Card';
-import { FormikInputDate } from '@/components/formik/FormikInputDate';
-import { FormikInputField } from '@/components/formik/FormikInputField';
-import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import {
   InputIconSearch,
   InputSearch,
   SearchIconWrapper,
 } from '@/components/InputSearch';
-import { CloseSquareSvg } from '../svgs/CloseFilter';
+import { FormikInputDate } from '@/components/formik/FormikInputDate';
+import { FormikInputField } from '@/components/formik/FormikInputField';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { FilterSvg } from '@/components/svgs/Filter';
 import { SearchSvg } from '@/components/svgs/Search';
-import { IThemeCustom } from '@/sections/theme/theme';
 import { useVisible } from '@/hooks/UseVisible';
+import { IThemeCustom } from '@/sections/theme/theme';
 import {
   Box,
   Button,
@@ -27,6 +26,7 @@ import { FormikProps } from 'formik';
 import { useTranslations } from 'next-intl';
 import { Fragment } from 'react';
 import { AppScroll } from '../Scroll';
+import { CloseSquareSvg } from '../svgs/CloseFilter';
 
 const debounce = require('lodash.debounce');
 
@@ -95,13 +95,13 @@ export const FormSearchAlphas = ({
           <Stack spacing={1} alignItems='center'>
             <AppSvgIcon height={16} width={22} icon={<FilterSvg />} />
             <Typography variant={'body' as any} component='span'>
-              {t('label_filter')}
+              {t('filter')}
             </Typography>
           </Stack>
           <Hidden smUp>
             <CloseBtn onClick={toggleBtnFilter}>
               <AppSvgIcon width={24} height={24} icon={<CloseSquareSvg />} />
-              {t('button_close')}
+              {t('close')}
             </CloseBtn>
           </Hidden>
         </Stack>
@@ -112,7 +112,7 @@ export const FormSearchAlphas = ({
           </SearchIconWrapper>
           <FormikInputField
             name='alphaName'
-            placeholder={t('placeholder_search_alpha')}
+            placeholder={t('search_alpha_name')}
             formik={formik}
             inputField={InputIconSearch}
           />
@@ -121,23 +121,21 @@ export const FormSearchAlphas = ({
         <ScrollSearchAlpha>
           <Box>
             <TypeFilterLabel component='label'>
-              {t('label_returns')}
+              {t('returns')} (%)
             </TypeFilterLabel>
             <Box>
-              <FilterLabel component='label'>
-                {t('label_since_dob')}
-              </FilterLabel>
+              <FilterLabel component='label'>{t('since_dob')}</FilterLabel>
               <Stack spacing={1}>
                 <FormikInputField
                   name='rSinceDOBFrom'
-                  placeholder={t('label_from')}
+                  placeholder={t('from')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
                 />
                 <FormikInputField
                   name='rSinceDOBTo'
-                  placeholder={t('label_to')}
+                  placeholder={t('to')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
@@ -145,18 +143,18 @@ export const FormSearchAlphas = ({
               </Stack>
             </Box>
             <Box>
-              <FilterLabel component='label'>{t('label_one_week')}</FilterLabel>
+              <FilterLabel component='label'>{t('one_week')}</FilterLabel>
               <Stack spacing={1}>
                 <FormikInputField
                   name='rOneWeekFrom'
-                  placeholder={t('label_from')}
+                  placeholder={t('from')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
                 />
                 <FormikInputField
                   name='rOneWeekTo'
-                  placeholder={t('label_to')}
+                  placeholder={t('to')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
@@ -166,20 +164,18 @@ export const FormSearchAlphas = ({
             {returnAll && (
               <Fragment>
                 <Box>
-                  <FilterLabel component='label'>
-                    {t('label_one_month')}
-                  </FilterLabel>
+                  <FilterLabel component='label'>{t('one_month')}</FilterLabel>
                   <Stack spacing={1}>
                     <FormikInputField
                       name='rOneMonthFrom'
-                      placeholder={t('label_from')}
+                      placeholder={t('from')}
                       type='number'
                       formik={formik}
                       inputField={InputBase}
                     />
                     <FormikInputField
                       name='rOneMonthTo'
-                      placeholder={t('label_to')}
+                      placeholder={t('to')}
                       type='number'
                       formik={formik}
                       inputField={InputBase}
@@ -188,19 +184,19 @@ export const FormSearchAlphas = ({
                 </Box>
                 <Box>
                   <FilterLabel component='label'>
-                    {t('label_three_months')}
+                    {t('three_months')}
                   </FilterLabel>
                   <Stack spacing={1}>
                     <FormikInputField
                       name='rThreeMonthsFrom'
-                      placeholder={t('label_from')}
+                      placeholder={t('from')}
                       type='number'
                       formik={formik}
                       inputField={InputBase}
                     />
                     <FormikInputField
                       name='rThreeMonthsTo'
-                      placeholder={t('label_to')}
+                      placeholder={t('to')}
                       type='number'
                       formik={formik}
                       inputField={InputBase}
@@ -208,20 +204,18 @@ export const FormSearchAlphas = ({
                   </Stack>
                 </Box>
                 <Box>
-                  <FilterLabel component='label'>
-                    {t('label_one_year')}
-                  </FilterLabel>
+                  <FilterLabel component='label'>{t('one_year')}</FilterLabel>
                   <Stack spacing={1}>
                     <FormikInputField
                       name='rOneYearFrom'
-                      placeholder={t('label_from')}
+                      placeholder={t('from')}
                       type='number'
                       formik={formik}
                       inputField={InputBase}
                     />
                     <FormikInputField
                       name='rOneYearTo'
-                      placeholder={t('label_to')}
+                      placeholder={t('to')}
                       type='number'
                       formik={formik}
                       inputField={InputBase}
@@ -237,29 +231,27 @@ export const FormSearchAlphas = ({
               className='custom'
               variant='outlined'
             >
-              {returnAll ? t('button_hide') : t('button_more')}
+              {returnAll ? `- ${t('hide')}` : `+ ${t('more')}`}
             </Button>
           </Box>
           <DividerFilter />
           <Box>
             <TypeFilterLabel component='label'>
-              {t('label_sharpe')}
+              {t('sharpe')} (%)
             </TypeFilterLabel>
             <Box>
-              <FilterLabel component='label'>
-                {t('label_since_dob')}
-              </FilterLabel>
+              <FilterLabel component='label'>{t('since_dob')}</FilterLabel>
               <Stack spacing={1}>
                 <FormikInputField
                   name='sSinceDOBFrom'
-                  placeholder={t('label_from')}
+                  placeholder={t('from')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
                 />
                 <FormikInputField
                   name='sSinceDOBTo'
-                  placeholder={t('label_to')}
+                  placeholder={t('to')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
@@ -267,18 +259,18 @@ export const FormSearchAlphas = ({
               </Stack>
             </Box>
             <Box>
-              <FilterLabel component='label'>{t('label_one_week')}</FilterLabel>
+              <FilterLabel component='label'>{t('one_week')}</FilterLabel>
               <Stack spacing={1}>
                 <FormikInputField
                   name='sOneWeekFrom'
-                  placeholder={t('label_from')}
+                  placeholder={t('from')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
                 />
                 <FormikInputField
                   name='sOneWeekTo'
-                  placeholder={t('label_to')}
+                  placeholder={t('to')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
@@ -288,20 +280,18 @@ export const FormSearchAlphas = ({
             {sharpeAll && (
               <Fragment>
                 <Box>
-                  <FilterLabel component='label'>
-                    {t('label_one_month')}
-                  </FilterLabel>
+                  <FilterLabel component='label'>{t('one_month')}</FilterLabel>
                   <Stack spacing={1}>
                     <FormikInputField
                       name='sOneMonthFrom'
-                      placeholder={t('label_from')}
+                      placeholder={t('from')}
                       type='number'
                       formik={formik}
                       inputField={InputBase}
                     />
                     <FormikInputField
                       name='sOneMonthTo'
-                      placeholder={t('label_to')}
+                      placeholder={t('to')}
                       type='number'
                       formik={formik}
                       inputField={InputBase}
@@ -310,19 +300,19 @@ export const FormSearchAlphas = ({
                 </Box>
                 <Box>
                   <FilterLabel component='label'>
-                    {t('label_three_months')}
+                    {t('three_months')}
                   </FilterLabel>
                   <Stack spacing={1}>
                     <FormikInputField
                       name='sThreeMonthsFrom'
-                      placeholder={t('label_from')}
+                      placeholder={t('from')}
                       type='number'
                       formik={formik}
                       inputField={InputBase}
                     />
                     <FormikInputField
                       name='sThreeMonthsTo'
-                      placeholder={t('label_to')}
+                      placeholder={t('to')}
                       type='number'
                       formik={formik}
                       inputField={InputBase}
@@ -330,20 +320,18 @@ export const FormSearchAlphas = ({
                   </Stack>
                 </Box>
                 <Box>
-                  <FilterLabel component='label'>
-                    {t('label_one_year')}
-                  </FilterLabel>
+                  <FilterLabel component='label'>{t('one_year')}</FilterLabel>
                   <Stack spacing={1}>
                     <FormikInputField
                       name='sOneYearFrom'
-                      placeholder={t('label_from')}
+                      placeholder={t('from')}
                       type='number'
                       formik={formik}
                       inputField={InputBase}
                     />
                     <FormikInputField
                       name='sOneYearTo'
-                      placeholder={t('label_to')}
+                      placeholder={t('to')}
                       type='number'
                       formik={formik}
                       inputField={InputBase}
@@ -359,29 +347,27 @@ export const FormSearchAlphas = ({
               className='custom'
               variant='outlined'
             >
-              {sharpeAll ? t('button_hide') : t('button_more')}
+              {sharpeAll ? `- ${t('hide')}` : `+ ${t('more')}`}
             </Button>
           </Box>
           <DividerFilter />
           <Box>
             <TypeFilterLabel component='label'>
-              {t('label_turnover')}
+              {t('turnover')} (%)
             </TypeFilterLabel>
             <Box>
-              <FilterLabel component='label'>
-                {t('label_since_dob')}
-              </FilterLabel>
+              <FilterLabel component='label'>{t('since_dob')}</FilterLabel>
               <Stack spacing={1}>
                 <FormikInputField
                   name='tSinceDOBFrom'
-                  placeholder={t('label_from')}
+                  placeholder={t('from')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
                 />
                 <FormikInputField
                   name='tSinceDOBTo'
-                  placeholder={t('label_to')}
+                  placeholder={t('to')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
@@ -392,23 +378,21 @@ export const FormSearchAlphas = ({
           <DividerFilter />
           <Box>
             <TypeFilterLabel component='label'>
-              {t('label_drawdown')}
+              {t('drawdown')} (%)
             </TypeFilterLabel>
             <Box>
-              <FilterLabel component='label'>
-                {t('label_since_dob')}
-              </FilterLabel>
+              <FilterLabel component='label'>{t('since_dob')}</FilterLabel>
               <Stack spacing={1}>
                 <FormikInputField
                   name='ddSinceDOBFrom'
-                  placeholder={t('label_from')}
+                  placeholder={t('from')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
                 />
                 <FormikInputField
                   name='ddSinceDOBTo'
-                  placeholder={t('label_to')}
+                  placeholder={t('to')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
@@ -416,18 +400,18 @@ export const FormSearchAlphas = ({
               </Stack>
             </Box>
             <Box>
-              <FilterLabel component='label'>{t('label_one_week')}</FilterLabel>
+              <FilterLabel component='label'>{t('one_week')}</FilterLabel>
               <Stack spacing={1}>
                 <FormikInputField
                   name='ddOneWeekFrom'
-                  placeholder={t('label_from')}
+                  placeholder={t('from')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
                 />
                 <FormikInputField
                   name='ddOneWeekTo'
-                  placeholder={t('label_to')}
+                  placeholder={t('to')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
@@ -437,20 +421,18 @@ export const FormSearchAlphas = ({
             {drawdown && (
               <Fragment>
                 <Box>
-                  <FilterLabel component='label'>
-                    {t('label_one_month')}
-                  </FilterLabel>
+                  <FilterLabel component='label'>{t('one_month')}</FilterLabel>
                   <Stack spacing={1}>
                     <FormikInputField
                       name='ddOneMonthFrom'
-                      placeholder={t('label_from')}
+                      placeholder={t('from')}
                       type='number'
                       formik={formik}
                       inputField={InputBase}
                     />
                     <FormikInputField
                       name='ddOneMonthTo'
-                      placeholder={t('label_to')}
+                      placeholder={t('to')}
                       type='number'
                       formik={formik}
                       inputField={InputBase}
@@ -459,19 +441,19 @@ export const FormSearchAlphas = ({
                 </Box>
                 <Box>
                   <FilterLabel component='label'>
-                    {t('label_three_months')}
+                    {t('three_months')}
                   </FilterLabel>
                   <Stack spacing={1}>
                     <FormikInputField
                       name='ddThreeMonthsFrom'
-                      placeholder={t('label_from')}
+                      placeholder={t('from')}
                       type='number'
                       formik={formik}
                       inputField={InputBase}
                     />
                     <FormikInputField
                       name='ddThreeMonthsTo'
-                      placeholder={t('label_to')}
+                      placeholder={t('to')}
                       type='number'
                       formik={formik}
                       inputField={InputBase}
@@ -479,20 +461,18 @@ export const FormSearchAlphas = ({
                   </Stack>
                 </Box>
                 <Box>
-                  <FilterLabel component='label'>
-                    {t('label_one_year')}
-                  </FilterLabel>
+                  <FilterLabel component='label'>{t('one_year')}</FilterLabel>
                   <Stack spacing={1}>
                     <FormikInputField
                       name='ddOneYearFrom'
-                      placeholder={t('label_from')}
+                      placeholder={t('from')}
                       type='number'
                       formik={formik}
                       inputField={InputBase}
                     />
                     <FormikInputField
                       name='ddOneYearTo'
-                      placeholder={t('label_to')}
+                      placeholder={t('to')}
                       type='number'
                       formik={formik}
                       inputField={InputBase}
@@ -509,27 +489,25 @@ export const FormSearchAlphas = ({
               className='custom'
               variant='outlined'
             >
-              {drawdown ? t('button_hide') : t('button_more')}
+              {drawdown ? `- ${t('hide')}` : `+ ${t('more')}`}
             </Button>
           </Box>
           <DividerFilter />
           <Box>
             <TypeFilterLabel component='label'>
-              {t('label_days_since_dob')}
+              {t('days_since_date_of_birth')}
             </TypeFilterLabel>
             <Box>
-              <FilterLabel component='label'>
-                {t('label_since_dob')}
-              </FilterLabel>
+              <FilterLabel component='label'>{t('since_dob')}</FilterLabel>
               <Stack direction='column' spacing={1}>
                 <FormikInputDate
                   name='sinceDOBfrom'
-                  placeholder={t('label_from')}
+                  placeholder={t('from')}
                   formik={formik}
                 />
                 <FormikInputDate
                   name='sinceDOBTo'
-                  placeholder={t('label_to')}
+                  placeholder={t('to')}
                   formik={formik}
                 />
               </Stack>
@@ -538,23 +516,21 @@ export const FormSearchAlphas = ({
           <DividerFilter />
           <Box>
             <TypeFilterLabel component='label'>
-              {t('label_aum_full')}
+              {t('asset_under_management_usdt')}
             </TypeFilterLabel>
             <Box>
-              <FilterLabel component='label'>
-                {t('label_current_aum')}
-              </FilterLabel>
+              <FilterLabel component='label'>{t('current_aum')}</FilterLabel>
               <Stack spacing={1}>
                 <FormikInputField
                   name='cAumFrom'
-                  placeholder={t('label_from')}
+                  placeholder={t('from')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
                 />
                 <FormikInputField
                   name='cAumTo'
-                  placeholder={t('label_to')}
+                  placeholder={t('to')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
@@ -565,23 +541,21 @@ export const FormSearchAlphas = ({
           <DividerFilter />
           <Box>
             <TypeFilterLabel component='label'>
-              {t('label_price_usd')}
+              {t('price_usd')}
             </TypeFilterLabel>
             <Box>
-              <FilterLabel component='label'>
-                {t('label_current_price')}
-              </FilterLabel>
+              <FilterLabel component='label'>{t('current_price')}</FilterLabel>
               <Stack spacing={1}>
                 <FormikInputField
                   name='cPriceFrom'
-                  placeholder={t('label_from')}
+                  placeholder={t('from')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
                 />
                 <FormikInputField
                   name='cPriceTo'
-                  placeholder={t('label_to')}
+                  placeholder={t('to')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
@@ -601,7 +575,7 @@ export const FormSearchAlphas = ({
             variant='outlined'
           >
             <AppSvgIcon width={22} height={16} icon={<FilterSvg />} />
-            {t('button_clear')}
+            {t('clear')}
           </ClearBtn>
           <Button
             fullWidth
@@ -609,7 +583,7 @@ export const FormSearchAlphas = ({
             variant='contained'
             onClick={debounce(() => formik.handleSubmit(), 300)}
           >
-            {t('button_apply')}
+            {t('apply')}
           </Button>
         </Stack>
       </form>

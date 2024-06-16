@@ -35,16 +35,14 @@ export const AlphaDetailHistory = () => {
   const t = useTranslations('index');
   return (
     <CardWhiteShadow sx={{ padding: 2 }} mt={2}>
-      <Typography variant={'body' as any}>
-        {t('label_alpha_history')}
-      </Typography>
+      <Typography variant={'body' as any}>{t('alpha_history')}</Typography>
       <TableMain className='app-table' component={Paper}>
         <Table aria-label='simple table'>
           <TableHead sx={{ marginBottom: '16px !important' }}>
             <TableRow>
-              <TableCell width={'40%'}>{t('label_buyer_name')}</TableCell>
-              <TableCell>{`${t('label_amount')} (USDT)`}</TableCell>
-              <TableCell>{t('btn_date')}</TableCell>
+              <TableCell width={'40%'}>{t('buyer_name')}</TableCell>
+              <TableCell>{`${t('amount')} (USDT)`}</TableCell>
+              <TableCell>{t('date')}</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>

@@ -60,17 +60,17 @@ export function ModalSubmitBot({
         component='h1'
         style={{ textAlign: 'center', fontSize: 40 }}
       >
-        <b> {t('title_submit')}</b>
+        <b> {t('submit_bot')}</b>
       </Typography>
       <LabelBotName>
-        <b>{t('label_bot_name')}</b>
+        <b>{t('bot_name')}</b>
       </LabelBotName>
       <PlaceholderApiName
         style={{ fontWeight: 'bold' }}
         placeholder={'API name'}
       />
       <LabelAlgorithm>
-        <b>{t('label_algorithm')}</b>
+        <b>{t('algorithm')}</b>
       </LabelAlgorithm>
       <Select
         MenuProps={{
@@ -91,13 +91,13 @@ export function ModalSubmitBot({
         <MenuItem value={GetAlphaPStatisticsSort.topGeneratedFee}>E</MenuItem>
       </Select>
       <LabelDescrible>
-        <b>{t('label_describle')}</b>
+        <b>{t('describe')}</b>
       </LabelDescrible>
       <PlaceholderWriteSomething
         multiline
         rows={4}
         style={{ fontWeight: 'bold' }}
-        placeholder={t('placedholer_write')}
+        placeholder={t('write_something') + '...'}
       />
       <Stack
         justifyContent='center'
@@ -106,14 +106,14 @@ export function ModalSubmitBot({
         style={{ marginTop: 40, padding: '9px 16px ' }}
       >
         <ButtonCancel className='outlined' onClick={onClose}>
-          {t('btn_cancel')}
+          {t('cancel')}
         </ButtonCancel>
         <ButtonSave
           className='custom'
           variant='contained'
           style={{ padding: 0 }}
         >
-          {t('title_submit')}
+          {t('submit_bot')}
         </ButtonSave>
       </Stack>
     </AppModal>

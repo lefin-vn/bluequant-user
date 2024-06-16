@@ -42,14 +42,14 @@ export const RangeTimeToggle = ({
           {lastMonth && (
             <AppGrid xs={12 / totalSelect}>
               <ToggleButton value='1' aria-label='1'>
-                {t('btn_last_month')}
+                {t('last_month')}
               </ToggleButton>
             </AppGrid>
           )}
           {sinceDob && (
             <AppGrid xs={12 / totalSelect}>
               <ToggleButton value='2' aria-label='2'>
-                {t('btn_since_dob')}
+                {t('since_dob')}
               </ToggleButton>
             </AppGrid>
           )}

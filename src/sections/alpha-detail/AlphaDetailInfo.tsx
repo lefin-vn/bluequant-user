@@ -135,9 +135,7 @@ export function AlphaDetailInfo() {
           </Hidden>
           <AppGrid xs={6} sm={3.5}>
             <Stack direction='column' spacing={0.5}>
-              <Typography variant={'body' as any}>
-                {t('label_total_aum')}
-              </Typography>
+              <Typography variant={'body' as any}>{t('total_aum')}</Typography>
               <Typography variant={'title1Semi' as any}>
                 {alphaPerformance?.currentAum}
               </Typography>
@@ -152,7 +150,7 @@ export function AlphaDetailInfo() {
                       <span style={{ color: '#0F8A6F' }}>
                         {`${alphaPerformance.aumOneMonth}% `}
                       </span>
-                      <span>{t('span_this_month')}</span>
+                      <span>{t('this_month')}</span>
                     </Typography>
                   </Stack>
                 )}
@@ -167,7 +165,7 @@ export function AlphaDetailInfo() {
                       <span style={{ color: '#D2311B' }}>
                         {`${alphaPerformance.aumOneMonth}% `}
                       </span>
-                      <span>{t('span_this_month')}</span>
+                      <span>{t('this_month')}</span>
                     </Typography>
                   </Stack>
                 )}
@@ -176,7 +174,7 @@ export function AlphaDetailInfo() {
           <AppGrid xs={6} sm={3.5}>
             <Stack direction='column' spacing={0.5}>
               <Typography variant={'body' as any}>
-                {t('label_returns_since_dob')}
+                {t('returns_since_dob')}
               </Typography>
               <Typography
                 variant={'title1Semi' as any}
@@ -192,7 +190,7 @@ export function AlphaDetailInfo() {
                       <span style={{ color: '#0F8A6F' }}>
                         {`${alphaPerformance.rOneMonth}% `}
                       </span>
-                      <span>{t('span_this_month')}</span>
+                      <span>{t('this_month')}</span>
                     </Typography>
                   </Stack>
                 )}
@@ -207,7 +205,7 @@ export function AlphaDetailInfo() {
                       <span style={{ color: '#D2311B' }}>
                         {`${alphaPerformance.rOneMonth}% `}
                       </span>
-                      <span>{t('span_this_month')}</span>
+                      <span>{t('this_month')}</span>
                     </Typography>
                   </Stack>
                 )}

@@ -50,19 +50,19 @@ export function UserWalletTable() {
               <TableHead>
                 <TableRow>
                   <TitleTableCell sx={{ width: '15%' }}>
-                    {t('th_date')}
+                    {t('date')}
                   </TitleTableCell>
                   <TitleTableCell sx={{ width: '10%' }}>
-                    {t('th_type')}
+                    {t('type')}
                   </TitleTableCell>
                   <TitleTableCell sx={{ width: '30%' }}>
-                    {t('th_bot_alpha_name')}
+                    {t('bot_alpha_name')}
                   </TitleTableCell>
                   <TitleTableCell sx={{ width: '10%' }}>
-                    {t('th_status')}{' '}
+                    {t('status')}{' '}
                   </TitleTableCell>
                   <TitleTableCell sx={{ width: '15%' }}>
-                    {t('btn_amount')}
+                    {t('amount')}
                   </TitleTableCell>
                 </TableRow>
               </TableHead>

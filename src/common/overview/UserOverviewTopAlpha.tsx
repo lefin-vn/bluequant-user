@@ -42,9 +42,7 @@ export const UserOverviewTopAlpha = ({ isAuthorPage }) => {
         }),
       }}
     >
-      <Typography variant={'title1Semi' as any}>
-        {t('label_top_alpha')}
-      </Typography>
+      <Typography variant={'title1Semi' as any}>{t('top_alpha')}</Typography>
       <Hidden smDown>
         <AppGrid container spacing={2} minWidth={600}>
           {alphaMarketplace?.data?.map((item, index) => (
@@ -69,7 +67,7 @@ export const UserOverviewTopAlpha = ({ isAuthorPage }) => {
             sx={{ mt: 1.5, width: isSmDown ? '100%' : '100px' }}
             variant='outlined'
           >
-            {t('btn_see_all')}
+            {t('see_all')}
           </Button>
         </NavigationLink>
       </Box>

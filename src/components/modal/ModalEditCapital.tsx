@@ -65,22 +65,22 @@ export function ModalEditCapital() {
           component='h1'
           style={{ textAlign: 'center' }}
         >
-          <b> {t('title')}</b>
+          <b> {t('edit_capital')}</b>
         </Typography>
         <BoxBotName>
           <LabelBotName>
-            <b> {t('label_bot_name')}</b>
+            <b> {t('bot_name')}</b>
           </LabelBotName>
         </BoxBotName>
         <Stack justifyContent='space-between'>
           <LabelAmount>
-            <b> {t('label_amount')}</b>
+            <b> {t('amount')}</b>
           </LabelAmount>
-          <LabelBalance> {t('label_balance')}</LabelBalance>
+          <LabelBalance> Balance: 1,000 USDT</LabelBalance>
         </Stack>
         <BoxFour>
           <Stack>
-            <LabelUsdt>{t('label_usdt')}</LabelUsdt>
+            <LabelUsdt>USDT</LabelUsdt>
             <PlaceholderUsdt></PlaceholderUsdt>
           </Stack>
         </BoxFour>
@@ -91,18 +91,18 @@ export function ModalEditCapital() {
           style={{ marginTop: 24 }}
         >
           <ButtonCancel variant='outlined' onClick={closeModalEditCapital}>
-            {t('btn_cancel')}
+            {t('cancel')}
           </ButtonCancel>
           <ButtonSave
             className='custom'
             variant='contained'
             onClick={openModalEditCapital}
           >
-            {t('btn_save')}
+            {t('save')}
           </ButtonSave>
         </Stack>
       </AppModal>
-      <Button onClick={openModalEditCapital}>Edit Capital</Button>
+      <Button onClick={openModalEditCapital}>{t('edit_capital')}</Button>
     </div>
   );
 }

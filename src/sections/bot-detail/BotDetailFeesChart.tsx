@@ -49,7 +49,9 @@ export function BotDetailFeesChart() {
           sx={{ background: '#B8DCFF', borderRadius: 1 }}
         ></AppGrid>
         <AppGrid xs={11.4} sm={7.3} sx={{ pl: 2 }}>
-          <Typography variant={'title1Semi' as any}>{t('title')}</Typography>
+          <Typography variant={'title1Semi' as any}>
+            {t('generated_fees')}
+          </Typography>
         </AppGrid>
         <AppGrid xs={12} sm={4.5}>
           <BtnTime updateTime={(cTime) => updateChartData(cTime)} />
@@ -57,7 +59,7 @@ export function BotDetailFeesChart() {
       </AppGrid>
       <Box sx={{ mt: isSmDown ? 3 : 4 }}>
         <Typography variant='h4'>
-          {t('span_fees', { amount: botPStatsData.rOneMonth })}
+          {t('amount_usdt_value', { value: botPStatsData.rOneMonth })}
         </Typography>
       </Box>
       <Box

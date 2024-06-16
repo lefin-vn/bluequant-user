@@ -1,16 +1,20 @@
 'use client';
 
-import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
 import { AppContainer, ChildPaddingContainer } from '@/components/Container';
 import { AppGrid } from '@/components/Grid';
 import { NavigationLink } from '@/components/NavigationLink';
+import { AlphaCard } from '@/components/card/AlphaCard';
+import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
 import { BotAlphaToggle } from '@/components/toggle/BotAlphaToggle';
 import { RangeTimeToggle } from '@/components/toggle/RangeTimeToggle';
-import { HomePageTitle, HomepageDescription } from '@/components/Typography';
 import { GetBotPStatisticsSort } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
 import { Sort } from '@/dto/common.dto';
-import { getBotSlice } from '@/redux/slices/bot-slice';
+import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
+import {
+  HomePageTitle,
+  HomepageDescription,
+} from '@/sections/home-page/HomeTypography';
 import {
   Box,
   Button,
@@ -21,9 +25,6 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
-import { BotCard } from '../bot-list/BotCard';
-import { getAlphaSlice } from '@/redux/slices/alpha-slice';
-import { AlphaCard } from '@/components/card/AlphaCard';
 
 export const HomeTopPerformance = () => {
   const t = useTranslations('index');
@@ -39,8 +40,8 @@ export const HomeTopPerformance = () => {
   return (
     <AppContainer sx={{ pt: 10 }} maxWidth='xl'>
       <ChildPaddingContainer>
-        <HomePageTitle>{t('title')}</HomePageTitle>
-        <HomepageDescription>{t('description')}</HomepageDescription>
+        <HomePageTitle>{t('top_performance')}</HomePageTitle>
+        <HomepageDescription>{t('top_by_returns')}</HomepageDescription>
         <Stack mt={3} mb={{ xs: 1.5, sm: 3 }} justifyContent='space-between'>
           <BotAlphaToggle
             width={isSmDown ? 181 : 297}
@@ -54,7 +55,7 @@ export const HomeTopPerformance = () => {
               href={`/${stateToggle}?sortBy=${GetBotPStatisticsSort.topReturns}`}
             >
               <Button sx={{ width: 82 }} variant='outlined'>
-                {t('btn_see_all')}
+                {t('see_all')}
               </Button>
             </NavigationLink>
           </Stack>

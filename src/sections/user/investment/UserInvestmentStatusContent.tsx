@@ -20,13 +20,13 @@ export const RenderStatusContent = ({
     case 'Running':
       return (
         <Fragment>
-          <BtnStop variant='contained'>{t('btn_stop')}</BtnStop>
+          <BtnStop variant='contained'>{t('stop')}</BtnStop>
           <BtnEdit
             className='custom'
             variant='contained'
             onClick={handleOpenEditCapital}
           >
-            {t('btn_edit_capital')}
+            {t('edit_capital')}
           </BtnEdit>
         </Fragment>
       );
@@ -34,7 +34,7 @@ export const RenderStatusContent = ({
       return (
         <Fragment>
           <BtnEdit className='custom' variant='contained'>
-            {t('btn_run_bot')}
+            {t('run_bot')}
           </BtnEdit>
         </Fragment>
       );

@@ -12,9 +12,9 @@ export const BotListBreadCrumbsNav = () => {
     <AppBreadCrumbsNav>
       <BreadCrumbsNavLink href='/'>
         <HomeIcon sx={{ mr: 0.5 }} fontSize='inherit' />
-        {t('label_home_page')}
+        {t('home_page')}
       </BreadCrumbsNavLink>
-      <BreadCrumbsNavLink href='/'>{t('label_bot_list')}</BreadCrumbsNavLink>
+      <BreadCrumbsNavLink href='/'>{t('bot_list')}</BreadCrumbsNavLink>
     </AppBreadCrumbsNav>
   );
 };

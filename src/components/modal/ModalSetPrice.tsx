@@ -67,19 +67,19 @@ export function ModalSetPrice() {
           component='h1'
           style={{ textAlign: 'center' }}
         >
-          <b> {t('title_set_alpha')}</b>
+          <b> {t('set_alpha_price')}</b>
         </Typography>
         <BoxAlphaName>
           <LabelAlphaName>
-            <b>{t('label_alpha_name')}</b>
+            <b>{t('alpha_name')}</b>
           </LabelAlphaName>
         </BoxAlphaName>
         <LabelAlpha>
-          <b>{t('label_alpha_price')}</b>
+          <b>{t('alpha_price')}</b>
         </LabelAlpha>
         <BoxFour>
           <Stack>
-            <LabelUsdt>{t('label_usdt')}</LabelUsdt>
+            <LabelUsdt>USDT</LabelUsdt>
             <PlaceholderUsdt></PlaceholderUsdt>
           </Stack>
         </BoxFour>
@@ -95,9 +95,7 @@ export function ModalSetPrice() {
               }}
             />
           }
-          label={
-            <span style={{ fontWeight: 'bold' }}>{t('label_i_agree')}</span>
-          }
+          label={<span style={{ fontWeight: 'bold' }}>{t('i_agree')}</span>}
         ></FormControlLabel>
         <Stack
           justifyContent='center'
@@ -106,15 +104,14 @@ export function ModalSetPrice() {
           style={{ marginTop: 12 }}
         >
           <ButtonCancel variant='outlined' onClick={closeModalSetPrice}>
-            {' '}
-            {t('btn_cancel')}
+            {t('cancel')}
           </ButtonCancel>
           <ButtonSave
             variant='contained'
             className='custom'
             onClick={openModalSetPrice}
           >
-            {t('btn_save')}
+            {t('save')}
           </ButtonSave>
         </Stack>
       </AppModal>

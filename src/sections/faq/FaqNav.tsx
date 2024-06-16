@@ -11,9 +11,9 @@ export const FaqBreadCrumbsNav = () => {
     <AppBreadCrumbsNav>
       <BreadCrumbsNavLink href='/'>
         <HomeIcon sx={{ mr: 0.5 }} fontSize='inherit' />
-        {t('nav_homepage')}
+        {t('home_page')}
       </BreadCrumbsNavLink>
-      <BreadCrumbsNavLink href='/'>{t('nav_author')}</BreadCrumbsNavLink>
+      <BreadCrumbsNavLink href='/'>{t('author')}</BreadCrumbsNavLink>
     </AppBreadCrumbsNav>
   );
 };

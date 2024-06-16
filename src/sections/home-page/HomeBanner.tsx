@@ -82,9 +82,11 @@ export function HomeBanner() {
           <MainStack gap={3} direction='row'>
             <ListTypography gap={3} flex={1} direction='column'>
               <LabelGlobalTraders>
-                {t('title_global_traders')}
+                {t('copy_global_elite_traders')}
               </LabelGlobalTraders>
-              <LabelTotalUsed>{t('total_used')}</LabelTotalUsed>
+              <LabelTotalUsed>
+                {t('description_banner_ladingpage')}
+              </LabelTotalUsed>
             </ListTypography>
             <BodyImg flex={1}>
               <Image src='/images/banner.png' alt='banner' />

@@ -34,7 +34,6 @@ const ChipStatus = styled(ChipWalletStatus)(({ theme }) => ({
 
 export function UserWalletHistoryMobile() {
   const t = useTranslations('index');
-  const t1 = useTranslations('index');
   const [status, setStatus] = React.useState('Allstatus');
   const [history, setHistory] = React.useState('All');
   const handleSubmitFilter = (data: any) => {};
@@ -58,7 +57,7 @@ export function UserWalletHistoryMobile() {
     <Fragment>
       <CardWhiteShadow mt={1} sx={{ paddingY: 3 }} borderRadius={0}>
         <Typography variant={'h5' as any} component='span'>
-          {t('title_history')}
+          {t('history')}
         </Typography>
         <Stack spacing={1.5} marginTop={1.5}>
           <Select
@@ -66,11 +65,11 @@ export function UserWalletHistoryMobile() {
             onChange={handleChangeSelectHistory}
             defaultValue='AllHistory'
           >
-            <MenuItem value='All'>{t1('btn_all_history')}</MenuItem>
-            <MenuItem value='Buy'>{t1('btn_buy')}</MenuItem>
-            <MenuItem value='Profit'>Sell</MenuItem>
-            <MenuItem value='Invest'>{t1('btn_invest')}</MenuItem>
-            <MenuItem value='Withdraw'>Divest</MenuItem>
+            <MenuItem value='All'>{t('all_history')}</MenuItem>
+            <MenuItem value='Buy'>{t('buy')}</MenuItem>
+            <MenuItem value='Profit'>{t('sell')}</MenuItem>
+            <MenuItem value='Invest'>{t('invest')}</MenuItem>
+            <MenuItem value='Withdraw'>{t('divest')}</MenuItem>
           </Select>
 
           <Select
@@ -78,23 +77,19 @@ export function UserWalletHistoryMobile() {
             onChange={handleChangeSelectStatus}
             defaultValue='Allstatus'
           >
-            <MenuItem value='Allstatus'>{t('select_all')}</MenuItem>
-            <MenuItem value='Success'>{t('select_success')}</MenuItem>
-            <MenuItem value='Pending'>{t('select_pending')}</MenuItem>
-            <MenuItem value='Cencel'>{t('select_cencel')}</MenuItem>
+            <MenuItem value='Allstatus'>{t('all_status')}</MenuItem>
+            <MenuItem value='Success'>{t('success')}</MenuItem>
+            <MenuItem value='Pending'>{t('pending')}</MenuItem>
+            <MenuItem value='Cencel'>{t('cencel')}</MenuItem>
           </Select>
         </Stack>
         <Stack spacing={1} marginTop={1.5}>
           <FormikInputDate
             name='sfrom'
-            placeholder={t('label_from')}
+            placeholder={t('from')}
             formik={formik}
           />
-          <FormikInputDate
-            name='sTo'
-            placeholder={t('label_to')}
-            formik={formik}
-          />
+          <FormikInputDate name='sTo' placeholder={t('to')} formik={formik} />
         </Stack>
         <Stack flexDirection='column' marginTop={3}>
           {React.Children.toArray(

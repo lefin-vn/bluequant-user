@@ -39,7 +39,7 @@ export function UserInvestment() {
       <Stack justifyContent='space-between' alignItems='center'>
         <Stack flexDirection='column' gap={3}>
           <Typography variant={'h5' as any} component='span'>
-            {t('title_invest')}
+            {t('invest')}
           </Typography>
           <Select
             sx={{
@@ -49,13 +49,13 @@ export function UserInvestment() {
             onChange={handleChangeSelectStatus}
             defaultValue='All'
           >
-            <MenuItem value='All'>{t('select_all')}</MenuItem>
-            <MenuItem value='Running'>{t('select_running')}</MenuItem>
-            <MenuItem value='Stoped'>{t('select_stoped')}</MenuItem>
+            <MenuItem value='All'>{t('all_status')}</MenuItem>
+            <MenuItem value='Running'>{t('running')}</MenuItem>
+            <MenuItem value='Stoped'>{t('stoped')}</MenuItem>
           </Select>
         </Stack>
         <Stack flexDirection='column' gap={0.5}>
-          <TitleTotal component='span'>{t('title_total_invest')}</TitleTotal>
+          <TitleTotal component='span'>{t('total_invest')}</TitleTotal>
           <LabelAmount>10,000 USDT</LabelAmount>
         </Stack>
       </Stack>

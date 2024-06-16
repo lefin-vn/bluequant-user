@@ -56,12 +56,12 @@ export function UserInvestmentMobile() {
     <Box>
       <CardWhiteShadow py={3}>
         <Stack flexDirection='column' gap={3}>
-          <TitleTotal component='span'>{t('title_total_invest')}</TitleTotal>
+          <TitleTotal component='span'>{t('total_invest')}</TitleTotal>
           <LabelAmount>10,000 USDT</LabelAmount>
         </Stack>
       </CardWhiteShadow>
       <Typography mt={3} variant={'h5' as any}>
-        {t('title_invest')}
+        {t('invest')}
       </Typography>
       <Stack marginTop={1.5}>
         <Select
@@ -73,9 +73,9 @@ export function UserInvestmentMobile() {
           onChange={handleChangeSelectStatus}
           defaultValue='All'
         >
-          <MenuItem value='All'>{t('select_all')}</MenuItem>
-          <MenuItem value='Running'>{t('select_running')}</MenuItem>
-          <MenuItem value='Stoped'>{t('select_stoped')}</MenuItem>
+          <MenuItem value='All'>{t('all_status')}</MenuItem>
+          <MenuItem value='Running'>{t('running')}</MenuItem>
+          <MenuItem value='Stoped'>{t('stoped')}</MenuItem>
         </Select>
       </Stack>
       <Stack mt={3} gap={1.5} flexDirection='column'>
@@ -89,7 +89,7 @@ export function UserInvestmentMobile() {
                       {item.name}
                     </Typography>
                     <Typography variant={'body2' as any} component='span'>
-                      {`${t('label_last')} ${item.lastRun}`}
+                      {`${t('last')} ${item.lastRun}`}
                     </Typography>
                   </Stack>
                   <Stack gap={1.5} flexDirection='column'>
@@ -124,14 +124,14 @@ export function UserInvestmentMobile() {
         <Box>
           <Stack flexDirection='column' gap={3}>
             <Typography variant={'h5' as any} component='p' align='center'>
-              {t('title_capital_modal')}
+              {t('edit_capital')}
             </Typography>
             <Stack flexDirection='column' gap={3}>
               <LabelNameBot>Bot Name</LabelNameBot>
               <Stack flexDirection='column' gap={1.5}>
                 <Stack justifyContent='space-between'>
-                  <LabelMount>{t('label_amount')}</LabelMount>
-                  <LabelBalance> {t('label_balance')}: 1,000 USDT</LabelBalance>
+                  <LabelMount>{t('amount')}</LabelMount>
+                  <LabelBalance>Balance: 1,000 USDT</LabelBalance>
                 </Stack>
                 <Stack
                   borderRadius={1.5}
@@ -148,10 +148,10 @@ export function UserInvestmentMobile() {
             </Stack>
             <Stack gap={2} justifyContent='center'>
               <BtnModalCancel onClick={handleCloseEditCapital}>
-                {t('label_cancel')}
+                {t('cancel')}
               </BtnModalCancel>
               <BtnModalSave variant='contained' disabled={!inputValueCapital}>
-                {t('label_save')}
+                {t('save')}
               </BtnModalSave>
             </Stack>
           </Stack>

@@ -65,7 +65,7 @@ export const ProfileBannerShare = ({ isUserPage }: { isUserPage: boolean }) => {
               }}
               variant='outlined'
             >
-              {t('btn_edit')}
+              {t('edit')}
             </Button>
           )}
         </Box>

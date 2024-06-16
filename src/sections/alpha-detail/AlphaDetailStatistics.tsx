@@ -99,9 +99,7 @@ export function AlphaDetailStatistics() {
               sx={getSxShowStats(StatisticRange.ONE_WEEK)}
               onClick={() => setRangeStats(StatisticRange.ONE_WEEK)}
             >
-              <Typography variant={'body2Semi' as any}>
-                {t('button_one_week')}
-              </Typography>
+              <Typography variant={'body2Semi' as any}>{t('1w')}</Typography>
             </Box>
           </AppGrid>
           <AppGrid xs={3}>
@@ -113,7 +111,7 @@ export function AlphaDetailStatistics() {
                 variant={'body2Semi' as any}
                 sx={{ color: '#494E5B' }}
               >
-                {t('button_one_month')}
+                {t('1m')}
               </Typography>
             </Box>
           </AppGrid>
@@ -126,7 +124,7 @@ export function AlphaDetailStatistics() {
                 variant={'body2Semi' as any}
                 sx={{ color: '#494E5B' }}
               >
-                {t('button_three_months')}
+                {t('3m')}
               </Typography>
             </Box>
           </AppGrid>
@@ -141,7 +139,7 @@ export function AlphaDetailStatistics() {
                 variant={'body2Semi' as any}
                 sx={{ color: '#494E5B' }}
               >
-                {t('button_one_year')}
+                {t('1y')}
               </Typography>
             </Box>
           </AppGrid>
@@ -150,7 +148,7 @@ export function AlphaDetailStatistics() {
       <AppGrid container sx={{ mt: 3 }} spacing={1}>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
-            {t('label_returns')}
+            {t('returns')}
           </Typography>
         </AppGrid>
         <AppGrid xs={6}>
@@ -160,7 +158,7 @@ export function AlphaDetailStatistics() {
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
-            {t('label_sharpe')}
+            {t('sharpe')}
           </Typography>
         </AppGrid>
         <AppGrid xs={6}>
@@ -170,7 +168,7 @@ export function AlphaDetailStatistics() {
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
-            {t('label_turnover')}
+            {t('turnover')}
           </Typography>
         </AppGrid>
         <AppGrid xs={6}>
@@ -180,7 +178,7 @@ export function AlphaDetailStatistics() {
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
-            {t('label_dd')}
+            {t('dd')}
           </Typography>
         </AppGrid>
         <AppGrid xs={6}>
@@ -190,7 +188,7 @@ export function AlphaDetailStatistics() {
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
-            {t('label_since_dob')}
+            {t('since_dob')}
           </Typography>
         </AppGrid>
         <AppGrid xs={6}>

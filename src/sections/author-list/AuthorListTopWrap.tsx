@@ -51,7 +51,7 @@ export function AuthorListTopWrap({
             color={'body' as any}
             component='label'
           >
-            {t('label_sort_by')}
+            {t('sort_by')}
           </Typography>
           <Select
             sx={{

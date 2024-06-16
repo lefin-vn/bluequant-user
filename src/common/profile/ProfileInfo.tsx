@@ -12,9 +12,7 @@ export const ProfileInfoShare = () => {
   return (
     <CardWhiteShadow sx={{ mt: 1 }}>
       <Stack direction='column' spacing={1.5}>
-        <Typography variant={'title1Semi' as any}>
-          {t('label_overview')}
-        </Typography>
+        <Typography variant={'title1Semi' as any}>{t('overview')}</Typography>
         <Typography variant={'body2' as any}>
           {profileOverviewData.content}
         </Typography>

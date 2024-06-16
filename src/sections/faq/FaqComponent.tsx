@@ -1,20 +1,14 @@
 'use client';
 
 import { AppContainer, ChildPaddingContainer } from '@/components/Container';
-import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import {
   InputIconSearch,
   InputSearch,
   SearchIconWrapper,
 } from '@/components/InputSearch';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { SearchSvg } from '@/components/svgs/Search';
-import {
-  InputBase,
-  Stack,
-  SxProps,
-  inputBaseClasses,
-  styled,
-} from '@mui/material';
+import { Stack, SxProps, inputBaseClasses, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { FaqContentLeft } from './FaqContentLeft';
@@ -71,9 +65,8 @@ export function FaqComponent() {
           <ChildPaddingContainer>
             <TitleMainLeft>
               <TitleFaq>
-                {t('title_faq_top')}
-                <br />
-                {t('title_faq_bottom')}
+                {t('FAQ')} -
+                <br /> {t('what_you_need_to_know')}
               </TitleFaq>
               <SearchInputWrap>
                 <InputSearch>
@@ -82,7 +75,7 @@ export function FaqComponent() {
                   </SearchIconWrapper>
                   <InputIconSearch
                     name='alphaName'
-                    placeholder='Search by keyword'
+                    placeholder={t('search_by_keyword')}
                   />
                 </InputSearch>
               </SearchInputWrap>

@@ -31,7 +31,7 @@ export const BotTemporaryDetailStructure = () => {
     >
       <Stack justifyContent='space-between' alignItems='center'>
         <Typography variant={'body2' as any}>
-          {t('label_total_alphas', { totalAlpha: 8 })}
+          {t('total_alphas_val', { totalAlpha: 8 })}
         </Typography>
         <Button
           startIcon={<BlackEditIconSvg />}
@@ -54,7 +54,7 @@ export const BotTemporaryDetailStructure = () => {
             )
           }
         >
-          {t('btn_edit')}
+          {t('edit')}
         </Button>
       </Stack>
       <AppGrid

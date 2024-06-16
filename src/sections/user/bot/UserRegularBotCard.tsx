@@ -130,7 +130,7 @@ export function UserRegularBotCard({
             {FormatUtils.formatCurrency(botPStatistic.currentAum)} USDT
           </BotValueTypography>
           <BotValueDesTypography component='label'>
-            {t('label_estimated_monthly_earnings')}
+            {t('estimated_monthly_earnings')}
           </BotValueDesTypography>
         </AppGrid>
       </AppGrid>
@@ -141,7 +141,7 @@ export function UserRegularBotCard({
         alignItems='center'
       >
         <Button sx={{ height: 30 }} className='custom' variant='contained'>
-          {t('button_run')}
+          {t('run')}
         </Button>
       </Stack>
     </StyleBotCard>

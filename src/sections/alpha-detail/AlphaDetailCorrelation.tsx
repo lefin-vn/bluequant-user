@@ -1,9 +1,9 @@
 'use client';
 
+import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
-import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import { Box, Hidden, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { Fragment } from 'react';
@@ -16,7 +16,7 @@ export function AlphaDetailCorrelation() {
   return (
     <Fragment>
       <Typography variant='h5' sx={{ mt: 2 }}>
-        {t('title')}
+        {t('top_correlated')}
       </Typography>
       <Hidden smDown>
         <Box pt={3}>

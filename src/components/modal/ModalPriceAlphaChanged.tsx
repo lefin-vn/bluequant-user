@@ -4,7 +4,6 @@ import { Checkbox, FormControlLabel, Stack, styled } from '@mui/material';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useTranslations } from 'next-intl';
-import * as React from 'react';
 
 const Images1 = styled('img')(({ theme }) => ({}));
 const BoxExample = styled('div')(({ theme }) => ({
@@ -40,7 +39,7 @@ const ButtonBack = styled(Button)(({ theme }) => ({
   border: '1px solid rgba(127, 133, 150, 0.3)',
   color: '#22252D',
 }));
-const ButtonComfirm = styled(Button)(({ theme }) => ({
+const ButtonConfirm = styled(Button)(({ theme }) => ({
   width: '100%',
   height: 40,
   marginTop: 24,
@@ -78,7 +77,7 @@ export function ModalPriceAlphaChanged() {
             component='h1'
             style={{ fontSize: 24 }}
           >
-            {t('title_price_alpha')}
+            {t('price_alpha_changed')}
           </Typography>
           <Stack
             direction={'column'}
@@ -87,10 +86,10 @@ export function ModalPriceAlphaChanged() {
           >
             {' '}
             <Typography style={{ fontSize: '14px' }}>
-              {t('label_your_alpha')}
+              {t('your_alpha_price_has_changed')}
             </Typography>
             <Typography style={{ fontSize: '14px' }}>
-              {t('label_successfully')}
+              {t('automatically_send_email_to')}
             </Typography>
           </Stack>
         </Stack>
@@ -100,32 +99,27 @@ export function ModalPriceAlphaChanged() {
             control={<Checkbox defaultChecked />}
             label={
               <span style={{ fontWeight: 'bold', fontSize: '14px' }}>
-                {t('label_example')}
+                Example@email.com
               </span>
             }
           ></FormControlLabel>
         </BoxExample>
         <BoxProportion>
-          <LabelProportion> {t('label_proportion')}</LabelProportion>
+          <LabelProportion> {t('proportion')}</LabelProportion>
           <Stack justifyContent='space-between' style={{ marginTop: 12 }}>
-            <LabelAsset1> {t('label_asset')}</LabelAsset1>{' '}
-            <Label12> {t('label_12')}</Label12>
+            <LabelAsset1> {t('asset')}</LabelAsset1> <Label12> 12%</Label12>
           </Stack>
           <Stack justifyContent='space-between' style={{ marginTop: 12 }}>
-            <LabelAsset1> {t('label_asset')}</LabelAsset1>{' '}
-            <Label12> {t('label_12')}</Label12>
+            <LabelAsset1> {t('asset')}</LabelAsset1> <Label12> 12%</Label12>
           </Stack>
           <Stack justifyContent='space-between' style={{ marginTop: 12 }}>
-            <LabelAsset1> {t('label_asset')}</LabelAsset1>{' '}
-            <Label12> {t('label_12')}</Label12>
+            <LabelAsset1> {t('asset')}</LabelAsset1> <Label12> 12%</Label12>
           </Stack>
           <Stack justifyContent='space-between' style={{ marginTop: 12 }}>
-            <LabelAsset1> {t('label_asset')}</LabelAsset1>{' '}
-            <Label12> {t('label_12')}</Label12>
+            <LabelAsset1> {t('asset')}</LabelAsset1> <Label12> 12%</Label12>
           </Stack>
           <Stack justifyContent='space-between' style={{ marginTop: 12 }}>
-            <LabelAsset1> {t('label_asset')}</LabelAsset1>{' '}
-            <Label12> {t('label_12')}</Label12>
+            <LabelAsset1> {t('asset')}</LabelAsset1> <Label12> 12%</Label12>
           </Stack>
         </BoxProportion>
         <Stack
@@ -135,16 +129,15 @@ export function ModalPriceAlphaChanged() {
           style={{ marginTop: 24 }}
         >
           <ButtonBack onClick={closeModalPriceAlphaChanged}>
-            {' '}
-            {t('btn_back_alpha')}
+            {t('back_alpha_detail')}
           </ButtonBack>
-          <ButtonComfirm
+          <ButtonConfirm
             className='custom'
             variant='contained'
             onClick={openModalPriceAlphaChanged}
           >
-            {t('btn_confirm')}
-          </ButtonComfirm>
+            {t('confirm')}
+          </ButtonConfirm>
         </Stack>
       </AppModal>
     </div>

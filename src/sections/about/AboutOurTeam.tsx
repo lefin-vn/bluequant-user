@@ -94,10 +94,10 @@ export function AboutOurTeam() {
         <MainInformation>
           <Box pt={5}>
             <Typography variant={'h5' as any} marginBottom={1}>
-              {t('label_more_information')}
+              {t('more_information')}
             </Typography>
             <Typography variant={'body2' as any}>
-              {t('label_better_information')}
+              {t('to_better_information_bluequant_suggest')}
             </Typography>
             <Button
               className='custom'
@@ -105,7 +105,7 @@ export function AboutOurTeam() {
               startIcon={<DownloadIcon />}
               sx={{ marginTop: 3 }}
             >
-              {t('label_download')}
+              {t('download_file')}
             </Button>
           </Box>
           <MainImageInformation>

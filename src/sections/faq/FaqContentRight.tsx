@@ -21,16 +21,16 @@ export function FaqContentRight() {
 
   return (
     <ContentRight>
-      <AppCollapse disableUnderline text={t('answer_an_alpha_is')}>
-        {t('content_question_what_is')}
+      <AppCollapse disableUnderline text={t('an_alpha_is')}>
+        {t('what_is_an_alpha')}
       </AppCollapse>
-      <AppCollapse>{t('content_question_how_do_researchers')}</AppCollapse>
-      <AppCollapse>{t('content_question_how_can_users')}</AppCollapse>
-      <AppCollapse>{t('content_question_how_do_alphas')}</AppCollapse>
-      <AppCollapse>{t('content_question_how_do_users')}</AppCollapse>
-      <AppCollapse>{t('content_question_what_are_special')}</AppCollapse>
-      <AppCollapse>{t('content_question_what_if')}</AppCollapse>
-      <AppCollapse>{t('content_question_why_is')}</AppCollapse>
+      <AppCollapse>{t('how_do_researchers')}</AppCollapse>
+      <AppCollapse>{t('how_can_users')}</AppCollapse>
+      <AppCollapse>{t('how_do_alphas_generate_fees')}</AppCollapse>
+      <AppCollapse>{t('how_do_users_buy_an_alpha')}</AppCollapse>
+      <AppCollapse>{t('what_are_special_about_bluequannt')}</AppCollapse>
+      <AppCollapse>{t('what_if_research_create')}</AppCollapse>
+      <AppCollapse>{t('why_is_nft_use_for_this_modal')}</AppCollapse>
     </ContentRight>
   );
 }

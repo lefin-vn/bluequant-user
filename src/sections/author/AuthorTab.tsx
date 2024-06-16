@@ -97,7 +97,7 @@ export const AuthorTab = ({ updateTabName, tabName }) => {
                 maxWidth: '30%',
               },
             })}
-            label={t('tab_overview')}
+            label={t('overview')}
             value={AuthorPageTabName.OVERVIEW}
           />
           <TabElement
@@ -106,7 +106,7 @@ export const AuthorTab = ({ updateTabName, tabName }) => {
                 maxWidth: '35%',
               },
             })}
-            label={t('tab_created_bot')}
+            label={t('created_bot')}
             value={AuthorPageTabName.CREATED_BOT}
           />
 
@@ -116,7 +116,7 @@ export const AuthorTab = ({ updateTabName, tabName }) => {
                 maxWidth: '35%',
               },
             })}
-            label={t('tab_created_alpha')}
+            label={t('created_alpha')}
             value={AuthorPageTabName.CREATED_ALPHA}
           />
         </TabsList>
@@ -128,7 +128,7 @@ export const AuthorTab = ({ updateTabName, tabName }) => {
             <AppSvgIcon width={24} height={24} icon={<SearchSvg />} />
           </SearchIconWrapper>
           <InputIconSearch
-            placeholder={t('placeholder_search')}
+            placeholder={`${t('search')}...`}
             inputProps={{ 'aria-label': 'search' }}
           />
         </InputSearch>

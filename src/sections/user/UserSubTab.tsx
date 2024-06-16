@@ -88,7 +88,7 @@ export const UserSubTab = ({ tab }: { tab: IUserPageTab }) => {
                             variant={'body2Semi' as any}
                             sx={{ color: '#494E5B' }}
                           >
-                            {t(`btn_${cCreatedBotBtn}`)}
+                            {t(cCreatedBotBtn as any)}
                           </Typography>
                         </Box>
                       </AppGrid>

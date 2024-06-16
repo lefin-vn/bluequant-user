@@ -53,19 +53,19 @@ export function UserInvestmentTable() {
               <TableHead>
                 <TableRow>
                   <TitleTableCell sx={{ width: '15%' }}>
-                    {t('th_bot_alpha_name')}
+                    {t('bot_alpha_name')}
                   </TitleTableCell>
                   <TitleTableCell sx={{ width: '15%' }}>
-                    {t('th_investment')} (USDT)
+                    {t('investment')} (USDT)
                   </TitleTableCell>
                   <TitleTableCell sx={{ width: '15%' }}>
-                    {t('th_last_run')}
+                    {t('last_run')}
                   </TitleTableCell>
                   <TitleTableCell sx={{ width: '10%' }}>
-                    {t('th_status')}
+                    {t('status')}
                   </TitleTableCell>
                   <TitleTableCell sx={{ width: '40%' }}>
-                    {t('th_last_seven_days')}
+                    {t('last_7_days')}
                   </TitleTableCell>
                 </TableRow>
               </TableHead>
@@ -116,14 +116,14 @@ export function UserInvestmentTable() {
         <Box px={2}>
           <Stack flexDirection='column' gap={3}>
             <Typography variant={'h5' as any} component='p' align='center'>
-              {t('title_capital_modal')}
+              {t('edit_capital')}
             </Typography>
             <Stack flexDirection='column' gap={3}>
               <LabelNameBot>Bot Name</LabelNameBot>
               <Stack flexDirection='column' gap={1.5}>
                 <Stack justifyContent='space-between'>
-                  <LabelMount>{t('label_amount')}</LabelMount>
-                  <LabelBalance> {t('label_balance')}: 1,000 USDT</LabelBalance>
+                  <LabelMount>{t('amount')}</LabelMount>
+                  <LabelBalance> Balance: 1,000 USDT</LabelBalance>
                 </Stack>
                 <Stack
                   borderRadius={1.5}
@@ -142,14 +142,14 @@ export function UserInvestmentTable() {
                 variant='outlined'
                 onClick={handleCloseEditCapital}
               >
-                {t('label_cancel')}
+                {t('cancel')}
               </BtnModalCancel>
               <BtnModalSave
                 className='custom'
                 variant='contained'
                 disabled={!inputValueCapital}
               >
-                {t('label_save')}
+                {t('save')}
               </BtnModalSave>
             </Stack>
           </Stack>

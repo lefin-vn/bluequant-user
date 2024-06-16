@@ -88,49 +88,49 @@ export const RangeUserTabToggle = ({
           {createdBot && (
             <AppGrid xs={12 / totalSelect}>
               <ToggleButton value='created_bot' aria-label='2'>
-                {t('btn_created_bot')}
+                {t('created_bot')}
               </ToggleButton>
             </AppGrid>
           )}
           {copiedBot && (
             <AppGrid xs={12 / totalSelect}>
               <ToggleButton value='copied_bot' aria-label='2'>
-                {t('btn_copied_bot')}
+                {t('copied_bot')}
               </ToggleButton>
             </AppGrid>
           )}
           {createdAlpha && (
             <AppGrid xs={12 / totalSelect}>
               <ToggleButton value='created_alpha' aria-label='2'>
-                {t('btn_created_alpha')}
+                {t('created_alpha')}
               </ToggleButton>
             </AppGrid>
           )}
           {ownedAlpha && (
             <AppGrid xs={12 / totalSelect}>
               <ToggleButton value='owned_alpha' aria-label='2'>
-                {t('btn_owned_alpha')}
+                {t('owned_alpha')}
               </ToggleButton>
             </AppGrid>
           )}
           {favoriteAuthor && (
             <AppGrid xs={12 / totalSelect}>
               <ToggleButton value='author' aria-label='2'>
-                {t('btn_favorite_author')}
+                {t('author')}
               </ToggleButton>
             </AppGrid>
           )}
           {favoriteBot && (
             <AppGrid xs={12 / totalSelect}>
               <ToggleButton value='bot' aria-label='2'>
-                {t('btn_favorite_bot')}
+                {t('bot')}
               </ToggleButton>
             </AppGrid>
           )}
           {favoriteAlpha && (
             <AppGrid xs={12 / totalSelect}>
               <ToggleButton value='alpha' aria-label='2'>
-                {t('btn_favorite_alpha')}
+                {t('alpha')}
               </ToggleButton>
             </AppGrid>
           )}

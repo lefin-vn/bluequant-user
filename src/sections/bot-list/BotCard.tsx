@@ -170,7 +170,7 @@ export function BotCard({
             {botPStatistic.rOneYear}%
           </BotValueTypography>
           <BotValueDesTypography component='label'>
-            {t('label_monthly_returns')}
+            {t('monthly_returns')}
           </BotValueDesTypography>
         </AppGrid>
         <AppGrid xs={6}>
@@ -178,7 +178,7 @@ export function BotCard({
             {FormatUtils.formatCurrency(botPStatistic.currentAum)} USDT
           </BotValueTypography>
           <BotValueDesTypography component='label'>
-            {t('label_estimated_monthly_earnings')}
+            {t('estimated_monthly_earnings')}
           </BotValueDesTypography>
         </AppGrid>
       </AppGrid>
@@ -195,7 +195,7 @@ export function BotCard({
       ) : (
         <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
           <Typography variant={'body' as any} component='div'>
-            <span>{t('label_price')}: </span>
+            <span>{t('price')}: </span>
             {FormatUtils.formatCurrency(botPStatistic.currentPrice)} USDT
           </Typography>
 
@@ -205,7 +205,7 @@ export function BotCard({
             variant='contained'
             onClick={openModalCopyBot}
           >
-            {t('button_copy')}
+            {t('copy')}
           </Button>
         </Stack>
       )}

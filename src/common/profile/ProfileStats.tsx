@@ -50,7 +50,7 @@ export function ProfileStatsShare() {
           ></AppGrid>
           <AppGrid xs={11.8} sm={7.3} sx={{ pl: 2 }}>
             <Typography variant={'title1Semi' as any}>
-              {t('label_statistic')}
+              {t('statistic')}
             </Typography>
           </AppGrid>
           <AppGrid xs={12} sm={4.5}>
@@ -60,9 +60,7 @@ export function ProfileStatsShare() {
         <AppGrid justifyContent='space-between' container rowGap={3}>
           <AppGrid xs={12} sm={6}>
             <Stack direction='column'>
-              <Typography variant={'body' as any}>
-                {t('label_total_aum')}
-              </Typography>
+              <Typography variant={'body' as any}>{t('total_aum')}</Typography>
               <Typography
                 variant={'h4' as any}
               >{`${FormatUtils.formatCurrency(pStatsData.aum)} USDT`}</Typography>
@@ -73,9 +71,7 @@ export function ProfileStatsShare() {
           </AppGrid>
           <AppGrid xs={12} sm={6}>
             <Stack direction='column'>
-              <Typography variant={'body' as any}>
-                {t('label_returns')}
-              </Typography>
+              <Typography variant={'body' as any}>{t('returns')}</Typography>
               <ValueDirectionChartShare percentage={pStatsData.return} />
               <ValueDirectionMonthLabelShare
                 percentage={pStatsData.pMonthReturn}

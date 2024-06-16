@@ -1,5 +1,5 @@
-import { JWT } from 'google-auth-library';
-import { GoogleSpreadsheet } from 'google-spreadsheet';
+const { JWT } = require('google-auth-library');
+const { GoogleSpreadsheet } = require('google-spreadsheet');
 
 const fs = require('fs');
 
@@ -31,6 +31,7 @@ const initGoogleSheet = async () => {
     email: _config.GOOGLE_CLIENT_EMAIL,
     key: _config.GOOGLE_CLIENT_KEY.replace(/\\n/g, '\n'),
   });
+
   return await getDocumentGoogleSheet(_config.GOOGLE_SHEET_ID, account);
 };
 

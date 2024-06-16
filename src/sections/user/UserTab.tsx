@@ -1,9 +1,9 @@
-import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import {
   InputIconSearch,
   InputSearch,
   SearchIconWrapper,
 } from '@/components/InputSearch';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { SearchSvg } from '@/components/svgs/Search';
 import { IUserPageTab } from '@/interface/user-interface/user-tab-interface';
 import { TabContext } from '@mui/lab';
@@ -51,28 +51,16 @@ export const UserTab = ({
             TabIndicatorProps={{ children: <span /> }}
             onChange={(_, value) => handleTab(value)}
           >
+            <TabElement label={t('overview')} value={IUserPageTab.OVERVIEW} />
+            <TabElement label={t('bot')} value={IUserPageTab.BOT} />
+            <TabElement label={t('alpha')} value={IUserPageTab.ALPHA} />
+            <TabElement label={t('favorite')} value={IUserPageTab.FAVORITE} />
+            <TabElement label={t('wallet')} value={IUserPageTab.WALLET} />
             <TabElement
-              label={t('tab_overview_label')}
-              value={IUserPageTab.OVERVIEW}
-            />
-            <TabElement label={t('tab_bot_label')} value={IUserPageTab.BOT} />
-            <TabElement
-              label={t('tab_alpha_label')}
-              value={IUserPageTab.ALPHA}
-            />
-            <TabElement
-              label={t('tab_favorite_label')}
-              value={IUserPageTab.FAVORITE}
-            />
-            <TabElement
-              label={t('tab_wallet_label')}
-              value={IUserPageTab.WALLET}
-            />
-            <TabElement
-              label={t('tab_investment_label')}
+              label={t('investment')}
               value={IUserPageTab.INVESTMENT}
             />
-            <TabElement label={t('tab_api_label')} value={IUserPageTab.API} />
+            <TabElement label={t('API')} value={IUserPageTab.API} />
           </TabsList>
         </TabContext>
         <SearchContainer>
@@ -81,7 +69,7 @@ export const UserTab = ({
               <AppSvgIcon width={24} height={24} icon={<SearchSvg />} />
             </SearchIconWrapper>
             <InputIconSearch
-              placeholder={t('placeholder_search')}
+              placeholder={`${t('search')}...`}
               inputProps={{ 'aria-label': 'search' }}
             />
           </InputSearch>

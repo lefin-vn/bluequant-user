@@ -132,13 +132,13 @@ export const AuthorCard = ({
           <StyleBoxContentHeader>
             <Typography variant={'h5' as any}>{author.name}</Typography>
             <Typography variant={'body2' as any}>
-              {t('num_of_favorite', { num: author.favorite })}
+              {t('favorites_val', { value: author.favorite })}
             </Typography>
           </StyleBoxContentHeader>
           <StyleBoxContent container spacing='16px'>
             <Grid item xs={6} sx={{ textAlign: 'center' }}>
               <p className='token'>{`${author.aum} USDT`}</p>
-              {t('aum')}
+              {t('AUM')}
             </Grid>
             <Grid item xs={6} sx={{ textAlign: 'center' }}>
               <p className='percent'>{`+${author.rSinceDOB}%`}</p>
@@ -159,7 +159,7 @@ export const AuthorCard = ({
               );
             }}
           >
-            {t('add_to_favorite_label')}
+            {t('add_to_favorite')}
           </Button>
         </StyleCardActions>
       </StyleCard>
