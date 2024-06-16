@@ -9,6 +9,7 @@ const _config = {
   GOOGLE_CLIENT_EMAIL: process.env.GOOGLE_CLIENT_EMAIL,
   GOOGLE_CLIENT_KEY: process.env.GOOGLE_CLIENT_KEY,
   GOOGLE_SHEET_ID: process.env.GOOGLE_SHEET_ID,
+  GOOGLE_SHEET_INDEX: process.env.GOOGLE_SHEET_INDEX,
   OUTPUT_FOLDER: process.env.OUTPUT_FOLDER,
 };
 const getAccountService = ({ email, key }) =>
@@ -59,7 +60,7 @@ const writeToFile = (obj, fileName) => {
 
 const generateMessage = async () => {
   const doc = await initGoogleSheet();
-  const workSheet = await doc.sheetsByIndex[0]; // or use `doc.sheetsById[id]` or `doc.sheetsByTitle[title]`
+  const workSheet = await doc.sheetsByIndex[_config.GOOGLE_SHEET_INDEX || 0]; // or use `doc.sheetsById[id]` or `doc.sheetsByTitle[title]`
   const rows = await workSheet.getRows();
 
   let en = {};
