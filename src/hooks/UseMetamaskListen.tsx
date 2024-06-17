@@ -1,5 +1,6 @@
 import { connectWallet, disconnectWallet } from '@/redux/slices/wallet-slice';
 import { useAppDispatch } from '@/redux/store';
+import { useEffect } from 'react';
 
 export const useMetamaskListen = () => {
   const dispatch = useAppDispatch();

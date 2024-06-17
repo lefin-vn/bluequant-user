@@ -3,11 +3,8 @@
 import { useFetchAlphaList } from '@/hooks/UseFetchAlphaList';
 import { useFetchBotList } from '@/hooks/UseFetchBotList';
 import { DefaultLayout } from '../layout/DefaultLayout';
-import { HomeMostValuable } from './HomeMostValuable';
-import { HomeTopAum } from './HomeTopAum';
-import { HomeTopAuthor } from './HomeTopAuthor';
-import { HomeTopPerformance } from './HomeTopPerformance';
 import { HomeBanner } from './HomeBanner';
+import { HomeTopAuthor } from './HomeTopAuthor';
 
 export const HomePageComponent = () => {
   useFetchAlphaList({ take: 8 });
@@ -17,9 +14,9 @@ export const HomePageComponent = () => {
     <DefaultLayout background='#ffffff'>
       <HomeBanner />
       <HomeTopAuthor />
-      <HomeTopPerformance />
+      {/* <HomeTopPerformance />
       <HomeTopAum />
-      <HomeMostValuable />
+      <HomeMostValuable /> */}
     </DefaultLayout>
   );
 };

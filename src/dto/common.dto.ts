@@ -58,3 +58,14 @@ export interface ErrorResponse {
 }
 
 export type ErrorAction = Record<PayloadName, ErrorResponse>;
+
+export interface JWTPayload {
+  sub: number;
+  username: string;
+}
+
+export interface LoginResponse {
+  payload: JWTPayload;
+  token: string;
+  expiresIn: number;
+}

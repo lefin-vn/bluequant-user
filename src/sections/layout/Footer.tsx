@@ -53,7 +53,7 @@ export function Footer() {
           <Grid pt={8} pb={10} container spacing={1.5}>
             <Grid item xs={12} md={5}>
               <img
-                src='/images/logo-horirontal.png'
+                src='/images/logo-horizontal.png'
                 alt='logo-horizontal'
                 width={170}
                 height={40}

@@ -11,33 +11,35 @@ import {
 } from '@/components/InputSearch';
 import { NavigationLink } from '@/components/NavigationLink';
 
+import { HeaderMenuSvg } from '@/components/svgs/HeaderMenu';
+import { MetamaskLogoSvg } from '@/components/svgs/Metamask';
 import { ProfileSvg } from '@/components/svgs/Profile';
 import { SearchSvg } from '@/components/svgs/Search';
 import { SettingSvg } from '@/components/svgs/Setting';
 import { useVisible } from '@/hooks/UseVisible';
 import {
-  WalletStatus,
   disconnectWallet,
   getWalletSlice,
+  WalletStatus,
 } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { FormatUtils } from '@/utils/format';
 import {
   Badge,
+  badgeClasses,
   Box,
   Button,
   Divider,
   Hidden,
+  inputBaseClasses,
   ListItemIcon,
   ListItemText,
   Popover,
+  popoverClasses,
   Stack,
+  styled,
   SxProps,
   Typography,
-  badgeClasses,
-  inputBaseClasses,
-  popoverClasses,
-  styled,
   typographyClasses,
 } from '@mui/material';
 import MenuItem from '@mui/material/MenuItem';
@@ -45,8 +47,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { IThemeCustom } from '../theme/theme';
 import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
-import { HeaderMenuSvg } from '@/components/svgs/HeaderMenu';
-import { MetamaskLogoSvg } from '@/components/svgs/Metamask';
+import { HelperUtil } from '@/utils/helper';
 
 const NavLinkTopTypography = styled(NavigationLink)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -149,8 +150,7 @@ export function Header({ height }) {
 
   const { wallet, status } = useAppSelector(getWalletSlice);
   const dispatch = useAppDispatch();
-  const isConnected =
-    status != WalletStatus.PAGE_NOT_LOADED && typeof wallet === 'string';
+  const isConnected = HelperUtil.isConnectedWallet(status, wallet);
 
   const showConnectButton = status != WalletStatus.PAGE_NOT_LOADED && !wallet;
 

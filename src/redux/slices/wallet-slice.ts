@@ -39,6 +39,7 @@ const walletSlice = createSlice({
       state.wallet = payload.wallet;
       state.balance = payload.balance;
       state.chainId = payload.chainId;
+      state.status = WalletStatus.IDLE;
     },
     disconnectWallet: (state: IWalletSlice) => {
       state.wallet = null;

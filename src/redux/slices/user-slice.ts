@@ -1,20 +1,22 @@
 import { ErrorAction } from '@/dto/common.dto';
-import { createSlice } from '@reduxjs/toolkit';
-import { RootState } from '../store';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import {
-  GetUserInforByUserIdStart,
-  GetUserInfoSuccess,
+  GetUserProfileByIdStart,
+  GetUserProfileSuccess,
 } from '@/redux/actions/user-action';
+import { createSlice } from '@reduxjs/toolkit';
+import { RootState } from '../store';
 
 export type IUserSlice = {
   userInfo: UserDto;
-  loadingGetUserInfo: boolean;
+  loadingGetUserProfile: boolean;
+  loadingLogin: boolean;
 };
 
 const initialState: IUserSlice = {
   userInfo: {} as any,
-  loadingGetUserInfo: false,
+  loadingGetUserProfile: false,
+  loadingLogin: false,
 };
 
 const sliceName = 'userSlice';
@@ -23,21 +25,21 @@ const userSlice = createSlice({
   name: sliceName,
   initialState,
   reducers: {
-    getUserInforByUserIdStart: (
+    getUserProfileByIdStart: (
       state: IUserSlice,
-      { payload }: GetUserInforByUserIdStart
+      { payload }: GetUserProfileByIdStart
     ) => {
-      state.loadingGetUserInfo = true;
+      state.loadingGetUserProfile = true;
     },
-    getUserInfoSuccess: (
+    getUserProfileSuccess: (
       state: IUserSlice,
-      { payload }: GetUserInfoSuccess
+      { payload }: GetUserProfileSuccess
     ) => {
       state.userInfo = payload;
-      state.loadingGetUserInfo = false;
+      state.loadingGetUserProfile = false;
     },
-    getUserInfoError: (state: IUserSlice, { payload }: ErrorAction) => {
-      state.loadingGetUserInfo = false;
+    getUserProfileError: (state: IUserSlice, { payload }: ErrorAction) => {
+      state.loadingGetUserProfile = false;
     },
   },
 });
@@ -45,9 +47,9 @@ const userSlice = createSlice({
 export const getUserSlice = (state: RootState): IUserSlice => state[sliceName];
 
 export const {
-  getUserInforByUserIdStart,
-  getUserInfoSuccess,
-  getUserInfoError,
+  getUserProfileByIdStart,
+  getUserProfileSuccess,
+  getUserProfileError,
 } = userSlice.actions;
 
 export default userSlice.reducer;
