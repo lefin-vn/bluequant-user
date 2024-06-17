@@ -42,7 +42,7 @@ import { useDispatch } from 'react-redux';
 
 export const UserComponent = () => {
   // #toDo: call api user information and get
-  const { formik } = useFetchUserInfo({ id: 3 });
+  useFetchUserInfo({ id: 3 });
   const { userInfo, loadingGetUserProfile } = useAppSelector(getUserSlice);
   const t = useTranslations('index');
 
@@ -66,7 +66,6 @@ export const UserComponent = () => {
       <ProfileBannerShare isUserPage={true} />
       <UserContent
         userInfo={userInfo}
-        formik={formik}
         loadingGetUserProfile={loadingGetUserProfile}
       >
         <UserTab

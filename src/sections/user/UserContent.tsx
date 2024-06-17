@@ -33,6 +33,10 @@ import { FormikInputField } from '@/components/formik/FormikInputField';
 import { IThemeCustom } from '@/sections/theme/theme';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useTranslations } from 'next-intl';
+import { useFormik } from 'formik';
+import * as Yup from 'yup';
+import { useAppDispatch } from '@/redux/store';
+import { updateUserProfile } from '@/redux/slices/user-slice';
 
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -76,13 +80,11 @@ const UserChildContent = ({
   children,
   userInfo,
   isSmDown,
-  formik,
   loadingGetUserProfile,
 }: {
   children: any;
   userInfo: any;
   isSmDown: boolean;
-  formik: any;
   loadingGetUserProfile: boolean;
 }) => {
   const {
@@ -90,6 +92,26 @@ const UserChildContent = ({
     handleOpen: openModalEditProflile,
     handleClose: closeModalEditProflile,
   } = useVisible();
+  const dispatch = useAppDispatch();
+  const handleUpdateProfile = (data: UserDto) => {
+    dispatch(updateUserProfile(data));
+  };
+
+  const formik = useFormik({
+    initialValues: {
+      name: '' as any,
+      email: '' as any,
+      phoneNumber: '' as any,
+      degree: '' as any,
+      region: '' as any,
+      description: '' as any,
+      twitterUrl: '' as any,
+      instagramUrl: '' as any,
+      avatar: '' as any,
+    },
+    validationSchema: Yup.object({}),
+    onSubmit: handleUpdateProfile,
+  });
 
   const t = useTranslations('index');
   const handleApplyEditProfile = () => {
@@ -256,12 +278,10 @@ const UserChildContent = ({
 export const UserContent = ({
   children,
   userInfo,
-  formik,
   loadingGetUserProfile,
 }: {
   children: any;
   userInfo: any;
-  formik: any;
   loadingGetUserProfile: boolean;
 }) => {
   const isSmDown = useMediaQuery((theme: Theme) =>
@@ -273,7 +293,6 @@ export const UserContent = ({
       <UserChildContent
         userInfo={userInfo}
         isSmDown={isSmDown}
-        formik={formik}
         loadingGetUserProfile={loadingGetUserProfile}
       >
         {children}
@@ -282,7 +301,6 @@ export const UserContent = ({
       <AppContainer maxWidth='xl'>
         <UserChildContent
           userInfo={userInfo}
-          formik={formik}
           isSmDown={isSmDown}
           loadingGetUserProfile={loadingGetUserProfile}
         >
