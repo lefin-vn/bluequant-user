@@ -1,4 +1,10 @@
 {
+  "Meta": {
+    "HomePageTitle": "Bluequant, Copy Global Elite Traders",
+    "Description": "3,883,933 Users Have Jumped & Grow Their Portfolio",
+    "AppName": "Portfolio of Du Le",
+    "KeyWords": "Bluequant, Alpha, Bot, Trace, USDT, Finace, Quant"
+  },
   "index": {
     "author": "Author",
     "alpha": "Alpha",
@@ -248,6 +254,9 @@
     "copied_bot": "Copied Bot",
     "owned_alpha": "Owned Alpha",
     "total_authors_val": "Total {value} authors",
-    "author_list": "Author list"
+    "author_list": "Author list",
+    "you_need_to_sign_message": "You need to sign the message to be able to log in.",
+    "edit_profile": "Edit profile",
+    "keep_your_wallet_extensions": "Keep your wallet extensions and accept to login "
   }
 }

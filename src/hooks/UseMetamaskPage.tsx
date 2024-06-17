@@ -1,10 +1,12 @@
 import { getWalletSlice, pageLoadedWallet } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { useEffect } from 'react';
+import { useMetamaskAuth } from './UseMetamaskAuth';
 import { useMetamaskListen } from './UseMetamaskListen';
 
 export const useMetamaskPage = () => {
   const listen = useMetamaskListen();
+  useMetamaskAuth();
   const dispatch = useAppDispatch();
   const { wallet, chainId, balance } = useAppSelector(getWalletSlice);
 
@@ -31,7 +33,7 @@ export const useMetamaskPage = () => {
         }
 
         const reloadChainId = await window?.ethereum?.request({
-          method: 'echainId',
+          method: 'eth_chainId',
         });
 
         dispatch(

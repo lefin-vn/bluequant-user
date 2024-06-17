@@ -1,22 +1,37 @@
-import { delay, put, takeLatest } from 'redux-saga/effects';
-import userRequest from '@/request/user.request';
+import { GetUserProfileByIdStart } from '@/redux/actions/user-action';
 import {
-  getUserInfoError,
-  getUserInforByUserIdStart,
-  getUserInfoSuccess,
+  getUserProfileByIdStart,
+  getUserProfileError,
+  getUserProfileSuccess,
 } from '@/redux/slices/user-slice';
-import { GetUserInforByUserIdStart } from '@/redux/actions/user-action';
+import userRequest from '@/request/user.request';
+import { put, takeLatest } from 'redux-saga/effects';
+import { LoginByWallet } from '../actions/auth-action';
+import {
+  loginByWallet,
+  loginByWalletError,
+  loginByWalletSuccess,
+} from '../slices/auth-slice';
 
-function* watchGetUserInfo({ payload }: GetUserInforByUserIdStart) {
+function* watchGetUserProfileById({ payload }: GetUserProfileByIdStart) {
   try {
     const response = yield userRequest.getInfoById(payload);
-    yield delay(500);
-    yield put(getUserInfoSuccess(response));
+    yield put(getUserProfileSuccess(response));
   } catch (error: any) {
-    yield put(getUserInfoError(error));
+    yield put(getUserProfileError(error));
+  }
+}
+
+function* watchLoginByWallet({ payload }: LoginByWallet) {
+  try {
+    const response = yield userRequest.loginByWallet(payload);
+    yield put(loginByWalletSuccess(response));
+  } catch (error: any) {
+    yield put(loginByWalletError(error));
   }
 }
 
 export default function* userSaga() {
-  yield takeLatest(getUserInforByUserIdStart, watchGetUserInfo);
+  yield takeLatest(getUserProfileByIdStart, watchGetUserProfileById);
+  yield takeLatest(loginByWallet, watchLoginByWallet);
 }

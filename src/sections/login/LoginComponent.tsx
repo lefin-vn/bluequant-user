@@ -1,12 +1,10 @@
 'use client';
 
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
-import { CoinBaseSvg } from '@/components/svgs/Coinbase';
-import { MetamaskLogoSvg } from '@/components/svgs/Metamask';
 import { LogoHorizontalSvg } from '@/components/svgs/LogoHorizontal';
-import { useMetamaskListen } from '@/hooks/UseMetamaskListen';
-import { useMetamaskPage } from '@/hooks/UseMetamaskPage';
+import { MetamaskLogoSvg } from '@/components/svgs/Metamask';
 import { Link, useRouter } from '@/navigation';
+import { getAuthSlice } from '@/redux/slices/auth-slice';
 import {
   WalletStatus,
   connectWallet,
@@ -14,8 +12,10 @@ import {
   loadingWallet,
 } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { HelperUtil } from '@/utils/helper';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import {
+  Alert,
   Box,
   Button,
   Stack,
@@ -25,6 +25,7 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { IThemeCustom } from '../theme/theme';
+import Image from 'next/image';
 
 const DescriptionConnectTypo = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -54,42 +55,41 @@ const MetaMaskButton = styled(BtnConnect)(({ theme }) => ({
   color: '#f5841f',
 }));
 
-const CoinBaseButton = styled(BtnConnect)(({ theme }) => ({
-  borderColor: '#0052FF',
-  color: '#0052FF',
-  marginTop: 12,
-}));
+// const CoinBaseButton = styled(BtnConnect)(({ theme }) => ({
+//   borderColor: '#0052FF',
+//   color: '#0052FF',
+//   marginTop: 12,
+// }));
 
 export default function LoginComponent() {
-  useMetamaskPage();
   const t = useTranslations('index');
   const router = useRouter();
 
   const { status, isMetamaskInstalled, wallet } =
     useAppSelector(getWalletSlice);
-  const dispatch = useAppDispatch();
 
-  const listen = useMetamaskListen();
+  const { token, loadingSignMessage } = useAppSelector(getAuthSlice);
+
+  const dispatch = useAppDispatch();
 
   const showInstallMetamask =
     status != WalletStatus.PAGE_NOT_LOADED && !isMetamaskInstalled;
   const showConnectButton =
     status != WalletStatus.PAGE_NOT_LOADED && isMetamaskInstalled && !wallet;
 
-  const isConnected =
-    status != WalletStatus.PAGE_NOT_LOADED && typeof wallet === 'string';
+  const isConnected = HelperUtil.isConnectedWallet(status, wallet);
 
   const handleConnect = async () => {
     dispatch(loadingWallet());
     const accounts = await window.ethereum.request({
-      method: 'erequestAccounts',
+      method: 'eth_requestAccounts',
     });
 
-    const chainId = await window.ethereum.request({ method: 'echainId' });
+    const chainId = await window.ethereum.request({ method: 'eth_chainId' });
 
     if (accounts.length > 0) {
       //   const balance = await window.ethereum!.request({
-      //     method: 'egetBalance',
+      //     method: 'eth_getBalance',
       //     params: [accounts[0], 'latest'],
       //   });
 
@@ -101,14 +101,18 @@ export default function LoginComponent() {
         })
       );
 
-      // we can register an event listener for changes to the users wallet
-      listen();
+      // // we can register an event listener for changes to the users wallet
+      // listen();
     }
   };
 
-  if (isConnected) {
+  if (isConnected && token) {
     router.push('/');
   }
+
+  const isShowKeepExtensions =
+    status !== WalletStatus.PAGE_NOT_LOADED &&
+    (status === WalletStatus.LOADING || loadingSignMessage);
 
   return (
     <Stack
@@ -117,7 +121,12 @@ export default function LoginComponent() {
       justifyContent='center'
       direction='column'
     >
-      <AppSvgIcon width={202} height={40} icon={<LogoHorizontalSvg />} />
+      <Image
+        src='/images/logo-horizontal.png'
+        alt='logo-horizontal'
+        width={170}
+        height={40}
+      />
       <Box sx={{ maxWidth: 420 }}>
         <Typography variant='h3' component='h1' mt={5}>
           {t('connect_your_wallet')}
@@ -125,9 +134,18 @@ export default function LoginComponent() {
         <DescriptionConnectTypo component='p' mt={1}>
           {t('description_connect_wallet')}
         </DescriptionConnectTypo>
-        <LabelPopularTypo variant='h3' component='h1' mb={1} mt={4}>
-          {t('popular')}
-        </LabelPopularTypo>
+        {status != WalletStatus.LOADING && showInstallMetamask ? (
+          <Link target='_blank' href='https://metamask.io/download'>
+            {t('please_install_metamask')}
+          </Link>
+        ) : (
+          <LabelPopularTypo variant='h3' component='h1' mb={1} mt={4}>
+            {t('popular')}
+          </LabelPopularTypo>
+        )}
+        {isShowKeepExtensions && (
+          <Alert severity='warning'>{t('keep_your_wallet_extensions')}</Alert>
+        )}
         {showConnectButton && (
           <MetaMaskButton
             onClick={handleConnect}
@@ -141,12 +159,7 @@ export default function LoginComponent() {
           </MetaMaskButton>
         )}
 
-        {status != WalletStatus.LOADING && showInstallMetamask && (
-          <Link target='_blank' href='https://metamask.io/download'>
-            {t('please_install_metamask')}
-          </Link>
-        )}
-        <CoinBaseButton
+        {/* <CoinBaseButton
           startIcon={
             <AppSvgIcon width={32} height={32} icon={<CoinBaseSvg />} />
           }
@@ -154,7 +167,7 @@ export default function LoginComponent() {
           variant='outlined'
         >
           {t('coinbase')}
-        </CoinBaseButton>
+        </CoinBaseButton> */}
       </Box>
     </Stack>
   );

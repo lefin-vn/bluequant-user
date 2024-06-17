@@ -1,13 +1,13 @@
 'use client';
 
+import { store } from '@/redux/store';
+import { useEffect } from 'react';
 import { Provider } from 'react-redux';
+import { toast } from 'react-toastify';
 import { persistStore } from 'redux-persist';
 import { PersistGate } from 'redux-persist/integration/react';
-import { store } from './store';
-import { useEffect } from 'react';
-import { toast } from 'react-toastify';
 
-function ReduxProvider({ children }: { children: React.ReactNode }) {
+export function ReduxProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     process.env.NODE_ENV != 'production' &&
       toast.info('Client side ready', {
@@ -18,7 +18,7 @@ function ReduxProvider({ children }: { children: React.ReactNode }) {
 
   const onBeforeInit = () => {
     // const token = store.getState().authSlice.token;
-    // if (token) store.dispatch(getUserInfoStart());
+    // if (token) store.dispatch(getUserProfileStart());
   };
 
   return (
@@ -37,5 +37,3 @@ function ReduxProvider({ children }: { children: React.ReactNode }) {
     </Provider>
   );
 }
-
-export default ReduxProvider;

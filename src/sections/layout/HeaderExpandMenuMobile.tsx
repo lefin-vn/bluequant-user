@@ -113,7 +113,7 @@ export function HeaderExpandMenu({ visible, onClose }) {
           <Close>Close</Close>
         </Stack>
         <img
-          src='/images/logo-horirontal.png'
+          src='/images/logo-horizontal.png'
           alt='logo-horizontal'
           width={170}
           style={{ display: 'block', margin: 'auto', marginTop: 40 }}

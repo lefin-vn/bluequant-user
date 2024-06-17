@@ -1,3 +1,5 @@
+import { disconnectWallet } from '@/redux/slices/wallet-slice';
+import { store } from '@/redux/store';
 import axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
 import { toast } from 'react-toastify';
 const debounce = require('lodash.debounce');
@@ -6,17 +8,49 @@ const debounce = require('lodash.debounce');
 export class AxiosCSRequest {
   private instance: AxiosInstance;
   constructor(baseURL: string, version?: string) {
-    const instance = axios.create({
+    this.instance = axios.create({
       baseURL: `${baseURL}${version ? version : ''}`,
       //   headers: {
       //     ...this.getHeaderConfig(),
       //   },
     });
-    instance.interceptors.response.use(this.handelSuccess, this.handelError);
-    this.instance = instance;
+    this.interceptorsRequest();
+    this.interceptorsResponse();
+  }
 
-    // // before init instance
-    // this.setAccessToken();
+  interceptorsRequest() {
+    this.instance.interceptors.request.use(
+      async (config) => {
+        const accessToken = store.getState().authSlice.token;
+        if (accessToken) {
+          config.headers['Authorization'] = `Bearer ${accessToken}`;
+        }
+        return config;
+      },
+      (error) => {
+        return Promise.reject(error);
+      }
+    );
+  }
+
+  interceptorsResponse() {
+    this.instance.interceptors.response.use(
+      (response) => response.data,
+      (error) => {
+        if (!error?.response?.status) {
+          return Promise.reject('network_error');
+        }
+        // if (error.response.status === 401 && !window.location.href.includes('/login')) {
+        if (error?.response?.status === 401) {
+          store.dispatch(disconnectWallet());
+          window.location.pathname = '/login';
+        }
+
+        return Promise.reject(
+          (error.response && error?.response?.data) || 'Wrong Services'
+        );
+      }
+    );
   }
 
   //   setAccessToken() {
@@ -62,7 +96,7 @@ export class AxiosCSRequest {
     return await this.instance.get(endpoint, { params, ...options });
   }
 
-  post(endpoint, body = {}) {
+  post(endpoint, body = {}): Promise<any> {
     return this.instance.post(endpoint, body);
   }
 

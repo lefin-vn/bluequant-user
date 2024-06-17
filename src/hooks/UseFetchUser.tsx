@@ -1,4 +1,4 @@
-import { getUserInforByUserIdStart } from '@/redux/slices/user-slice';
+import { getUserProfileByIdStart } from '@/redux/slices/user-slice';
 import { useAppDispatch } from '@/redux/store';
 import { useEffect } from 'react';
 
@@ -10,6 +10,6 @@ export function useFetchUserInfo({ id }: { id: number }) {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const fetchUserInfo = (id: number) => {
-    dispatch(getUserInforByUserIdStart(id));
+    dispatch(getUserProfileByIdStart(id));
   };
 }

@@ -1,6 +1,7 @@
-import { ThemeRegistry } from '@/sections/theme/ThemeRegistry';
+import { MainClientSideProvider } from '@/components/provider/MainClientSideProvider';
+import { ReduxProvider } from '@/components/provider/ReduxProvider';
 import { RootProps } from '@/interface/app.interface';
-import ReduxProvider from '@/redux/provider';
+import { ThemeRegistry } from '@/sections/theme/ThemeRegistry';
 import { NoSsr } from '@mui/material';
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
@@ -9,10 +10,35 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import '../globals.css';
 
-export const metadata: Metadata = {
-  title: 'BlueQuant',
-  description: 'BlueQuant meta page description',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { Meta }: IntlMessages = (await getMessages()) as any;
+  return {
+    title: Meta.HomePageTitle,
+    description: Meta.Description,
+    applicationName: Meta.AppName,
+    authors: [
+      { url: 'https://www.facebook.com/dusainbolt', name: 'dusainbolt' },
+    ],
+    keywords: Meta.KeyWords.split(','),
+    referrer: 'origin',
+    // viewport: 'width=device-width, initial-scale=1',
+    openGraph: {
+      locale: 'vi_VN',
+      type: 'website',
+      images: [
+        {
+          type: 'website',
+          alt: Meta.AppName,
+          url: '/open-graph-image.jpg',
+          secureUrl: '/open-graph-image.jpg',
+          width: 1200,
+          height: 630,
+        },
+      ],
+      ttl: 600,
+    },
+  };
+}
 
 type RootLayout = RootProps & { params: { locale: string } };
 
@@ -25,7 +51,7 @@ export default async function RootLayout(props: RootLayout) {
         <body>
           <NextIntlClientProvider messages={messages}>
             <ThemeRegistry>
-              {props.children}
+              <MainClientSideProvider>{props.children}</MainClientSideProvider>
               <NoSsr>
                 <ToastContainer />
               </NoSsr>
