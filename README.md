@@ -1,4 +1,4 @@
-# The client side for BlueQuant
+# User website for BlueQuant
 
 This is the codebase for the client side in BlueQuant.
 
@@ -26,15 +26,20 @@ This is the codebase for the client side in BlueQuant.
 
 ## Generate messages i18n tool
 
-- Step 1: Copy the env file & edit variable
+- Step 1: Access tools folder
+  ```bash
+  cd tools
+  ```
+
+- Step 2: Copy the env file & edit variable
 
   ```bash
   cp .env.tool.example  .env
   ```
-- Step 2: Run main script this tool
+- Step 3: Run main script this tool
 
   ```bash
-  npm run ts tools/generate-messages.ts
+  node generate-message
   ```
 
 ## Deployment
