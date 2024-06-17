@@ -11,6 +11,9 @@ class UserRequest extends AxiosCSRequest {
   loginByWallet = async (body): Promise<LoginResponse> => {
     return await this.post(`/login-by-wallet`, body);
   };
+  updateMyProfile = async (data: UserDto): Promise<UserDto> => {
+    return await this.put('/profile', data);
+  };
 }
 
 const userRequest = new UserRequest(SSRequest.userUrl);

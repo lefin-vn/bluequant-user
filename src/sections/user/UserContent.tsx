@@ -3,6 +3,8 @@ import { BadgeCameraSvg } from '@/components/svgs/BadgeCamera';
 import {
   Badge,
   Box,
+  Button,
+  Dialog,
   Hidden,
   Stack,
   Theme,
@@ -10,6 +12,14 @@ import {
   avatarClasses,
   boxClasses,
   useMediaQuery,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
+  Divider,
+  InputBase,
+  styled,
+  CircularProgress,
 } from '@mui/material';
 import { UserAvatar } from './styles/user-component-style';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
@@ -17,6 +27,20 @@ import { FacebookSvg } from '@/components/svgs/Facebook';
 import { LinkedinSvg } from '@/components/svgs/Linkedin';
 import { TwitterSvg } from '@/components/svgs/Twitter';
 import { InstagramSvg } from '@/components/svgs/Instagram';
+import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
+import { useVisible } from '@/hooks/UseVisible';
+import { FormikInputField } from '@/components/formik/FormikInputField';
+import { IThemeCustom } from '@/sections/theme/theme';
+import { UserDto } from '@/dto/user-dto/user-dto';
+import { useTranslations } from 'next-intl';
+
+const FilterLabel = styled(Typography)(({ theme }) => ({
+  ...(theme as IThemeCustom).typography.body2Semi,
+  color: (theme as IThemeCustom).palette.body,
+  marginTop: 14,
+  marginBottom: 6,
+  display: 'block',
+})) as typeof Typography;
 
 const UserAvatarInfo = ({
   userInfo,
@@ -52,11 +76,27 @@ const UserChildContent = ({
   children,
   userInfo,
   isSmDown,
+  formik,
+  loadingGetUserProfile,
 }: {
   children: any;
   userInfo: any;
   isSmDown: boolean;
+  formik: any;
+  loadingGetUserProfile: boolean;
 }) => {
+  const {
+    open: visibleModalEditProflile,
+    handleOpen: openModalEditProflile,
+    handleClose: closeModalEditProflile,
+  } = useVisible();
+
+  const t = useTranslations('index');
+  const handleApplyEditProfile = () => {
+    formik.handleSubmit();
+    closeModalEditProflile();
+  };
+
   return (
     <ChildPaddingContainer>
       <Stack
@@ -145,17 +185,70 @@ const UserChildContent = ({
           <Stack
             spacing={3}
             sx={{
-              pt: isSmDown ? '24px' : '115px',
+              pt: isSmDown ? '24px' : '100px',
+              alignItems: 'center',
             }}
           >
             <AppSvgIcon width={27} height={27} icon={<FacebookSvg />} />
             <AppSvgIcon width={27} height={27} icon={<LinkedinSvg />} />
             <AppSvgIcon width={27} height={27} icon={<TwitterSvg />} />
             <AppSvgIcon width={27} height={27} icon={<InstagramSvg />} />
+            <Button
+              variant='contained'
+              startIcon={<BlackEditIconSvg />}
+              sx={{
+                px: 2,
+                py: 1.5,
+                color: '#000',
+                background: '#FFFFFF',
+              }}
+              onClick={openModalEditProflile}
+            >
+              Edit profile
+            </Button>
           </Stack>
         </Stack>
       </Stack>
       <Box>{children}</Box>
+      <Dialog
+        open={visibleModalEditProflile}
+        keepMounted
+        onClose={closeModalEditProflile}
+        aria-describedby='alert-dialog-slide-description'
+      >
+        {loadingGetUserProfile ? (
+          <CircularProgress />
+        ) : (
+          <Box sx={{ p: 0.5, py: 0.5, minWidth: 450 }}>
+            <DialogTitle textAlign={'center'}>{t('edit_profile')}</DialogTitle>
+            <Divider />
+            <DialogContent>
+              <DialogContentText id='alert-dialog-slide-description'>
+                <Box>
+                  <FilterLabel component='label'>{t('name')}</FilterLabel>
+                  <Stack spacing={1}>
+                    <FormikInputField
+                      name='name'
+                      type='text'
+                      placeholder={t('enter_your_name')}
+                      formik={formik}
+                      inputField={InputBase}
+                    />
+                  </Stack>
+                </Box>
+              </DialogContentText>
+            </DialogContent>
+            <DialogActions>
+              <Button color='error' onClick={closeModalEditProflile}>
+                {t('close')}
+              </Button>
+              <Button variant='contained' onClick={handleApplyEditProfile}>
+                {t('apply')}
+              </Button>
+            </DialogActions>
+          </Box>
+        )}
+      </Dialog>
     </ChildPaddingContainer>
   );
 };
@@ -163,9 +256,13 @@ const UserChildContent = ({
 export const UserContent = ({
   children,
   userInfo,
+  formik,
+  loadingGetUserProfile,
 }: {
   children: any;
   userInfo: any;
+  formik: any;
+  loadingGetUserProfile: boolean;
 }) => {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
@@ -173,12 +270,22 @@ export const UserContent = ({
 
   return [
     isSmDown ? (
-      <UserChildContent userInfo={userInfo} isSmDown={isSmDown}>
+      <UserChildContent
+        userInfo={userInfo}
+        isSmDown={isSmDown}
+        formik={formik}
+        loadingGetUserProfile={loadingGetUserProfile}
+      >
         {children}
       </UserChildContent>
     ) : (
       <AppContainer maxWidth='xl'>
-        <UserChildContent userInfo={userInfo} isSmDown={isSmDown}>
+        <UserChildContent
+          userInfo={userInfo}
+          formik={formik}
+          isSmDown={isSmDown}
+          loadingGetUserProfile={loadingGetUserProfile}
+        >
           {children}
         </UserChildContent>
       </AppContainer>

@@ -3,6 +3,7 @@ import { UserDto } from '@/dto/user-dto/user-dto';
 import {
   GetUserProfileByIdStart,
   GetUserProfileSuccess,
+  UpdateUserProfile,
 } from '@/redux/actions/user-action';
 import { createSlice } from '@reduxjs/toolkit';
 import { RootState } from '../store';
@@ -41,6 +42,9 @@ const userSlice = createSlice({
     getUserProfileError: (state: IUserSlice, { payload }: ErrorAction) => {
       state.loadingGetUserProfile = false;
     },
+    updateUserProfile: (state: IUserSlice, { payload }: UpdateUserProfile) => {
+      state.loadingGetUserProfile = true;
+    },
   },
 });
 
@@ -50,6 +54,7 @@ export const {
   getUserProfileByIdStart,
   getUserProfileSuccess,
   getUserProfileError,
+  updateUserProfile,
 } = userSlice.actions;
 
 export default userSlice.reducer;

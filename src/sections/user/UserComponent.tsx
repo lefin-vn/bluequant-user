@@ -42,8 +42,8 @@ import { useDispatch } from 'react-redux';
 
 export const UserComponent = () => {
   // #toDo: call api user information and get
-  useFetchUserInfo({ id: 3 });
-  const { userInfo } = useAppSelector(getUserSlice);
+  const { formik } = useFetchUserInfo({ id: 3 });
+  const { userInfo, loadingGetUserProfile } = useAppSelector(getUserSlice);
   const t = useTranslations('index');
 
   const dispatch = useDispatch();
@@ -64,7 +64,11 @@ export const UserComponent = () => {
     <DefaultLayout background={isSmDown ? '#FCFCFC' : '#F4F4F4'}>
       <UserBreadCrumbsNav />
       <ProfileBannerShare isUserPage={true} />
-      <UserContent userInfo={userInfo}>
+      <UserContent
+        userInfo={userInfo}
+        formik={formik}
+        loadingGetUserProfile={loadingGetUserProfile}
+      >
         <UserTab
           tab={tab}
           updateTab={(tab: IUserPageTab) => {
@@ -75,7 +79,6 @@ export const UserComponent = () => {
         >
           <UserSubTab tab={tab} />
         </UserTab>
-
         <Box
           sx={(theme) => ({
             pt: 2,
