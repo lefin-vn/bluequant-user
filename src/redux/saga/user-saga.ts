@@ -1,30 +1,19 @@
+import { UpdateMyProfile } from '@/redux/actions/user-action';
 import {
-  GetUserProfileByIdStart,
-  UpdateUserProfile,
-} from '@/redux/actions/user-action';
-import {
-  getUserProfileByIdStart,
-  getUserProfileError,
-  getUserProfileSuccess,
-  updateUserProfile,
+  getMyProfileError,
+  getMyProfileStart,
+  getMyProfileSuccess,
+  updateMyProfile,
+  updateMyProfileError,
 } from '@/redux/slices/user-slice';
 import userRequest from '@/request/user.request';
+import { put, takeLatest } from 'redux-saga/effects';
 import { LoginByWallet } from '../actions/auth-action';
 import {
   loginByWallet,
   loginByWalletError,
   loginByWalletSuccess,
 } from '../slices/auth-slice';
-import { put, takeLatest } from 'redux-saga/effects';
-
-function* watchGetUserProfileById({ payload }: GetUserProfileByIdStart) {
-  try {
-    const response = yield userRequest.getInfoById(payload);
-    yield put(getUserProfileSuccess(response));
-  } catch (error: any) {
-    yield put(getUserProfileError(error));
-  }
-}
 
 function* watchLoginByWallet({ payload }: LoginByWallet) {
   try {
@@ -35,17 +24,26 @@ function* watchLoginByWallet({ payload }: LoginByWallet) {
   }
 }
 
-function* watchUpdateUserProfile({ payload }: UpdateUserProfile) {
+function* watchUpdateMyProfile({ payload }: UpdateMyProfile) {
   try {
-    const response = yield userRequest.updateMyProfile(payload);
-    yield put(getUserProfileSuccess(response));
+    yield userRequest.updateMyProfile(payload);
+    yield put(getMyProfileStart());
   } catch (error: any) {
-    yield put(getUserProfileError(error));
+    yield put(updateMyProfileError(error));
+  }
+}
+
+function* watchGetMyProfile() {
+  try {
+    const response = yield userRequest.getMyProfile();
+    yield put(getMyProfileSuccess(response));
+  } catch (error: any) {
+    yield put(getMyProfileError(error));
   }
 }
 
 export default function* userSaga() {
-  yield takeLatest(getUserProfileByIdStart, watchGetUserProfileById);
   yield takeLatest(loginByWallet, watchLoginByWallet);
-  yield takeLatest(updateUserProfile, watchUpdateUserProfile);
+  yield takeLatest(updateMyProfile, watchUpdateMyProfile);
+  yield takeLatest(getMyProfileStart, watchGetMyProfile);
 }

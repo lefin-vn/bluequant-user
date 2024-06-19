@@ -5,4 +5,4 @@ export type GetUserProfileByIdStart = Record<PayloadName, any>;
 
 export type GetUserProfileSuccess = Record<PayloadName, UserDto>;
 
-export type UpdateUserProfile = Record<PayloadName, UserDto>;
+export type UpdateMyProfile = Record<PayloadName, UserDto>;

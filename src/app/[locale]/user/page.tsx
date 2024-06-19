@@ -1,5 +1,5 @@
-import { UserComponent } from '@/sections/user/UserComponent';
+import { UserProfileComponent } from '@/sections/user/UserProfileComponent';
 
-export default async function UserPage() {
-  return <UserComponent />;
+export default function UserPage() {
+  return <UserProfileComponent />;
 }

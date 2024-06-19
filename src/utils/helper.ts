@@ -4,6 +4,7 @@ export class HelperUtil {
   static delay = async (ms: number) =>
     await new Promise((r) => setTimeout(r, ms));
 
-  static isConnectedWallet = (status, wallet) =>
-    status === WalletStatus.IDLE && typeof wallet === 'string';
+  static isConnectedWallet = (status: WalletStatus, wallet) => {
+    return status == WalletStatus.IDLE && !!wallet;
+  };
 }

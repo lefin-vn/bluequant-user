@@ -36,7 +36,7 @@ import { useTranslations } from 'next-intl';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
 import { useAppDispatch } from '@/redux/store';
-import { updateUserProfile } from '@/redux/slices/user-slice';
+import { updateMyProfile } from '@/redux/slices/user-slice';
 
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -94,7 +94,7 @@ const UserChildContent = ({
   } = useVisible();
   const dispatch = useAppDispatch();
   const handleUpdateProfile = (data: UserDto) => {
-    dispatch(updateUserProfile(data));
+    dispatch(updateMyProfile(data));
   };
 
   const formik = useFormik({
