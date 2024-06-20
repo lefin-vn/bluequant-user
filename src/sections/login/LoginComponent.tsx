@@ -1,9 +1,8 @@
 'use client';
 
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
-import { LogoHorizontalSvg } from '@/components/svgs/LogoHorizontal';
 import { MetamaskLogoSvg } from '@/components/svgs/Metamask';
-import { Link, useRouter } from '@/navigation';
+import { IntLink, useIntlRouter } from '@/navigation';
 import { getAuthSlice } from '@/redux/slices/auth-slice';
 import {
   WalletStatus,
@@ -24,8 +23,8 @@ import {
   styled,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { IThemeCustom } from '../theme/theme';
 import Image from 'next/image';
+import { IThemeCustom } from '../theme/theme';
 
 const DescriptionConnectTypo = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -63,7 +62,7 @@ const MetaMaskButton = styled(BtnConnect)(({ theme }) => ({
 
 export default function LoginComponent() {
   const t = useTranslations('index');
-  const router = useRouter();
+  const router = useIntlRouter();
 
   const { status, isMetamaskInstalled, wallet } =
     useAppSelector(getWalletSlice);
@@ -135,9 +134,9 @@ export default function LoginComponent() {
           {t('description_connect_wallet')}
         </DescriptionConnectTypo>
         {status != WalletStatus.LOADING && showInstallMetamask ? (
-          <Link target='_blank' href='https://metamask.io/download'>
+          <IntLink target='_blank' href='https://metamask.io/download'>
             {t('please_install_metamask')}
-          </Link>
+          </IntLink>
         ) : (
           <LabelPopularTypo variant='h3' component='h1' mb={1} mt={4}>
             {t('popular')}

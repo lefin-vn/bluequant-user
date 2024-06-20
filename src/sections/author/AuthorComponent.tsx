@@ -1,21 +1,24 @@
 'use client';
 
+import { AlphaListShare } from '@/common/alpha/AlphaList';
+import { BotListShare } from '@/common/bot/BotList';
+import { UserOverview } from '@/common/overview/Index';
 import { AppContainer, ChildPaddingContainer } from '@/components/Container';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { FacebookSvg } from '@/components/svgs/Facebook';
 import { InstagramSvg } from '@/components/svgs/Instagram';
 import { LinkedinSvg } from '@/components/svgs/Linkedin';
 import { TwitterSvg } from '@/components/svgs/Twitter';
-import { AuthorBreadCrumbsNav } from '@/sections/author/AuthorBreadCrumbsNav';
-import { DefaultLayout } from '@/sections/layout/DefaultLayout';
-import { useFetchUserInfo } from '@/hooks/UseFetchUser';
 import { AuthorPageTabName } from '@/interface/author-interface/author-tab-interface';
-import { useRouter } from '@/navigation';
+import { useIntlRouter } from '@/navigation';
+import {
+  SnackBarMessage,
+  setSnackBarMessage,
+} from '@/redux/slices/layout-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { AlphaListShare } from '@/common/alpha/AlphaList';
-import { BotListShare } from '@/common/bot/BotList';
-import { UserOverview } from '@/common/overview/Index';
+import { AuthorBreadCrumbsNav } from '@/sections/author/AuthorBreadCrumbsNav';
+import { DefaultLayout } from '@/sections/layout/DefaultLayout';
 import {
   Avatar,
   Box,
@@ -31,10 +34,6 @@ import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { IThemeCustom } from '../theme/theme';
 import { AuthorTab } from './AuthorTab';
-import {
-  setSnackBarMessage,
-  SnackBarMessage,
-} from '@/redux/slices/layout-slice';
 
 const AuthorCoverImage = styled(Box)(({ theme }) => ({
   height: '280px',
@@ -132,16 +131,16 @@ const InfoWrapper = styled(Stack)(({ theme }) => ({
 
 export const AuthorComponent = () => {
   // #toDo: call api user information and get
-  useFetchUserInfo({ id: 3 });
+  // useFetchUserInfo({ id: 3 });
 
-  const { userInfo } = useAppSelector(getUserSlice);
+  const { myProfile: userInfo } = useAppSelector(getUserSlice);
 
   const dispatch = useAppDispatch();
 
   const t = useTranslations('index');
 
   const searchParams = useSearchParams();
-  const router = useRouter();
+  const router = useIntlRouter();
 
   const search = searchParams?.get('tab');
   const tabName = AuthorPageTabName[search || ''] || AuthorPageTabName.OVERVIEW;

@@ -13,7 +13,7 @@ import {
   setSnackBarMessage,
 } from '@/redux/slices/layout-slice';
 import { useAppDispatch } from '@/redux/store';
-import userRequest from '@/request/user.request';
+import { userRequest } from '@/request/user.request';
 import { FormatUtils } from '@/utils/format';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import {

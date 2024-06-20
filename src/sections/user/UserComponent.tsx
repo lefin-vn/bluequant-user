@@ -13,7 +13,7 @@ import {
 } from '@/interface/user-interface/user-bot-btn-interface';
 import { IUserFavoriteBtn } from '@/interface/user-interface/user-favorite-btn-interface';
 import { IUserPageTab } from '@/interface/user-interface/user-tab-interface';
-import { useRouter } from '@/navigation';
+import { useIntlRouter } from '@/navigation';
 import { getUserTabSlice } from '@/redux/slices/user-tab-slice';
 import { useAppSelector } from '@/redux/store';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
@@ -51,7 +51,7 @@ export const UserComponent = ({
     useAppSelector(getUserTabSlice);
 
   const searchParams = useSearchParams();
-  const router = useRouter();
+  const router = useIntlRouter();
 
   const search = searchParams?.get('tab');
   const tab = IUserPageTab[search || ''] || IUserPageTab.OVERVIEW;

@@ -6,7 +6,7 @@ import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';
 import { BiggerRedHeartBorder } from '@/components/svgs/BiggerRedHeartBorder';
 import { ServerSideContext } from '@/context/ServerSideContext';
-import { useRouter } from '@/navigation';
+import { useIntlRouter } from '@/navigation';
 import {
   SnackBarMessage,
   setSnackBarMessage,
@@ -36,7 +36,7 @@ export function AlphaDetailInfo() {
   const alphaPerformance = alpha?.alphaPerformance;
 
   const dispatch = useAppDispatch();
-  const router = useRouter();
+  const router = useIntlRouter();
 
   return (
     <CardWhiteShadow sx={{ padding: 3 }}>

@@ -8,12 +8,12 @@ import {
 } from '../user/styles/bot-tab-style';
 import { Stack } from '@mui/material';
 import { useSearchParams } from 'next/navigation';
-import { useRouter } from '@/navigation';
+import { useIntlRouter } from '@/navigation';
 
 export function BotDetailTab() {
   const t = useTranslations('index');
 
-  const router = useRouter();
+  const router = useIntlRouter();
   const search = useSearchParams();
   const isBotTemporary = !!search?.get('bot_temporary');
   const tabSearch = search?.get('bot_tab');

@@ -11,6 +11,9 @@ class UserRequest extends AxiosCSRequest {
   loginByWallet = async (body): Promise<LoginResponse> => {
     return await this.post(`/login-by-wallet`, body);
   };
+}
+
+class UserAuthRequest extends AxiosCSRequest {
   updateMyProfile = async (data: UserDto): Promise<UserDto> => {
     return await this.put('/profile', data);
   };
@@ -20,6 +23,5 @@ class UserRequest extends AxiosCSRequest {
   };
 }
 
-const userRequest = new UserRequest(SSRequest.userUrl);
-
-export default userRequest;
+export const userRequest = new UserRequest(SSRequest.userUrl);
+export const userAuthRequest = new UserAuthRequest(`${SSRequest.userUrl}-auth`);
