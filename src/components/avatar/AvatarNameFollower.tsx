@@ -5,7 +5,7 @@ import {
   TypographySub,
 } from '../../sections/home-page/HomeTypography';
 import { Router } from 'next/router';
-import { useRouter } from '@/navigation';
+import { useIntlRouter } from '@/navigation';
 
 export const AvatarNameFollower = ({
   title,
@@ -15,7 +15,7 @@ export const AvatarNameFollower = ({
   numOfFollower: number;
 }) => {
   const t = useTranslations('index');
-  const router = useRouter();
+  const router = useIntlRouter();
 
   return (
     <Stack

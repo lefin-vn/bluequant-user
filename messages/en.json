@@ -257,6 +257,9 @@
     "author_list": "Author list",
     "you_need_to_sign_message": "You need to sign the message to be able to log in.",
     "edit_profile": "Edit profile",
-    "keep_your_wallet_extensions": "Keep your wallet extensions and accept to login "
+    "keep_your_wallet_extensions": "Keep your wallet extensions and accept to login ",
+    "create_alpha": "Create new Alpha",
+    "edit_cover_photo": "Edit cover photo",
+    "update_user_success": "User information updated successfully"
   }
 }

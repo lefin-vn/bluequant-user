@@ -2,8 +2,6 @@
 
 import { CardWhiteShadow } from '@/components/Card';
 import { NavigationLink } from '@/components/NavigationLink';
-import { HeartBorderSvg } from '../svgs/HeartBorder';
-import { IThemeCustom } from '@/sections/theme/theme';
 import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useVisible } from '@/hooks/UseVisible';
@@ -12,7 +10,7 @@ import {
   setSnackBarMessage,
 } from '@/redux/slices/layout-slice';
 import { useAppDispatch } from '@/redux/store';
-import userRequest from '@/request/user.request';
+import { IThemeCustom } from '@/sections/theme/theme';
 import { FormatUtils } from '@/utils/format';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import {
@@ -26,12 +24,13 @@ import {
   typographyClasses,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { AppCheckbox } from '../Checkbox';
 import { AppGrid } from '../Grid';
 import { AlphaPnlChart } from '../chart/AlphaPnlChart';
-import { AppCheckbox } from '../Checkbox';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { ModalBuyAlpha } from '../modal/ModalBuyAlpha';
+import { HeartBorderSvg } from '../svgs/HeartBorder';
 
 const StyleAlphaCard = styled(CardWhiteShadow)(({ theme }) => ({
   background: '#ffffff',
@@ -87,17 +86,17 @@ const HaveOwnerBox = styled(Box)(({ theme }) => ({
 const AlphaInfo = ({ alpha }: { alpha?: AlphaDto }) => {
   const [creator, setCreator] = useState<UserDto>();
 
-  const getCreator = async (creatorId: number) => {
-    const user = await userRequest.getInfoById(creatorId);
-    setCreator(user);
-  };
+  // const getCreator = async (creatorId: number) => {
+  //   const user = await userRequest.getInfoById(creatorId);
+  //   setCreator(user);
+  // };
 
-  useEffect(() => {
-    console.log('alpha?.creatorId: ', alpha?.creatorId);
-    if (alpha?.creatorId) {
-      getCreator(alpha.creatorId);
-    }
-  }, [alpha?.creatorId]);
+  // useEffect(() => {
+  //   console.log('alpha?.creatorId: ', alpha?.creatorId);
+  //   if (alpha?.creatorId) {
+  //     getCreator(alpha.creatorId);
+  //   }
+  // }, [alpha?.creatorId]);
 
   return (
     <Stack alignItems='center' spacing={1}>

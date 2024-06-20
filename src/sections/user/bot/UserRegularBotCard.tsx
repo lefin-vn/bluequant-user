@@ -13,7 +13,7 @@ import {
   SnackBarMessage,
 } from '@/redux/slices/layout-slice';
 import { useAppDispatch } from '@/redux/store';
-import userRequest from '@/request/user.request';
+import { userRequest } from '@/request/user.request';
 import { FormatUtils } from '@/utils/format';
 import { Box, Button, Stack, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';

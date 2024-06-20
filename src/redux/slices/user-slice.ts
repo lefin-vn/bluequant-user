@@ -1,22 +1,23 @@
 import { ErrorAction } from '@/dto/common.dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
-import {
-  GetUserProfileByIdStart,
-  GetUserProfileSuccess,
-} from '@/redux/actions/user-action';
+import { UpdateMyProfile } from '@/redux/actions/user-action';
 import { createSlice } from '@reduxjs/toolkit';
 import { RootState } from '../store';
 
 export type IUserSlice = {
-  userInfo: UserDto;
-  loadingGetUserProfile: boolean;
-  loadingLogin: boolean;
+  loadingLogin?: boolean;
+  loadingGetMyProfile?: boolean;
+  myProfile?: UserDto;
+  errorMessage?: string;
+  updateSuccess?: boolean;
 };
 
 const initialState: IUserSlice = {
-  userInfo: {} as any,
-  loadingGetUserProfile: false,
   loadingLogin: false,
+  loadingGetMyProfile: false,
+  myProfile: undefined,
+  errorMessage: undefined,
+  updateSuccess: false,
 };
 
 const sliceName = 'userSlice';
@@ -25,21 +26,34 @@ const userSlice = createSlice({
   name: sliceName,
   initialState,
   reducers: {
-    getUserProfileByIdStart: (
-      state: IUserSlice,
-      { payload }: GetUserProfileByIdStart
-    ) => {
-      state.loadingGetUserProfile = true;
+    getMyProfileStart: (state: IUserSlice) => {
+      state.loadingGetMyProfile = true;
     },
-    getUserProfileSuccess: (
+    getMyProfileSuccess: (
       state: IUserSlice,
-      { payload }: GetUserProfileSuccess
+      { payload }: { payload: UserDto }
     ) => {
-      state.userInfo = payload;
-      state.loadingGetUserProfile = false;
+      state.loadingGetMyProfile = false;
+      state.myProfile = payload;
+      state.errorMessage = undefined;
     },
-    getUserProfileError: (state: IUserSlice, { payload }: ErrorAction) => {
-      state.loadingGetUserProfile = false;
+    getMyProfileError: (state: IUserSlice, { payload }: ErrorAction) => {
+      state.loadingGetMyProfile = false;
+    },
+    updateMyProfile: (state: IUserSlice, { payload }: UpdateMyProfile) => {
+      state.loadingGetMyProfile = true;
+    },
+    updateMyProfileError: (state: IUserSlice, { payload }: ErrorAction) => {
+      state.loadingGetMyProfile = false;
+      state.errorMessage = payload.data.message;
+    },
+    clearNotification: (state: IUserSlice) => {
+      state.errorMessage = undefined;
+      state.updateSuccess = false;
+    },
+    updateMyProfileSuccess: (state: IUserSlice) => {
+      state.loadingGetMyProfile = false;
+      state.updateSuccess = true;
     },
   },
 });
@@ -47,9 +61,13 @@ const userSlice = createSlice({
 export const getUserSlice = (state: RootState): IUserSlice => state[sliceName];
 
 export const {
-  getUserProfileByIdStart,
-  getUserProfileSuccess,
-  getUserProfileError,
+  updateMyProfile,
+  updateMyProfileError,
+  getMyProfileStart,
+  getMyProfileSuccess,
+  getMyProfileError,
+  clearNotification,
+  updateMyProfileSuccess,
 } = userSlice.actions;
 
 export default userSlice.reducer;

@@ -15,7 +15,7 @@ import {
   setSnackBarMessage,
 } from '@/redux/slices/layout-slice';
 import { useAppDispatch } from '@/redux/store';
-import userRequest from '@/request/user.request';
+import { userRequest } from '@/request/user.request';
 import { FormatUtils } from '@/utils/format';
 import { Box, Button, Divider, Stack, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';

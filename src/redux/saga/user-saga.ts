@@ -1,10 +1,13 @@
-import { GetUserProfileByIdStart } from '@/redux/actions/user-action';
+import { UpdateMyProfile } from '@/redux/actions/user-action';
 import {
-  getUserProfileByIdStart,
-  getUserProfileError,
-  getUserProfileSuccess,
+  getMyProfileError,
+  getMyProfileStart,
+  getMyProfileSuccess,
+  updateMyProfile,
+  updateMyProfileError,
+  updateMyProfileSuccess,
 } from '@/redux/slices/user-slice';
-import userRequest from '@/request/user.request';
+import { userAuthRequest, userRequest } from '@/request/user.request';
 import { put, takeLatest } from 'redux-saga/effects';
 import { LoginByWallet } from '../actions/auth-action';
 import {
@@ -12,15 +15,6 @@ import {
   loginByWalletError,
   loginByWalletSuccess,
 } from '../slices/auth-slice';
-
-function* watchGetUserProfileById({ payload }: GetUserProfileByIdStart) {
-  try {
-    const response = yield userRequest.getInfoById(payload);
-    yield put(getUserProfileSuccess(response));
-  } catch (error: any) {
-    yield put(getUserProfileError(error));
-  }
-}
 
 function* watchLoginByWallet({ payload }: LoginByWallet) {
   try {
@@ -31,7 +25,27 @@ function* watchLoginByWallet({ payload }: LoginByWallet) {
   }
 }
 
+function* watchUpdateMyProfile({ payload }: UpdateMyProfile) {
+  try {
+    yield userAuthRequest.updateMyProfile(payload);
+    yield put(getMyProfileStart());
+    yield put(updateMyProfileSuccess());
+  } catch (error: any) {
+    yield put(updateMyProfileError(error));
+  }
+}
+
+function* watchGetMyProfile() {
+  try {
+    const response = yield userAuthRequest.getMyProfile();
+    yield put(getMyProfileSuccess(response));
+  } catch (error: any) {
+    yield put(getMyProfileError(error));
+  }
+}
+
 export default function* userSaga() {
-  yield takeLatest(getUserProfileByIdStart, watchGetUserProfileById);
   yield takeLatest(loginByWallet, watchLoginByWallet);
+  yield takeLatest(updateMyProfile, watchUpdateMyProfile);
+  yield takeLatest(getMyProfileStart, watchGetMyProfile);
 }

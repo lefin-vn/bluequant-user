@@ -3,6 +3,8 @@ import { BadgeCameraSvg } from '@/components/svgs/BadgeCamera';
 import {
   Badge,
   Box,
+  Button,
+  Dialog,
   Hidden,
   Stack,
   Theme,
@@ -10,6 +12,15 @@ import {
   avatarClasses,
   boxClasses,
   useMediaQuery,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
+  Divider,
+  InputBase,
+  styled,
+  CircularProgress,
+  Alert,
 } from '@mui/material';
 import { UserAvatar } from './styles/user-component-style';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
@@ -17,6 +28,30 @@ import { FacebookSvg } from '@/components/svgs/Facebook';
 import { LinkedinSvg } from '@/components/svgs/Linkedin';
 import { TwitterSvg } from '@/components/svgs/Twitter';
 import { InstagramSvg } from '@/components/svgs/Instagram';
+import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
+import { useVisible } from '@/hooks/UseVisible';
+import { FormikInputField } from '@/components/formik/FormikInputField';
+import { IThemeCustom } from '@/sections/theme/theme';
+import { UserDto } from '@/dto/user-dto/user-dto';
+import { useTranslations } from 'next-intl';
+import { useFormik } from 'formik';
+import * as Yup from 'yup';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { toast } from 'react-toastify';
+import {
+  getUserSlice,
+  updateMyProfile,
+  clearNotification,
+} from '@/redux/slices/user-slice';
+import { useEffect } from 'react';
+
+const FilterLabel = styled(Typography)(({ theme }) => ({
+  ...(theme as IThemeCustom).typography.body2Semi,
+  color: (theme as IThemeCustom).palette.body,
+  marginTop: 14,
+  marginBottom: 6,
+  display: 'block',
+})) as typeof Typography;
 
 const UserAvatarInfo = ({
   userInfo,
@@ -57,6 +92,59 @@ const UserChildContent = ({
   userInfo: any;
   isSmDown: boolean;
 }) => {
+  const {
+    open: visibleModalEditProflile,
+    handleOpen: openModalEditProflile,
+    handleClose: closeModalEditProflile,
+  } = useVisible();
+  const dispatch = useAppDispatch();
+  const { errorMessage, loadingGetMyProfile, updateSuccess } =
+    useAppSelector(getUserSlice);
+  const t = useTranslations('index');
+
+  const handleUpdateProfile = (data: UserDto) => {
+    dispatch(updateMyProfile(data));
+  };
+
+  const formik = useFormik({
+    initialValues: {
+      name: '' as any,
+      email: '' as any,
+      phoneNumber: '' as any,
+      degree: '' as any,
+      region: '' as any,
+      description: '' as any,
+      twitterUrl: '' as any,
+      instagramUrl: '' as any,
+      avatar: '' as any,
+    },
+    validationSchema: Yup.object({}),
+    onSubmit: handleUpdateProfile,
+  });
+
+  const handleApplyEditProfile = () => {
+    formik.handleSubmit();
+  };
+
+  useEffect(() => {
+    for (const [key, value] of Object.entries(userInfo)) {
+      if (!!value) {
+        formik.setFieldValue(key, value);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    updateSuccess && closeModalEditProflile();
+    updateSuccess && toast.success(t('update_user_success'));
+  }, [updateSuccess]);
+
+  useEffect(() => {
+    if (visibleModalEditProflile) {
+      dispatch(clearNotification());
+    }
+  }, [visibleModalEditProflile]);
+
   return (
     <ChildPaddingContainer>
       <Stack
@@ -145,17 +233,96 @@ const UserChildContent = ({
           <Stack
             spacing={3}
             sx={{
-              pt: isSmDown ? '24px' : '115px',
+              pt: isSmDown ? '24px' : '100px',
+              alignItems: 'center',
             }}
           >
             <AppSvgIcon width={27} height={27} icon={<FacebookSvg />} />
             <AppSvgIcon width={27} height={27} icon={<LinkedinSvg />} />
             <AppSvgIcon width={27} height={27} icon={<TwitterSvg />} />
             <AppSvgIcon width={27} height={27} icon={<InstagramSvg />} />
+            <Button
+              variant='outlined'
+              startIcon={<BlackEditIconSvg />}
+              sx={{
+                px: 2,
+                py: 1.5,
+                color: '#000',
+              }}
+              onClick={openModalEditProflile}
+            >
+              {t('edit_profile')}
+            </Button>
           </Stack>
         </Stack>
       </Stack>
       <Box>{children}</Box>
+      <Dialog
+        open={visibleModalEditProflile}
+        keepMounted
+        onClose={closeModalEditProflile}
+        aria-describedby='alert-dialog-slide-description'
+      >
+        <Box sx={{ p: 0.5, py: 0.5, minWidth: 450, minHeight: 200 }}>
+          <DialogTitle textAlign={'center'}>
+            <Typography variant='h3'>{t('edit_profile')}</Typography>
+          </DialogTitle>
+          {loadingGetMyProfile ? (
+            <Stack justifyContent='center' alignItems='center' height='100%'>
+              <CircularProgress />
+            </Stack>
+          ) : (
+            <>
+              <DialogContent>
+                <DialogContentText id='alert-dialog-slide-description'>
+                  <Box>
+                    <FilterLabel component='label'>{t('name')}</FilterLabel>
+                    <Stack spacing={1}>
+                      <FormikInputField
+                        name='name'
+                        type='text'
+                        placeholder={t('enter_your_name')}
+                        formik={formik}
+                        inputField={InputBase}
+                      />
+                    </Stack>
+                    {errorMessage && (
+                      <Alert variant='filled' severity='error' sx={{ mt: 2 }}>
+                        {errorMessage}
+                      </Alert>
+                    )}
+                  </Box>
+                </DialogContentText>
+              </DialogContent>
+            </>
+          )}
+          <DialogActions>
+            <Stack
+              justifyContent='center'
+              alignItems='center'
+              spacing={2}
+              width={'100%'}
+            >
+              <Button
+                variant='outlined'
+                color='inherit'
+                onClick={closeModalEditProflile}
+                sx={{ width: '30%' }}
+              >
+                {t('cancel')}
+              </Button>
+              <Button
+                className='custom'
+                sx={{ width: '30%' }}
+                variant='contained'
+                onClick={handleApplyEditProfile}
+              >
+                {t('submit_bot')}
+              </Button>
+            </Stack>
+          </DialogActions>
+        </Box>
+      </Dialog>
     </ChildPaddingContainer>
   );
 };

@@ -13,6 +13,15 @@ class UserRequest extends AxiosCSRequest {
   };
 }
 
-const userRequest = new UserRequest(SSRequest.userUrl);
+class UserAuthRequest extends AxiosCSRequest {
+  updateMyProfile = async (data: UserDto): Promise<UserDto> => {
+    return await this.put('/profile', data);
+  };
 
-export default userRequest;
+  getMyProfile = async (): Promise<UserDto> => {
+    return await this.get('/profile');
+  };
+}
+
+export const userRequest = new UserRequest(SSRequest.userUrl);
+export const userAuthRequest = new UserAuthRequest(`${SSRequest.userUrl}-auth`);

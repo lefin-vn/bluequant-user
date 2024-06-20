@@ -1,9 +1,9 @@
 'use client';
 
 import { AppContainer, ChildPaddingContainer } from '@/components/Container';
-import { FormSearchBots } from '@/components/form/FormSearchBot';
 import { AppGrid } from '@/components/Grid';
 import { AppPagination } from '@/components/Pagination';
+import { FormSearchBots } from '@/components/form/FormSearchBot';
 import { GetBotPStatisticsSort } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
 import { useFetchBotList } from '@/hooks/UseFetchBotList';
 import { getBotSlice } from '@/redux/slices/bot-slice';
@@ -18,14 +18,14 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { Fragment, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { useEffect } from 'react';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { IThemeCustom } from '../theme/theme';
 import { BotListBreadCrumbsNav } from './BotListBreadCrumbsNav';
 import { BotListByPStatistics } from './BotListByPerformanceStatistics';
 import { BotListMobileHeader } from './BotListMobileHeader';
 import { BotListTopWrap } from './BotListTopWrap';
-import { useRouter, useSearchParams } from 'next/navigation';
 
 const TextTitle = styled(Typography)(({ theme }) => ({
   marginBottom: 24,
@@ -46,7 +46,6 @@ export const BotListComponent = () => {
   const { handleChangePage, handleChangeSort, formik } = useFetchBotList({});
 
   const searchParams = useSearchParams();
-  const router = useRouter();
   const searchParamsSortBy = searchParams?.get('sortBy');
 
   useEffect(() => {

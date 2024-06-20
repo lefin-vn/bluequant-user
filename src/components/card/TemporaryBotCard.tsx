@@ -4,12 +4,12 @@ import { CardWhiteShadow } from '@/components/Card';
 import { BotPnlChart } from '@/components/chart/BotPnlChart';
 import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
-import userRequest from '@/request/user.request';
+import { userRequest } from '@/request/user.request';
 import { Box, Stack, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { IThemeCustom } from '../../sections/theme/theme';
-import { useRouter } from '@/navigation';
+import { useIntlRouter } from '@/navigation';
 
 const StyleBotCard = styled(CardWhiteShadow)(({ theme }) => ({})) as typeof Box;
 
@@ -32,7 +32,7 @@ export const BotInfo = ({ bot }: { bot: BotDto }) => {
     setOwner(user);
   };
 
-  const router = useRouter();
+  const router = useIntlRouter();
 
   useEffect(() => {
     if (bot.ownerId && !bot?.owner) {

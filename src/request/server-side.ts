@@ -6,6 +6,7 @@ export class SSRequest {
   // endpoint - url
   static alphaUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/alpha`;
   static userUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/user`;
+  static userAuthUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/user-auth`;
   static botUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/bots`;
   static storageUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/storage`;
 

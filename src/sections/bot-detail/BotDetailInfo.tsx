@@ -6,7 +6,7 @@ import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';
 import { BiggerRedHeartBorder } from '@/components/svgs/BiggerRedHeartBorder';
 import { botPStatsData } from '@/data/bot-detail-data';
-import { useRouter } from '@/navigation';
+import { useIntlRouter } from '@/navigation';
 import {
   setSnackBarMessage,
   SnackBarMessage,
@@ -53,7 +53,7 @@ const BotDetailSvg = ({
 };
 
 const BotCreatorInfo = ({ name }: { name: string }) => {
-  const router = useRouter();
+  const router = useIntlRouter();
 
   return (
     <Fragment>

@@ -9,7 +9,7 @@ import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { useFetchAlphaList } from '@/hooks/UseFetchAlphaList';
 import { useVisible } from '@/hooks/UseVisible';
-import { useRouter } from '@/navigation';
+import { useIntlRouter } from '@/navigation';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { CreateBotState } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
@@ -51,7 +51,7 @@ export function CreateBotSelectAlphas({
   const { alphaMarketplace, loadingGetAlphaPStatsList } =
     useAppSelector(getAlphaSlice);
 
-  const router = useRouter();
+  const router = useIntlRouter();
 
   const { handleChangePage, handleChangeSort, formik } = useFetchAlphaList({});
 

@@ -17,6 +17,7 @@ import { ProfileSvg } from '@/components/svgs/Profile';
 import { SearchSvg } from '@/components/svgs/Search';
 import { SettingSvg } from '@/components/svgs/Setting';
 import { useVisible } from '@/hooks/UseVisible';
+import { IntLink } from '@/navigation';
 import {
   disconnectWallet,
   getWalletSlice,
@@ -24,6 +25,7 @@ import {
 } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { FormatUtils } from '@/utils/format';
+import { HelperUtil } from '@/utils/helper';
 import {
   Badge,
   badgeClasses,
@@ -32,7 +34,9 @@ import {
   Divider,
   Hidden,
   inputBaseClasses,
+  ListItemButton,
   ListItemIcon,
+  listItemIconClasses,
   ListItemText,
   Popover,
   popoverClasses,
@@ -42,12 +46,10 @@ import {
   Typography,
   typographyClasses,
 } from '@mui/material';
-import MenuItem from '@mui/material/MenuItem';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { IThemeCustom } from '../theme/theme';
 import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
-import { HelperUtil } from '@/utils/helper';
 
 const NavLinkTopTypography = styled(NavigationLink)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -114,13 +116,16 @@ const PopoverUserAnchor = styled(Popover)(({ theme }) => ({
   } as SxProps,
 }));
 
-const PopoverUserMenuItem = styled(MenuItem)(({ theme }) => ({
+const PopoverUserMenuItem = styled(ListItemButton)(({ theme }) => ({
   padding: 10,
+  [`& .${listItemIconClasses.root}`]: {
+    minWidth: 32,
+  } as SxProps,
   [`& .${typographyClasses.root}`]: {
     ...(theme as IThemeCustom).typography.bodyRegular,
     color: '#282736',
   },
-}));
+})) as typeof ListItemButton;
 
 const LogoImage = styled('img')(({ theme }) => ({
   width: 40,
@@ -266,7 +271,10 @@ export function Header({ height }) {
                           }}
                         >
                           <Box p={2}>
-                            <PopoverUserMenuItem onClick={handleClose}>
+                            <PopoverUserMenuItem
+                              LinkComponent={IntLink}
+                              href='/my-profile'
+                            >
                               <ListItemIcon>
                                 <AppSvgIcon
                                   width={24}

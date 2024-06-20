@@ -1,4 +1,5 @@
 'use client';
+import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
 import { BlueEditIconSvg } from '@/components/svgs/BlueEditIcon';
 import { Box, Button, Theme, styled } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -54,18 +55,17 @@ export const ProfileBannerShare = ({ isUserPage }: { isUserPage: boolean }) => {
             </Button>
           ) : (
             <Button
-              startIcon={<BlueEditIconSvg />}
+              startIcon={<BlackEditIconSvg />}
               sx={{
                 px: 2,
                 py: 1.5,
-                color: '#336AEA',
                 right: 16,
                 bottom: 16,
-                background: '#FFFFFF',
               }}
-              variant='outlined'
+              color='inherit'
+              variant='contained'
             >
-              {t('edit')}
+              {t('edit_cover_photo')}
             </Button>
           )}
         </Box>

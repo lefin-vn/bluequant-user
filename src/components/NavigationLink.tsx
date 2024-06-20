@@ -2,14 +2,21 @@
 
 import { useSelectedLayoutSegment } from 'next/navigation';
 import { ComponentProps } from 'react';
-import { Link } from '../navigation';
+import { IntLink } from '../navigation';
 
-export function NavigationLink({ href, ...rest }: ComponentProps<typeof Link>) {
+export function NavigationLink({
+  href,
+  ...rest
+}: ComponentProps<typeof IntLink>) {
   const selectedLayoutSegment = useSelectedLayoutSegment();
   const pathname = selectedLayoutSegment ? `/${selectedLayoutSegment}` : '/';
   const isActive = pathname === href;
 
   return (
-    <Link aria-current={isActive ? 'page' : undefined} href={href} {...rest} />
+    <IntLink
+      aria-current={isActive ? 'page' : undefined}
+      href={href}
+      {...rest}
+    />
   );
 }
