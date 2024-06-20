@@ -6,6 +6,7 @@ import { ProfileBannerShare } from '@/common/profile/ProfileBanner';
 import { AlphaContextProvider } from '@/context/AlphaContext';
 import { BotContextProvider } from '@/context/BotContext';
 import { UserDto } from '@/dto/user-dto/user-dto';
+import { useVisible } from '@/hooks/UseVisible';
 import { IUserAlphaBtn } from '@/interface/user-interface/user-alpha-btn-interface';
 import {
   IUserBotBtn,
@@ -17,7 +18,7 @@ import { useIntlRouter } from '@/navigation';
 import { getUserTabSlice } from '@/redux/slices/user-tab-slice';
 import { useAppSelector } from '@/redux/store';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
-import { Box, Theme, useMediaQuery } from '@mui/material';
+import { Box, Button, Stack, Theme, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { useDispatch } from 'react-redux';
@@ -32,6 +33,7 @@ import { UserAuthorFavorite } from './favourite/UserAuthorFavorite';
 import { UserInvestment } from './investment/UserInvestment';
 import { UserInvestmentMobile } from './investment/UserInvestmentMobile';
 import { UserWallet } from './wallet';
+import { CreateAlphaFC } from './UserCreateAlpha';
 
 export const UserComponent = ({
   userInfo,
@@ -59,6 +61,11 @@ export const UserComponent = ({
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
+  const {
+    open: CreateAlpha,
+    handleOpen: openCreateAlpha,
+    handleClose: closeCreateAlpha,
+  } = useVisible();
 
   return (
     userInfo && (
@@ -75,6 +82,24 @@ export const UserComponent = ({
             }}
           >
             <UserSubTab tab={tab} />
+            {tab === IUserPageTab.ALPHA && (
+              <Stack
+                justifyContent='flex-end'
+                position={'absolute'}
+                bottom={0}
+                padding={2}
+                width={'100%'}
+                alignItems='center'
+              >
+                <Button
+                  onClick={openCreateAlpha}
+                  className='custom'
+                  variant='outlined'
+                >
+                  {t('create_alpha')}
+                </Button>
+              </Stack>
+            )}
           </UserTab>
           <Box
             sx={(theme) => ({
@@ -116,6 +141,10 @@ export const UserComponent = ({
                 }
               >
                 <AlphaListShare />
+                <CreateAlphaFC
+                  open={CreateAlpha}
+                  handleClose={closeCreateAlpha}
+                />
               </AlphaContextProvider>
             )}
             {tab === IUserPageTab.API && <UserApi />}

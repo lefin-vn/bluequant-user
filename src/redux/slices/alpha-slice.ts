@@ -1,8 +1,9 @@
-import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { GetAlphaPStatisticsDto } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { ErrorAction, PageDto } from '@/dto/common.dto';
 import { createSlice } from '@reduxjs/toolkit';
 import {
+  CreateAlpha,
   GetAlphaPStatisticsStart,
   GetAlphaPStatisticsSuccess,
 } from '../actions/alpha-action';
@@ -10,7 +11,7 @@ import { RootState } from '../store';
 
 export type IAlphaSlice = {
   paramsGetAlphaMarketplace: GetAlphaPStatisticsDto;
-  alphaMarketplace: PageDto<AlphaPerformanceDto>;
+  alphaMarketplace: PageDto<AlphaPerformanceDto> | any;
   loadingGetAlphaPStatsList: boolean;
 };
 
@@ -43,6 +44,13 @@ const alphaSlice = createSlice({
     getAlphaPStatsError: (state: IAlphaSlice, { payload }: ErrorAction) => {
       state.loadingGetAlphaPStatsList = false;
     },
+    createAlpha: (state: IAlphaSlice, { payload }: CreateAlpha) => {
+      state.loadingGetAlphaPStatsList = true;
+    },
+    createAlphaSuccess: (state: IAlphaSlice, { payload }: CreateAlpha) => {
+      state.loadingGetAlphaPStatsList = false;
+      state.alphaMarketplace = payload;
+    },
   },
 });
 
@@ -53,6 +61,8 @@ export const {
   getAlphaPStatsStart,
   getAlphaPStatsSuccess,
   getAlphaPStatsError,
+  createAlpha,
+  createAlphaSuccess,
 } = alphaSlice.actions;
 
 export default alphaSlice.reducer;

@@ -4,6 +4,9 @@ import { UserDto } from '../user-dto/user-dto';
 export interface AlphaDto extends AbstractTimeEntityDto {
   name?: string;
   description?: string;
+  configAlpha?: File;
+  codeContentAlpha?: File;
+  price?: number;
   url?: string;
   pnlUrl?: string;
   feeUrl?: string;
