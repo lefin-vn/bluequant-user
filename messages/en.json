@@ -260,6 +260,14 @@
     "keep_your_wallet_extensions": "Keep your wallet extensions and accept to login ",
     "create_alpha": "Create new Alpha",
     "edit_cover_photo": "Edit cover photo",
-    "update_user_success": "User information updated successfully"
+    "update_user_success": "User information updated successfully",
+    "description_field": "Description",
+    "enter_description": "Enter description",
+    "alpha_config": "Alpha config",
+    "post_alpha_config": "Post file alpha config",
+    "alpha_content": "Alpha content",
+    "post_alpha_content": "Post file code alpha",
+    "price_alpha": "Enter alpha price",
+    "required": "This field is require"
   }
 }
