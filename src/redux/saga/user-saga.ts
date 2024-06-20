@@ -5,6 +5,7 @@ import {
   getMyProfileSuccess,
   updateMyProfile,
   updateMyProfileError,
+  updateMyProfileSuccess,
 } from '@/redux/slices/user-slice';
 import { userAuthRequest, userRequest } from '@/request/user.request';
 import { put, takeLatest } from 'redux-saga/effects';
@@ -28,6 +29,7 @@ function* watchUpdateMyProfile({ payload }: UpdateMyProfile) {
   try {
     yield userAuthRequest.updateMyProfile(payload);
     yield put(getMyProfileStart());
+    yield put(updateMyProfileSuccess());
   } catch (error: any) {
     yield put(updateMyProfileError(error));
   }

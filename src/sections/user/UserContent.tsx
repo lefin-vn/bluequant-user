@@ -20,6 +20,7 @@ import {
   InputBase,
   styled,
   CircularProgress,
+  Alert,
 } from '@mui/material';
 import { UserAvatar } from './styles/user-component-style';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
@@ -35,8 +36,14 @@ import { UserDto } from '@/dto/user-dto/user-dto';
 import { useTranslations } from 'next-intl';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
-import { useAppDispatch } from '@/redux/store';
-import { updateMyProfile } from '@/redux/slices/user-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { toast } from 'react-toastify';
+import {
+  getUserSlice,
+  updateMyProfile,
+  clearNotification,
+} from '@/redux/slices/user-slice';
+import { useEffect } from 'react';
 
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -80,12 +87,10 @@ const UserChildContent = ({
   children,
   userInfo,
   isSmDown,
-  loadingGetUserProfile,
 }: {
   children: any;
   userInfo: any;
   isSmDown: boolean;
-  loadingGetUserProfile: boolean;
 }) => {
   const {
     open: visibleModalEditProflile,
@@ -93,6 +98,10 @@ const UserChildContent = ({
     handleClose: closeModalEditProflile,
   } = useVisible();
   const dispatch = useAppDispatch();
+  const { errorMessage, loadingGetMyProfile, updateSuccess } =
+    useAppSelector(getUserSlice);
+  const t = useTranslations('index');
+
   const handleUpdateProfile = (data: UserDto) => {
     dispatch(updateMyProfile(data));
   };
@@ -113,11 +122,28 @@ const UserChildContent = ({
     onSubmit: handleUpdateProfile,
   });
 
-  const t = useTranslations('index');
   const handleApplyEditProfile = () => {
     formik.handleSubmit();
-    closeModalEditProflile();
   };
+
+  useEffect(() => {
+    for (const [key, value] of Object.entries(userInfo)) {
+      if (!!value) {
+        formik.setFieldValue(key, value);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    updateSuccess && closeModalEditProflile();
+    updateSuccess && toast.success(t('update_user_success'));
+  }, [updateSuccess]);
+
+  useEffect(() => {
+    if (visibleModalEditProflile) {
+      dispatch(clearNotification());
+    }
+  }, [visibleModalEditProflile]);
 
   return (
     <ChildPaddingContainer>
@@ -216,17 +242,16 @@ const UserChildContent = ({
             <AppSvgIcon width={27} height={27} icon={<TwitterSvg />} />
             <AppSvgIcon width={27} height={27} icon={<InstagramSvg />} />
             <Button
-              variant='contained'
+              variant='outlined'
               startIcon={<BlackEditIconSvg />}
               sx={{
                 px: 2,
                 py: 1.5,
                 color: '#000',
-                background: '#FFFFFF',
               }}
               onClick={openModalEditProflile}
             >
-              Edit profile
+              {t('edit_profile')}
             </Button>
           </Stack>
         </Stack>
@@ -238,38 +263,65 @@ const UserChildContent = ({
         onClose={closeModalEditProflile}
         aria-describedby='alert-dialog-slide-description'
       >
-        {loadingGetUserProfile ? (
-          <CircularProgress />
-        ) : (
-          <Box sx={{ p: 0.5, py: 0.5, minWidth: 450 }}>
-            <DialogTitle textAlign={'center'}>{t('edit_profile')}</DialogTitle>
-            <Divider />
-            <DialogContent>
-              <DialogContentText id='alert-dialog-slide-description'>
-                <Box>
-                  <FilterLabel component='label'>{t('name')}</FilterLabel>
-                  <Stack spacing={1}>
-                    <FormikInputField
-                      name='name'
-                      type='text'
-                      placeholder={t('enter_your_name')}
-                      formik={formik}
-                      inputField={InputBase}
-                    />
-                  </Stack>
-                </Box>
-              </DialogContentText>
-            </DialogContent>
-            <DialogActions>
-              <Button color='error' onClick={closeModalEditProflile}>
-                {t('close')}
+        <Box sx={{ p: 0.5, py: 0.5, minWidth: 450, minHeight: 200 }}>
+          <DialogTitle textAlign={'center'}>
+            <Typography variant='h3'>{t('edit_profile')}</Typography>
+          </DialogTitle>
+          {loadingGetMyProfile ? (
+            <Stack justifyContent='center' alignItems='center' height='100%'>
+              <CircularProgress />
+            </Stack>
+          ) : (
+            <>
+              <DialogContent>
+                <DialogContentText id='alert-dialog-slide-description'>
+                  <Box>
+                    <FilterLabel component='label'>{t('name')}</FilterLabel>
+                    <Stack spacing={1}>
+                      <FormikInputField
+                        name='name'
+                        type='text'
+                        placeholder={t('enter_your_name')}
+                        formik={formik}
+                        inputField={InputBase}
+                      />
+                    </Stack>
+                    {errorMessage && (
+                      <Alert variant='filled' severity='error' sx={{ mt: 2 }}>
+                        {errorMessage}
+                      </Alert>
+                    )}
+                  </Box>
+                </DialogContentText>
+              </DialogContent>
+            </>
+          )}
+          <DialogActions>
+            <Stack
+              justifyContent='center'
+              alignItems='center'
+              spacing={2}
+              width={'100%'}
+            >
+              <Button
+                variant='outlined'
+                color='inherit'
+                onClick={closeModalEditProflile}
+                sx={{ width: '30%' }}
+              >
+                {t('cancel')}
               </Button>
-              <Button variant='contained' onClick={handleApplyEditProfile}>
-                {t('apply')}
+              <Button
+                className='custom'
+                sx={{ width: '30%' }}
+                variant='contained'
+                onClick={handleApplyEditProfile}
+              >
+                {t('submit_bot')}
               </Button>
-            </DialogActions>
-          </Box>
-        )}
+            </Stack>
+          </DialogActions>
+        </Box>
       </Dialog>
     </ChildPaddingContainer>
   );
@@ -278,11 +330,9 @@ const UserChildContent = ({
 export const UserContent = ({
   children,
   userInfo,
-  loadingGetUserProfile,
 }: {
   children: any;
   userInfo: any;
-  loadingGetUserProfile: boolean;
 }) => {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
@@ -290,20 +340,12 @@ export const UserContent = ({
 
   return [
     isSmDown ? (
-      <UserChildContent
-        userInfo={userInfo}
-        isSmDown={isSmDown}
-        loadingGetUserProfile={loadingGetUserProfile}
-      >
+      <UserChildContent userInfo={userInfo} isSmDown={isSmDown}>
         {children}
       </UserChildContent>
     ) : (
       <AppContainer maxWidth='xl'>
-        <UserChildContent
-          userInfo={userInfo}
-          isSmDown={isSmDown}
-          loadingGetUserProfile={loadingGetUserProfile}
-        >
+        <UserChildContent userInfo={userInfo} isSmDown={isSmDown}>
           {children}
         </UserChildContent>
       </AppContainer>

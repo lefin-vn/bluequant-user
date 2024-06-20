@@ -65,10 +65,7 @@ export const UserComponent = ({
       <DefaultLayout background={isSmDown ? '#FCFCFC' : '#F4F4F4'}>
         <UserBreadCrumbsNav />
         <ProfileBannerShare isUserPage={true} />
-        <UserContent
-          userInfo={userInfo}
-          loadingGetUserProfile={loadingGetUserProfile as any}
-        >
+        <UserContent userInfo={userInfo}>
           <UserTab
             tab={tab}
             updateTab={(tab: IUserPageTab) => {
