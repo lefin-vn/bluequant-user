@@ -14,7 +14,7 @@ import {
 } from '@/redux/slices/layout-slice';
 import { useAppDispatch } from '@/redux/store';
 import { userRequest } from '@/request/user.request';
-import { FormatUtils } from '@/utils/format';
+import { FormatUtil } from '@/utils/format';
 import { Box, Button, Stack, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
@@ -127,7 +127,7 @@ export function UserRegularBotCard({
         </AppGrid>
         <AppGrid xs={6}>
           <BotValueTypography component='div'>
-            {FormatUtils.formatCurrency(botPStatistic.currentAum)} USDT
+            {FormatUtil.formatCurrency(botPStatistic.currentAum)} USDT
           </BotValueTypography>
           <BotValueDesTypography component='label'>
             {t('estimated_monthly_earnings')}

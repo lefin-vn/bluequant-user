@@ -2,6 +2,7 @@
 
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { MetamaskLogoSvg } from '@/components/svgs/Metamask';
+import { useGetProfileBalance } from '@/hooks/useGetProfileBalance';
 import { IntLink, useIntlRouter } from '@/navigation';
 import { getAuthSlice } from '@/redux/slices/auth-slice';
 import {
@@ -11,6 +12,7 @@ import {
   loadingWallet,
 } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
+import Constants from '@/utils/constant';
 import { HelperUtil } from '@/utils/helper';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import {
@@ -24,7 +26,10 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
+import { toast } from 'react-toastify';
 import { IThemeCustom } from '../theme/theme';
+
+const debounce = require('lodash.debounce');
 
 const DescriptionConnectTypo = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -63,6 +68,11 @@ const MetaMaskButton = styled(BtnConnect)(({ theme }) => ({
 export default function LoginComponent() {
   const t = useTranslations('index');
   const router = useIntlRouter();
+  const { getProfileBalance } = useGetProfileBalance();
+
+  const toastErrorSupportNetwork = debounce(() => {
+    toast.warning(t('error_un_support_network'), { position: 'bottom-center' });
+  }, 200);
 
   const { status, isMetamaskInstalled, wallet } =
     useAppSelector(getWalletSlice);
@@ -79,12 +89,18 @@ export default function LoginComponent() {
   const isConnected = HelperUtil.isConnectedWallet(status, wallet);
 
   const handleConnect = async () => {
+    const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+
+    if (chainId != Constants.supportChainId) {
+      toastErrorSupportNetwork();
+      return;
+    }
+
     dispatch(loadingWallet());
+
     const accounts = await window.ethereum.request({
       method: 'eth_requestAccounts',
     });
-
-    const chainId = await window.ethereum.request({ method: 'eth_chainId' });
 
     if (accounts.length > 0) {
       //   const balance = await window.ethereum!.request({

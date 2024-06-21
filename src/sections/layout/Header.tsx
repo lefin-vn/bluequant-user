@@ -24,7 +24,7 @@ import {
   WalletStatus,
 } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { FormatUtils } from '@/utils/format';
+import { FormatUtil } from '@/utils/format';
 import { HelperUtil } from '@/utils/helper';
 import {
   Badge,
@@ -244,7 +244,7 @@ export function Header({ height }) {
                               variant={'body2Semi' as any}
                               component='span'
                             >
-                              {FormatUtils.ellipsisCenter(
+                              {FormatUtil.ellipsisCenter(
                                 wallet as string,
                                 6,
                                 6

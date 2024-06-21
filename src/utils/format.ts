@@ -14,7 +14,7 @@ const fmt = {
 };
 
 BigNumber.config({ FORMAT: fmt });
-export class FormatUtils {
+export class FormatUtil {
   static formatCurrency = (value, defaultValue: any = '') =>
     value ? new BigNumber(value.toString()).toFormat() : defaultValue;
 

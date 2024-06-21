@@ -3,7 +3,7 @@
 import { CardWhiteShadow } from '@/components/Card';
 import { AppGrid } from '@/components/Grid';
 import { profilePerformanceData } from '@/data/profile-overview-data';
-import { FormatUtils } from '@/utils/format';
+import { FormatUtil } from '@/utils/format';
 import { Box, Divider, Typography } from '@mui/material';
 import { Stack } from '@mui/system';
 import { useTranslations } from 'next-intl';
@@ -31,7 +31,7 @@ export function ProfilePerformanceShare() {
             <AppGrid xs={6}>
               <Typography
                 sx={{ textAlign: 'end' }}
-              >{`${FormatUtils.formatCurrency(cuPerfomanceData.aum)} USDT`}</Typography>
+              >{`${FormatUtil.formatCurrency(cuPerfomanceData.aum)} USDT`}</Typography>
             </AppGrid>
             <AppGrid xs={6}>
               <Typography variant={'body2' as any}>

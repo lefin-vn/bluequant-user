@@ -3,10 +3,14 @@ import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { useEffect } from 'react';
 import { useMetamaskAuth } from './UseMetamaskAuth';
 import { useMetamaskListen } from './UseMetamaskListen';
+import { useGetProfileBalance } from './useGetProfileBalance';
 
 export const useMetamaskPage = () => {
   const listen = useMetamaskListen();
+  const { getProfileBalance } = useGetProfileBalance();
+
   useMetamaskAuth();
+
   const dispatch = useAppDispatch();
   const { wallet, chainId, balance } = useAppSelector(getWalletSlice);
 

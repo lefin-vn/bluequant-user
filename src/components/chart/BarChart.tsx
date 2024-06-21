@@ -1,7 +1,7 @@
 'use client';
 
 import Constants from '@/utils/constant';
-import { FormatUtils } from '@/utils/format';
+import { FormatUtil } from '@/utils/format';
 import dynamic from 'next/dynamic';
 import { renderToString } from 'react-dom/server';
 import { LineChartIcon } from '../svgs/LineChartIcon';
@@ -34,7 +34,7 @@ export function BarChart({
           },
           labels: {
             formatter: function (value) {
-              return FormatUtils.formatDate(value, Constants.formatMmmDd);
+              return FormatUtil.formatDate(value, Constants.formatMmmDd);
             },
           },
         },
@@ -58,13 +58,13 @@ export function BarChart({
                   }}
                 >
                   <div>
-                    {FormatUtils.formatDate(
+                    {FormatUtil.formatDate(
                       xAxisData[cuXIndex - 1],
                       Constants.formatDdMmmYyy
                     )}
                   </div>
                   <div>
-                    {FormatUtils.formatDate(
+                    {FormatUtil.formatDate(
                       xAxisData[cuXIndex - 1],
                       Constants.formatOnlyTime
                     )}

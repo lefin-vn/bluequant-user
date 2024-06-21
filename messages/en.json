@@ -268,6 +268,8 @@
     "alpha_content": "Alpha content",
     "post_alpha_content": "Post file code alpha",
     "price_alpha": "Enter alpha price",
-    "required": "This field is require"
+    "required": "This field is require",
+    "error_un_support_network": "Network isn't support. Please change network to Sepolia",
+    "transaction_is_successfully": "Transaction is successfully"
   }
 }

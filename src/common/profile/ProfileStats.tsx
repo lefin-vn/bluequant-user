@@ -6,7 +6,7 @@ import { AppGrid } from '@/components/Grid';
 import { pStatsData } from '@/data/profile-overview-data';
 import { PnlChartInterface } from '@/interface/chart-interface/chart-interface';
 import { ChartUtils } from '@/utils/chart';
-import { FormatUtils } from '@/utils/format';
+import { FormatUtil } from '@/utils/format';
 import { StorageUtils } from '@/utils/storage';
 import { Box, Stack, Theme, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
@@ -63,7 +63,7 @@ export function ProfileStatsShare() {
               <Typography variant={'body' as any}>{t('total_aum')}</Typography>
               <Typography
                 variant={'h4' as any}
-              >{`${FormatUtils.formatCurrency(pStatsData.aum)} USDT`}</Typography>
+              >{`${FormatUtil.formatCurrency(pStatsData.aum)} USDT`}</Typography>
               <ValueDirectionMonthLabelShare
                 percentage={pStatsData.pMonthAum}
               />

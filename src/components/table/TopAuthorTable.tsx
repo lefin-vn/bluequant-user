@@ -2,7 +2,7 @@
 
 import { AvatarNameFollower } from '@/components/avatar/AvatarNameFollower';
 import { TopAuthorData } from '@/data/top-author-data';
-import { FormatUtils } from '@/utils/format';
+import { FormatUtil } from '@/utils/format';
 import {
   Hidden,
   Paper,
@@ -117,13 +117,13 @@ export function TopAuthorTable() {
                   />
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  ${FormatUtils.formatCurrency(row.botAum)}
+                  ${FormatUtil.formatCurrency(row.botAum)}
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  ${FormatUtils.formatCurrency(row.alphaAum)}
+                  ${FormatUtil.formatCurrency(row.alphaAum)}
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  ${FormatUtils.formatCurrency(row.generatedFee)}
+                  ${FormatUtil.formatCurrency(row.generatedFee)}
                 </TableCell>
                 <TableCell align={alginNumber}>{row.returnSinceDOB}%</TableCell>
                 <TableCell align={alginNumber}>{row.sharpeSinceDOB}%</TableCell>

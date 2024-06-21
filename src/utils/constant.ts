@@ -7,6 +7,8 @@ class Constants {
 
   static formatMmmDd = 'MMM DD';
   static formatDdMmmYyy = 'DD MMM YYYY';
+
+  static supportChainId = `0x${Number(process.env.NEXT_PUBLIC_SUPPORT_CHAIN_ID).toString(16)}`;
 }
 
 export default Constants;
