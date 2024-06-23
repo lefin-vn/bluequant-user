@@ -45,6 +45,7 @@ import {
   clearNotification,
 } from '@/redux/slices/user-slice';
 import { useEffect } from 'react';
+import { GenerateUtil } from '@/utils/generate';
 
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -120,7 +121,7 @@ const UserChildContent = ({
       avatar: '' as any,
     },
     validationSchema: Yup.object({
-      name: Yup.string().required(t('required')),
+      name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
     }),
     onSubmit: handleUpdateProfile,
   });
@@ -139,7 +140,8 @@ const UserChildContent = ({
 
   useEffect(() => {
     updateSuccess && closeModalEditProflile();
-    updateSuccess && toast.success(t('update_user_success'));
+    updateSuccess &&
+      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'user_information'));
   }, [updateSuccess]);
 
   useEffect(() => {
@@ -291,7 +293,7 @@ const UserChildContent = ({
                       <FormikInputField
                         name='name'
                         type='text'
-                        placeholder={t('enter_your_name')}
+                        placeholder={GenerateUtil.placeholder(t, 'name')}
                         formik={formik}
                         inputField={InputBase}
                       />

@@ -69,96 +69,96 @@ export const UserComponent = ({
 
   return (
     userInfo && (
-      <DefaultLayout background={isSmDown ? '#FCFCFC' : '#F4F4F4'}>
-        <UserBreadCrumbsNav />
-        <ProfileBannerShare isUserPage={true} />
-        <UserContent userInfo={userInfo}>
-          <UserTab
-            tab={tab}
-            updateTab={(tab: IUserPageTab) => {
-              tab === IUserPageTab.OVERVIEW
-                ? router.push('/user')
-                : router.push(`/user?tab=${tab}`);
-            }}
-          >
-            <UserSubTab tab={tab} />
-            {tab === IUserPageTab.ALPHA && (
-              <Stack
-                justifyContent='flex-end'
-                position={'absolute'}
-                bottom={0}
-                padding={2}
-                width={'100%'}
-                alignItems='center'
+    <DefaultLayout background={isSmDown ? '#FCFCFC' : '#F4F4F4'}>
+      <UserBreadCrumbsNav />
+      <ProfileBannerShare isUserPage={true} />
+      <UserContent userInfo={userInfo}>
+        <UserTab
+          tab={tab}
+          updateTab={(tab: IUserPageTab) => {
+            tab === IUserPageTab.OVERVIEW
+              ? router.push('/user')
+              : router.push(`/user?tab=${tab}`);
+          }}
+        >
+          <UserSubTab tab={tab} />
+          {tab === IUserPageTab.ALPHA && (
+            <Stack
+              justifyContent='flex-end'
+              position={'absolute'}
+              bottom={0}
+              padding={2}
+              width={'100%'}
+              alignItems='center'
+            >
+              <Button
+                onClick={openCreateAlpha}
+                className='custom'
+                variant='outlined'
               >
-                <Button
-                  onClick={openCreateAlpha}
-                  className='custom'
-                  variant='outlined'
-                >
-                  {t('create_alpha')}
-                </Button>
-              </Stack>
+                {t('create_new_alpha')}
+              </Button>
+            </Stack>
+          )}
+        </UserTab>
+        <Box
+          sx={(theme) => ({
+            pt: 2,
+            pb: 20,
+            background: '#F4F4F4',
+            [theme.breakpoints.down('sm')]: {
+              pb: 10,
+              px: 2,
+            },
+          })}
+        >
+          {tab === IUserPageTab.OVERVIEW && <UserOverview />}
+          {tab === IUserPageTab.BOT &&
+            userBotBtn === IUserBotBtn.CREATED_BOT &&
+            userCreatedBotBtn === IUserCreatedBotBtn.REGULAR_BOT && (
+              <BotContextProvider isCreation={true}>
+                <BotListShare />
+              </BotContextProvider>
             )}
-          </UserTab>
-          <Box
-            sx={(theme) => ({
-              pt: 2,
-              pb: 20,
-              background: '#F4F4F4',
-              [theme.breakpoints.down('sm')]: {
-                pb: 10,
-                px: 2,
-              },
-            })}
-          >
-            {tab === IUserPageTab.OVERVIEW && <UserOverview />}
-            {tab === IUserPageTab.BOT &&
-              userBotBtn === IUserBotBtn.CREATED_BOT &&
-              userCreatedBotBtn === IUserCreatedBotBtn.REGULAR_BOT && (
-                <BotContextProvider isCreation={true}>
-                  <BotListShare />
-                </BotContextProvider>
-              )}
-            {tab === IUserPageTab.BOT &&
-              userBotBtn === IUserBotBtn.CREATED_BOT &&
-              userCreatedBotBtn === IUserCreatedBotBtn.TEMPORARY_BOT && (
-                <UserBotTemporaryList />
-              )}
-            {tab === IUserPageTab.BOT &&
-              userBotBtn === IUserBotBtn.COPIED_BOT && (
-                <BotContextProvider isCreation={false}>
-                  <BotListShare />
-                </BotContextProvider>
-              )}
-            {tab === IUserPageTab.WALLET && <UserWallet />}
-            {tab === IUserPageTab.INVESTMENT &&
-              (isSmDown ? <UserInvestmentMobile /> : <UserInvestment />)}
-            {tab === IUserPageTab.ALPHA && (
-              <AlphaContextProvider
-                isOwned={
-                  userAlphaBtn === IUserAlphaBtn.ONWED_ALPHA ? true : false
-                }
-              >
-                <AlphaListShare />
-                <CreateAlphaFC
-                  open={CreateAlpha}
-                  handleClose={closeCreateAlpha}
-                />
-              </AlphaContextProvider>
+          {tab === IUserPageTab.BOT &&
+            userBotBtn === IUserBotBtn.CREATED_BOT &&
+            userCreatedBotBtn === IUserCreatedBotBtn.TEMPORARY_BOT && (
+              <UserBotTemporaryList />
             )}
-            {tab === IUserPageTab.API && <UserApi />}
-            {tab === IUserPageTab.FAVORITE &&
-              userFavoriteBtn === IUserFavoriteBtn.AUTHOR && (
-                <UserAuthorFavorite />
-              )}
-            {tab === IUserPageTab.FAVORITE &&
-              userFavoriteBtn === IUserFavoriteBtn.BOT && <BotListShare />}
-            {tab === IUserPageTab.FAVORITE &&
-              userFavoriteBtn === IUserFavoriteBtn.ALPHA && <AlphaListShare />}
-          </Box>
-        </UserContent>
-      </DefaultLayout>
+          {tab === IUserPageTab.BOT &&
+            userBotBtn === IUserBotBtn.COPIED_BOT && (
+              <BotContextProvider isCreation={false}>
+                <BotListShare />
+              </BotContextProvider>
+            )}
+          {tab === IUserPageTab.WALLET && <UserWallet />}
+          {tab === IUserPageTab.INVESTMENT &&
+            (isSmDown ? <UserInvestmentMobile /> : <UserInvestment />)}
+          {tab === IUserPageTab.ALPHA && (
+            <AlphaContextProvider
+              isOwned={
+                userAlphaBtn === IUserAlphaBtn.ONWED_ALPHA ? true : false
+              }
+            >
+              <AlphaListShare />
+              <CreateAlphaFC
+                open={CreateAlpha}
+                handleClose={closeCreateAlpha}
+              />
+            </AlphaContextProvider>
+          )}
+          {tab === IUserPageTab.API && <UserApi />}
+          {tab === IUserPageTab.FAVORITE &&
+            userFavoriteBtn === IUserFavoriteBtn.AUTHOR && (
+              <UserAuthorFavorite />
+            )}
+          {tab === IUserPageTab.FAVORITE &&
+            userFavoriteBtn === IUserFavoriteBtn.BOT && <BotListShare />}
+          {tab === IUserPageTab.FAVORITE &&
+            userFavoriteBtn === IUserFavoriteBtn.ALPHA && <AlphaListShare />}
+        </Box>
+      </UserContent>
+    </DefaultLayout>
     )
   );
 };

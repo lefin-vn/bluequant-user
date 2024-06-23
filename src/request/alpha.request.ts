@@ -14,7 +14,7 @@ class AlphaRequest extends AxiosCSRequest {
 
 class AlphaAuth extends AxiosCSRequest {
   create = async (body): Promise<AlphaDto> => {
-    return await this.post(`/`, body);
+    return await this.post('', body);
   };
 }
 

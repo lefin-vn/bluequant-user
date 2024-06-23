@@ -258,18 +258,19 @@
     "you_need_to_sign_message": "You need to sign the message to be able to log in.",
     "edit_profile": "Edit profile",
     "keep_your_wallet_extensions": "Keep your wallet extensions and accept to login ",
-    "create_alpha": "Create new Alpha",
+    "create_new_alpha": "Create new Alpha",
     "edit_cover_photo": "Edit cover photo",
-    "update_user_success": "User information updated successfully",
-    "description_field": "Description",
-    "enter_description": "Enter description",
+    "update_successfully_common": "Update {field} successfully",
+    "description": "Description",
+    "placeholder_common": "Enter {field} ",
     "alpha_config": "Alpha config",
     "post_alpha_config": "Post file alpha config",
-    "alpha_content": "Alpha content",
-    "post_alpha_content": "Post file code alpha",
-    "price_alpha": "Enter alpha price",
-    "required": "This field is require",
+    "alpha_code": "Alpha code",
+    "post_alpha_code": "Post file code alpha",
+    "required_common": "This {field} is require",
     "error_un_support_network": "Network isn't support. Please change network to Sepolia",
-    "transaction_is_successfully": "Transaction is successfully"
+    "invalid_file_type_xml": "Invalid file type xml",
+    "create_successfully_common": "Create {field} successfully",
+    "user_information": "User information"
   }
 }

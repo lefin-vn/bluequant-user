@@ -1,6 +1,10 @@
 import { FormikInputField } from '@/components/formik/FormikInputField';
 import { useVisible } from '@/hooks/UseVisible';
-import { createAlpha, getAlphaSlice } from '@/redux/slices/alpha-slice';
+import {
+  clearNotification,
+  createAlpha,
+  getAlphaSlice,
+} from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
 import {
   Box,
@@ -22,6 +26,7 @@ import {
   styled,
   SxProps,
   Theme,
+  Alert,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { IThemeCustom } from '../theme/theme';
@@ -29,6 +34,12 @@ import { useFormik } from 'formik';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { useDispatch } from 'react-redux';
 import * as Yup from 'yup';
+import { ChangeEvent, useEffect } from 'react';
+import { UploadAlphaType, UploadFileAlphaDto } from '@/dto/alpha-dto/upload';
+import { uploadAuthFile } from '@/request/upload-auth-file';
+import { useMutation } from '@tanstack/react-query';
+import { GenerateUtil } from '@/utils/generate';
+import { toast } from 'react-toastify';
 
 interface ICreateAlpha {
   open: boolean;
@@ -44,34 +55,91 @@ const FilterLabel = styled(Typography)(({ theme }) => ({
 
 export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
   const t = useTranslations('index');
-  const { loadingGetAlphaPStatsList } = useAppSelector(getAlphaSlice);
+  const { loadingGetAlphaPStatsList, errorMessage, updateSuccess } =
+    useAppSelector(getAlphaSlice);
   const dispatch = useDispatch();
   const handleCreateAlpha = () => {
     formik.handleSubmit();
   };
   const handleUpdateProfile = (data: AlphaDto) => {
-    console.log('data', data);
-    // dispatch(createAlpha(data));
+    const postData = { ...data };
+    delete postData.isFileXml;
+    dispatch(createAlpha(postData));
   };
+
+  const uploadFile = useMutation({
+    mutationFn: ({
+      formData,
+      fieldName,
+    }: {
+      formData: FormData;
+      fieldName: string;
+    }) => uploadAuthFile.File(formData),
+    onSuccess: (data, { fieldName }) => {
+      if (data) {
+        formik.setFieldValue(fieldName, data);
+      }
+    },
+  });
 
   const formik = useFormik<AlphaDto>({
     initialValues: {
       name: '',
       description: '',
       price: 0,
-      codeContentAlpha: undefined,
-      configAlpha: undefined,
+      codePath: undefined,
+      configPath: undefined,
     },
     validationSchema: Yup.object({
-      name: Yup.string().required(t('required')),
-      description: Yup.string().required(t('required')),
-      price: Yup.string().required(t('required')),
-      codeContentAlpha: Yup.string().required(t('required')),
-      configAlpha: Yup.string().required(t('required')),
+      name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
+      description: Yup.string().required(
+        GenerateUtil.requireMsg(t, 'description')
+      ),
+      price: Yup.string().required(GenerateUtil.requireMsg(t, 'price')),
+      codePath: Yup.string().required(GenerateUtil.requireMsg(t, 'alpha_code')),
+      configPath: Yup.string()
+        .required(GenerateUtil.requireMsg(t, 'alpha_config'))
+        .test('isFileXml', t('invalid_file_type_xml'), (value) => {
+          return formik.values.isFileXml;
+        }),
     }),
     onSubmit: handleUpdateProfile,
     validateOnBlur: false,
   });
+  const handleUploadFile = (
+    e: any,
+    fieldType: UploadAlphaType,
+    checkFileXml?: boolean
+  ) => {
+    const files = e.target.files;
+    const formData = new FormData();
+
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      if (file.type !== 'text/xml' && checkFileXml) {
+        formik.setFieldValue('isFileXml', false);
+        return;
+      } else {
+      }
+      formik.setFieldValue('isFileXml', true);
+      formData.append('uploadFiles', file);
+    }
+    formik.handleChange(e);
+    formData.append('type', fieldType);
+    uploadFile.mutate({ formData, fieldName: e.target.name });
+  };
+
+  useEffect(() => {
+    updateSuccess && handleClose();
+    updateSuccess && toast.success(GenerateUtil.CreateSuccessMsg(t, 'alpha'));
+  }, [updateSuccess]);
+
+  useEffect(() => {
+    if (open) {
+      dispatch(clearNotification());
+    }
+    formik.resetForm();
+  }, [open]);
 
   return (
     <>
@@ -81,12 +149,17 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
         onClose={handleClose}
         aria-describedby='alert-dialog-slide-description'
       >
-        <Box sx={{ p: 0.5, py: 0.5, minWidth: 450, minHeight: 200 }}>
+        <Box sx={{ p: 0.5, py: 0.5, width: 510, minHeight: 350 }}>
           <DialogTitle textAlign={'center'}>
-            <Typography variant='h5'>{t('create_alpha')}</Typography>
+            <Typography variant='h5'>{t('create_new_alpha')}</Typography>
           </DialogTitle>
           {loadingGetAlphaPStatsList ? (
-            <Stack justifyContent='center' alignItems='center' height='100%'>
+            <Stack
+              justifyContent='center'
+              alignItems='center'
+              height='100%'
+              minHeight={350}
+            >
               <CircularProgress />
             </Stack>
           ) : (
@@ -106,7 +179,7 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
                           <FormikInputField
                             name='name'
                             type='text'
-                            placeholder={t('enter_your_name')}
+                            placeholder={GenerateUtil.placeholder(t, 'name')}
                             formik={formik}
                             inputField={InputBase}
                           />
@@ -121,13 +194,16 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
                     <Grid item xs={12}>
                       <Box>
                         <FilterLabel component='label'>
-                          {t('description_field')}
+                          {t('description')}
                         </FilterLabel>
                         <Stack spacing={1}>
                           <FormikInputField
                             name='description'
                             type='text'
-                            placeholder={t('price_alpha')}
+                            placeholder={GenerateUtil.placeholder(
+                              t,
+                              'description'
+                            )}
                             formik={formik}
                             inputField={InputBase}
                           />
@@ -149,7 +225,7 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
                           <FormikInputField
                             name='price'
                             type='number'
-                            placeholder={t('alpha_price')}
+                            placeholder={GenerateUtil.placeholder(t, 'price')}
                             formik={formik}
                             inputField={InputBase}
                           />
@@ -167,24 +243,41 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
                           {t('alpha_config')}
                         </FilterLabel>
                         <Stack spacing={1}>
-                          <FormikInputField
-                            name='configAlpha'
+                          <TextField
+                            name='configPath'
                             type='file'
-                            placeholder={t('post_alpha_config')}
-                            formik={formik}
-                            inputField={InputBase}
+                            inputProps={{ multiple: true }}
+                            placeholder={GenerateUtil.placeholder(
+                              t,
+                              'post_alpha_config'
+                            )}
+                            onChange={(e) => {
+                              handleUploadFile(
+                                e,
+                                UploadAlphaType.alphaConfig,
+                                true
+                              );
+                            }}
+                            fullWidth
+                            error={
+                              !!(
+                                formik.touched.configPath &&
+                                formik.errors.configPath
+                              )
+                            }
                             sx={{
-                              '& .mui-qihrse-MuiInputBase-input': {
+                              '& .MuiOutlinedInput-input': {
                                 paddingY: '7px !important',
                                 height: 'auto',
+                                backgroundColor: 'white',
                               },
                             }}
                           />
                         </Stack>
-                        {formik.touched.configAlpha &&
-                          formik.errors.configAlpha && (
-                            <FormHelperText error id='helper-text-configAlpha'>
-                              {String(formik.errors.configAlpha)}
+                        {formik.touched.configPath &&
+                          formik.errors.configPath && (
+                            <FormHelperText error id='helper-text-configPath'>
+                              {String(formik.errors.configPath)}
                             </FormHelperText>
                           )}
                       </Box>
@@ -192,37 +285,45 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
                     <Grid item xs={12}>
                       <Box>
                         <FilterLabel component='label'>
-                          {t('alpha_content')}
+                          {t('alpha_code')}
                         </FilterLabel>
                         <Stack spacing={1}>
-                          <FormikInputField
-                            name='codeContentAlpha'
+                          <TextField
+                            name='codePath'
                             type='file'
-                            placeholder={t('post_alpha_content')}
-                            formik={formik}
-                            inputField={InputBase}
+                            inputProps={{ multiple: true }}
+                            placeholder={GenerateUtil.placeholder(
+                              t,
+                              'post_alpha_code'
+                            )}
+                            onChange={(e) => {
+                              formik.handleChange(e);
+                              handleUploadFile(e, UploadAlphaType.alphaCode);
+                            }}
+                            fullWidth
                             sx={{
-                              '& .mui-qihrse-MuiInputBase-input': {
+                              '& .MuiOutlinedInput-input': {
                                 paddingY: '7px !important',
                                 height: 'auto',
+                                backgroundColor: 'white',
                               },
                             }}
                           />
                         </Stack>
-                        {formik.touched.codeContentAlpha &&
-                          formik.errors.codeContentAlpha && (
-                            <FormHelperText
-                              error
-                              id='helper-text-codeContentAlpha'
-                            >
-                              {String(formik.errors.codeContentAlpha)}
-                            </FormHelperText>
-                          )}
-                        {/* {errorMessage && (
-                      <Alert variant='filled' severity='error' sx={{ mt: 2 }}>
-                        {errorMessage}
-                      </Alert>
-                    )} */}
+                        {formik.touched.codePath && formik.errors.codePath && (
+                          <FormHelperText error id='helper-text-codePath'>
+                            {String(formik.errors.codePath)}
+                          </FormHelperText>
+                        )}
+                        {errorMessage && (
+                          <Alert
+                            variant='filled'
+                            severity='error'
+                            sx={{ mt: 2 }}
+                          >
+                            {errorMessage}
+                          </Alert>
+                        )}
                       </Box>
                     </Grid>
                   </Grid>
