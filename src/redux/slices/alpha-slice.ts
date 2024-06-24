@@ -54,7 +54,6 @@ const alphaSlice = createSlice({
     },
     createAlphaSuccess: (state: IAlphaSlice, { payload }: CreateAlpha) => {
       state.loadingGetAlphaPStatsList = false;
-      state.alphaMarketplace = payload;
       state.updateSuccess = true;
     },
     clearNotification: (state: IAlphaSlice) => {

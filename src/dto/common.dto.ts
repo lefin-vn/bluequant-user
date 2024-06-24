@@ -69,3 +69,8 @@ export interface LoginResponse {
   token: string;
   expiresIn: number;
 }
+
+export type AppCreate<T1, T2> = {
+  data: T1;
+  params: T2;
+};

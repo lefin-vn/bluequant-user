@@ -19,8 +19,9 @@ function* watchGetAlphaPStats({ payload }: GetAlphaPStatisticsStart) {
 }
 function* watchCreateAlpha({ payload }: CreateAlpha) {
   try {
-    const response = yield alphaAuthRequest.create(payload);
+    const response = yield alphaAuthRequest.create(payload.data);
     yield put(createAlphaSuccess(response));
+    yield put(getAlphaPStatsStart(payload.params));
   } catch (error: any) {
     yield put(getAlphaPStatsError(error));
   }

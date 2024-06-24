@@ -1,22 +1,24 @@
 import { FormikInputField } from '@/components/formik/FormikInputField';
-import { useVisible } from '@/hooks/UseVisible';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
+import { UploadAlphaType } from '@/dto/alpha-dto/upload';
 import {
   clearNotification,
   createAlpha,
   getAlphaSlice,
 } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
+import { uploadAuthFile } from '@/request/upload-auth-file';
+import { GenerateUtil } from '@/utils/generate';
 import {
+  Alert,
   Box,
   Button,
-  Chip,
   CircularProgress,
   Dialog,
   DialogActions,
   DialogContent,
   DialogContentText,
   DialogTitle,
-  Divider,
   FormHelperText,
   Grid,
   InputBase,
@@ -24,22 +26,15 @@ import {
   TextField,
   Typography,
   styled,
-  SxProps,
-  Theme,
-  Alert,
 } from '@mui/material';
-import { useTranslations } from 'next-intl';
-import { IThemeCustom } from '../theme/theme';
-import { useFormik } from 'formik';
-import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
-import { useDispatch } from 'react-redux';
-import * as Yup from 'yup';
-import { ChangeEvent, useEffect } from 'react';
-import { UploadAlphaType, UploadFileAlphaDto } from '@/dto/alpha-dto/upload';
-import { uploadAuthFile } from '@/request/upload-auth-file';
 import { useMutation } from '@tanstack/react-query';
-import { GenerateUtil } from '@/utils/generate';
+import { useFormik } from 'formik';
+import { useTranslations } from 'next-intl';
+import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
 import { toast } from 'react-toastify';
+import * as Yup from 'yup';
+import { IThemeCustom } from '../theme/theme';
 
 interface ICreateAlpha {
   open: boolean;
@@ -55,8 +50,12 @@ const FilterLabel = styled(Typography)(({ theme }) => ({
 
 export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
   const t = useTranslations('index');
-  const { loadingGetAlphaPStatsList, errorMessage, updateSuccess } =
-    useAppSelector(getAlphaSlice);
+  const {
+    loadingGetAlphaPStatsList,
+    paramsGetAlphaMarketplace,
+    errorMessage,
+    updateSuccess,
+  } = useAppSelector(getAlphaSlice);
   const dispatch = useDispatch();
   const handleCreateAlpha = () => {
     formik.handleSubmit();
@@ -64,7 +63,11 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
   const handleUpdateProfile = (data: AlphaDto) => {
     const postData = { ...data };
     delete postData.isFileXml;
-    dispatch(createAlpha(postData));
+    const payload = {
+      data: postData,
+      params: paramsGetAlphaMarketplace,
+    };
+    dispatch(createAlpha(payload));
   };
 
   const uploadFile = useMutation({
