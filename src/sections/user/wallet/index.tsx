@@ -1,7 +1,7 @@
 import { AppGrid } from '@/components/Grid';
+import { FormikInputDate } from '@/components/formik/FormikInputDate';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { UserWalletMetamask } from '@/components/svgs/MypageWalletMetamask';
-import { FormikInputDate } from '@/components/formik/FormikInputDate';
 import {
   Box,
   Button,
@@ -26,11 +26,9 @@ import { UserWalletHistoryMobile } from './UserWalletHistoryMobile';
 import { UserWalletTable } from './UserWalletTable';
 import { UserWalletToggle } from './UserWalletToggle';
 import { InvestmentPopover } from './WalletInvestmentsPopover';
-
-const LabelInvest = styled(Typography)(({ theme }) => ({
-  ...(theme as IThemeCustom).typography.body,
-  color: '#336AEA',
-})) as typeof Typography;
+import { useAppSelector } from '@/redux/store';
+import { getWalletSlice } from '@/redux/slices/wallet-slice';
+import { FormatUtil } from '@/utils/format';
 
 const LabelItemTop = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -79,9 +77,14 @@ const CardWhiteShadow = styled(Box)(({ theme }) => ({
 
 export function UserWallet() {
   const [status, setStatus] = React.useState('Allstatus');
+  const { usdtBalance } = useAppSelector(getWalletSlice);
+
   const t = useTranslations('index');
+
   const handleSubmitFilter = (data: any) => {};
+
   const handleResetFilter = (data: any) => {};
+
   const formik = useFormik({
     initialValues: {
       sFrom: '' as any,
@@ -126,7 +129,7 @@ export function UserWallet() {
                   variant={isSmDown ? 'h5' : ('h2' as any)}
                   component='span'
                 >
-                  100,000 USDT
+                  {FormatUtil.formatCurrency(usdtBalance)} USDT
                 </Typography>
               </StackHeader>
             </CardWhiteShadow>

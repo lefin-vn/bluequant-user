@@ -21,6 +21,7 @@ import {
   styled,
   CircularProgress,
   Alert,
+  FormHelperText,
 } from '@mui/material';
 import { UserAvatar } from './styles/user-component-style';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
@@ -44,6 +45,7 @@ import {
   clearNotification,
 } from '@/redux/slices/user-slice';
 import { useEffect } from 'react';
+import { GenerateUtil } from '@/utils/generate';
 
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -118,7 +120,9 @@ const UserChildContent = ({
       instagramUrl: '' as any,
       avatar: '' as any,
     },
-    validationSchema: Yup.object({}),
+    validationSchema: Yup.object({
+      name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
+    }),
     onSubmit: handleUpdateProfile,
   });
 
@@ -132,11 +136,12 @@ const UserChildContent = ({
         formik.setFieldValue(key, value);
       }
     }
-  }, []);
+  }, [visibleModalEditProflile]);
 
   useEffect(() => {
     updateSuccess && closeModalEditProflile();
-    updateSuccess && toast.success(t('update_user_success'));
+    updateSuccess &&
+      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'user_information'));
   }, [updateSuccess]);
 
   useEffect(() => {
@@ -248,7 +253,9 @@ const UserChildContent = ({
                 px: 2,
                 py: 1.5,
                 color: '#000',
+                background: '#FFFFFF',
               }}
+              color='inherit'
               onClick={openModalEditProflile}
             >
               {t('edit_profile')}
@@ -263,16 +270,21 @@ const UserChildContent = ({
         onClose={closeModalEditProflile}
         aria-describedby='alert-dialog-slide-description'
       >
-        <Box sx={{ p: 0.5, py: 0.5, minWidth: 450, minHeight: 200 }}>
-          <DialogTitle textAlign={'center'}>
-            <Typography variant='h3'>{t('edit_profile')}</Typography>
-          </DialogTitle>
+        <Box sx={{ p: 0.5, py: 0.5, minWidth: 400, minHeight: 220 }}>
           {loadingGetMyProfile ? (
-            <Stack justifyContent='center' alignItems='center' height='100%'>
+            <Stack
+              justifyContent='center'
+              alignItems='center'
+              height='100%'
+              minHeight={220}
+            >
               <CircularProgress />
             </Stack>
           ) : (
             <>
+              <DialogTitle textAlign={'center'}>
+                <Typography variant='h5'>{t('edit_profile')}</Typography>
+              </DialogTitle>
               <DialogContent>
                 <DialogContentText id='alert-dialog-slide-description'>
                   <Box>
@@ -281,46 +293,56 @@ const UserChildContent = ({
                       <FormikInputField
                         name='name'
                         type='text'
-                        placeholder={t('enter_your_name')}
+                        placeholder={GenerateUtil.placeholder(t, 'name')}
                         formik={formik}
                         inputField={InputBase}
                       />
                     </Stack>
+                    {formik.touched.name && formik.errors.name && (
+                      <FormHelperText error id='helper-text-name'>
+                        {String(formik.errors.name)}
+                      </FormHelperText>
+                    )}
                     {errorMessage && (
-                      <Alert variant='filled' severity='error' sx={{ mt: 2 }}>
+                      <Alert
+                        variant='filled'
+                        severity='error'
+                        sx={{ mt: 2, paddingY: 0.2 }}
+                      >
                         {errorMessage}
                       </Alert>
                     )}
                   </Box>
                 </DialogContentText>
               </DialogContent>
+
+              <DialogActions>
+                <Stack
+                  justifyContent='center'
+                  alignItems='center'
+                  spacing={2}
+                  width={'100%'}
+                >
+                  <Button
+                    variant='text'
+                    onClick={closeModalEditProflile}
+                    sx={{ width: '30%' }}
+                    className='custom'
+                  >
+                    {t('cancel')}
+                  </Button>
+                  <Button
+                    className='custom'
+                    sx={{ width: '30%' }}
+                    variant='contained'
+                    onClick={handleApplyEditProfile}
+                  >
+                    {t('confirm')}
+                  </Button>
+                </Stack>
+              </DialogActions>
             </>
           )}
-          <DialogActions>
-            <Stack
-              justifyContent='center'
-              alignItems='center'
-              spacing={2}
-              width={'100%'}
-            >
-              <Button
-                variant='outlined'
-                color='inherit'
-                onClick={closeModalEditProflile}
-                sx={{ width: '30%' }}
-              >
-                {t('cancel')}
-              </Button>
-              <Button
-                className='custom'
-                sx={{ width: '30%' }}
-                variant='contained'
-                onClick={handleApplyEditProfile}
-              >
-                {t('submit_bot')}
-              </Button>
-            </Stack>
-          </DialogActions>
         </Box>
       </Dialog>
     </ChildPaddingContainer>

@@ -1,0 +1,21 @@
+import { NestedKeyOf } from 'next-intl';
+import { RegexUtils } from './regex';
+
+export class GenerateUtil {
+  static placeholder = (t: any, field: NestedKeyOf<IntlMessages['index']>) =>
+    t('placeholder_common', { field: t(field).toLowerCase() });
+  static requireMsg = (t: any, field: NestedKeyOf<IntlMessages['index']>) =>
+    t('required_common', { field: t(field) });
+  static UpdateSuccessMsg = (
+    t: any,
+    field: NestedKeyOf<IntlMessages['index']>
+  ) => t('update_successfully_common', { field: t(field) });
+  static CreateSuccessMsg = (
+    t: any,
+    field: NestedKeyOf<IntlMessages['index']>
+  ) => t('create_successfully_common', { field: t(field) });
+  static url = (path) => {
+    if (!path || RegexUtils.testUrl(path || '')) return path;
+    return `${process.env.NEXT_PUBLIC_STORAGE_URL}/${path}`;
+  };
+}

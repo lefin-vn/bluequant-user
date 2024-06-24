@@ -61,6 +61,8 @@ export const ProfileBannerShare = ({ isUserPage }: { isUserPage: boolean }) => {
                 py: 1.5,
                 right: 16,
                 bottom: 16,
+                color: '#000',
+                background: '#FFFFFF',
               }}
               color='inherit'
               variant='contained'

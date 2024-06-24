@@ -9,6 +9,7 @@ import { getMessages } from 'next-intl/server';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import '../globals.css';
+import Providers from '@/request/query-client';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { Meta }: IntlMessages = (await getMessages()) as any;
@@ -51,10 +52,14 @@ export default async function RootLayout(props: RootLayout) {
         <body>
           <NextIntlClientProvider messages={messages}>
             <ThemeRegistry>
-              <MainClientSideProvider>{props.children}</MainClientSideProvider>
-              <NoSsr>
-                <ToastContainer />
-              </NoSsr>
+              <Providers>
+                <MainClientSideProvider>
+                  {props.children}
+                </MainClientSideProvider>
+                <NoSsr>
+                  <ToastContainer />
+                </NoSsr>
+              </Providers>
             </ThemeRegistry>
           </NextIntlClientProvider>
         </body>

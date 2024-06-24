@@ -14,7 +14,7 @@ import {
 } from '@/redux/slices/layout-slice';
 import { useAppDispatch } from '@/redux/store';
 import { userRequest } from '@/request/user.request';
-import { FormatUtils } from '@/utils/format';
+import { FormatUtil } from '@/utils/format';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import {
   Box,
@@ -175,7 +175,7 @@ export function BotCard({
         </AppGrid>
         <AppGrid xs={6}>
           <BotValueTypography component='div'>
-            {FormatUtils.formatCurrency(botPStatistic.currentAum)} USDT
+            {FormatUtil.formatCurrency(botPStatistic.currentAum)} USDT
           </BotValueTypography>
           <BotValueDesTypography component='label'>
             {t('estimated_monthly_earnings')}
@@ -196,7 +196,7 @@ export function BotCard({
         <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
           <Typography variant={'body' as any} component='div'>
             <span>{t('price')}: </span>
-            {FormatUtils.formatCurrency(botPStatistic.currentPrice)} USDT
+            {FormatUtil.formatCurrency(botPStatistic.currentPrice)} USDT
           </Typography>
 
           <Button

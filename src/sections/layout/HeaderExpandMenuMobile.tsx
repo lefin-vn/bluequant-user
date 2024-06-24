@@ -6,7 +6,7 @@ import { Metamask20Svg } from '@/components/svgs/Metamask-20';
 import { useVisible } from '@/hooks/UseVisible';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppSelector } from '@/redux/store';
-import { FormatUtils } from '@/utils/format';
+import { FormatUtil } from '@/utils/format';
 import CloseIcon from '@mui/icons-material/Close';
 import {
   Badge,
@@ -144,7 +144,7 @@ export function HeaderExpandMenu({ visible, onClose }) {
                 </Stack>
 
                 <Number>
-                  <b>{FormatUtils.ellipsisCenter(wallet as string, 6, 6)}</b>
+                  <b>{FormatUtil.ellipsisCenter(wallet as string, 6, 6)}</b>
                 </Number>
               </Stack>
             </BoxFive>

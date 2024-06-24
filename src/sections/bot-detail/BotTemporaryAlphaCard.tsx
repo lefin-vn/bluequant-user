@@ -16,7 +16,7 @@ import {
 } from '@/redux/slices/layout-slice';
 import { useAppDispatch } from '@/redux/store';
 import { userRequest } from '@/request/user.request';
-import { FormatUtils } from '@/utils/format';
+import { FormatUtil } from '@/utils/format';
 import { Box, Button, Divider, Stack, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
@@ -157,7 +157,7 @@ export function BotTemporaryAlphaCard({
         </AppGrid>
         <AppGrid xs={6}>
           <AlphaValueTypography component='div'>
-            {FormatUtils.formatCurrency(alphaPerformance.currentAum)} USDT
+            {FormatUtil.formatCurrency(alphaPerformance.currentAum)} USDT
           </AlphaValueTypography>
           <AlphaValueDesTypography component='label'>
             {t('estimated_monthly_earnings')}
@@ -171,7 +171,7 @@ export function BotTemporaryAlphaCard({
       <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
         <Typography variant={'body' as any} component='div'>
           <span>{t('price')}: </span>
-          {FormatUtils.formatCurrency(alphaPerformance.currentPrice)} USDT
+          {FormatUtil.formatCurrency(alphaPerformance.currentPrice)} USDT
         </Typography>
         {showBtnBuy && (
           <NavigationLink href={`/alpha/${alphaPerformance.alphaId}`}>

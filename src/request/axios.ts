@@ -100,6 +100,14 @@ export class AxiosCSRequest {
     return this.instance.post(endpoint, body);
   }
 
+  postFormData(endpoint, body: FormData) {
+    return this.instance.post(endpoint, body, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+  }
+
   async put(endpoint, body = {}): Promise<any> {
     return this.instance.put(endpoint, body);
   }

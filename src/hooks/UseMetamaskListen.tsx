@@ -1,9 +1,52 @@
-import { connectWallet, disconnectWallet } from '@/redux/slices/wallet-slice';
-import { useAppDispatch } from '@/redux/store';
+import {
+  connectWallet,
+  disconnectWallet,
+  getWalletSlice,
+} from '@/redux/slices/wallet-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import Constants from '@/utils/constant';
+import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
+import { toast } from 'react-toastify';
+import { useGetProfileBalance } from './useGetProfileBalance';
+const debounce = require('lodash.debounce');
 
 export const useMetamaskListen = () => {
+  const t = useTranslations('index');
   const dispatch = useAppDispatch();
+  const { chainId, wallet } = useAppSelector(getWalletSlice);
+  const { getProfileBalance } = useGetProfileBalance();
+
+  const toastErrorSupportNetwork = debounce(() => {
+    toast.warning(t('error_un_support_network'), { position: 'bottom-center' });
+  }, 200);
+
+  useEffect(() => {
+    const switchNetwork = async () => {
+      try {
+        if (!!window?.ethereum && Constants.supportChainId != chainId) {
+          await (window as any).ethereum.request({
+            method: 'wallet_switchEthereumChain',
+            params: [
+              {
+                chainId: `0x${Number(process.env.NEXT_PUBLIC_SUPPORT_CHAIN_ID).toString(16)}`,
+              },
+            ],
+          });
+        }
+      } catch (switchError: any) {
+        console.log('switchError', switchError);
+      }
+    };
+
+    switchNetwork();
+  }, [chainId]);
+
+  useEffect(() => {
+    if (!!wallet && chainId == Constants.supportChainId) {
+      getProfileBalance(wallet);
+    }
+  }, [wallet, chainId]);
 
   return () => {
     window.ethereum.on('accountsChanged', async (newAccounts: string[]) => {
@@ -14,7 +57,7 @@ export const useMetamaskListen = () => {
         //   params: [newAccounts[0], 'latest'],
         // });
         const chainId = await window.ethereum.request({
-          method: 'echainId',
+          method: 'eth_chainId',
         });
 
         dispatch(
@@ -31,7 +74,10 @@ export const useMetamaskListen = () => {
     });
 
     window.ethereum.on('chainChanged', (chainId: string) => {
-      console.log('chainId: ', chainId);
+      if (Constants.supportChainId != chainId) {
+        toastErrorSupportNetwork();
+        dispatch(disconnectWallet());
+      }
     });
   };
 };

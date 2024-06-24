@@ -17,7 +17,7 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React from 'react';
-import { FormatUtils } from '@/utils/format';
+import { FormatUtil } from '@/utils/format';
 import { IThemeCustom } from '../../theme/theme';
 import { ListWalletData } from '@/data/my-page-wallet-data';
 import { ChipWalletStatus } from '@/components/chip/ChipWalletStatus';

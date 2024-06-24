@@ -43,6 +43,7 @@ export const UserTab = ({
         background: '#FCFCFC',
         borderRadius: '8px',
         marginTop: isSmDown ? '-26px' : '-27px',
+        position: 'relative',
       }}
     >
       <TabsContainer>

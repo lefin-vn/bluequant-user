@@ -3,7 +3,7 @@
 import { CardWhiteShadow } from '@/components/Card';
 import { SwapArrow } from '@/components/svgs/SwapArrow';
 import { dataUsage } from '@/data/alpha-detail-data';
-import { FormatUtils } from '@/utils/format';
+import { FormatUtil } from '@/utils/format';
 import {
   Button,
   Paper,
@@ -60,7 +60,7 @@ export const AlphaDetailUsage = () => {
               dataUsage.map((row, index) => (
                 <TableRow className={index === 0 ? 'first-child' : ''}>
                   <TableCell>{row.name}</TableCell>
-                  <TableCell>{FormatUtils.formatCurrency(row.AUM)}</TableCell>
+                  <TableCell>{FormatUtil.formatCurrency(row.AUM)}</TableCell>
                   <TableCell>{`${row.Usage}%`}</TableCell>
                 </TableRow>
               ))

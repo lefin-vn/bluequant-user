@@ -18,3 +18,10 @@ export type PageLoadedWalletAction = Record<
     isMetamaskInstalled: boolean;
   }
 >;
+
+export type GetBalanceTokenSuccess = Record<
+  PayloadName,
+  {
+    usdtBalance: any;
+  }
+>;

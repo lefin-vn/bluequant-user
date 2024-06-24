@@ -1,4 +1,4 @@
-import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { GetAlphaPStatisticsDto } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { PageDto } from '@/dto/common.dto';
 import { AxiosCSRequest } from './axios';
@@ -12,4 +12,11 @@ class AlphaRequest extends AxiosCSRequest {
   };
 }
 
+class AlphaAuth extends AxiosCSRequest {
+  create = async (body): Promise<AlphaDto> => {
+    return await this.post('', body);
+  };
+}
+
 export const alphaRequest = new AlphaRequest(SSRequest.alphaUrl);
+export const alphaAuthRequest = new AlphaAuth(SSRequest.alphaAuthUrl);

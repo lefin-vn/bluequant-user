@@ -1,7 +1,7 @@
 'use client';
 
 import Constants from '@/utils/constant';
-import { FormatUtils } from '@/utils/format';
+import { FormatUtil } from '@/utils/format';
 import dynamic from 'next/dynamic';
 import { Props as ApexChartProps } from 'react-apexcharts';
 import { renderToString } from 'react-dom/server';
@@ -70,7 +70,7 @@ export function LineChart({
           labels: {
             show: enableXAxis,
             formatter: function (value) {
-              return FormatUtils.formatDate(value, Constants.formatMmmDd);
+              return FormatUtil.formatDate(value, Constants.formatMmmDd);
             },
           },
         },
@@ -100,13 +100,13 @@ export function LineChart({
                   }}
                 >
                   <div>
-                    {FormatUtils.formatDate(
+                    {FormatUtil.formatDate(
                       xAxisData[xAxisIndex - 1],
                       Constants.formatDdMmmYyy
                     )}
                   </div>
                   <div>
-                    {FormatUtils.formatDate(
+                    {FormatUtil.formatDate(
                       xAxisData[xAxisIndex - 1],
                       Constants.formatOnlyTime
                     )}
