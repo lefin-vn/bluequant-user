@@ -3,7 +3,7 @@ import {
   GetAlphaPStatisticsSort,
 } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { Sort } from '@/dto/common.dto';
-import { getAlphaPStatsStart, getAlphaSlice } from '@/redux/slices/alpha-slice';
+import { getAllAlphaStart, getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { FilterUtils } from '@/utils/filter';
 import { useFormik } from 'formik';
@@ -33,7 +33,7 @@ export function useFetchAlphaList({ take }: { take?: number }) {
       ...params,
     };
     requestParams = FilterUtils.cleanObject(requestParams);
-    dispatch(getAlphaPStatsStart(requestParams));
+    dispatch(getAllAlphaStart(requestParams));
   };
 
   const handleFilter = (data: GetAlphaPStatisticsDto) => {

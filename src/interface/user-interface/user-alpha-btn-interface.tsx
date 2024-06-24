@@ -1,4 +1,4 @@
 export enum IUserAlphaBtn {
-  CREATED_ALPHA = 'ccreated_alpha',
+  CREATED_ALPHA = 'created_alpha',
   ONWED_ALPHA = 'owned_alpha',
 }

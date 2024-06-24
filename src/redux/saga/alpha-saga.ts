@@ -5,7 +5,7 @@ import {
   createAlpha,
   createAlphaSuccess,
   getAlphaPStatsError,
-  getAlphaPStatsStart,
+  getAllAlphaStart,
   getAlphaPStatsSuccess,
 } from '../slices/alpha-slice';
 
@@ -21,13 +21,13 @@ function* watchCreateAlpha({ payload }: CreateAlpha) {
   try {
     const response = yield alphaAuthRequest.create(payload.data);
     yield put(createAlphaSuccess(response));
-    yield put(getAlphaPStatsStart(payload.params));
+    yield put(getAllAlphaStart(payload.params));
   } catch (error: any) {
     yield put(getAlphaPStatsError(error));
   }
 }
 
 export default function* alphaSaga() {
-  yield takeLatest(getAlphaPStatsStart, watchGetAlphaPStats);
+  yield takeLatest(getAllAlphaStart, watchGetAlphaPStats);
   yield takeLatest(createAlpha, watchCreateAlpha);
 }

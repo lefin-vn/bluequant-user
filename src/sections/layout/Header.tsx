@@ -50,6 +50,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { IThemeCustom } from '../theme/theme';
 import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
+import WalletIcon from '@mui/icons-material/Wallet';
 
 const NavLinkTopTypography = styled(NavigationLink)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -296,6 +297,19 @@ export function Header({ height }) {
                                 {t('favorite_list')}
                               </ListItemText>
                             </PopoverUserMenuItem> */}
+                            <PopoverUserMenuItem
+                              LinkComponent={IntLink}
+                              href='/my-profile?tab=WALLET'
+                            >
+                              <ListItemIcon>
+                                <AppSvgIcon
+                                  width={24}
+                                  height={24}
+                                  icon={<WalletIcon />}
+                                />
+                              </ListItemIcon>
+                              <ListItemText>{t('wallet')}</ListItemText>
+                            </PopoverUserMenuItem>
                             <PopoverUserMenuItem onClick={handleClose}>
                               <ListItemIcon>
                                 <AppSvgIcon
