@@ -271,6 +271,11 @@
     "error_un_support_network": "Network isn't support. Please change network to Sepolia",
     "invalid_file_type_xml": "Invalid file type xml",
     "create_successfully_common": "Create {field} successfully",
-    "user_information": "User information"
+    "user_information": "User information",
+    "pending_alpha": "Pending Alpha",
+    "earnings": "earnings",
+    "approve": "Approve",
+    "created": "Created",
+    "reject": "Reject"
   }
 }

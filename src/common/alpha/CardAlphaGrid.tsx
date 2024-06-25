@@ -5,6 +5,8 @@ import { EmptyData } from '@/components/EmptyData';
 import { AppGrid } from '@/components/Grid';
 import { AlphaContext } from '@/context/AlphaContext';
 import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppSelector } from '@/redux/store';
 import { Grid2Props } from '@mui/material';
 import React, { useContext, useMemo } from 'react';
 
@@ -25,6 +27,7 @@ export const CardAlphaGridShare = ({
   const defaultSm = applyDefault ? 4 : undefined;
 
   const { isOwned } = useContext(AlphaContext);
+  const { myProfile } = useAppSelector(getUserSlice);
 
   const renderAlphaCards = useMemo(() => {
     if (!alphas || alphas?.length == 0) {
@@ -39,7 +42,7 @@ export const CardAlphaGridShare = ({
           <AlphaCard
             alphaPerformance={alpha}
             {...alphaCardProps}
-            haveOwned={isOwned ? true : index % 3 === 0}
+            haveOwned={alpha?.alpha?.creator?.id == myProfile?.id}
           />
         </AppGrid>
       ))

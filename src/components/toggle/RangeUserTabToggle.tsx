@@ -76,7 +76,7 @@ export const RangeUserTabToggle = ({
   };
 
   return (
-    <Box sx={{ maxWidth: width || '100%', width: '100%', ...sx }}>
+    <Box sx={{ maxWidth: width || '100%', width: '100%', ...sx, zIndex: 1 }}>
       <ToggleButtonGroup
         value={state}
         className='app-toggle'

@@ -8,9 +8,19 @@ export enum GetAlphaPStatisticsSort {
   topGeneratedFee = 'cumulativeGeneratedFee',
 }
 
+export enum GetAlphaStatus {
+  CREATED = 'CREATED',
+  PENDING = 'PENDING',
+  APPROVE = 'APPROVE',
+  REJECT = 'REJECT',
+}
+
 export interface GetAlphaPStatisticsDto extends QueryListDto {
   alphaName?: string;
 
+  status?: GetAlphaStatus;
+  creatorId?: number;
+  ownerId?: number;
   // AUM
   cAumFrom?: number;
   cAumTo?: number;

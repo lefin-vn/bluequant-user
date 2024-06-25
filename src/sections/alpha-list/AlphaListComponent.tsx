@@ -1,14 +1,14 @@
 'use client';
 
+import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import { AppContainer, ChildPaddingContainer } from '@/components/Container';
-import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { AppGrid } from '@/components/Grid';
 import { AppPagination } from '@/components/Pagination';
+import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { useFetchAlphaList } from '@/hooks/UseFetchAlphaList';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
-import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import {
   Hidden,
   LinearProgress,
@@ -19,13 +19,14 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useSearchParams } from 'next/navigation';
+import { useEffect } from 'react';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { IThemeCustom } from '../theme/theme';
 import { AlphaListBreadCrumbsNav } from './AlphaListBreadCrumbsNav';
 import { AlphaListMobileHeader } from './AlphaListMobileHeader';
+import { AlphaListToggle } from './AlphaListToggle';
 import { AlphaListTopWrap } from './AlphaListTopWrap';
-import { useSearchParams } from 'next/navigation';
-import { useEffect } from 'react';
 
 const TextTitle = styled(Typography)(({ theme }) => ({
   marginBottom: 24,
@@ -48,7 +49,8 @@ export const AlphaListComponent = () => {
     paramsGetAlphaMarketplace,
   } = useAppSelector(getAlphaSlice);
 
-  const { handleChangePage, handleChangeSort, formik } = useFetchAlphaList({});
+  const { handleChangePage, handleChangeSort, formik, handleFilter } =
+    useFetchAlphaList({});
   const searchParams = useSearchParams();
   const searchParamsSortBy = searchParams?.get('sortBy');
 
@@ -64,8 +66,9 @@ export const AlphaListComponent = () => {
       <AppContainer sx={{ pt: 10, pb: 20 }} maxWidth='xl'>
         <ChildPaddingContainer>
           <TextTitle variant='h3' component='h1'>
-            {t('title')}
+            {t('alpha_list')}
           </TextTitle>
+          <AlphaListToggle sx={{ mb: 2 }} handleFilter={handleFilter} />
           <AppGrid container spacing={2.5}>
             {isSmDown ? (
               <AlphaListMobileHeader

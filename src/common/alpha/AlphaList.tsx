@@ -1,15 +1,22 @@
 'use client';
 
-import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { AppGrid } from '@/components/Grid';
 import { AppPagination } from '@/components/Pagination';
+import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
+import {
+  GetAlphaPStatisticsSort,
+  GetAlphaStatus,
+} from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { useFetchAlphaList } from '@/hooks/UseFetchAlphaList';
+import { IUserAlphaBtn } from '@/interface/user-interface/user-alpha-btn-interface';
+import { getAlphaSlice } from '@/redux/slices/alpha-slice';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { getUserTabSlice } from '@/redux/slices/user-tab-slice';
+import { useAppSelector } from '@/redux/store';
 import { AlphaListMobileHeader } from '@/sections/alpha-list/AlphaListMobileHeader';
 import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
-import { useFetchAlphaList } from '@/hooks/UseFetchAlphaList';
-import { getAlphaSlice } from '@/redux/slices/alpha-slice';
-import { useAppSelector } from '@/redux/store';
 import { Hidden, LinearProgress } from '@mui/material';
+import { useEffect } from 'react';
 import { CardAlphaGridShare } from './CardAlphaGrid';
 
 export const AlphaListShare = () => {
@@ -18,8 +25,26 @@ export const AlphaListShare = () => {
     loadingGetAlphaPStatsList,
     paramsGetAlphaMarketplace,
   } = useAppSelector(getAlphaSlice);
+  const { myProfile } = useAppSelector(getUserSlice);
+  const { userAlphaBtn } = useAppSelector(getUserTabSlice);
 
-  const { handleChangePage, handleChangeSort, formik } = useFetchAlphaList({});
+  const { handleChangePage, handleChangeSort, formik, handleFilter } =
+    useFetchAlphaList({
+      creatorId: myProfile?.id,
+    });
+  useEffect(() => {
+    if (
+      paramsGetAlphaMarketplace.creatorId ||
+      paramsGetAlphaMarketplace.ownerId
+    ) {
+      const isOwnerFilter = userAlphaBtn == IUserAlphaBtn.ONWED_ALPHA;
+      handleFilter({
+        ...paramsGetAlphaMarketplace,
+        ownerId: isOwnerFilter ? myProfile?.id : undefined,
+        creatorId: isOwnerFilter ? undefined : myProfile?.id,
+      });
+    }
+  }, [userAlphaBtn]);
 
   return (
     <AppGrid container spacing={2.5}>
@@ -29,6 +54,10 @@ export const AlphaListShare = () => {
           sortValue={
             paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
           }
+          statusAlpha={
+            paramsGetAlphaMarketplace.status || GetAlphaStatus.CREATED
+          }
+          handleFilterStatus={handleFilter}
           totalAlpha={alphaMarketplace?.meta?.itemCount || 0}
           callBackSortSelect={handleChangeSort}
         />
@@ -44,6 +73,10 @@ export const AlphaListShare = () => {
             sortValue={
               paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
             }
+            statusAlpha={
+              paramsGetAlphaMarketplace.status || GetAlphaStatus.CREATED
+            }
+            handleFilterStatus={handleFilter}
             totalAlpha={alphaMarketplace?.meta?.itemCount || 0}
             callBackSortSelect={handleChangeSort}
             enableCheckSelectAlpha={false}
