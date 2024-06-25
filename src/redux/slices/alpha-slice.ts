@@ -31,7 +31,7 @@ const alphaSlice = createSlice({
   name: sliceName,
   initialState,
   reducers: {
-    getAlphaPStatsStart: (
+    getAllAlphaStart: (
       state: IAlphaSlice,
       { payload }: GetAlphaPStatisticsStart
     ) => {
@@ -54,7 +54,6 @@ const alphaSlice = createSlice({
     },
     createAlphaSuccess: (state: IAlphaSlice, { payload }: CreateAlpha) => {
       state.loadingGetAlphaPStatsList = false;
-      state.alphaMarketplace = payload;
       state.updateSuccess = true;
     },
     clearNotification: (state: IAlphaSlice) => {
@@ -68,7 +67,7 @@ export const getAlphaSlice = (state: RootState): IAlphaSlice =>
   state[sliceName];
 
 export const {
-  getAlphaPStatsStart,
+  getAllAlphaStart,
   getAlphaPStatsSuccess,
   getAlphaPStatsError,
   createAlpha,
