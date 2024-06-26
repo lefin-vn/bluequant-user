@@ -31,6 +31,7 @@ export const AlphaListShare = () => {
   const { handleChangePage, handleChangeSort, formik, handleFilter } =
     useFetchAlphaList({
       creatorId: myProfile?.id,
+      status: GetAlphaStatus.PENDING,
     });
   useEffect(() => {
     if (
@@ -74,7 +75,7 @@ export const AlphaListShare = () => {
               paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
             }
             statusAlpha={
-              paramsGetAlphaMarketplace.status || GetAlphaStatus.CREATED
+              paramsGetAlphaMarketplace.status || GetAlphaStatus.PENDING
             }
             handleFilterStatus={handleFilter}
             totalAlpha={alphaMarketplace?.meta?.itemCount || 0}

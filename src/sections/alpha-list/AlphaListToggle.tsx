@@ -33,10 +33,7 @@ export const AlphaListToggle = ({ sx, handleFilter }: IAlphaListToggle) => {
       <Stack>
         <Box
           sx={{
-            width: 300,
             ...sx,
-            border: '3px solid #FFFFFF',
-            borderRadius: 3,
           }}
         >
           <ToggleButtonGroup
@@ -45,11 +42,12 @@ export const AlphaListToggle = ({ sx, handleFilter }: IAlphaListToggle) => {
             exclusive
             onChange={handleChangeState}
             aria-label='Range time - toggle'
+            sx={{ paddingLeft: '0 !important' }}
           >
             <AppGrid container>
               <AppGrid xs={6}>
                 <ToggleButton value={GetAlphaStatus.APPROVE} aria-label='2'>
-                  {t('approve')}
+                  {t('approval')}
                 </ToggleButton>
               </AppGrid>
               <AppGrid xs={6}>

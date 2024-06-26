@@ -3,7 +3,11 @@
     "HomePageTitle": "Bluequant, Copy Global Elite Traders",
     "Description": "3,883,933 Users Have Jumped & Grow Their Portfolio",
     "AppName": "Portfolio of Du Le",
-    "KeyWords": "Bluequant, Alpha, Bot, Trace, USDT, Finace, Quant"
+    "KeyWords": "Bluequant, Alpha, Bot, Trace, USDT, Finace, Quant",
+    "create_successfully_common": "Create {field} successfully",
+    "update_successfully_common": "Update {field} successfully",
+    "placeholder_common": "Enter {field} ",
+    "required_common": "This {field} is require"
   },
   "index": {
     "author": "Author",
@@ -260,21 +264,17 @@
     "keep_your_wallet_extensions": "Keep your wallet extensions and accept to login ",
     "create_new_alpha": "Create new Alpha",
     "edit_cover_photo": "Edit cover photo",
-    "update_successfully_common": "Update {field} successfully",
     "description": "Description",
-    "placeholder_common": "Enter {field} ",
     "alpha_config": "Alpha config",
     "post_alpha_config": "Post file alpha config",
     "alpha_code": "Alpha code",
     "post_alpha_code": "Post file code alpha",
-    "required_common": "This {field} is require",
     "error_un_support_network": "Network isn't support. Please change network to Sepolia",
     "invalid_file_type_xml": "Invalid file type xml",
-    "create_successfully_common": "Create {field} successfully",
     "user_information": "User information",
     "pending_alpha": "Pending Alpha",
     "earnings": "earnings",
-    "approve": "Approve",
+    "approval": "Approval",
     "created": "Created",
     "reject": "Reject"
   }

@@ -75,7 +75,7 @@ export function AlphaListTopWrap({
                 onChange={handleFilterStatusFC}
               >
                 <MenuItem value={GetAlphaStatus.APPROVE}>
-                  {t('approve')}
+                  {t('approval')}
                 </MenuItem>
                 <MenuItem value={GetAlphaStatus.CREATED}>
                   {t('created')}

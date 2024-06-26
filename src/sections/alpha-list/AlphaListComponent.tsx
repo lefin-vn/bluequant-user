@@ -68,7 +68,10 @@ export const AlphaListComponent = () => {
           <TextTitle variant='h3' component='h1'>
             {t('alpha_list')}
           </TextTitle>
-          <AlphaListToggle sx={{ mb: 2 }} handleFilter={handleFilter} />
+          <AlphaListToggle
+            sx={{ mb: 2, width: ' calc(25% - 10px)' }}
+            handleFilter={handleFilter}
+          />
           <AppGrid container spacing={2.5}>
             {isSmDown ? (
               <AlphaListMobileHeader
