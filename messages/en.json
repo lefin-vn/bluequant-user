@@ -3,13 +3,13 @@
     "HomePageTitle": "Bluequant, Copy Global Elite Traders",
     "Description": "3,883,933 Users Have Jumped & Grow Their Portfolio",
     "AppName": "Portfolio of Du Le",
-    "KeyWords": "Bluequant, Alpha, Bot, Trace, USDT, Finace, Quant",
+    "KeyWords": "Bluequant, Alpha, Bot, Trace, USDT, Finace, Quant"
+  },
+  "index": {
     "create_successfully_common": "Create {field} successfully",
     "update_successfully_common": "Update {field} successfully",
     "placeholder_common": "Enter {field} ",
-    "required_common": "This {field} is require"
-  },
-  "index": {
+    "required_common": "This {field} is require",
     "author": "Author",
     "alpha": "Alpha",
     "bot": "Bot",

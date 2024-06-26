@@ -77,9 +77,6 @@ export function AlphaListTopWrap({
                 <MenuItem value={GetAlphaStatus.APPROVE}>
                   {t('approval')}
                 </MenuItem>
-                <MenuItem value={GetAlphaStatus.CREATED}>
-                  {t('created')}
-                </MenuItem>
                 <MenuItem value={GetAlphaStatus.PENDING}>
                   {t('pending')}
                 </MenuItem>

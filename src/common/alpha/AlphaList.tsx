@@ -56,7 +56,7 @@ export const AlphaListShare = () => {
             paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
           }
           statusAlpha={
-            paramsGetAlphaMarketplace.status || GetAlphaStatus.CREATED
+            paramsGetAlphaMarketplace.status || GetAlphaStatus.PENDING
           }
           handleFilterStatus={handleFilter}
           totalAlpha={alphaMarketplace?.meta?.itemCount || 0}
