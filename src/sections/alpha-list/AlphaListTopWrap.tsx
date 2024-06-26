@@ -2,7 +2,10 @@
 
 import { CardWhiteShadow } from '@/components/Card';
 import { AppCheckbox } from '@/components/Checkbox';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import {
+  GetAlphaPStatisticsSort,
+  GetAlphaStatus,
+} from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import {
   Box,
   MenuItem,
@@ -15,21 +18,30 @@ import { useTranslations } from 'next-intl';
 
 export function AlphaListTopWrap({
   sortValue,
+  statusAlpha,
   totalAlpha = 0,
+  handleFilterStatus,
   callBackSortSelect,
   enableSelectOwner = false,
   enableCheckSelectAlpha = false,
 }: {
   callBackSortSelect: (value: GetAlphaPStatisticsSort) => void;
   totalAlpha: number;
+  handleFilterStatus?: (data: { status: GetAlphaStatus }) => void;
+  statusAlpha?: GetAlphaStatus;
   sortValue: GetAlphaPStatisticsSort;
   enableSelectOwner?: boolean;
   enableCheckSelectAlpha?: boolean;
 }) {
   const t = useTranslations('index');
-
   const handleChangeSelect = (event: SelectChangeEvent) => {
     callBackSortSelect(event.target.value as GetAlphaPStatisticsSort);
+  };
+  const handleFilterStatusFC = (event: SelectChangeEvent) => {
+    handleFilterStatus &&
+      handleFilterStatus({
+        status: event.target.value as GetAlphaStatus,
+      });
   };
 
   return (
@@ -46,6 +58,32 @@ export function AlphaListTopWrap({
           </Typography>
         </Box>
         <Stack spacing={2} alignItems='center'>
+          {statusAlpha && (
+            <>
+              <Typography
+                variant={'body' as any}
+                color={'body' as any}
+                component='label'
+              >
+                {t('status')}
+              </Typography>
+              <Select
+                sx={{
+                  width: 111,
+                }}
+                value={statusAlpha}
+                onChange={handleFilterStatusFC}
+              >
+                <MenuItem value={GetAlphaStatus.APPROVE}>
+                  {t('approval')}
+                </MenuItem>
+                <MenuItem value={GetAlphaStatus.PENDING}>
+                  {t('pending')}
+                </MenuItem>
+                <MenuItem value={GetAlphaStatus.REJECT}>{t('reject')}</MenuItem>
+              </Select>
+            </>
+          )}
           <Typography
             variant={'body' as any}
             color={'body' as any}
@@ -61,14 +99,16 @@ export function AlphaListTopWrap({
             onChange={handleChangeSelect}
             disabled={!totalAlpha}
           >
-            <MenuItem value={GetAlphaPStatisticsSort.all}>All</MenuItem>
+            <MenuItem value={GetAlphaPStatisticsSort.all}>{t('all')}</MenuItem>
             <MenuItem value={GetAlphaPStatisticsSort.topReturns}>
-              Returns
+              {t('returns')}
             </MenuItem>
             <MenuItem value={GetAlphaPStatisticsSort.topAum}>AUM</MenuItem>
-            <MenuItem value={GetAlphaPStatisticsSort.topPrice}>Price</MenuItem>
+            <MenuItem value={GetAlphaPStatisticsSort.topPrice}>
+              {t('price')}
+            </MenuItem>
             <MenuItem value={GetAlphaPStatisticsSort.topGeneratedFee}>
-              Earnings
+              {t('earnings')}
             </MenuItem>
           </Select>
         </Stack>

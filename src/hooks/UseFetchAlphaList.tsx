@@ -1,6 +1,7 @@
 import {
   GetAlphaPStatisticsDto,
   GetAlphaPStatisticsSort,
+  GetAlphaStatus,
 } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { Sort } from '@/dto/common.dto';
 import { getAllAlphaStart, getAlphaSlice } from '@/redux/slices/alpha-slice';
@@ -10,7 +11,17 @@ import { useFormik } from 'formik';
 import { useEffect } from 'react';
 import * as Yup from 'yup';
 
-export function useFetchAlphaList({ take }: { take?: number }) {
+export function useFetchAlphaList({
+  take,
+  status,
+  creatorId,
+  ownerId,
+}: {
+  take?: number;
+  status?: GetAlphaStatus;
+  creatorId?: number;
+  ownerId?: number;
+}) {
   const dispatch = useAppDispatch();
 
   const { paramsGetAlphaMarketplace } = useAppSelector(getAlphaSlice);
@@ -21,6 +32,9 @@ export function useFetchAlphaList({ take }: { take?: number }) {
       take: take || 12,
       orderBy: GetAlphaPStatisticsSort.topReturns as any,
       sortBy: Sort.DESC,
+      status: status,
+      creatorId: creatorId,
+      ownerId: ownerId,
     });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -112,5 +126,5 @@ export function useFetchAlphaList({ take }: { take?: number }) {
     onReset: handleResetFilter,
   });
 
-  return { formik, handleChangePage, handleChangeSort };
+  return { formik, handleChangePage, handleChangeSort, handleFilter };
 }

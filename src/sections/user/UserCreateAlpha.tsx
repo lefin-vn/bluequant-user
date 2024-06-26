@@ -116,7 +116,7 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
   ) => {
     const files = e.target.files;
     const formData = new FormData();
-
+    formik.handleChange(e);
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
       if (file.type !== 'text/xml' && checkFileXml) {
@@ -127,7 +127,6 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
       formik.setFieldValue('isFileXml', true);
       formData.append('uploadFiles', file);
     }
-    formik.handleChange(e);
     formData.append('type', fieldType);
     uploadFile.mutate({ formData, fieldName: e.target.name });
   };
@@ -249,7 +248,7 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
                           <TextField
                             name='configPath'
                             type='file'
-                            inputProps={{ multiple: true }}
+                            inputProps={{ multiple: true, accept: '.xml' }}
                             placeholder={GenerateUtil.placeholder(
                               t,
                               'post_alpha_config'

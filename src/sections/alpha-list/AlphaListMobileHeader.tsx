@@ -2,7 +2,10 @@ import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { FilterSvg } from '@/components/svgs/Filter';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import {
+  GetAlphaPStatisticsSort,
+  GetAlphaStatus,
+} from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { useVisible } from '@/hooks/UseVisible';
 import {
   Button,
@@ -31,6 +34,8 @@ const StackFilter = styled(Stack)(({ theme }) => ({
 export interface IAlphaListMobileHeader {
   sortValue: GetAlphaPStatisticsSort;
   totalAlpha: number;
+  statusAlpha?: GetAlphaStatus;
+  handleFilterStatus?: (data: { status: GetAlphaStatus }) => void;
   callBackSortSelect: (value: GetAlphaPStatisticsSort) => void;
   formik: any;
   isFormBotProcess?: boolean;
@@ -40,6 +45,8 @@ export function AlphaListMobileHeader({
   sortValue,
   totalAlpha = 0,
   callBackSortSelect,
+  statusAlpha,
+  handleFilterStatus,
   formik,
   isFormBotProcess = false,
 }: IAlphaListMobileHeader) {
@@ -50,6 +57,14 @@ export function AlphaListMobileHeader({
   const handleChangeSelect = (event: SelectChangeEvent) => {
     callBackSortSelect(event.target.value as GetAlphaPStatisticsSort);
   };
+
+  const handleFilterStatusFC = (event: SelectChangeEvent) => {
+    handleFilterStatus &&
+      handleFilterStatus({
+        status: event.target.value as GetAlphaStatus,
+      });
+  };
+
   return (
     <Fragment>
       <AppGrid xs={12}>
@@ -63,6 +78,15 @@ export function AlphaListMobileHeader({
           <FilterBtn variant='outlined' onClick={() => toggleBtnFilter()}>
             <AppSvgIcon width={22} height={16} icon={<FilterSvg />} />
           </FilterBtn>
+          {statusAlpha && (
+            <Select value={statusAlpha} onChange={handleFilterStatusFC}>
+              <MenuItem value={GetAlphaStatus.APPROVE}>
+                {t('approval')}
+              </MenuItem>
+              <MenuItem value={GetAlphaStatus.PENDING}>{t('pending')}</MenuItem>
+              <MenuItem value={GetAlphaStatus.REJECT}>{t('reject')}</MenuItem>
+            </Select>
+          )}
           <Select
             sx={{
               [`& .${inputBaseClasses.input}`]: {
