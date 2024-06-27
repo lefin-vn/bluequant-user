@@ -137,9 +137,7 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
   }, [updateSuccess]);
 
   useEffect(() => {
-    if (open) {
-      dispatch(clearNotification());
-    }
+    dispatch(clearNotification());
     formik.resetForm();
   }, [open]);
 

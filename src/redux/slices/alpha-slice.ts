@@ -15,6 +15,7 @@ export type IAlphaSlice = {
   loadingGetAlphaPStatsList: boolean;
   errorMessage?: string;
   updateSuccess?: boolean;
+  encodeBuyAlpha?: string;
 };
 
 const initialState: IAlphaSlice = {
@@ -23,6 +24,7 @@ const initialState: IAlphaSlice = {
   alphaMarketplace: {} as any,
   errorMessage: undefined,
   updateSuccess: false,
+  encodeBuyAlpha: undefined,
 };
 
 const sliceName = 'alphaSlice';
@@ -59,6 +61,15 @@ const alphaSlice = createSlice({
     clearNotification: (state: IAlphaSlice) => {
       state.errorMessage = undefined;
       state.updateSuccess = false;
+      state.loadingGetAlphaPStatsList = false;
+    },
+    getEncodeByAlpha: (state: IAlphaSlice, { payload }: { payload: any }) => {
+      state.loadingGetAlphaPStatsList = true;
+    },
+    getEncodeByAlphaSuccess: (state: IAlphaSlice, { payload }: any) => {
+      state.loadingGetAlphaPStatsList = false;
+      // state.encodeBuyAlpha = payload;
+      state.updateSuccess = true;
     },
   },
 });
@@ -73,6 +84,8 @@ export const {
   createAlpha,
   createAlphaSuccess,
   clearNotification,
+  getEncodeByAlpha,
+  getEncodeByAlphaSuccess,
 } = alphaSlice.actions;
 
 export default alphaSlice.reducer;

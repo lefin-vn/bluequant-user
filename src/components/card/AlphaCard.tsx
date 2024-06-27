@@ -4,7 +4,6 @@ import { CardWhiteShadow } from '@/components/Card';
 import { NavigationLink } from '@/components/NavigationLink';
 import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
-import { useVisible } from '@/hooks/UseVisible';
 import {
   SnackBarMessage,
   setSnackBarMessage,
@@ -29,7 +28,6 @@ import { AppCheckbox } from '../Checkbox';
 import { AppGrid } from '../Grid';
 import { AlphaPnlChart } from '../chart/AlphaPnlChart';
 import { AppSvgIcon } from '../icon/SvgIcon';
-import { ModalBuyAlpha } from '../modal/ModalBuyAlpha';
 import { HeartBorderSvg } from '../svgs/HeartBorder';
 
 const StyleAlphaCard = styled(CardWhiteShadow)(({ theme }) => ({
@@ -133,6 +131,8 @@ export interface IAlphaCardProps {
   isChecked?: boolean;
   showBtnBuy?: boolean;
   haveOwned?: boolean;
+  openModalBuyAlpha?: () => void;
+  handleBuyAlpha?: (alpha: AlphaPerformanceDto) => void;
 }
 
 export function AlphaCard({
@@ -142,16 +142,17 @@ export function AlphaCard({
   showBtnBuy = true,
   isChecked,
   haveOwned = false,
+  openModalBuyAlpha = () => {},
+  handleBuyAlpha = (alpha: AlphaPerformanceDto) => {},
 }: { alphaPerformance: AlphaPerformanceDto } & IAlphaCardProps) {
   const isRedMode = (alphaPerformance?.rOneYear as number) < 0;
   const t = useTranslations('index');
 
   const dispatch = useAppDispatch();
-  const {
-    open: visibleModalBuyAlpha,
-    handleOpen: openModalBuyAlpha,
-    handleClose: closeModalBuyAlpha,
-  } = useVisible();
+  const handleBuyAlphaFC = () => {
+    handleBuyAlpha(alphaPerformance);
+    openModalBuyAlpha();
+  };
 
   return (
     <StyleAlphaCard className='alpha-card'>
@@ -220,17 +221,13 @@ export function AlphaCard({
               sx={{ height: 30 }}
               className='custom'
               variant='contained'
-              onClick={openModalBuyAlpha}
+              onClick={handleBuyAlphaFC}
             >
               {t('buy')}
             </Button>
           )}
         </Stack>
       )}
-      <ModalBuyAlpha
-        open={visibleModalBuyAlpha}
-        handleClose={closeModalBuyAlpha}
-      />
     </StyleAlphaCard>
   );
 }

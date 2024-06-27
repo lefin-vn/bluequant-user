@@ -145,9 +145,7 @@ const UserChildContent = ({
   }, [updateSuccess]);
 
   useEffect(() => {
-    if (visibleModalEditProflile) {
-      dispatch(clearNotification());
-    }
+    dispatch(clearNotification());
   }, [visibleModalEditProflile]);
 
   return (
