@@ -1,5 +1,4 @@
-import { JsonRpcSigner, Web3Provider } from '@ethersproject/providers';
-import { Contract, ethers } from 'ethers';
+import { BrowserProvider, Contract, JsonRpcSigner, ethers } from 'ethers';
 import { toast } from 'react-toastify';
 
 export enum EventPayment {
@@ -11,8 +10,11 @@ export enum EventPayment {
 }
 
 export class ContractService {
-  private library: Web3Provider;
-  private account: string;
+  private library: BrowserProvider;
+  private singer: JsonRpcSigner = null as any;
+  protected instance: Contract = null as any;
+  public address: string = '';
+  private ABI: any;
 
   static errorCode = {
     METAMASK_PENDING: -32002,
@@ -22,31 +24,27 @@ export class ContractService {
     UNPREDICTABLE_GAS_LIMIT: 'UNPREDICTABLE_GAS_LIMIT',
   };
 
-  constructor(library: Web3Provider, account: string) {
+  constructor(library: BrowserProvider, address, ABI) {
     this.library = library;
-    this.account = account;
+    this.ABI = ABI;
+    this.address = address;
+    this.instance = this.getContract(address, this.ABI, library);
   }
 
-  private _getProviderOrSigner = (
-    library: Web3Provider,
-    account?: string
-  ): Web3Provider | JsonRpcSigner => {
-    return account ? this.getSigner() : library;
-  };
+  async readyCall() {
+    this.singer = await this.library.getSigner();
+    this.instance = this.getContract(this.address, this.ABI, this.singer);
+  }
 
-  protected getSigner = (): JsonRpcSigner => {
-    return this.library.getSigner(this.account).connectUnchecked();
-  };
-
-  protected getContract = (address: string, ABI: any): Contract => {
+  protected getContract = (
+    address: string,
+    ABI: any,
+    singerOrProvider: JsonRpcSigner | BrowserProvider
+  ): Contract => {
     if (!ethers.isAddress(address)) {
       throw Error(`Invalid 'address' parameter '${address}'.`);
     }
-    return new Contract(
-      address,
-      ABI,
-      this._getProviderOrSigner(this.library) as any
-    );
+    return new Contract(address, ABI, singerOrProvider);
   };
 
   protected renderRevertMessage = (error: any) => {
@@ -59,17 +57,18 @@ export class ContractService {
   protected isRevert = (error: any) =>
     error?.toString()?.indexOf('execution reverted: ') !== -1;
 
-  protected sendTransaction = async (
+  public sendTransaction = async (
     abiCode: string,
     to: string,
     callbackTransaction: (event: EventPayment, data: any) => void
   ) => {
     try {
-      const singer = this.getSigner();
-      const address = await singer.getAddress();
-      const gasPrice = await singer.getGasPrice();
-      const nonce = await singer.getTransactionCount();
-      const sendResponse = await singer.sendTransaction({
+      await this.readyCall();
+      const address = this.singer.address;
+      const gasPrice = (await this.library.getFeeData()).gasPrice;
+
+      const nonce = await this.singer.getNonce();
+      const sendResponse = await this.singer.sendTransaction({
         from: address,
         to,
         data: abiCode,

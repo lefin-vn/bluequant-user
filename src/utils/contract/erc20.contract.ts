@@ -1,18 +1,11 @@
-import { Web3Provider } from '@ethersproject/providers';
-import { Contract } from 'ethers';
+import { BrowserProvider, ContractTransactionResponse } from 'ethers';
 import { toast } from 'react-toastify';
 import ABI from './abi/ERC20.abi.json';
 import { ContractService } from './base.contract';
 
 export class ERC20Contract extends ContractService {
-  private address: string;
-
-  private instance: Contract;
-
-  constructor(library: Web3Provider, account: string, contractAddress: string) {
-    super(library, account);
-    this.address = contractAddress;
-    this.instance = this.getContract(this.address, ABI);
+  constructor(library: BrowserProvider, contractAddress: string) {
+    super(library, contractAddress, ABI);
   }
 
   getBalance = async (address: string): Promise<any> => {
@@ -27,15 +20,18 @@ export class ERC20Contract extends ContractService {
     return await this.instance.symbol();
   };
 
-  approve = async (spender: string, amount: string, callback) => {
+  approve = async (spender: string, amount: any, callback) => {
     try {
-      const transaction = await this.instance.approve(spender, amount);
+      await this.readyCall();
+      const transaction: ContractTransactionResponse =
+        await this.instance.approve(spender, amount);
+      console.log('transaction: ', transaction);
       const transactionReceipt = await transaction.wait(1);
-      callback(transactionReceipt);
+      callback && callback(transactionReceipt);
       toast.success('Approve success');
     } catch (error: any) {
       console.log('error: ', error);
-      callback(null);
+      callback && callback(null);
       toast.warning(error?.message);
     }
   };

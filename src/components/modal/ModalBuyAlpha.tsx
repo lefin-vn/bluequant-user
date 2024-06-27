@@ -2,16 +2,16 @@ import { AppModal } from '@/components/modal/AppModal';
 import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { useVisible } from '@/hooks/UseVisible';
 import {
+  clearNotification,
   getAlphaPStatsError,
   getAlphaSlice,
   getEncodeByAlpha,
-  getEncodeByAlphaSuccess,
-  clearNotification,
 } from '@/redux/slices/alpha-slice';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { alphaAuthRequest } from '@/request/alpha.request';
 import { BuyTokenContract } from '@/utils/contract/buy-token.contract';
+import { ERC20Contract } from '@/utils/contract/erc20.contract';
 import { FormatUtil } from '@/utils/format';
 import {
   Box,
@@ -22,7 +22,7 @@ import {
   styled,
 } from '@mui/material';
 import Button from '@mui/material/Button';
-import { ethers } from 'ethers';
+import { MaxUint256, ethers, parseUnits } from 'ethers';
 import { useTranslations } from 'next-intl';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { UserWalletMetamask } from '../svgs/MypageWalletMetamask';
@@ -65,6 +65,9 @@ const ButtonCreateApi = styled(Button)(({ theme }) => ({
   width: 110,
 }));
 
+const buyNFTAddress = process.env.NEXT_PUBLIC_BUY_NFT_ADDRESS || '';
+const usdtAddress = process.env.NEXT_PUBLIC_ERC20_TOKEN_ADDRESS || '';
+
 export function ModalBuyAlpha({
   open,
   handleClose,
@@ -90,15 +93,48 @@ export function ModalBuyAlpha({
     handleClose: closeModalBuyAlphaSuccessfully,
   } = useVisible();
 
+  const verifyAllowance = async (price) => {
+    const usdtContract = new ERC20Contract(
+      new ethers.BrowserProvider(window.ethereum) as any,
+      usdtAddress
+    );
+
+    const allowance = await usdtContract.getAllowance(
+      wallet as any,
+      buyNFTAddress
+    );
+
+    if (allowance < price) {
+      await usdtContract.approve(buyNFTAddress, MaxUint256, null);
+    }
+  };
+
   const handleBuyAlpha = async () => {
     try {
       await dispatch(getEncodeByAlpha(alphaPerformance?.alpha?.id as number));
+
+      await verifyAllowance(
+        parseUnits(String(alphaPerformance?.currentPrice as any), 18)
+      );
+
       const response = await alphaAuthRequest.encodeBuyAlpha(
         alphaPerformance?.alpha?.id as number
       );
-      await getProfile(wallet, response);
+
+      const buyTokenContract = new BuyTokenContract(
+        new ethers.BrowserProvider(window.ethereum) as any,
+        buyNFTAddress
+      );
+
+      await buyTokenContract.sendTransaction(
+        response,
+        buyNFTAddress,
+        handleResponseBuyAlpha
+      );
+
       dispatch(clearNotification());
     } catch (e: any) {
+      console.log('e: ', e);
       dispatch(getAlphaPStatsError(e));
     }
   };
@@ -111,18 +147,7 @@ export function ModalBuyAlpha({
   //   updateSuccess && handleClose();
   //   updateSuccess && openModalBuyAlphaSuccessfully();
   // }, [updateSuccess]);
-  const getProfile = async (account, encodeBuyAlpha) => {
-    const buyTokenContract = new BuyTokenContract(
-      new ethers.BrowserProvider(window.ethereum) as any,
-      account,
-      process.env.NEXT_PUBLIC_ERC20_TOKEN_ADDRESS as any
-    );
-    buyTokenContract.sendTransaction(
-      encodeBuyAlpha,
-      process.env.NEXT_PUBLIC_BUYNFT_ADDRESS as any,
-      handleResponseBuyAlpha
-    );
-  };
+
   const handleResponseBuyAlpha = (e, data) => {
     console.log('handleResponseE', e);
     console.log('handleResponseData', data);

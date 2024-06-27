@@ -1,4 +1,4 @@
-import { PayloadName } from '@/dto/common.dto';
+import { PayloadName } from '../../dto/common.dto';
 
 export type ConnectWalletAction = Record<
   PayloadName,

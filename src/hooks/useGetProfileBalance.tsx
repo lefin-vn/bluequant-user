@@ -9,7 +9,6 @@ export const useGetProfileBalance = () => {
   const getProfileBalance = async (account) => {
     const usdtContract = new ERC20Contract(
       new ethers.BrowserProvider(window.ethereum) as any,
-      account,
       process.env.NEXT_PUBLIC_ERC20_TOKEN_ADDRESS as any
     );
     const usdtBalance = await usdtContract.getBalance(account);
