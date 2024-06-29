@@ -1,7 +1,7 @@
 'use client';
 
-import { useFetchAlphaList } from '@/hooks/UseFetchAlphaList';
-import { useFetchBotList } from '@/hooks/UseFetchBotList';
+import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
+import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { HomeBanner } from './HomeBanner';
 import { HomeTopAuthor } from './HomeTopAuthor';

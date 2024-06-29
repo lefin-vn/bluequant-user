@@ -13,7 +13,7 @@ import {
 import { useTranslations } from 'next-intl';
 import React from 'react';
 import { IThemeCustom } from '../../theme/theme';
-import { useVisible } from '@/hooks/UseVisible';
+import { useVisible } from '@/hooks/use-visible';
 import { AppModal } from '@/components/modal/AppModal';
 import { RenderStatusContent } from './UserInvestmentStatusContent';
 import { ListInvestData } from '@/data/my-page-wallet-data';

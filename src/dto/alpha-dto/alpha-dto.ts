@@ -11,6 +11,7 @@ export interface AlphaDto extends AbstractTimeEntityDto {
   pnlUrl?: string;
   feeUrl?: string;
   aumUrl?: string;
+  id?: number;
   tokenWeightsUrl?: string;
   creatorId?: number;
   ownerId?: number;

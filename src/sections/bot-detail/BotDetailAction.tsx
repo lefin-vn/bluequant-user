@@ -7,7 +7,7 @@ import { ModalCopyBot } from '@/components/modal/ModalCopyBot';
 import { ModalSubmitBot } from '@/components/modal/ModalSubmitBot';
 import { BotDetailTemporaryMoreInfoPopover } from '@/components/popover/BotDetailTemporaryPopoverActionInfo';
 import { Info24Svg } from '@/components/svgs/Info24';
-import { useVisible } from '@/hooks/UseVisible';
+import { useVisible } from '@/hooks/use-visible';
 import { BotAction } from '@/interface/bot-interface/bot-action-interface';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import {

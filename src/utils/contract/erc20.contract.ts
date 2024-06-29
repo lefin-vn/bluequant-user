@@ -1,18 +1,12 @@
-import { Web3Provider } from '@ethersproject/providers';
-import { Contract } from 'ethers';
+import { TransactionType } from '@/dto/transaction-dto/transaction-dto';
+import { BrowserProvider, ContractTransactionResponse } from 'ethers';
 import { toast } from 'react-toastify';
 import ABI from './abi/ERC20.abi.json';
 import { ContractService } from './base.contract';
 
 export class ERC20Contract extends ContractService {
-  private address: string;
-
-  private instance: Contract;
-
-  constructor(library: Web3Provider, account: string, contractAddress: string) {
-    super(library, account);
-    this.address = contractAddress;
-    this.instance = this.getContract(this.address, ABI);
+  constructor(library: BrowserProvider, contractAddress: string) {
+    super(library, contractAddress, ABI);
   }
 
   getBalance = async (address: string): Promise<any> => {
@@ -27,15 +21,41 @@ export class ERC20Contract extends ContractService {
     return await this.instance.symbol();
   };
 
-  approve = async (spender: string, amount: string, callback) => {
+  approve = async ({
+    spender,
+    amount,
+    callback = null,
+    successMsg = '',
+  }: {
+    spender: string;
+    amount: any;
+    callback?: any;
+    successMsg?: any;
+  }) => {
     try {
-      const transaction = await this.instance.approve(spender, amount);
-      const transactionReceipt = await transaction.wait(1);
-      callback(transactionReceipt);
-      toast.success('Approve success');
+      await this.readyCall();
+
+      const transaction: ContractTransactionResponse =
+        await this.instance.approve(spender, amount);
+
+      await this.handleVerifyTransaction(
+        transaction.hash,
+        TransactionType.ERC20_APPROVE
+      );
+
+      const receipt = await transaction.wait(1);
+
+      await this.handleVerifyTransaction(
+        transaction.hash,
+        TransactionType.ERC20_APPROVE
+      );
+
+      toast.success(successMsg);
+
+      return receipt;
     } catch (error: any) {
       console.log('error: ', error);
-      callback(null);
+      // callback && callback(null);
       toast.warning(error?.message);
     }
   };

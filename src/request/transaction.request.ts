@@ -1,0 +1,13 @@
+import { VerifyTransactionDto } from '@/dto/transaction-dto/verify-transaction-dto';
+import { AxiosCSRequest } from './base/axios';
+import { SSRequest } from './base/server-side';
+
+class TransactionAuthAPI extends AxiosCSRequest {
+  verifyTransaction = async (body: VerifyTransactionDto): Promise<any> => {
+    return await this.post(`/verify-transaction`, body);
+  };
+}
+
+export const transactionAuthAPI = new TransactionAuthAPI(
+  SSRequest.transactionAuthAPIUrl
+);

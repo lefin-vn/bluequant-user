@@ -1,6 +1,6 @@
 import { AppGrid } from '@/components/Grid';
-import { useFetchAlphaList } from '@/hooks/UseFetchAlphaList';
-import { useFetchBotList } from '@/hooks/UseFetchBotList';
+import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
+import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
 import { ProfileInfoShare } from '@/common/profile/ProfileInfo';
 import { ProfilePerformanceShare } from '../profile/ProfilePerformance';
 import { ProfileStatsShare } from '@/common/profile/ProfileStats';

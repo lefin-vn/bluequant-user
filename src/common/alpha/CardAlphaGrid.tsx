@@ -3,12 +3,14 @@
 import { AlphaCard, IAlphaCardProps } from '@/components/card/AlphaCard';
 import { EmptyData } from '@/components/EmptyData';
 import { AppGrid } from '@/components/Grid';
+import { ModalBuyAlpha } from '@/components/modal/ModalBuyAlpha';
 import { AlphaContext } from '@/context/AlphaContext';
 import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { useVisible } from '@/hooks/use-visible';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import { Grid2Props } from '@mui/material';
-import React, { useContext, useMemo } from 'react';
+import React, { useContext, useMemo, useState } from 'react';
 
 export const CardAlphaGridShare = ({
   alphas,
@@ -27,7 +29,14 @@ export const CardAlphaGridShare = ({
   const defaultSm = applyDefault ? 4 : undefined;
 
   const { isOwned } = useContext(AlphaContext);
+  const [chooseBuyAlpha, setChooseBuyAlpha] = useState<AlphaPerformanceDto>();
   const { myProfile } = useAppSelector(getUserSlice);
+
+  const {
+    open: visibleModalBuyAlpha,
+    handleOpen: openModalBuyAlpha,
+    handleClose: closeModalBuyAlpha,
+  } = useVisible();
 
   const renderAlphaCards = useMemo(() => {
     if (!alphas || alphas?.length == 0) {
@@ -43,6 +52,10 @@ export const CardAlphaGridShare = ({
             alphaPerformance={alpha}
             {...alphaCardProps}
             haveOwned={alpha?.alpha?.creator?.id == myProfile?.id}
+            openModalBuyAlpha={openModalBuyAlpha}
+            handleBuyAlpha={(alpha) => {
+              setChooseBuyAlpha(alpha);
+            }}
           />
         </AppGrid>
       ))
@@ -52,6 +65,13 @@ export const CardAlphaGridShare = ({
   return (
     <AppGrid container spacing={spacing ? spacing : 2} {...containerProps}>
       {renderAlphaCards}
+      {chooseBuyAlpha && (
+        <ModalBuyAlpha
+          open={visibleModalBuyAlpha}
+          handleClose={closeModalBuyAlpha}
+          alphaPerformance={chooseBuyAlpha}
+        />
+      )}
     </AppGrid>
   );
 };

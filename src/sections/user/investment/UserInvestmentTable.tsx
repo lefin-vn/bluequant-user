@@ -14,7 +14,7 @@ import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 import { AppModal } from '@/components/modal/AppModal';
 import { ListInvestData } from '@/data/my-page-wallet-data';
-import { useVisible } from '@/hooks/UseVisible';
+import { useVisible } from '@/hooks/use-visible';
 import {
   BtnModalCancel,
   BtnModalSave,

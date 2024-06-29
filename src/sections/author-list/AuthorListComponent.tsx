@@ -8,7 +8,7 @@ import { AppGrid } from '@/components/Grid';
 import { AppPagination } from '@/components/Pagination';
 import { AuthorData } from '@/data/author-data';
 import { GetBotPStatisticsSort } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
-import { useFetchBotList } from '@/hooks/UseFetchBotList';
+import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
 import { getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
 import {
@@ -30,7 +30,7 @@ import { BotListMobileHeader } from '../bot-list/BotListMobileHeader';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { AuthorListBreadCrumbsNav } from './AuthorListBreadCrumbsNav';
 import { AuthorListMobileHeader } from './AuthorListMobileHeader';
-import { useFetchAlphaList } from '@/hooks/UseFetchAlphaList';
+import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { AuthorListTopWrap } from './AuthorListTopWrap';

@@ -1,4 +1,5 @@
 import {
+  WalletStatus,
   connectWallet,
   disconnectWallet,
   getWalletSlice,
@@ -8,7 +9,7 @@ import Constants from '@/utils/constant';
 import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { toast } from 'react-toastify';
-import { useGetProfileBalance } from './useGetProfileBalance';
+import { useGetProfileBalance } from '../fetch/use-get-profile-balance';
 const debounce = require('lodash.debounce');
 
 export const useMetamaskListen = () => {
@@ -39,7 +40,28 @@ export const useMetamaskListen = () => {
       }
     };
 
+    // const addToken = async () => {
+    //   try {
+    //     // wasAdded is a boolean. Like any RPC method, an error may be thrown.
+    //     await (window as any).ethereum.request({
+    //       method: 'wallet_watchAsset',
+    //       params: {
+    //         type: 'ERC20', // Initially only supports ERC20, but eventually more!
+    //         options: {
+    //           address: process.env.NEXT_PUBLIC_ERC20_TOKEN_ADDRESS, // The address that the token is at.
+    //           // symbol: 'LHD', // A ticker symbol or shorthand, up to 5 chars.
+    //           // decimals: 18, // The number of decimals in the token
+    //           // // image: tokenImage, // A string url of the token logo
+    //         },
+    //       },
+    //     });
+    //   } catch (error) {
+    //     console.log(error);
+    //   }
+    // };
+
     switchNetwork();
+    // addToken();
   }, [chainId]);
 
   useEffect(() => {
@@ -51,11 +73,12 @@ export const useMetamaskListen = () => {
   return () => {
     window.ethereum.on('accountsChanged', async (newAccounts: string[]) => {
       if (newAccounts.length > 0) {
-        // // uppon receiving a new wallet, we'll request again the balance to synchronize the UI.
-        // const newBalance = await window.ethereum!.request({
-        //   method: 'egetBalance',
-        //   params: [newAccounts[0], 'latest'],
-        // });
+        console.log('wallet: ', wallet, newAccounts[0]);
+        if (wallet !== newAccounts[0]) {
+          dispatch(disconnectWallet());
+          return;
+        }
+        // uppon receiving a new wallet, we'll request again the balance to synchronize the UI.
         const chainId = await window.ethereum.request({
           method: 'eth_chainId',
         });

@@ -7,7 +7,7 @@ import {
   GetAlphaPStatisticsSort,
   GetAlphaStatus,
 } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
-import { useFetchAlphaList } from '@/hooks/UseFetchAlphaList';
+import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { IUserAlphaBtn } from '@/interface/user-interface/user-alpha-btn-interface';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';

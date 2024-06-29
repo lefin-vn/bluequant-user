@@ -13,7 +13,7 @@ import { SearchSvg } from '@/components/svgs/Search';
 import { TopAuthorTable } from '@/components/table/TopAuthorTable';
 
 import { HomePageTitle } from '@/sections/home-page/HomeTypography';
-import { useFetchAlphaList } from '@/hooks/UseFetchAlphaList';
+import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import {
   Box,
   Stack,

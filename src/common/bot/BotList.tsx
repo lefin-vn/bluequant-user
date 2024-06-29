@@ -7,7 +7,7 @@ import { BotListByPStatistics } from '@/sections/bot-list/BotListByPerformanceSt
 import { BotListMobileHeader } from '@/sections/bot-list/BotListMobileHeader';
 import { BotListTopWrap } from '@/sections/bot-list/BotListTopWrap';
 import { GetBotPStatisticsSort } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
-import { useFetchBotList } from '@/hooks/UseFetchBotList';
+import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
 import { getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
 import { Hidden, LinearProgress, Theme, useMediaQuery } from '@mui/material';

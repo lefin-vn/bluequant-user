@@ -6,7 +6,7 @@ import { ProfileBannerShare } from '@/common/profile/ProfileBanner';
 import { AlphaContextProvider } from '@/context/AlphaContext';
 import { BotContextProvider } from '@/context/BotContext';
 import { UserDto } from '@/dto/user-dto/user-dto';
-import { useVisible } from '@/hooks/UseVisible';
+import { useVisible } from '@/hooks/use-visible';
 import { IUserAlphaBtn } from '@/interface/user-interface/user-alpha-btn-interface';
 import {
   IUserBotBtn,

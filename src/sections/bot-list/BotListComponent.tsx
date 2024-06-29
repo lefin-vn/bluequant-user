@@ -5,7 +5,7 @@ import { AppGrid } from '@/components/Grid';
 import { AppPagination } from '@/components/Pagination';
 import { FormSearchBots } from '@/components/form/FormSearchBot';
 import { GetBotPStatisticsSort } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
-import { useFetchBotList } from '@/hooks/UseFetchBotList';
+import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
 import { getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
 import {

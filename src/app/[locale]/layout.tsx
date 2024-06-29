@@ -9,7 +9,7 @@ import { getMessages } from 'next-intl/server';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import '../globals.css';
-import Providers from '@/request/query-client';
+import Providers from '@/request/base/query-client';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { Meta }: IntlMessages = (await getMessages()) as any;

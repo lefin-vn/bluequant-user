@@ -1,6 +1,6 @@
 /* eslint-disable react/jsx-key */
 'use client';
-import { usePopover } from '@/hooks/UsePopover';
+import { usePopover } from '@/hooks/use-popover';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import {
   Box,

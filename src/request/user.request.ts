@@ -1,7 +1,7 @@
 import { LoginResponse } from '@/dto/common.dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
-import { AxiosCSRequest } from './axios';
-import { SSRequest } from './server-side';
+import { AxiosCSRequest } from './base/axios';
+import { SSRequest } from './base/server-side';
 
 class UserRequest extends AxiosCSRequest {
   getInfoById = async (id: number): Promise<UserDto> => {

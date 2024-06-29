@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 import { persistReducer } from 'redux-persist';
 import {
   ConnectWalletAction,
-  GetBalanceTokenSuccess,
+  GetProfileBalanceSuccess,
   PageLoadedWalletAction,
 } from '../actions/wallet-action';
 import { getPersistConfig } from '../storage';
@@ -49,18 +49,13 @@ const walletSlice = createSlice({
       state.balance = null;
       state.chainId = null;
     },
-    // getBalanceToken: (
-    //   state: IWalletSlice,
-    //   { payload }: ConnectWalletAction
-    // ) => {},
-
-    getBalanceTokenSuccess: (
+    getProfileBalanceSuccess: (
       state: IWalletSlice,
-      { payload }: GetBalanceTokenSuccess
+      { payload }: GetProfileBalanceSuccess
     ) => {
       state.usdtBalance = payload.usdtBalance;
+      state.balance = state.balance || payload.nativeBalance;
     },
-
     changNetwork: (state: IWalletSlice, { payload }: { payload: string }) => {
       state.chainId = payload;
     },
@@ -93,7 +88,7 @@ export const {
   loadingWallet,
   idleWallet,
   changNetwork,
-  getBalanceTokenSuccess,
+  getProfileBalanceSuccess,
 } = walletSlice.actions;
 
 export default persistReducer(

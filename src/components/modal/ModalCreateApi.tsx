@@ -1,6 +1,6 @@
 import { AppModal } from '@/components/modal/AppModal';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
-import { useVisible } from '@/hooks/UseVisible';
+import { useVisible } from '@/hooks/use-visible';
 import { InputBase, MenuItem, Select, Stack, styled } from '@mui/material';
 import Button from '@mui/material/Button';
 
