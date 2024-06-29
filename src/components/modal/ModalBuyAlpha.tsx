@@ -2,6 +2,7 @@ import { AppModal } from '@/components/modal/AppModal';
 import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { TransactionType } from '@/dto/transaction-dto/transaction-dto';
 import { useVisible } from '@/hooks/use-visible';
+
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppSelector } from '@/redux/store';
 import { alphaAuthRequest } from '@/request/alpha.request';
@@ -12,8 +13,10 @@ import {
   Box,
   Checkbox,
   CircularProgress,
+  Divider,
   FormControlLabel,
   Stack,
+  Typography,
   styled,
 } from '@mui/material';
 import Button from '@mui/material/Button';
@@ -23,12 +26,16 @@ import { useState } from 'react';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { UserWalletMetamask } from '../svgs/MypageWalletMetamask';
 import { ModalBuyAlphaSuccessfully } from './ModalBuyAlphaSuccessfully';
+import { toast } from 'react-toastify';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { GenerateUtil } from '@/utils/generate';
+import { BuyAlphaStatus } from '@/dto/alpha-dto/upload';
 
 const TitleCreateApi = styled('h1')(({ theme }) => ({
   fontSize: '24px',
   textAlign: 'center',
 }));
-const Box1 = styled('div')(({ theme }) => ({
+const BodyName = styled(Box)(({ theme }) => ({
   width: '100%',
   borderRadius: '9px',
   padding: '12px 16px ',
@@ -41,16 +48,22 @@ const LabelAlphaName = styled('div')(({ theme }) => ({
 const LabelCreatorName = styled('div')(({ theme }) => ({
   fontSize: '16px',
 }));
-const Box2 = styled('div')(({ theme }) => ({
-  width: '100%',
-  marginTop: 35,
-}));
-const Box3 = styled('div')(({ theme }) => ({
+
+const BodyMetamask = styled(Box)(({ theme }) => ({
   width: '100%',
   borderRadius: '9px',
   padding: ' 16px',
   marginTop: 40,
   border: '1px solid #EFEFEF',
+}));
+const MetamaskBodyIcon = styled(Box)(({ theme }) => ({
+  width: '40px',
+  height: '40px',
+  background: '#F5F5F5',
+  borderRadius: '5px',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
 }));
 
 const ButtonCancel = styled(Button)(({ theme }) => ({
@@ -77,6 +90,11 @@ export function ModalBuyAlpha({
   const [loadingBuyAlpha, setLoadingBuyAlpha] = useState(false);
 
   const t = useTranslations('index');
+  const { myProfile } = useAppSelector(getUserSlice);
+  const [statusProcess, setStatusProcess] = useState<String>(
+    GenerateUtil.pleaseMsg(t, BuyAlphaStatus.WAIT_ACCEPT_TRANSACTION)
+  );
+
   const {
     open: visibleModalBuyAlphaSuccessfully,
     handleOpen: openModalBuyAlphaSuccessfully,
@@ -104,6 +122,14 @@ export function ModalBuyAlpha({
   };
 
   const handleBuyAlpha = async () => {
+    if (!myProfile) {
+      toast.warning(GenerateUtil.pleaseMsg(t, 'connect_your_wallet'));
+
+      handleClose();
+
+      return;
+    }
+
     try {
       setLoadingBuyAlpha(true);
 
@@ -122,13 +148,18 @@ export function ModalBuyAlpha({
         buyNFTAddress
       );
 
-      await buyTokenContract.sendTransaction(
+      const receipt = await buyTokenContract.sendTransaction(
         response,
         buyNFTAddress,
-        TransactionType.BUY_ALPHA
+        TransactionType.BUY_ALPHA,
+        () => {
+          setStatusProcess(
+            GenerateUtil.pleaseMsg(t, BuyAlphaStatus.CONFIRM_ACCEPT_TRANSACTION)
+          );
+        }
       );
       handleClose();
-      openModalBuyAlphaSuccessfully();
+      receipt && openModalBuyAlphaSuccessfully();
     } catch (e: any) {
       console.log('e: ', e);
     }
@@ -137,6 +168,17 @@ export function ModalBuyAlpha({
 
   return (
     <Box>
+      <Box
+        width={'100vw'}
+        height={'100vh'}
+        sx={{
+          position: 'fixed',
+          zIndex: 9999,
+          display: loadingBuyAlpha ? 'flex' : 'none',
+          top: 0,
+          left: 0,
+        }}
+      ></Box>
       <AppModal open={open} onClose={handleClose}>
         {loadingBuyAlpha ? (
           <Stack
@@ -144,13 +186,17 @@ export function ModalBuyAlpha({
             alignItems='center'
             height='100%'
             minHeight={580}
+            flexDirection={'column'}
           >
             <CircularProgress />
+            <Typography variant='h6' sx={{ marginTop: 1 }}>
+              {statusProcess}
+            </Typography>
           </Stack>
         ) : (
           <>
             <TitleCreateApi>{t('buy_alpha')}</TitleCreateApi>
-            <Box1>
+            <BodyName>
               <LabelAlphaName>
                 <b>{alphaPerformance?.alpha?.name}</b>
               </LabelAlphaName>
@@ -160,8 +206,8 @@ export function ModalBuyAlpha({
                   {alphaPerformance?.alpha?.creator?.name}
                 </LabelCreatorName>
               </Stack>
-            </Box1>
-            <Box2>
+            </BodyName>
+            <Box sx={{ width: '100%', marginTop: '35px' }}>
               <Stack
                 justifyContent={'space-between'}
                 style={{ fontSize: '14px' }}
@@ -184,12 +230,7 @@ export function ModalBuyAlpha({
                   <b>0.00</b>
                 </div>
               </Stack>
-              <div
-                style={{
-                  borderBottom: '1px solid #EFEFEF',
-                  margin: '12px 0',
-                }}
-              ></div>
+              <Divider sx={{ marginY: '12px', borderColor: '#EFEFEF' }} />
               <Stack
                 justifyContent={'space-between'}
                 style={{ fontSize: '18px' }}
@@ -201,39 +242,24 @@ export function ModalBuyAlpha({
                   <b>{`${alphaPerformance?.currentPrice} USDT`}</b>
                 </div>
               </Stack>
-            </Box2>
-            <Box3>
+            </Box>
+            <BodyMetamask>
               <Stack alignItems={'center'} spacing={2}>
-                <div
-                  style={{
-                    width: '40px',
-                    height: '40px',
-                    background: '#F5F5F5',
-                    borderRadius: '5px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
+                <MetamaskBodyIcon>
                   <AppSvgIcon
                     width={20}
                     height={17}
                     icon={<UserWalletMetamask />}
                   />
-                </div>
+                </MetamaskBodyIcon>
                 <div>{t('metamask')}</div>
                 <div> {FormatUtil.ellipsisCenter(wallet as string, 6, 6)}</div>
               </Stack>
-              <div
-                style={{
-                  borderBottom: '1px solid #EFEFEF',
-                  margin: '12px 0',
-                }}
-              ></div>
+              <Divider sx={{ marginY: '12px', borderColor: '#EFEFEF' }} />
               <div style={{ textAlign: 'right' }}>
                 <b>{`${usdtBalance} USDT`}</b>
               </div>
-            </Box3>
+            </BodyMetamask>
             <FormControlLabel
               style={{
                 marginTop: 25.5,

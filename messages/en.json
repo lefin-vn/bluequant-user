@@ -10,6 +10,7 @@
     "update_successfully_common": "Update {field} successfully",
     "placeholder_common": "Enter {field} ",
     "required_common": "This {field} is require",
+    "please_common": "Please {field}",
     "author": "Author",
     "alpha": "Alpha",
     "bot": "Bot",
@@ -276,6 +277,9 @@
     "earnings": "earnings",
     "approval": "Approval",
     "created": "Created",
-    "reject": "Reject"
+    "reject": "Reject",
+    "wait_accept_transaction": "accept your transaction",
+    "confirm_accept_transaction": "wait for transaction confirmation",
+    "wait_update_alpha": "wait for update alpha"
   }
 }

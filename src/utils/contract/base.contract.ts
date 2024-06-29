@@ -69,7 +69,8 @@ export class ContractService {
   public sendTransaction = async (
     abiCode: string,
     to: string,
-    type: TransactionType
+    type: TransactionType,
+    callbackStatus?: () => void
   ) => {
     try {
       await this.readyCall();
@@ -84,11 +85,10 @@ export class ContractService {
         gasPrice,
         nonce,
       });
-
+      callbackStatus && callbackStatus();
       this.handleVerifyTransaction(transaction.hash, type);
       const receipt = await transaction.wait(1);
       this.handleVerifyTransaction(transaction.hash, type);
-
       return receipt;
       // callbackTransaction(EventPayment.PAYMENT_SUCCESS, transactionReceipt);
     } catch (e: any) {

@@ -15,7 +15,6 @@ export type IAlphaSlice = {
   loadingGetAlphaPStatsList: boolean;
   errorMessage?: string;
   updateSuccess?: boolean;
-  encodeBuyAlpha?: string;
 };
 
 const initialState: IAlphaSlice = {
@@ -24,7 +23,6 @@ const initialState: IAlphaSlice = {
   alphaMarketplace: {} as any,
   errorMessage: undefined,
   updateSuccess: false,
-  encodeBuyAlpha: undefined,
 };
 
 const sliceName = 'alphaSlice';

@@ -15,16 +15,17 @@ type IAlphaListToggle = {
   handleFilter: (data: { status: GetAlphaStatus }) => void;
 };
 export const AlphaListToggle = ({ sx, handleFilter }: IAlphaListToggle) => {
-  const [state, setState] = useState<string | null>(GetAlphaStatus.CREATED);
+  const [state, setState] = useState<string | null>(GetAlphaStatus.APPROVE);
   const t = useTranslations('index');
 
   const handleChangeState = (
     event: React.MouseEvent<HTMLElement>,
     newAlignment: string | null
   ) => {
-    setState(newAlignment || state);
+    const newStatus = newAlignment || state;
+    setState(newStatus);
     handleFilter({
-      status: newAlignment as GetAlphaStatus,
+      status: newStatus as GetAlphaStatus,
     });
   };
 
@@ -51,7 +52,7 @@ export const AlphaListToggle = ({ sx, handleFilter }: IAlphaListToggle) => {
                 </ToggleButton>
               </AppGrid>
               <AppGrid xs={6}>
-                <ToggleButton value={GetAlphaStatus.CREATED} aria-label='2'>
+                <ToggleButton value={GetAlphaStatus.PENDING} aria-label='2'>
                   {t('pending')}
                 </ToggleButton>
               </AppGrid>
