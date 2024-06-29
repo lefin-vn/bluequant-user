@@ -3,7 +3,7 @@ import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { NavigationLink } from '@/components/NavigationLink';
 import { IconAddSvg } from '@/components/svgs/IconAdd';
 import { Metamask20Svg } from '@/components/svgs/Metamask-20';
-import { useVisible } from '@/hooks/UseVisible';
+import { useVisible } from '@/hooks/use-visible';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppSelector } from '@/redux/store';
 import { FormatUtil } from '@/utils/format';

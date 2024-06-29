@@ -1,3 +1,4 @@
+import { TransactionType } from '@/dto/transaction-dto/transaction-dto';
 import { BrowserProvider, ContractTransactionResponse } from 'ethers';
 import { toast } from 'react-toastify';
 import ABI from './abi/ERC20.abi.json';
@@ -20,18 +21,41 @@ export class ERC20Contract extends ContractService {
     return await this.instance.symbol();
   };
 
-  approve = async (spender: string, amount: any, callback) => {
+  approve = async ({
+    spender,
+    amount,
+    callback = null,
+    successMsg = '',
+  }: {
+    spender: string;
+    amount: any;
+    callback?: any;
+    successMsg?: any;
+  }) => {
     try {
       await this.readyCall();
+
       const transaction: ContractTransactionResponse =
         await this.instance.approve(spender, amount);
-      console.log('transaction: ', transaction);
-      const transactionReceipt = await transaction.wait(1);
-      callback && callback(transactionReceipt);
-      toast.success('Approve success');
+
+      await this.handleVerifyTransaction(
+        transaction.hash,
+        TransactionType.ERC20_APPROVE
+      );
+
+      const receipt = await transaction.wait(1);
+
+      await this.handleVerifyTransaction(
+        transaction.hash,
+        TransactionType.ERC20_APPROVE
+      );
+
+      toast.success(successMsg);
+
+      return receipt;
     } catch (error: any) {
       console.log('error: ', error);
-      callback && callback(null);
+      // callback && callback(null);
       toast.warning(error?.message);
     }
   };

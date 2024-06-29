@@ -3,7 +3,7 @@ import { AppGrid } from '@/components/Grid';
 import { ModalBlog } from '@/components/modal/ModalBlog';
 import { DownloadIcon } from '@/components/svgs/Download';
 import { ListMemberTeam } from '@/data/about-listmembers';
-import { useVisible } from '@/hooks/UseVisible';
+import { useVisible } from '@/hooks/use-visible';
 import { Box, Button, Stack, SxProps, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React from 'react';

@@ -5,7 +5,7 @@ import { Button, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useContext } from 'react';
 import { ModalBuyAlpha } from '@/components/modal/ModalBuyAlpha';
-import { useVisible } from '@/hooks/UseVisible';
+import { useVisible } from '@/hooks/use-visible';
 import { ServerSideContext } from '@/context/ServerSideContext';
 
 export function AlphaDetailPrice() {

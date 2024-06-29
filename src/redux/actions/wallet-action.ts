@@ -19,9 +19,10 @@ export type PageLoadedWalletAction = Record<
   }
 >;
 
-export type GetBalanceTokenSuccess = Record<
+export type GetProfileBalanceSuccess = Record<
   PayloadName,
   {
-    usdtBalance: any;
+    usdtBalance?: any;
+    nativeBalance?: any;
   }
 >;

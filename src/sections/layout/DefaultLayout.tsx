@@ -1,6 +1,6 @@
 'use client';
 
-import { useModalLayout } from '@/hooks/UseModalLayout';
+import { useModalLayout } from '@/hooks/use-modal-layout';
 import { Box } from '@mui/material';
 import { Fragment, ReactNode } from 'react';
 import { Footer } from './Footer';

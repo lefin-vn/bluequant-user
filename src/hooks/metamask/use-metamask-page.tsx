@@ -1,13 +1,11 @@
 import { getWalletSlice, pageLoadedWallet } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { useEffect } from 'react';
-import { useMetamaskAuth } from './UseMetamaskAuth';
-import { useMetamaskListen } from './UseMetamaskListen';
-import { useGetProfileBalance } from './useGetProfileBalance';
+import { useMetamaskAuth } from './use-metamask-auth';
+import { useMetamaskListen } from './use-metamask-listen';
 
 export const useMetamaskPage = () => {
   const listen = useMetamaskListen();
-  const { getProfileBalance } = useGetProfileBalance();
 
   useMetamaskAuth();
 

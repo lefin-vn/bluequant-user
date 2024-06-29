@@ -1,7 +1,7 @@
 /* eslint-disable react/no-unescaped-entities */
 'use client';
 
-import { useAppSnackbar } from '@/hooks/UseAppSnackbar';
+import { useAppSnackbar } from '@/hooks/use-app-snackbar';
 import { SnackBarMessage } from '@/redux/slices/layout-slice';
 import { AddToFavoriteSuccessSnackbar } from './AddToFavoriteSuccessSnackbar';
 

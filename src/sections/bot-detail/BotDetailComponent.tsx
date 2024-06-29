@@ -3,7 +3,7 @@
 import { AppContainer, ChildPaddingContainer } from '@/components/Container';
 import { AppGrid } from '@/components/Grid';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
-import { useFetchAlphaList } from '@/hooks/UseFetchAlphaList';
+import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { BotAction } from '@/interface/bot-interface/bot-action-interface';
 import { BotTabName } from '@/interface/bot-interface/bot-tab-interface';
 import { Box, Hidden, Theme, useMediaQuery } from '@mui/material';

@@ -1,13 +1,9 @@
 import { FormikInputField } from '@/components/formik/FormikInputField';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { UploadAlphaType } from '@/dto/alpha-dto/upload';
-import {
-  clearNotification,
-  createAlpha,
-  getAlphaSlice,
-} from '@/redux/slices/alpha-slice';
+import { createAlpha, getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
-import { uploadAuthFile } from '@/request/upload-auth-file';
+import { uploadAuthAPI } from '@/request/upload.request';
 import { GenerateUtil } from '@/utils/generate';
 import {
   Alert,
@@ -77,7 +73,7 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
     }: {
       formData: FormData;
       fieldName: string;
-    }) => uploadAuthFile.File(formData),
+    }) => uploadAuthAPI.file(formData),
     onSuccess: (data, { fieldName }) => {
       if (data) {
         formik.setFieldValue(fieldName, data);
@@ -137,7 +133,6 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
   }, [updateSuccess]);
 
   useEffect(() => {
-    dispatch(clearNotification());
     formik.resetForm();
   }, [open]);
 

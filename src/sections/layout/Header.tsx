@@ -16,7 +16,7 @@ import { MetamaskLogoSvg } from '@/components/svgs/Metamask';
 import { ProfileSvg } from '@/components/svgs/Profile';
 import { SearchSvg } from '@/components/svgs/Search';
 import { SettingSvg } from '@/components/svgs/Setting';
-import { useVisible } from '@/hooks/UseVisible';
+import { useVisible } from '@/hooks/use-visible';
 import { IntLink } from '@/navigation';
 import {
   disconnectWallet,

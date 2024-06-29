@@ -23,7 +23,7 @@ import {
 import { useTranslations } from 'next-intl';
 import { AlphaDetailUsage } from './AlphaDetailUsage';
 import { AlphaDetailHistory } from './AlphaDetailHistory';
-import { useFetchAlphaList } from '@/hooks/UseFetchAlphaList';
+import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 
 const MainContainer = styled(AppContainer)(({ theme }) => ({
   paddingTop: 80,

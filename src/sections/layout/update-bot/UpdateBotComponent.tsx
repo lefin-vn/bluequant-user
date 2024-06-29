@@ -1,6 +1,6 @@
 'use client';
 
-import { useFetchAlphaList } from '@/hooks/UseFetchAlphaList';
+import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import {
   UpdateBotState,
   changeUpdateBotState,

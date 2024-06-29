@@ -7,8 +7,8 @@ import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlph
 import { AppPagination } from '@/components/Pagination';
 import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
-import { useFetchAlphaList } from '@/hooks/UseFetchAlphaList';
-import { useVisible } from '@/hooks/UseVisible';
+import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
+import { useVisible } from '@/hooks/use-visible';
 import { useIntlRouter } from '@/navigation';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { CreateBotState } from '@/redux/slices/bot-slice';

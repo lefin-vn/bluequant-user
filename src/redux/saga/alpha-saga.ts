@@ -4,11 +4,9 @@ import { CreateAlpha, GetAlphaPStatisticsStart } from '../actions/alpha-action';
 import {
   createAlpha,
   createAlphaSuccess,
-  getAlphaPStatsError,
   getAllAlphaStart,
+  getAlphaPStatsError,
   getAlphaPStatsSuccess,
-  getEncodeByAlpha,
-  getEncodeByAlphaSuccess,
 } from '../slices/alpha-slice';
 
 function* watchGetAlphaPStats({ payload }: GetAlphaPStatisticsStart) {

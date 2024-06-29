@@ -1,5 +1,5 @@
 import { AppModal } from '@/components/modal/AppModal';
-import { useVisible } from '@/hooks/UseVisible';
+import { useVisible } from '@/hooks/use-visible';
 import { InputBase, Stack, styled } from '@mui/material';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';

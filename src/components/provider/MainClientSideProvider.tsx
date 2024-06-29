@@ -1,7 +1,7 @@
 'use client';
 
-import { useMetamaskPage } from '@/hooks/UseMetamaskPage';
-import { useFetchMyProfile } from '@/hooks/useFetchMyProfile';
+import { useMetamaskPage } from '@/hooks/metamask/use-metamask-page';
+import { useFetchMyProfile } from '@/hooks/fetch/use-fetch-my-profile';
 
 export const MainClientSideProvider = ({ children }) => {
   useMetamaskPage();

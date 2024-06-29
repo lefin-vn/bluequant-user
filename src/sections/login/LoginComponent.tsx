@@ -2,7 +2,6 @@
 
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { MetamaskLogoSvg } from '@/components/svgs/Metamask';
-import { useGetProfileBalance } from '@/hooks/useGetProfileBalance';
 import { IntLink, useIntlRouter } from '@/navigation';
 import { getAuthSlice } from '@/redux/slices/auth-slice';
 import {
@@ -28,6 +27,7 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { toast } from 'react-toastify';
 import { IThemeCustom } from '../theme/theme';
+import { useMetamaskListen } from '@/hooks/metamask/use-metamask-listen';
 
 const debounce = require('lodash.debounce');
 
@@ -68,7 +68,7 @@ const MetaMaskButton = styled(BtnConnect)(({ theme }) => ({
 export default function LoginComponent() {
   const t = useTranslations('index');
   const router = useIntlRouter();
-  const { getProfileBalance } = useGetProfileBalance();
+  const listen = useMetamaskListen();
 
   const toastErrorSupportNetwork = debounce(() => {
     toast.warning(t('error_un_support_network'), { position: 'bottom-center' });
@@ -103,11 +103,6 @@ export default function LoginComponent() {
     });
 
     if (accounts.length > 0) {
-      //   const balance = await window.ethereum!.request({
-      //     method: 'eth_getBalance',
-      //     params: [accounts[0], 'latest'],
-      //   });
-
       dispatch(
         connectWallet({
           wallet: accounts[0],
@@ -116,8 +111,8 @@ export default function LoginComponent() {
         })
       );
 
-      // // we can register an event listener for changes to the users wallet
-      // listen();
+      // we can register an event listener for changes to the users wallet
+      listen();
     }
   };
 

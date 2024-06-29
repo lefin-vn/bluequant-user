@@ -7,7 +7,7 @@ import { NavigationLink } from '@/components/NavigationLink';
 import { HeartBorderSvg } from '@/components/svgs/HeartBorder';
 import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
-import { useVisible } from '@/hooks/UseVisible';
+import { useVisible } from '@/hooks/use-visible';
 import {
   SnackBarMessage,
   setSnackBarMessage,

@@ -10,7 +10,8 @@ export class SSRequest {
   static userAuthUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/user-auth`;
   static botUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/bots`;
   static storageUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/storage`;
-  static uploadAuthFileUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/upload-auth`;
+  static uploadAuthAPIUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/upload-auth`;
+  static transactionAuthAPIUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/transaction-auth`;
 
   // revalidate
   static reRenderExample = Number(process.env.REVALIDATE_ALPHA_LIST);

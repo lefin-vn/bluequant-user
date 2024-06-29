@@ -1,3 +1,5 @@
+import { TransactionType } from '@/dto/transaction-dto/transaction-dto';
+import { transactionAuthAPI } from '@/request/transaction.request';
 import { BrowserProvider, Contract, JsonRpcSigner, ethers } from 'ethers';
 import { toast } from 'react-toastify';
 
@@ -57,10 +59,17 @@ export class ContractService {
   protected isRevert = (error: any) =>
     error?.toString()?.indexOf('execution reverted: ') !== -1;
 
+  protected handleVerifyTransaction = async (hash, type) => {
+    await transactionAuthAPI.verifyTransaction({
+      txHash: hash,
+      type,
+    });
+  };
+
   public sendTransaction = async (
     abiCode: string,
     to: string,
-    callbackTransaction: (event: EventPayment, data: any) => void
+    type: TransactionType
   ) => {
     try {
       await this.readyCall();
@@ -68,7 +77,7 @@ export class ContractService {
       const gasPrice = (await this.library.getFeeData()).gasPrice;
 
       const nonce = await this.singer.getNonce();
-      const sendResponse = await this.singer.sendTransaction({
+      const transaction = await this.singer.sendTransaction({
         from: address,
         to,
         data: abiCode,
@@ -76,9 +85,12 @@ export class ContractService {
         nonce,
       });
 
-      const transactionReceipt = await sendResponse.wait();
+      this.handleVerifyTransaction(transaction.hash, type);
+      const receipt = await transaction.wait(1);
+      this.handleVerifyTransaction(transaction.hash, type);
 
-      callbackTransaction(EventPayment.PAYMENT_SUCCESS, transactionReceipt);
+      return receipt;
+      // callbackTransaction(EventPayment.PAYMENT_SUCCESS, transactionReceipt);
     } catch (e: any) {
       console.log('error: ', e);
       if (this.isRevert(e)) {

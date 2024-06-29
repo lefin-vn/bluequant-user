@@ -30,7 +30,7 @@ import { LinkedinSvg } from '@/components/svgs/Linkedin';
 import { TwitterSvg } from '@/components/svgs/Twitter';
 import { InstagramSvg } from '@/components/svgs/Instagram';
 import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
-import { useVisible } from '@/hooks/UseVisible';
+import { useVisible } from '@/hooks/use-visible';
 import { FormikInputField } from '@/components/formik/FormikInputField';
 import { IThemeCustom } from '@/sections/theme/theme';
 import { UserDto } from '@/dto/user-dto/user-dto';

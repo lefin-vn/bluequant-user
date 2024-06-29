@@ -1,5 +1,5 @@
 import { AppModal } from '@/components/modal/AppModal';
-import { useVisible } from '@/hooks/UseVisible';
+import { useVisible } from '@/hooks/use-visible';
 import {
   Checkbox,
   FormControlLabel,

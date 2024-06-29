@@ -6,7 +6,7 @@ import { AppGrid } from '@/components/Grid';
 import { ModalBuyAlpha } from '@/components/modal/ModalBuyAlpha';
 import { AlphaContext } from '@/context/AlphaContext';
 import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
-import { useVisible } from '@/hooks/UseVisible';
+import { useVisible } from '@/hooks/use-visible';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import { Grid2Props } from '@mui/material';

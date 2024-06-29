@@ -1,14 +1,9 @@
 import { AppModal } from '@/components/modal/AppModal';
 import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
-import { useVisible } from '@/hooks/UseVisible';
-import {
-  clearNotification,
-  getAlphaPStatsError,
-  getAlphaSlice,
-  getEncodeByAlpha,
-} from '@/redux/slices/alpha-slice';
+import { TransactionType } from '@/dto/transaction-dto/transaction-dto';
+import { useVisible } from '@/hooks/use-visible';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
-import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { useAppSelector } from '@/redux/store';
 import { alphaAuthRequest } from '@/request/alpha.request';
 import { BuyTokenContract } from '@/utils/contract/buy-token.contract';
 import { ERC20Contract } from '@/utils/contract/erc20.contract';
@@ -24,6 +19,7 @@ import {
 import Button from '@mui/material/Button';
 import { MaxUint256, ethers, parseUnits } from 'ethers';
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { UserWalletMetamask } from '../svgs/MypageWalletMetamask';
 import { ModalBuyAlphaSuccessfully } from './ModalBuyAlphaSuccessfully';
@@ -78,14 +74,8 @@ export function ModalBuyAlpha({
   alphaPerformance?: AlphaPerformanceDto;
 }) {
   const { wallet, usdtBalance } = useAppSelector(getWalletSlice);
-  const {
-    encodeBuyAlpha,
-    updateSuccess,
-    errorMessage,
-    loadingGetAlphaPStatsList,
-  } = useAppSelector(getAlphaSlice);
+  const [loadingBuyAlpha, setLoadingBuyAlpha] = useState(false);
 
-  const dispatch = useAppDispatch();
   const t = useTranslations('index');
   const {
     open: visibleModalBuyAlphaSuccessfully,
@@ -105,17 +95,23 @@ export function ModalBuyAlpha({
     );
 
     if (allowance < price) {
-      await usdtContract.approve(buyNFTAddress, MaxUint256, null);
+      return await usdtContract.approve({
+        spender: buyNFTAddress,
+        amount: MaxUint256,
+      });
     }
+    return true;
   };
 
   const handleBuyAlpha = async () => {
     try {
-      await dispatch(getEncodeByAlpha(alphaPerformance?.alpha?.id as number));
+      setLoadingBuyAlpha(true);
 
-      await verifyAllowance(
+      const isOkAllowance = await verifyAllowance(
         parseUnits(String(alphaPerformance?.currentPrice as any), 18)
       );
+
+      if (!isOkAllowance) return;
 
       const response = await alphaAuthRequest.encodeBuyAlpha(
         alphaPerformance?.alpha?.id as number
@@ -129,34 +125,20 @@ export function ModalBuyAlpha({
       await buyTokenContract.sendTransaction(
         response,
         buyNFTAddress,
-        handleResponseBuyAlpha
+        TransactionType.BUY_ALPHA
       );
-
-      dispatch(clearNotification());
+      handleClose();
+      openModalBuyAlphaSuccessfully();
     } catch (e: any) {
       console.log('e: ', e);
-      dispatch(getAlphaPStatsError(e));
     }
-  };
-
-  // useEffect(() => {
-  //   dispatch(clearNotification());
-  // }, [open]);
-
-  // useEffect(() => {
-  //   updateSuccess && handleClose();
-  //   updateSuccess && openModalBuyAlphaSuccessfully();
-  // }, [updateSuccess]);
-
-  const handleResponseBuyAlpha = (e, data) => {
-    console.log('handleResponseE', e);
-    console.log('handleResponseData', data);
+    setLoadingBuyAlpha(false);
   };
 
   return (
     <Box>
       <AppModal open={open} onClose={handleClose}>
-        {loadingGetAlphaPStatsList ? (
+        {loadingBuyAlpha ? (
           <Stack
             justifyContent='center'
             alignItems='center'

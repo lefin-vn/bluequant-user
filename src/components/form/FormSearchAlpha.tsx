@@ -9,7 +9,7 @@ import { FormikInputField } from '@/components/formik/FormikInputField';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { FilterSvg } from '@/components/svgs/Filter';
 import { SearchSvg } from '@/components/svgs/Search';
-import { useVisible } from '@/hooks/UseVisible';
+import { useVisible } from '@/hooks/use-visible';
 import { IThemeCustom } from '@/sections/theme/theme';
 import {
   Box,

@@ -1,7 +1,7 @@
 import { AppModal } from '@/components/modal/AppModal';
 import { LinkedinSvg } from '@/components/svgs/Linkedin';
 import { TwitterSvg } from '@/components/svgs/Twitter';
-import { useVisible } from '@/hooks/UseVisible';
+import { useVisible } from '@/hooks/use-visible';
 import { Stack } from '@mui/material';
 import Button from '@mui/material/Button';
 import { AppSvgIcon } from '../icon/SvgIcon';
