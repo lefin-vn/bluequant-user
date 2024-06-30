@@ -27,17 +27,7 @@ function* watchCreateAlpha({ payload }: CreateAlpha) {
   }
 }
 
-// function* watchGetEncodeByAlpha({ payload }: any) {
-//   console.log('payload', payload);
-//   try {
-//     const response = yield alphaAuthRequest.encodeBuyAlpha(payload);
-//     yield put(getEncodeByAlphaSuccess(response));
-//   } catch (error: any) {
-//     yield put(getAlphaPStatsError(error));
-//   }
-// }
 export default function* alphaSaga() {
   yield takeLatest(getAllAlphaStart, watchGetAlphaPStats);
   yield takeLatest(createAlpha, watchCreateAlpha);
-  // yield takeLatest(getEncodeByAlpha, watchGetEncodeByAlpha);
 }

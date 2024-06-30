@@ -5,7 +5,10 @@ import { AppContainer, ChildPaddingContainer } from '@/components/Container';
 import { AppGrid } from '@/components/Grid';
 import { AppPagination } from '@/components/Pagination';
 import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import {
+  GetAlphaPStatisticsSort,
+  GetAlphaStatus,
+} from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
@@ -50,7 +53,9 @@ export const AlphaListComponent = () => {
   } = useAppSelector(getAlphaSlice);
 
   const { handleChangePage, handleChangeSort, formik, handleFilter } =
-    useFetchAlphaList({});
+    useFetchAlphaList({
+      status: GetAlphaStatus.APPROVE,
+    });
   const searchParams = useSearchParams();
   const searchParamsSortBy = searchParams?.get('sortBy');
 
