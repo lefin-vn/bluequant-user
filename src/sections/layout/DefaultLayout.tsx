@@ -15,12 +15,12 @@ export function DefaultLayout({
   children: ReactNode;
   background?: string;
 }) {
-  const { visibleModalLayout } = useModalLayout();
+  const { visibleModalLayout, isHideMainContent } = useModalLayout();
 
   const headerHeight = 80;
   return (
     <Fragment>
-      {!visibleModalLayout && (
+      {!isHideMainContent && (
         <Fragment>
           <Header height={headerHeight} />
           <Box

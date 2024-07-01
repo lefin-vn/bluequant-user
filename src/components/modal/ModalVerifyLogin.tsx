@@ -1,15 +1,13 @@
-import * as React from 'react';
-import Box from '@mui/material/Box';
+import { useModalLayout } from '@/hooks/use-modal-layout';
+import { useIntlRouter } from '@/navigation';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import Modal from '@mui/material/Modal';
-import { AppModal } from './AppModal';
-import { useVisible } from '@/hooks/use-visible';
-import { useIntlRouter } from '@/navigation';
-import { useVerifyLogin } from '@/hooks/use-verify-login';
 import { useTranslations } from 'next-intl';
+import { AppModal } from './AppModal';
 
-export function ModalVerifyLogin({ isModalOpen, handleClose }) {
+export function ModalVerifyLogin({ onClose }) {
+  const { visibleModalLayout } = useModalLayout();
+
   const router = useIntlRouter();
   const handleLoginRedirect = () => {
     router.push('/login');
@@ -17,7 +15,7 @@ export function ModalVerifyLogin({ isModalOpen, handleClose }) {
   const t = useTranslations('index');
 
   return (
-    <AppModal open={isModalOpen} onClose={handleClose}>
+    <AppModal open={visibleModalLayout} onClose={onClose}>
       <div style={{ padding: 20 }}>
         <Typography id='modal-modal-title' variant='h5' component='h2'>
           {t('title_verify_login')}

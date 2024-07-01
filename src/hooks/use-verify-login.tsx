@@ -1,28 +1,26 @@
-import { getAuthSlice } from '@/redux/slices/auth-slice';
-import { getUserSlice } from '@/redux/slices/user-slice';
+import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
-import { useAppSelector } from '@/redux/store';
-import { useState } from 'react';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
 
 export const useVerifyLogin = () => {
-  const [isVerified, setIsVerified] = useState(false);
   const { wallet } = useAppSelector(getWalletSlice);
-  const checkVerifyLogin = () => {
+  const dispatch = useAppDispatch();
+
+  const checkLogin = (callback) => () => {
     if (!wallet) {
-      setIsVerified(true);
+      dispatch(
+        setModalFullLayout({
+          visible: true,
+          modalLayout: ModalLayout.SUGGEST_LOGIN,
+          isHideMainContent: false,
+        })
+      );
     } else {
-      setIsVerified(false);
+      callback();
     }
   };
 
-  const handleClose = () => {
-    setIsVerified(false);
-  };
-
   return {
-    isVerified,
-    handleClose,
-    checkVerifyLogin,
-    setIsVerified,
+    checkLogin,
   };
 };

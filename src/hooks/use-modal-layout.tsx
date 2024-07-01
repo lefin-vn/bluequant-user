@@ -7,7 +7,8 @@ import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { useCallback } from 'react';
 
 export function useModalLayout() {
-  const { visibleModalLayout, modalLayout } = useAppSelector(getLayoutSlice);
+  const { visibleModalLayout, modalLayout, isHideMainContent } =
+    useAppSelector(getLayoutSlice);
   const dispatch = useAppDispatch();
 
   const handleClose = useCallback(
@@ -21,5 +22,6 @@ export function useModalLayout() {
     visibleModalLayout,
     modalLayout,
     handleClose,
+    isHideMainContent,
   };
 }
