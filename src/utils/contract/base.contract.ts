@@ -1,4 +1,5 @@
 import { TransactionType } from '@/dto/transaction-dto/transaction-dto';
+import { ErrorTxMetadata } from '@/dto/transaction-dto/write-transaction-error-log-dto';
 import { transactionAuthAPI } from '@/request/transaction.request';
 import { BrowserProvider, Contract, JsonRpcSigner, ethers } from 'ethers';
 import { toast } from 'react-toastify';
@@ -66,6 +67,12 @@ export class ContractService {
     });
   };
 
+  protected handleWriteErrorLog = async (data: ErrorTxMetadata) => {
+    await transactionAuthAPI.writeErrorLog({
+      metadata: JSON.stringify(data),
+    });
+  };
+
   public sendTransaction = async (
     abiCode: string,
     to: string,
@@ -74,14 +81,12 @@ export class ContractService {
     try {
       await this.readyCall();
       const address = this.singer.address;
-      const gasPrice = (await this.library.getFeeData()).gasPrice;
-
+      // const gasPrice = (await this.library.getFeeData()).gasPrice;
       const nonce = await this.singer.getNonce();
       const transaction = await this.singer.sendTransaction({
         from: address,
         to,
         data: abiCode,
-        gasPrice,
         nonce,
       });
 
@@ -90,11 +95,14 @@ export class ContractService {
       this.handleVerifyTransaction(transaction.hash, type);
 
       return receipt;
-      // callbackTransaction(EventPayment.PAYMENT_SUCCESS, transactionReceipt);
-    } catch (e: any) {
-      console.log('error: ', e);
-      if (this.isRevert(e)) {
-        toast.warning(this.renderRevertMessage(e));
+    } catch (error: any) {
+      console.log('error: ', error);
+      await this.handleWriteErrorLog({
+        type: TransactionType.BUY_ALPHA,
+        error: error?.toString(),
+      });
+      if (this.isRevert(error)) {
+        toast.warning(this.renderRevertMessage(error));
       } else {
         toast.error('Please try again or contact admin');
       }
