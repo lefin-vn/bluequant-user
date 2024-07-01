@@ -55,8 +55,12 @@ export class ERC20Contract extends ContractService {
       return receipt;
     } catch (error: any) {
       console.log('error: ', error);
+      await this.handleWriteErrorLog({
+        type: TransactionType.ERC20_APPROVE,
+        error: error?.toString(),
+      });
       // callback && callback(null);
-      toast.warning(error?.message);
+      toast.warning(error?.toString());
     }
   };
 }
