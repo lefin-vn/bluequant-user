@@ -90,7 +90,6 @@ export function ModalBuyAlpha({
   const [loadingBuyAlpha, setLoadingBuyAlpha] = useState(false);
 
   const t = useTranslations('index');
-  const { myProfile } = useAppSelector(getUserSlice);
   const [statusProcess, setStatusProcess] = useState<String>(
     GenerateUtil.pleaseMsg(t, BuyAlphaStatus.WAIT_ACCEPT_TRANSACTION)
   );
@@ -122,11 +121,8 @@ export function ModalBuyAlpha({
   };
 
   const handleBuyAlpha = async () => {
-    if (!myProfile) {
-      toast.warning(GenerateUtil.pleaseMsg(t, 'connect_your_wallet'));
-
+    if (!wallet) {
       handleClose();
-
       return;
     }
 
