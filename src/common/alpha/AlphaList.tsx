@@ -36,11 +36,11 @@ export const AlphaListShare = () => {
       status: GetAlphaStatus.PENDING,
     });
   useEffect(() => {
+    const isOwnerFilter = userAlphaBtn == IUserAlphaBtn.ONWED_ALPHA;
     if (
-      paramsGetAlphaMarketplace.creatorId ||
-      paramsGetAlphaMarketplace.ownerId
+      userAlphaBtn !== IUserAlphaBtn.ONWED_ALPHA ||
+      (search !== IUserAlphaBtn.ONWED_ALPHA && search != null)
     ) {
-      const isOwnerFilter = userAlphaBtn == IUserAlphaBtn.ONWED_ALPHA;
       handleFilter({
         ...paramsGetAlphaMarketplace,
         ownerId: isOwnerFilter ? myProfile?.id : undefined,

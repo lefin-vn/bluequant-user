@@ -31,7 +31,6 @@ export const UserSubTab = ({ tab }: { tab: IUserPageTab }) => {
   const dispatch = useDispatch();
   const searchParams = useSearchParams();
   const search = searchParams?.get('subtab1');
-
   return (
     <Fragment>
       {tab === IUserPageTab.BOT && (
@@ -132,9 +131,9 @@ export const UserSubTab = ({ tab }: { tab: IUserPageTab }) => {
         >
           <RangeUserTabToggle
             oState={
-              search === IUserAlphaBtn.ONWED_ALPHA
+              search === IUserAlphaBtn.ONWED_ALPHA && search !== null
                 ? IUserAlphaBtn.ONWED_ALPHA
-                : userAlphaBtn
+                : IUserAlphaBtn.CREATED_ALPHA
             }
             width={isSmDown ? '100%' : 300}
             createdAlpha

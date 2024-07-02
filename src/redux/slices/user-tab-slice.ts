@@ -22,7 +22,7 @@ export type IUserTabSlice = {
 const initialState: IUserTabSlice = {
   userBotBtn: IUserBotBtn.CREATED_BOT,
   userCreatedBotBtn: IUserCreatedBotBtn.REGULAR_BOT,
-  userAlphaBtn: IUserAlphaBtn.CREATED_ALPHA,
+  userAlphaBtn: IUserAlphaBtn.ONWED_ALPHA,
   userFavoriteBtn: IUserFavoriteBtn.AUTHOR,
 };
 

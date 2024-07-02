@@ -10,6 +10,9 @@ import { FilterUtils } from '@/utils/filter';
 import { useFormik } from 'formik';
 import { useEffect } from 'react';
 import * as Yup from 'yup';
+import { useSearchParams } from 'next/navigation';
+import { IUserAlphaBtn } from '@/interface/user-interface/user-alpha-btn-interface';
+import { getUserTabSlice } from '@/redux/slices/user-tab-slice';
 
 export function useFetchAlphaList({
   take,
@@ -23,19 +26,24 @@ export function useFetchAlphaList({
   ownerId?: number;
 }) {
   const dispatch = useAppDispatch();
+  const searchParams = useSearchParams();
+  const search = searchParams?.get('subtab1');
+  const { userAlphaBtn } = useAppSelector(getUserTabSlice);
 
   const { paramsGetAlphaMarketplace } = useAppSelector(getAlphaSlice);
 
   useEffect(() => {
-    fetchAlphaList({
-      page: 0,
-      take: take || 12,
-      orderBy: GetAlphaPStatisticsSort.topReturns as any,
-      sortBy: Sort.DESC,
-      status: status,
-      creatorId: creatorId,
-      ownerId: ownerId,
-    });
+    if (search !== IUserAlphaBtn.ONWED_ALPHA) {
+      fetchAlphaList({
+        page: 0,
+        take: take || 12,
+        orderBy: GetAlphaPStatisticsSort.topReturns as any,
+        sortBy: Sort.DESC,
+        status: status,
+        creatorId: creatorId,
+        ownerId: ownerId,
+      });
+    }
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const fetchAlphaList = (
