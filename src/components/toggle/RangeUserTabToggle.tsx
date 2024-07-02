@@ -3,6 +3,7 @@
 import { Box, SxProps, ToggleButtonGroup } from '@mui/material';
 import ToggleButton from '@mui/material/ToggleButton';
 import { useTranslations } from 'next-intl';
+import { useRouter } from 'next/navigation';
 import React, { useState } from 'react';
 import { AppGrid } from '../Grid';
 import { IUserBotBtn } from '@/interface/user-interface/user-bot-btn-interface';
@@ -44,6 +45,7 @@ export const RangeUserTabToggle = ({
 }) => {
   const t = useTranslations('index');
   const [state, setState] = useState<string | null>(oState || '1');
+  const router = useRouter();
 
   const handleChangeState = (
     event: React.MouseEvent<HTMLElement>,
@@ -64,6 +66,11 @@ export const RangeUserTabToggle = ({
       updateAlpha &&
       Object.values(IUserAlphaBtn).includes(newAlignment as IUserAlphaBtn)
     ) {
+      if (newAlignment === IUserAlphaBtn.ONWED_ALPHA) {
+        router.push(`/user?tab=ALPHA&subtab1=${IUserAlphaBtn.ONWED_ALPHA}`);
+      } else {
+        router.push(`/user?tab=ALPHA`);
+      }
       updateAlpha(newAlignment);
     }
     if (

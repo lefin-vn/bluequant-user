@@ -18,6 +18,7 @@ import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
 import { Hidden, LinearProgress } from '@mui/material';
 import { useEffect } from 'react';
 import { CardAlphaGridShare } from './CardAlphaGrid';
+import { useSearchParams } from 'next/navigation';
 
 export const AlphaListShare = () => {
   const {
@@ -27,7 +28,8 @@ export const AlphaListShare = () => {
   } = useAppSelector(getAlphaSlice);
   const { myProfile } = useAppSelector(getUserSlice);
   const { userAlphaBtn } = useAppSelector(getUserTabSlice);
-
+  const searchParams = useSearchParams();
+  const search = searchParams?.get('subtab1');
   const { handleChangePage, handleChangeSort, formik, handleFilter } =
     useFetchAlphaList({
       creatorId: myProfile?.id,
@@ -68,33 +70,35 @@ export const AlphaListShare = () => {
           <FormSearchAlphas formik={formik} />
         </AppGrid>
       </Hidden>
-      <AppGrid xs={12} sm={9}>
-        <Hidden smDown>
-          <AlphaListTopWrap
-            sortValue={
-              paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
-            }
-            statusAlpha={
-              paramsGetAlphaMarketplace.status || GetAlphaStatus.PENDING
-            }
-            handleFilterStatus={handleFilter}
-            totalAlpha={alphaMarketplace?.meta?.itemCount || 0}
-            callBackSortSelect={handleChangeSort}
-            enableCheckSelectAlpha={false}
-          />
-        </Hidden>
-        {loadingGetAlphaPStatsList && (
-          <LinearProgress sx={{ marginBottom: 2 }} />
-        )}
-        <CardAlphaGridShare applyDefault alphas={alphaMarketplace?.data} />
-        {!!alphaMarketplace?.meta?.itemCount && (
-          <AppPagination
-            callbackChangePage={handleChangePage}
-            count={alphaMarketplace.meta.pageCount}
-            page={alphaMarketplace.meta.page + 1}
-          />
-        )}
-      </AppGrid>
+      {search !== IUserAlphaBtn.ONWED_ALPHA && (
+        <AppGrid xs={12} sm={9}>
+          <Hidden smDown>
+            <AlphaListTopWrap
+              sortValue={
+                paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
+              }
+              statusAlpha={
+                paramsGetAlphaMarketplace.status || GetAlphaStatus.PENDING
+              }
+              handleFilterStatus={handleFilter}
+              totalAlpha={alphaMarketplace?.meta?.itemCount || 0}
+              callBackSortSelect={handleChangeSort}
+              enableCheckSelectAlpha={false}
+            />
+          </Hidden>
+          {loadingGetAlphaPStatsList && (
+            <LinearProgress sx={{ marginBottom: 2 }} />
+          )}
+          <CardAlphaGridShare applyDefault alphas={alphaMarketplace?.data} />
+          {!!alphaMarketplace?.meta?.itemCount && (
+            <AppPagination
+              callbackChangePage={handleChangePage}
+              count={alphaMarketplace.meta.pageCount}
+              page={alphaMarketplace.meta.page + 1}
+            />
+          )}
+        </AppGrid>
+      )}
     </AppGrid>
   );
 };

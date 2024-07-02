@@ -16,6 +16,7 @@ import {
 import { useAppSelector } from '@/redux/store';
 import { Box, Stack, Theme, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useSearchParams } from 'next/navigation';
 import React, { Fragment } from 'react';
 import { useDispatch } from 'react-redux';
 
@@ -28,6 +29,8 @@ export const UserSubTab = ({ tab }: { tab: IUserPageTab }) => {
   const { userBotBtn, userCreatedBotBtn, userAlphaBtn, userFavoriteBtn } =
     useAppSelector(getUserTabSlice);
   const dispatch = useDispatch();
+  const searchParams = useSearchParams();
+  const search = searchParams?.get('subtab1');
 
   return (
     <Fragment>
@@ -128,7 +131,11 @@ export const UserSubTab = ({ tab }: { tab: IUserPageTab }) => {
           direction={isSmDown ? 'column' : 'row'}
         >
           <RangeUserTabToggle
-            oState={userAlphaBtn}
+            oState={
+              search === IUserAlphaBtn.ONWED_ALPHA
+                ? IUserAlphaBtn.ONWED_ALPHA
+                : userAlphaBtn
+            }
             width={isSmDown ? '100%' : 300}
             createdAlpha
             ownedAlpha
