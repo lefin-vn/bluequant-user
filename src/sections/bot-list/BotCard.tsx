@@ -8,6 +8,7 @@ import { HeartBorderSvg } from '@/components/svgs/HeartBorder';
 import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useVisible } from '@/hooks/use-visible';
+import { useVerifyLogin } from '@/hooks/use-verify-login';
 import {
   SnackBarMessage,
   setSnackBarMessage,
@@ -137,6 +138,7 @@ export function BotCard({
     handleOpen: openModalCopyBot,
     handleClose: closeModalCopyBot,
   } = useVisible();
+  const { checkLogin } = useVerifyLogin();
 
   const isRedMode = botPStatistic.rOneYear < 0;
 
@@ -150,14 +152,14 @@ export function BotCard({
           width={24}
           height={24}
           icon={<HeartBorderSvg />}
-          onClick={() => {
+          onClick={checkLogin(() => {
             dispatch(
               setSnackBarMessage({
                 visible: true,
                 snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
               })
             );
-          }}
+          })}
         />
         {/* <AppSvgIcon width={24} height={24} icon={<HeartFillSvg />} /> */}
       </Stack>
@@ -203,7 +205,7 @@ export function BotCard({
             sx={{ height: 30 }}
             className='custom'
             variant='contained'
-            onClick={openModalCopyBot}
+            onClick={checkLogin(openModalCopyBot)}
           >
             {t('copy')}
           </Button>

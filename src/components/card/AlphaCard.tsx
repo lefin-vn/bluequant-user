@@ -165,14 +165,14 @@ export function AlphaCard({
         {enableCheckBox && <AppCheckbox noMarginRight isChecked={isChecked} />}
         {enableFollowHeart && (
           <AppSvgIcon
-            onClick={() => {
+            onClick={checkLogin(() => {
               dispatch(
                 setSnackBarMessage({
                   visible: true,
                   snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
                 })
               );
-            }}
+            })}
             height={24}
             width={24}
             icon={<HeartBorderSvg />}

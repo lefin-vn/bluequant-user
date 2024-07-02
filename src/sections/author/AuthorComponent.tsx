@@ -30,6 +30,7 @@ import {
   Typography,
   styled,
 } from '@mui/material';
+import { useVerifyLogin } from '@/hooks/use-verify-login';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { IThemeCustom } from '../theme/theme';
@@ -134,6 +135,7 @@ export const AuthorComponent = () => {
   // useFetchUserInfo({ id: 3 });
 
   const { myProfile: userInfo } = useAppSelector(getUserSlice);
+  const { checkLogin } = useVerifyLogin();
 
   const dispatch = useAppDispatch();
 
@@ -201,7 +203,7 @@ export const AuthorComponent = () => {
                         sx={{ height: 40, fontWeight: 600, width: '100%' }}
                         className='custom'
                         variant='contained'
-                        onClick={() => {
+                        onClick={checkLogin(() => {
                           dispatch(
                             setSnackBarMessage({
                               visible: true,
@@ -209,7 +211,7 @@ export const AuthorComponent = () => {
                                 SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
                             })
                           );
-                        }}
+                        })}
                       >
                         {t('add_to_favorite')}
                       </Button>

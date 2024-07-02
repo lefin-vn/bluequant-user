@@ -112,8 +112,7 @@ export const AuthorCard = ({
     rSinceDOB: number;
   };
 }) => {
-  const { isVerified, handleClose, checkVerifyLogin } = useVerifyLogin();
-  const { wallet } = useAppSelector(getWalletSlice);
+  const { checkLogin } = useVerifyLogin();
   const t = useTranslations('index');
   const dispatch = useAppDispatch();
 
@@ -155,23 +154,18 @@ export const AuthorCard = ({
           <Button
             className='custom'
             variant='contained'
-            onClick={() => {
-              if (!wallet) {
-                checkVerifyLogin();
-              } else {
-                dispatch(
-                  setSnackBarMessage({
-                    visible: true,
-                    snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
-                  })
-                );
-              }
-            }}
+            onClick={checkLogin(() => {
+              dispatch(
+                setSnackBarMessage({
+                  visible: true,
+                  snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
+                })
+              );
+            })}
           >
             {t('add_to_favorite')}
           </Button>
         </StyleCardActions>
-        <ModalVerifyLogin isModalOpen={isVerified} handleClose={handleClose} />
       </StyleCard>
     </StyleAuthorCard>
   );
