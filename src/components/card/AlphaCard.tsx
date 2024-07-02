@@ -8,7 +8,8 @@ import {
   SnackBarMessage,
   setSnackBarMessage,
 } from '@/redux/slices/layout-slice';
-import { useAppDispatch } from '@/redux/store';
+import { getWalletSlice } from '@/redux/slices/wallet-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { IThemeCustom } from '@/sections/theme/theme';
 import { FormatUtil } from '@/utils/format';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
@@ -29,6 +30,7 @@ import { AppGrid } from '../Grid';
 import { AlphaPnlChart } from '../chart/AlphaPnlChart';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { HeartBorderSvg } from '../svgs/HeartBorder';
+import { useVerifyLogin } from '@/hooks/use-verify-login';
 
 const StyleAlphaCard = styled(CardWhiteShadow)(({ theme }) => ({
   background: '#ffffff',
@@ -147,8 +149,10 @@ export function AlphaCard({
 }: { alphaPerformance: AlphaPerformanceDto } & IAlphaCardProps) {
   const isRedMode = (alphaPerformance?.rOneYear as number) < 0;
   const t = useTranslations('index');
+  const { checkLogin } = useVerifyLogin();
 
   const dispatch = useAppDispatch();
+
   const handleBuyAlphaFC = () => {
     handleBuyAlpha(alphaPerformance);
     openModalBuyAlpha();
@@ -161,14 +165,14 @@ export function AlphaCard({
         {enableCheckBox && <AppCheckbox noMarginRight isChecked={isChecked} />}
         {enableFollowHeart && (
           <AppSvgIcon
-            onClick={() => {
+            onClick={checkLogin(() => {
               dispatch(
                 setSnackBarMessage({
                   visible: true,
                   snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
                 })
               );
-            }}
+            })}
             height={24}
             width={24}
             icon={<HeartBorderSvg />}
@@ -221,7 +225,7 @@ export function AlphaCard({
               sx={{ height: 30 }}
               className='custom'
               variant='contained'
-              onClick={handleBuyAlphaFC}
+              onClick={checkLogin(() => handleBuyAlphaFC())}
             >
               {t('buy')}
             </Button>

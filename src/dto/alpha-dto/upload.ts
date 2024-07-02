@@ -8,7 +8,6 @@ export interface UploadFileAlphaDto {
   uploadFiles: File[];
 }
 
-
 export enum BuyAlphaStatus {
   WAIT_ACCEPT_TRANSACTION = 'wait_accept_transaction',
   CONFIRM_ACCEPT_TRANSACTION = 'confirm_accept_transaction',

@@ -8,6 +8,7 @@ import { RootState } from '../store';
 export enum ModalLayout {
   CREATE_BOT = 'CREATE_BOT',
   UPDATE_BOT = 'UPDATE_BOT',
+  SUGGEST_LOGIN = 'SUGGEST_LOGIN',
 }
 
 export enum SnackBarMessage {
@@ -19,6 +20,7 @@ export type ILayoutSlice = {
   visibleModalLayout: boolean;
   snackbarMessage: SnackBarMessage;
   visibleSnackBarMess: boolean;
+  isHideMainContent: boolean;
 };
 
 const initialState: ILayoutSlice = {
@@ -26,6 +28,7 @@ const initialState: ILayoutSlice = {
   visibleModalLayout: false,
   snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
   visibleSnackBarMess: false,
+  isHideMainContent: false,
 };
 
 const sliceName = 'layoutSlice';
@@ -40,6 +43,12 @@ const layoutSlice = createSlice({
     ) => {
       state.modalLayout = payload.modalLayout;
       state.visibleModalLayout = payload.visible;
+      state.isHideMainContent =
+        payload.isHideMainContent != undefined
+          ? payload.isHideMainContent
+          : state.visibleModalLayout
+            ? true
+            : false;
     },
     setSnackBarMessage: (
       state: ILayoutSlice,

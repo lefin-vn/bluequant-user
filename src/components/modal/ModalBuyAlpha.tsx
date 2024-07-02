@@ -3,12 +3,14 @@ import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { TransactionType } from '@/dto/transaction-dto/transaction-dto';
 import { useVisible } from '@/hooks/use-visible';
 
+import { BuyAlphaStatus } from '@/dto/alpha-dto/upload';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppSelector } from '@/redux/store';
 import { alphaAuthRequest } from '@/request/alpha.request';
 import { BuyTokenContract } from '@/utils/contract/buy-token.contract';
 import { ERC20Contract } from '@/utils/contract/erc20.contract';
 import { FormatUtil } from '@/utils/format';
+import { GenerateUtil } from '@/utils/generate';
 import {
   Box,
   Checkbox,
@@ -26,10 +28,6 @@ import { useState } from 'react';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { UserWalletMetamask } from '../svgs/MypageWalletMetamask';
 import { ModalBuyAlphaSuccessfully } from './ModalBuyAlphaSuccessfully';
-import { toast } from 'react-toastify';
-import { getUserSlice } from '@/redux/slices/user-slice';
-import { GenerateUtil } from '@/utils/generate';
-import { BuyAlphaStatus } from '@/dto/alpha-dto/upload';
 
 const TitleCreateApi = styled('h1')(({ theme }) => ({
   fontSize: '24px',
@@ -90,7 +88,6 @@ export function ModalBuyAlpha({
   const [loadingBuyAlpha, setLoadingBuyAlpha] = useState(false);
 
   const t = useTranslations('index');
-  const { myProfile } = useAppSelector(getUserSlice);
   const [statusProcess, setStatusProcess] = useState<String>(
     GenerateUtil.pleaseMsg(t, BuyAlphaStatus.WAIT_ACCEPT_TRANSACTION)
   );
@@ -122,14 +119,6 @@ export function ModalBuyAlpha({
   };
 
   const handleBuyAlpha = async () => {
-    if (!myProfile) {
-      toast.warning(GenerateUtil.pleaseMsg(t, 'connect_your_wallet'));
-
-      handleClose();
-
-      return;
-    }
-
     try {
       setLoadingBuyAlpha(true);
 

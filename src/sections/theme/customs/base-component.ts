@@ -9,14 +9,16 @@ import {
   menuItemClasses,
   svgIconClasses,
 } from '@mui/material';
+import { MuiDialog } from '../overrides/Dialog';
+import { MuiModal } from '../overrides/Modal';
 import basePalette from './base-palette';
 import baseTypography from './base-typography';
-import { MuiDialog } from '../overrides/Dialog';
 
 const primaryGradient = `linear-gradient(95.04deg, #00B9FF 0%, #0045DB 62.13%, #0033C7 96.98%)`;
 
 const baseComponents: Components<Omit<Theme, 'components'>> = {
   ...MuiDialog,
+  ...MuiModal,
   MuiStack: { defaultProps: { direction: 'row' } },
 
   MuiTableContainer: {

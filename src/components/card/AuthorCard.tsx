@@ -1,9 +1,10 @@
 import { CardWhiteShadow } from '@/components/Card';
+import { useVerifyLogin } from '@/hooks/use-verify-login';
 import {
   setSnackBarMessage,
   SnackBarMessage,
 } from '@/redux/slices/layout-slice';
-import { useAppDispatch } from '@/redux/store';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
 import {
   Avatar,
   Box,
@@ -17,6 +18,8 @@ import {
   Typography,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { ModalVerifyLogin } from '../modal/ModalVerifyLogin';
+import { getWalletSlice } from '@/redux/slices/wallet-slice';
 
 const StyleAuthorCard = styled(CardWhiteShadow)(({ theme }) => ({
   padding: '0 0 16px',
@@ -109,6 +112,7 @@ export const AuthorCard = ({
     rSinceDOB: number;
   };
 }) => {
+  const { checkLogin } = useVerifyLogin();
   const t = useTranslations('index');
   const dispatch = useAppDispatch();
 
@@ -150,14 +154,14 @@ export const AuthorCard = ({
           <Button
             className='custom'
             variant='contained'
-            onClick={() => {
+            onClick={checkLogin(() => {
               dispatch(
                 setSnackBarMessage({
                   visible: true,
                   snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
                 })
               );
-            }}
+            })}
           >
             {t('add_to_favorite')}
           </Button>

@@ -280,6 +280,10 @@
     "reject": "Reject",
     "wait_accept_transaction": "accept your transaction",
     "confirm_accept_transaction": "wait for transaction confirmation",
-    "wait_update_alpha": "wait for update alpha"
+    "wait_update_alpha": "wait for update alpha",
+    "fail": "Fail",
+    "login": "Login",
+    "description_verify_login": "To continue using this feature, please log in",
+    "title_verify_login": "Sign in to BlueQuant"
   }
 }
