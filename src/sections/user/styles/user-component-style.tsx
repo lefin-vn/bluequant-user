@@ -11,8 +11,9 @@ export const MainUserContentTab = styled(Box)(({ theme }) => ({
   paddingBottom: 100,
   background: '#F4F4F4',
   [theme.breakpoints.down('sm')]: {
-    paddingBottom: 16,
-  },
+    padding: 16,
+    paddingBottom: 60,
+  } as SxProps,
 }));
 
 export const UserSubTabContainer = styled(Stack)(({ theme }) => ({

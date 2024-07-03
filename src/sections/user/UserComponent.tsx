@@ -57,8 +57,8 @@ export const UserComponent = ({
             tab={tab}
             changeTab={(tab: IUserPageTab) => {
               tab === IUserPageTab.OVERVIEW
-                ? router.push('/user')
-                : router.push(`/user?tab=${tab}`);
+                ? router.push('/my-profile')
+                : router.push(`/my-profile?tab=${tab}`);
             }}
           />
 

@@ -1,51 +1,50 @@
 import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import { FormikInputField } from '@/components/formik/FormikInputField';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { BadgeCameraSvg } from '@/components/svgs/BadgeCamera';
+import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
+import { FacebookSvg } from '@/components/svgs/Facebook';
+import { InstagramSvg } from '@/components/svgs/Instagram';
+import { LinkedinSvg } from '@/components/svgs/Linkedin';
+import { TwitterSvg } from '@/components/svgs/Twitter';
+import { UserDto } from '@/dto/user-dto/user-dto';
+import { useVisible } from '@/hooks/use-visible';
 import {
+  clearNotification,
+  getUserSlice,
+  updateMyProfile,
+} from '@/redux/slices/user-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { IThemeCustom } from '@/sections/theme/theme';
+import { GenerateUtil } from '@/utils/generate';
+import {
+  Alert,
   Badge,
   Box,
   Button,
+  CircularProgress,
   Dialog,
-  Hidden,
-  Stack,
-  Theme,
-  Typography,
-  avatarClasses,
-  boxClasses,
-  useMediaQuery,
   DialogActions,
   DialogContent,
   DialogContentText,
   DialogTitle,
-  Divider,
-  InputBase,
-  styled,
-  CircularProgress,
-  Alert,
   FormHelperText,
+  Hidden,
+  InputBase,
+  Stack,
+  Typography,
+  avatarClasses,
+  boxClasses,
+  styled,
+  useMediaQuery,
+  useTheme,
 } from '@mui/material';
-import { UserAvatar } from './styles/user-component-style';
-import { AppSvgIcon } from '@/components/icon/SvgIcon';
-import { FacebookSvg } from '@/components/svgs/Facebook';
-import { LinkedinSvg } from '@/components/svgs/Linkedin';
-import { TwitterSvg } from '@/components/svgs/Twitter';
-import { InstagramSvg } from '@/components/svgs/Instagram';
-import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
-import { useVisible } from '@/hooks/use-visible';
-import { FormikInputField } from '@/components/formik/FormikInputField';
-import { IThemeCustom } from '@/sections/theme/theme';
-import { UserDto } from '@/dto/user-dto/user-dto';
-import { useTranslations } from 'next-intl';
 import { useFormik } from 'formik';
-import * as Yup from 'yup';
-import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { toast } from 'react-toastify';
-import {
-  getUserSlice,
-  updateMyProfile,
-  clearNotification,
-} from '@/redux/slices/user-slice';
+import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
-import { GenerateUtil } from '@/utils/generate';
+import { toast } from 'react-toastify';
+import * as Yup from 'yup';
+import { UserAvatar } from './styles/user-component-style';
 
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -354,21 +353,18 @@ export const UserContent = ({
   children: any;
   userInfo: any;
 }) => {
-  const isSmDown = useMediaQuery((theme: Theme) =>
-    theme.breakpoints.down('sm')
-  );
+  const theme = useTheme();
 
-  return [
-    isSmDown ? (
+  const isSmDown = useMediaQuery(theme.breakpoints.down('sm'));
+
+  return (
+    <AppContainer
+      maxWidth='xl'
+      sx={{ [`${theme.breakpoints.down('sm')}`]: { padding: 0 } }}
+    >
       <UserChildContent userInfo={userInfo} isSmDown={isSmDown}>
         {children}
       </UserChildContent>
-    ) : (
-      <AppContainer maxWidth='xl'>
-        <UserChildContent userInfo={userInfo} isSmDown={isSmDown}>
-          {children}
-        </UserChildContent>
-      </AppContainer>
-    ),
-  ];
+    </AppContainer>
+  );
 };
