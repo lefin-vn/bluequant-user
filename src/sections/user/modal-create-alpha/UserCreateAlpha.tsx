@@ -30,7 +30,7 @@ import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
-import { IThemeCustom } from '../theme/theme';
+import { IThemeCustom } from '../../theme/theme';
 
 interface ICreateAlpha {
   open: boolean;

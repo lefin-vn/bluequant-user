@@ -13,8 +13,8 @@ export const UserAuthorFavorite = () => {
     <ChildPaddingContainer>
       <Card
         sx={(theme) => ({
-          background: 'none',
           boxShadow: 'none',
+          background: 'none',
           [theme.breakpoints.up('sm')]: {
             background: '#ffffff',
             padding: '16px',

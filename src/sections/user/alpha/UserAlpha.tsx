@@ -5,7 +5,7 @@ import { IUserAlphaBtn } from '@/interface/user-interface/user-alpha-btn-interfa
 import { Button, Stack, Theme, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { Fragment, useState } from 'react';
-import { CreateAlphaFC } from '../UserCreateAlpha';
+import { CreateAlphaFC } from '../modal-create-alpha/UserCreateAlpha';
 import {
   MainUserContentTab,
   UserSubTabContainer,
