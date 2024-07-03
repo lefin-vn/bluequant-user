@@ -2,7 +2,7 @@
 
 import { AlphaListShare } from '@/common/alpha/AlphaList';
 import { BotListShare } from '@/common/bot/BotList';
-import { UserOverview } from '@/common/overview/Index';
+import { UserOverview } from '@/sections/user/overview/UserOverview';
 import { AppContainer, ChildPaddingContainer } from '@/components/Container';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { FacebookSvg } from '@/components/svgs/Facebook';

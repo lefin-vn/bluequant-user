@@ -153,7 +153,7 @@
     "prev": "Prev",
     "next": "Next",
     "return_since_dob": "Return since DOB",
-    "favorites_val": "{num} favorites",
+    "favorites_val": "{value} favorites",
     "tab_alpha_label": "Alpha",
     "favorite": "Favorite",
     "wallet": "Wallet",
@@ -284,6 +284,12 @@
     "fail": "Fail",
     "login": "Login",
     "description_verify_login": "To continue using this feature, please log in",
-    "title_verify_login": "Sign in to BlueQuant"
+    "title_verify_login": "Sign in to BlueQuant",
+    "transaction_hash": "Transaction hash",
+    "sender_or_receiver": "Sender/Receiver",
+    "trending": "Trending",
+    "top": "Trending",
+    "regular_bot": "Regular Bot",
+    "temporary_bot": "Temporary Bot"
   }
 }

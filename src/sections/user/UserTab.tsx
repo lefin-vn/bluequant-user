@@ -11,7 +11,6 @@ import { Stack } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTranslations } from 'next-intl';
-import { ReactNode } from 'react';
 import {
   SearchContainer,
   TabElement,
@@ -20,21 +19,15 @@ import {
 } from './styles/user-tab-style';
 
 export const UserTab = ({
-  children,
-  updateTab,
+  changeTab,
   tab,
 }: {
-  children: ReactNode;
   tab: IUserPageTab;
-  updateTab: (tab: IUserPageTab) => void;
+  changeTab: (tab: IUserPageTab) => void;
 }) => {
   const t = useTranslations('index');
   const theme = useTheme();
   const isSmDown = useMediaQuery(theme.breakpoints.down('sm'));
-
-  const handleTab = (tab: IUserPageTab) => {
-    updateTab(tab);
-  };
 
   return (
     <Stack
@@ -50,7 +43,7 @@ export const UserTab = ({
         <TabContext value={tab as any}>
           <TabsList
             TabIndicatorProps={{ children: <span /> }}
-            onChange={(_, value) => handleTab(value)}
+            onChange={(_, value) => changeTab(value)}
           >
             <TabElement label={t('overview')} value={IUserPageTab.OVERVIEW} />
             <TabElement label={t('bot')} value={IUserPageTab.BOT} />
@@ -76,7 +69,7 @@ export const UserTab = ({
           </InputSearch>
         </SearchContainer>
       </TabsContainer>
-      {children}
+      {/* {children} */}
     </Stack>
   );
 };

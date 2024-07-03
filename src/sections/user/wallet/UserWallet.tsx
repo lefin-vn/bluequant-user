@@ -29,6 +29,7 @@ import { InvestmentPopover } from './WalletInvestmentsPopover';
 import { useAppSelector } from '@/redux/store';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { FormatUtil } from '@/utils/format';
+import { MainUserContentTab } from '../styles/user-component-style';
 
 const LabelItemTop = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -103,7 +104,7 @@ export function UserWallet() {
   };
 
   return (
-    <Fragment>
+    <MainUserContentTab>
       <WalletContainer maxWidth='xl'>
         <AppGrid container spacing={1}>
           <AppGrid xs={12} sm={7}>
@@ -209,6 +210,6 @@ export function UserWallet() {
         </Hidden>
         {isSmDown && <UserWalletHistoryMobile />}
       </WalletContainer>
-    </Fragment>
+    </MainUserContentTab>
   );
 }

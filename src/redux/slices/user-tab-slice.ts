@@ -15,14 +15,12 @@ import { IUserFavoriteBtn } from '@/interface/user-interface/user-favorite-btn-i
 export type IUserTabSlice = {
   userBotBtn: IUserBotBtn;
   userCreatedBotBtn: IUserCreatedBotBtn;
-  userAlphaBtn: IUserAlphaBtn;
   userFavoriteBtn: IUserFavoriteBtn;
 };
 
 const initialState: IUserTabSlice = {
   userBotBtn: IUserBotBtn.CREATED_BOT,
   userCreatedBotBtn: IUserCreatedBotBtn.REGULAR_BOT,
-  userAlphaBtn: IUserAlphaBtn.CREATED_ALPHA,
   userFavoriteBtn: IUserFavoriteBtn.AUTHOR,
 };
 
@@ -36,9 +34,9 @@ const userTabSlice = createSlice({
       state.userBotBtn = payload.userBotBtn;
       state.userCreatedBotBtn = payload.userCreatedBotBtn;
     },
-    changeAlphaBtn: (state: IUserTabSlice, { payload }: UserAlphaAction) => {
-      state.userAlphaBtn = payload.userAlphaBtn;
-    },
+    // changeAlphaBtn: (state: IUserTabSlice, { payload }: UserAlphaAction) => {
+    //   state.userAlphaBtn = payload.userAlphaBtn;
+    // },
     changeFavoriteBtn: (
       state: IUserTabSlice,
       { payload }: UserFavoriteAction
@@ -50,7 +48,7 @@ const userTabSlice = createSlice({
 
 export const getUserTabSlice = (state: RootState): IUserTabSlice =>
   state[sliceName];
-export const { changeBotBtn, changeAlphaBtn, changeFavoriteBtn } =
-  userTabSlice.actions;
+
+export const { changeBotBtn, changeFavoriteBtn } = userTabSlice.actions;
 
 export default userTabSlice.reducer;

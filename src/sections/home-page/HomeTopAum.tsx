@@ -4,7 +4,8 @@ import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import { AppContainer, ChildPaddingContainer } from '@/components/Container';
 import { NavigationLink } from '@/components/NavigationLink';
 import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
-import { BotAlphaToggle } from '@/components/toggle/BotAlphaToggle';
+import { AppToggle } from '@/components/toggle/AppToggle';
+import { BotAlphaToggleData } from '@/components/toggle/BotAlphaToggle';
 import { RangeTimeToggle } from '@/components/toggle/RangeTimeToggle';
 import { GetBotPStatisticsSort } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
 import { Sort } from '@/dto/common.dto';
@@ -43,9 +44,10 @@ export const HomeTopAum = () => {
         <HomePageTitle>{t('top_popular')}</HomePageTitle>
         <HomepageDescription>{t('top_by_aum')}</HomepageDescription>
         <Stack mt={3} mb={{ xs: 1.5, sm: 3 }} justifyContent='space-between'>
-          <BotAlphaToggle
+          <AppToggle
             width={isSmDown ? 181 : 297}
-            setStateToggle={setStateToggle}
+            data={BotAlphaToggleData(t)}
+            onChange={setStateToggle}
           />
           <Stack sx={{ flex: 1 }} spacing={2} justifyContent='flex-end'>
             <Hidden smDown>

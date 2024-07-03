@@ -1,20 +1,20 @@
 'use client';
 
-import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
+import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import { AppContainer, ChildPaddingContainer } from '@/components/Container';
 import { NavigationLink } from '@/components/NavigationLink';
-import { ValuableToggle } from '@/components/toggle/ValuableToggle';
+import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
+import { AppToggle } from '@/components/toggle/AppToggle';
 import { RangeTimeToggle } from '@/components/toggle/RangeTimeToggle';
+import { ValuableToggleData } from '@/components/toggle/ValuableToggle';
+import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { Sort } from '@/dto/common.dto';
+import { getAlphaSlice } from '@/redux/slices/alpha-slice';
+import { useAppSelector } from '@/redux/store';
 import {
   HomePageTitle,
   HomepageDescription,
 } from '@/sections/home-page/HomeTypography';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
-import { GetBotPStatisticsSort } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
-import { Sort } from '@/dto/common.dto';
-import { getAlphaSlice } from '@/redux/slices/alpha-slice';
-import { useAppSelector } from '@/redux/store';
-import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import {
   Box,
   Button,
@@ -45,9 +45,14 @@ export const HomeMostValuable = () => {
         <HomePageTitle>{t('top_valuable')}</HomePageTitle>
         <HomepageDescription>{t('top_by_price_earnings')}</HomepageDescription>
         <Stack mt={3} mb={{ xs: 1.5, sm: 3 }} justifyContent='space-between'>
-          <ValuableToggle
+          {/* <ValuableToggle
             width={isSmDown ? 181 : 297}
             setStateToggle={setStateToggle}
+          /> */}
+          <AppToggle
+            onChange={setStateToggle}
+            width={isSmDown ? 181 : 297}
+            data={ValuableToggleData(t)}
           />
           <Stack sx={{ flex: 1 }} spacing={2} justifyContent='flex-end'>
             <Hidden smDown>

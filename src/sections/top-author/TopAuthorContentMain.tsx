@@ -1,28 +1,28 @@
 'use client';
-import { TopAuthorToggle } from '@/components/toggle/TopAuthorToggle';
 import { AppContainer, ChildPaddingContainer } from '@/components/Container';
-import { FormikInputField } from '@/components/formik/FormikInputField';
-import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import {
   InputIconSearch,
   InputSearch,
   SearchIconWrapper,
 } from '@/components/InputSearch';
 import { AppPagination } from '@/components/Pagination';
+import { FormikInputField } from '@/components/formik/FormikInputField';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { SearchSvg } from '@/components/svgs/Search';
 import { TopAuthorTable } from '@/components/table/TopAuthorTable';
-
-import { HomePageTitle } from '@/sections/home-page/HomeTypography';
+import { AppToggle } from '@/components/toggle/AppToggle';
+import { TopAuthorToggleData } from '@/components/toggle/TopAuthorToggle';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
+import { HomePageTitle } from '@/sections/home-page/HomeTypography';
 import {
   Box,
   Stack,
   SxProps,
   Theme,
-  inputBaseClasses,
   styled,
   useMediaQuery,
 } from '@mui/material';
+import { useTranslations } from 'next-intl';
 
 const HeaderContent = styled(Stack)(({ theme }) => ({
   backgroundColor: 'rgba(255, 255, 255, 1)',
@@ -38,6 +38,7 @@ const InputSearchMain = styled(InputSearch)(({ theme }) => ({
 }));
 
 export function TopAuthorContentMain() {
+  const t = useTranslations('index');
   const { formik } = useFetchAlphaList({});
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
@@ -56,7 +57,10 @@ export function TopAuthorContentMain() {
             direction={{ xs: 'column', sm: 'row' }}
             gap={1.5}
           >
-            <TopAuthorToggle width={isSmDown ? 181 : 297} />
+            <AppToggle
+              width={isSmDown ? 181 : 297}
+              data={TopAuthorToggleData(t)}
+            />
             <InputSearchMain>
               <SearchIconWrapper>
                 <AppSvgIcon height={24} width={24} icon={<SearchSvg />} />

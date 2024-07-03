@@ -1,0 +1,70 @@
+'use client';
+
+import { Box, ToggleButtonGroup, useTheme } from '@mui/material';
+import ToggleButton from '@mui/material/ToggleButton';
+import React, { useState } from 'react';
+import { AppGrid } from '../Grid';
+
+export type AppToggleData = {
+  defaultValue?: any;
+  ariaLabel: string;
+  options: {
+    value: any;
+    label: string;
+  }[];
+};
+
+export const AppToggle = ({
+  width,
+  onChange,
+  defaultValue,
+  data,
+}: {
+  width?: number;
+  onChange?: (state) => void;
+  defaultValue?: any;
+  data: AppToggleData;
+}) => {
+  const theme = useTheme();
+  const [state, setState] = useState<string | null>(
+    defaultValue || data.defaultValue
+  );
+
+  const handleChangeState = (
+    event: React.MouseEvent<HTMLElement>,
+    newAlignment: string | null
+  ) => {
+    setState(newAlignment || state);
+    !!onChange && onChange(newAlignment || state);
+  };
+
+  return (
+    <Box
+      sx={{
+        maxWidth: width || '100%',
+        width: '100%',
+        [`${theme.breakpoints.down('sm')}`]: {
+          maxWidth: '100%',
+        },
+      }}
+    >
+      <ToggleButtonGroup
+        value={state}
+        className='app-toggle'
+        exclusive
+        onChange={handleChangeState}
+        aria-label={data.ariaLabel}
+      >
+        <AppGrid container>
+          {data.options.map((item, index) => (
+            <AppGrid key={index} xs={12 / (data?.options?.length || 12)}>
+              <ToggleButton value={item.value} aria-label={item.value}>
+                {item.label}
+              </ToggleButton>
+            </AppGrid>
+          ))}
+        </AppGrid>
+      </ToggleButtonGroup>
+    </Box>
+  );
+};

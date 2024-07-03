@@ -27,19 +27,19 @@ const OwnerNameTypography = styled(Typography)(({ theme }) => ({
 export const BotInfo = ({ bot }: { bot: BotDto }) => {
   const [owner, setOwner] = useState<UserDto>();
 
-  const getOwner = async (ownerId: number) => {
-    const user = await userRequest.getInfoById(ownerId);
-    setOwner(user);
-  };
+  // const getOwner = async (ownerId: number) => {
+  //   const user = await userRequest.getInfoById(ownerId);
+  //   setOwner(user);
+  // };
 
   const router = useIntlRouter();
 
-  useEffect(() => {
-    if (bot.ownerId && !bot?.owner) {
-      getOwner(bot.ownerId);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bot.ownerId]);
+  // useEffect(() => {
+  //   if (bot.ownerId && !bot?.owner) {
+  //     getOwner(bot.ownerId);
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [bot.ownerId]);
 
   return (
     <Stack alignItems='center' spacing={1}>
@@ -51,16 +51,16 @@ export const BotInfo = ({ bot }: { bot: BotDto }) => {
       />
       <Box>
         <BotNameTypography
-          title={bot.name}
+          title={bot?.name}
           className='ellipsis'
           component='h2'
           sx={{ cursor: 'pointer' }}
           onClick={() => router.push('/bot-detail?bot_temporary=example')}
         >
-          {bot.name}
+          {bot?.name || 'Bot Temporary'}
         </BotNameTypography>
         <OwnerNameTypography component='h3'>
-          {bot?.owner?.name || 'John'}
+          {bot?.owner?.name || 'Owner name'}
         </OwnerNameTypography>
       </Box>
     </Stack>

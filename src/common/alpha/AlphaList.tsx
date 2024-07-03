@@ -26,26 +26,27 @@ export const AlphaListShare = () => {
     paramsGetAlphaMarketplace,
   } = useAppSelector(getAlphaSlice);
   const { myProfile } = useAppSelector(getUserSlice);
-  const { userAlphaBtn } = useAppSelector(getUserTabSlice);
+  // const { userAlphaBtn } = useAppSelector(getUserTabSlice);
 
   const { handleChangePage, handleChangeSort, formik, handleFilter } =
     useFetchAlphaList({
       creatorId: myProfile?.id,
       status: GetAlphaStatus.PENDING,
     });
-  useEffect(() => {
-    if (
-      paramsGetAlphaMarketplace.creatorId ||
-      paramsGetAlphaMarketplace.ownerId
-    ) {
-      const isOwnerFilter = userAlphaBtn == IUserAlphaBtn.ONWED_ALPHA;
-      handleFilter({
-        ...paramsGetAlphaMarketplace,
-        ownerId: isOwnerFilter ? myProfile?.id : undefined,
-        creatorId: isOwnerFilter ? undefined : myProfile?.id,
-      });
-    }
-  }, [userAlphaBtn]);
+
+  // useEffect(() => {
+  //   if (
+  //     paramsGetAlphaMarketplace.creatorId ||
+  //     paramsGetAlphaMarketplace.ownerId
+  //   ) {
+  //     const isOwnerFilter = userAlphaBtn == IUserAlphaBtn.OWNED_ALPHA;
+  //     handleFilter({
+  //       ...paramsGetAlphaMarketplace,
+  //       ownerId: isOwnerFilter ? myProfile?.id : undefined,
+  //       creatorId: isOwnerFilter ? undefined : myProfile?.id,
+  //     });
+  //   }
+  // }, [userAlphaBtn]);
 
   return (
     <AppGrid container spacing={2.5}>

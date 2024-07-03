@@ -84,17 +84,17 @@ const HaveOwnerBox = styled(Box)(({ theme }) => ({
 export const BotInfo = ({ bot }: { bot?: BotDto }) => {
   const [owner, setOwner] = useState<UserDto>();
 
-  const getOwner = async (ownerId: number) => {
-    const user = await userRequest.getInfoById(ownerId);
-    setOwner(user);
-  };
+  // const getOwner = async (ownerId: number) => {
+  //   const user = await userRequest.getInfoById(ownerId);
+  //   setOwner(user);
+  // };
 
-  useEffect(() => {
-    if (bot?.ownerId && !bot?.owner) {
-      getOwner(bot?.ownerId);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bot?.ownerId]);
+  // useEffect(() => {
+  //   if (bot?.ownerId && !bot?.owner) {
+  //     getOwner(bot?.ownerId);
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [bot?.ownerId]);
 
   return (
     <Stack alignItems='center' spacing={1}>
@@ -114,11 +114,11 @@ export const BotInfo = ({ bot }: { bot?: BotDto }) => {
             className='ellipsis'
             component='h2'
           >
-            {bot?.name}
+            {bot?.name || 'Bot Name'}
           </BotNameTypography>
         </NavigationLink>
         <OwnerNameTypography component='h3'>
-          {owner?.name || bot?.owner?.name || ''}
+          {owner?.name || bot?.owner?.name || 'Owner name'}
         </OwnerNameTypography>
       </Box>
     </Stack>
