@@ -41,6 +41,7 @@ export const AlphaListComponent = () => {
               sortBy: Sort.DESC,
               creatorId: undefined,
               ownerId: undefined,
+              isForSale: true,
             }}
           />
         </ChildPaddingContainer>
