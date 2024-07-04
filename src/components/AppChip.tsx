@@ -1,0 +1,64 @@
+import { ActiveState } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
+import {
+  NetworkTxStatus,
+  TActiveState,
+} from '@/dto/transaction-dto/transaction-dto';
+import { styled, Chip } from '@mui/material';
+
+// Hàm tạo Chip tùy chỉnh dựa trên trạng thái
+const createStatusChip = (
+  statusMap: Record<string, string>,
+  colorMap: Record<string, string>
+) => {
+  return styled(Chip)(({ theme }) => {
+    const styles = {
+      fontWeight: '600 ',
+      height: 'unset',
+      color: '#fff',
+      borderRadius: '6px ',
+      padding: '1px 12px',
+    };
+
+    // Thêm kiểu nền cho từng trạng thái
+    Object.keys(statusMap).forEach((key) => {
+      styles[`&.${statusMap[key]}`] = {
+        background: colorMap[key],
+      };
+    });
+
+    return styles;
+  });
+};
+
+// color
+const networkTxColors = {
+  [NetworkTxStatus.PENDING]: '#E45F35',
+  [NetworkTxStatus.SUCCESS]: '#0F8A6F',
+  [NetworkTxStatus.FAIL]: '#D2311B',
+};
+
+const contractDtoColors = {
+  [ActiveState.Running]: '#0F8A6F',
+  [ActiveState.Stoped]: '#D2311B',
+};
+
+const tActiveStateColors = {
+  [TActiveState.BUY_ALPHA]: '#1976d2',
+  [TActiveState.SELL_ALPHA]: '#D2311B',
+  [TActiveState.APPROVE]: '#E45F35',
+};
+
+export const ChipWalletStatus = createStatusChip(
+  NetworkTxStatus,
+  networkTxColors
+);
+
+export const ChipInvestmentStatus = createStatusChip(
+  ActiveState,
+  contractDtoColors
+);
+
+export const ChipTypeStatus = createStatusChip(
+  TActiveState,
+  tActiveStateColors
+);

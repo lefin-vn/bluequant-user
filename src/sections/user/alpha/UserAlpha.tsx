@@ -66,7 +66,7 @@ export const UserAlpha = () => {
         </Button>
       </UserSubTabContainer>
       <MainUserContentTab>
-        <AlphaListShare params={query} />
+        <AlphaListShare params={query} tab={tab} />
         {/* <AlphaContextProvider
           isOwned={userAlphaBtn === IUserAlphaBtn.OWNED_ALPHA ? true : false}
         ></AlphaContextProvider> */}

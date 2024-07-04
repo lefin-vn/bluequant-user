@@ -19,7 +19,7 @@ import {
 } from '@mui/material';
 import { useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
-import React, { Fragment } from 'react';
+import React, { Fragment, useEffect } from 'react';
 import * as Yup from 'yup';
 import { IThemeCustom } from '../../theme/theme';
 import { UserWalletHistoryMobile } from './UserWalletHistoryMobile';
@@ -30,6 +30,15 @@ import { useAppSelector } from '@/redux/store';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { FormatUtil } from '@/utils/format';
 import { MainUserContentTab } from '../styles/user-component-style';
+import {
+  GetTransactionsDto,
+  ITransactionBtn,
+  NetworkTxStatus,
+} from '@/dto/transaction-dto/transaction-dto';
+import { AppToggle } from '@/components/toggle/AppToggle';
+import { useState } from 'react';
+import { getTransactionSlice } from '@/redux/slices/transaction-slice';
+import { useFetchTransaction } from '@/hooks/fetch/use-fetch-transaction';
 
 const LabelItemTop = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -76,15 +85,26 @@ const CardWhiteShadow = styled(Box)(({ theme }) => ({
   boxShadow: 'rgba(0, 0, 0, 0.08) 0px 4px 15px',
 }));
 
+type SelectState = NetworkTxStatus | 'ALL';
+
 export function UserWallet() {
-  const [status, setStatus] = React.useState('Allstatus');
+  const [status, setStatus] = React.useState<SelectState>('ALL');
   const { usdtBalance } = useAppSelector(getWalletSlice);
+  const [tab, setTab] = useState<string>(ITransactionBtn.ALL);
+
+  const { transactions, paramsGetTransactions } =
+    useAppSelector(getTransactionSlice);
+
+  const query: GetTransactionsDto = {
+    ...paramsGetTransactions,
+    filterType: tab === ITransactionBtn.ALL ? '' : tab,
+  };
+
+  const { handleFilter, handleResetFilter } = useFetchTransaction(query);
 
   const t = useTranslations('index');
 
   const handleSubmitFilter = (data: any) => {};
-
-  const handleResetFilter = (data: any) => {};
 
   const formik = useFormik({
     initialValues: {
@@ -100,8 +120,20 @@ export function UserWallet() {
   );
 
   const handleChangeSelect = (event: SelectChangeEvent) => {
-    setStatus(event.target.value as string);
+    console.log('event.target.value', event.target.value);
+    setStatus(event.target.value as SelectState);
+    handleFilter({
+      ...paramsGetTransactions,
+      status:
+        event.target.value === 'ALL'
+          ? ''
+          : (event.target.value as NetworkTxStatus),
+    });
   };
+
+  useEffect(() => {
+    Object.entries(transactions).length > 0 && formik.resetForm();
+  }, [tab]);
 
   return (
     <MainUserContentTab>
@@ -175,37 +207,75 @@ export function UserWallet() {
                 {t('history')}
               </Typography>
               <Stack justifyContent='space-between'>
-                <UserWalletToggle width={400} />
+                <AppToggle
+                  width={400}
+                  onChange={setTab}
+                  defaultValue={ITransactionBtn.ALL}
+                  data={{
+                    ariaLabel: 'transaction tab toggle',
+                    options: [
+                      {
+                        value: ITransactionBtn.ALL,
+                        label: t('all'),
+                      },
+                      {
+                        value: ITransactionBtn.BUY,
+                        label: t('buy'),
+                      },
+                      {
+                        value: ITransactionBtn.SELL,
+                        label: t('sell'),
+                      },
+                      {
+                        value: ITransactionBtn.APPROVE,
+                        label: t('approve'),
+                      },
+                      {
+                        value: ITransactionBtn.INVEST,
+                        label: t('invest'),
+                      },
+                      {
+                        value: ITransactionBtn.DIVEST,
+                        label: t('divest'),
+                      },
+                    ],
+                  }}
+                />
                 <Stack spacing={2}>
-                  <Stack spacing={1} width={230}>
+                  {/* <Stack spacing={1} width={230}>
                     <FormikInputDate
-                      name='sfrom'
+                      name='startDate'
                       placeholder={t('from')}
                       formik={formik}
                     />
                     <FormikInputDate
-                      name='sTo'
+                      name='endDate'
                       placeholder={t('to')}
                       formik={formik}
                     />
-                  </Stack>
+                  </Stack> */}
                   <Select
                     sx={{
                       width: 222,
                     }}
-                    value={status}
+                    value={status || 'ALL'}
                     onChange={handleChangeSelect}
-                    defaultValue='Allstatus'
                   >
-                    <MenuItem value='Allstatus'>{t('all_status')}</MenuItem>
-                    <MenuItem value='Success'>{t('success')}</MenuItem>
-                    <MenuItem value='Pending'>{t('pending')}</MenuItem>
-                    <MenuItem value='Cencel'>{t('cencel')}</MenuItem>
+                    <MenuItem value='ALL'>{t('all_status')}</MenuItem>
+                    <MenuItem value={NetworkTxStatus.SUCCESS}>
+                      {t('success')}
+                    </MenuItem>
+                    <MenuItem value={NetworkTxStatus.PENDING}>
+                      {t('pending')}
+                    </MenuItem>
+                    <MenuItem value={NetworkTxStatus.FAIL}>
+                      {t('fail')}
+                    </MenuItem>
                   </Select>
                 </Stack>
               </Stack>
             </Stack>
-            <UserWalletTable />
+            <UserWalletTable params={query} />
           </CardWhiteShadow>
         </Hidden>
         {isSmDown && <UserWalletHistoryMobile />}

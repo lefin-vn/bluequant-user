@@ -58,7 +58,7 @@ export function AlphaListTopWrap({
           </Typography>
         </Box>
         <Stack spacing={2} alignItems='center'>
-          {statusAlpha && (
+          {callbackChangeStatus && (
             <>
               <Typography
                 variant={'body' as any}
