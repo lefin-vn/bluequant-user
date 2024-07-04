@@ -39,6 +39,7 @@ import { useTheme } from '@mui/material/styles';
 import { useTranslations } from 'next-intl';
 import { ModalUpdateAlphaInfo } from '@/components/modal/ModalUpdateAlphaInfo';
 import { HelperUtil } from '@/utils/helper';
+import { ChipAlphaMarket } from '@/components/AppChip';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit() ? (
@@ -228,6 +229,19 @@ export function AlphaDetailInfo() {
                 >
                   {alpha?.creator?.name}
                 </Typography>
+              </Stack>
+              <Stack
+                flexDirection={'row'}
+                gap={1}
+                alignItems={'center'}
+                mt={2}
+                flex={1}
+              >
+                <ChipAlphaMarket
+                  sx={{ padding: 1, width: '100%' }}
+                  label={alpha?.status}
+                  className={alpha?.status}
+                />
               </Stack>
             </AppGrid>
           </Hidden>

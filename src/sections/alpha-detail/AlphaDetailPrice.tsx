@@ -51,6 +51,7 @@ export function AlphaDetailPrice() {
       <ModalBuyAlpha
         open={openModalPrice}
         handleClose={handleCloseModalPrice}
+        alpha={alpha}
       />
     </CardWhiteShadow>
   );

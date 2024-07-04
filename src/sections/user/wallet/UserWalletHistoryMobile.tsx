@@ -1,5 +1,5 @@
 import { CardWhiteShadow } from '@/components/Card';
-import { ChipWalletStatus } from '@/components/AppChip';
+import { ChipAlphaStatus } from '@/components/AppChip';
 import { FormikInputDate } from '@/components/formik/FormikInputDate';
 import { ListWalletData } from '@/data/my-page-wallet-data';
 import {
@@ -28,7 +28,7 @@ const DividerWallet = styled(Divider)(({ theme }) => ({
   marginTop: 24,
   marginBottom: 24,
 }));
-const ChipStatus = styled(ChipWalletStatus)(({ theme }) => ({
+const ChipStatus = styled(ChipAlphaStatus)(({ theme }) => ({
   borderRadius: '6px ',
   padding: '1px 12px',
 }));

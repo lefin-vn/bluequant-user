@@ -1,3 +1,4 @@
+import { AlphaStatus } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { ActiveState } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
 import {
   NetworkTxStatus,
@@ -48,7 +49,15 @@ const tActiveStateColors = {
   [TActiveState.APPROVE]: '#E45F35',
 };
 
-export const ChipWalletStatus = createStatusChip(
+const alphaStatusColors = {
+  [AlphaStatus.PENDING]: '#E45F35',
+  [AlphaStatus.APPROVE]: '#0F8A6F',
+  [AlphaStatus.REJECT]: '#D2311B',
+};
+
+export const ChipAlphaMarket = createStatusChip(AlphaStatus, alphaStatusColors);
+
+export const ChipAlphaStatus = createStatusChip(
   NetworkTxStatus,
   networkTxColors
 );

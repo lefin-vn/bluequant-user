@@ -20,7 +20,7 @@ import React from 'react';
 import { FormatUtil } from '@/utils/format';
 import { IThemeCustom } from '../../theme/theme';
 import { ListWalletData } from '@/data/my-page-wallet-data';
-import { ChipTypeStatus, ChipWalletStatus } from '@/components/AppChip';
+import { ChipTypeStatus, ChipAlphaStatus } from '@/components/AppChip';
 import { EmptyData } from '@/components/EmptyData';
 import {
   GetTransactionsDto,
@@ -50,7 +50,7 @@ const TitleAmount = styled(TableCell)(({ theme }) => ({
   fontWeight: '600 !important',
 }));
 
-const ChipStatus = styled(ChipWalletStatus)(({ theme }) => ({
+const ChipStatus = styled(ChipAlphaStatus)(({ theme }) => ({
   borderRadius: '6px ',
   padding: '1px 12px',
 }));

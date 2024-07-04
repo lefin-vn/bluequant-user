@@ -1,5 +1,6 @@
 import { AbstractTimeEntityDto } from '../common.dto';
 import { UserDto } from '../user-dto/user-dto';
+import { AlphaStatus } from './get-alpha-performance-statistics-dto';
 
 export interface AlphaDto extends AbstractTimeEntityDto {
   name?: string;
@@ -16,6 +17,7 @@ export interface AlphaDto extends AbstractTimeEntityDto {
   creatorId?: number;
   ownerId?: number;
   creator?: UserDto;
+  status?: AlphaStatus;
   owner?: UserDto;
   alphaPerformance?: AlphaPerformanceDto;
   isFileXml?: boolean;
