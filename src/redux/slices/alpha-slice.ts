@@ -1,5 +1,5 @@
 import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
-import { GetAlphaPStatisticsDto } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { GetAlphaListDto } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { ErrorAction, PageDto } from '@/dto/common.dto';
 import { createSlice } from '@reduxjs/toolkit';
 import {
@@ -10,7 +10,7 @@ import {
 import { RootState } from '../store';
 
 export type IAlphaSlice = {
-  paramsGetAlphaMarketplace: GetAlphaPStatisticsDto;
+  paramsGetAlphaMarketplace: GetAlphaListDto;
   alphaMarketplace: PageDto<AlphaPerformanceDto> | any;
   loadingGetAlphaPStatsList: boolean;
   errorMessage?: string;

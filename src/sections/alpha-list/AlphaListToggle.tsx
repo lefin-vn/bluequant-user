@@ -1,5 +1,5 @@
 import { AppGrid } from '@/components/Grid';
-import { GetAlphaStatus } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { AlphaStatus } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import {
   Box,
   Stack,
@@ -12,10 +12,10 @@ import { Fragment, useState } from 'react';
 
 type IAlphaListToggle = {
   sx?: SxProps;
-  handleFilter: (data: { status: GetAlphaStatus }) => void;
+  handleFilter: (data: { status: AlphaStatus }) => void;
 };
 export const AlphaListToggle = ({ sx, handleFilter }: IAlphaListToggle) => {
-  const [state, setState] = useState<string | null>(GetAlphaStatus.APPROVE);
+  const [state, setState] = useState<string | null>(AlphaStatus.APPROVE);
   const t = useTranslations('index');
 
   const handleChangeState = (
@@ -25,7 +25,7 @@ export const AlphaListToggle = ({ sx, handleFilter }: IAlphaListToggle) => {
     const newStatus = newAlignment || state;
     setState(newStatus);
     handleFilter({
-      status: newStatus as GetAlphaStatus,
+      status: newStatus as AlphaStatus,
     });
   };
 
@@ -47,12 +47,12 @@ export const AlphaListToggle = ({ sx, handleFilter }: IAlphaListToggle) => {
           >
             <AppGrid container>
               <AppGrid xs={6}>
-                <ToggleButton value={GetAlphaStatus.APPROVE} aria-label='2'>
+                <ToggleButton value={AlphaStatus.APPROVE} aria-label='2'>
                   {t('approval')}
                 </ToggleButton>
               </AppGrid>
               <AppGrid xs={6}>
-                <ToggleButton value={GetAlphaStatus.PENDING} aria-label='2'>
+                <ToggleButton value={AlphaStatus.PENDING} aria-label='2'>
                   {t('pending')}
                 </ToggleButton>
               </AppGrid>

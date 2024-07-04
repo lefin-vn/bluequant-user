@@ -1,7 +1,7 @@
 import {
-  GetAlphaPStatisticsDto,
+  AlphaStatus,
+  GetAlphaListDto,
   GetAlphaPStatisticsSort,
-  GetAlphaStatus,
 } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { Sort } from '@/dto/common.dto';
 import { getAllAlphaStart, getAlphaSlice } from '@/redux/slices/alpha-slice';
@@ -11,38 +11,25 @@ import { useFormik } from 'formik';
 import { useEffect } from 'react';
 import * as Yup from 'yup';
 
-export function useFetchAlphaList({
-  take,
-  status,
-  creatorId,
-  ownerId,
-}: {
-  take?: number;
-  status?: GetAlphaStatus;
-  creatorId?: number;
-  ownerId?: number;
-}) {
+export function useFetchAlphaList(params: GetAlphaListDto) {
   const dispatch = useAppDispatch();
 
   const { paramsGetAlphaMarketplace } = useAppSelector(getAlphaSlice);
 
+  const paramsDefault: GetAlphaListDto = {
+    page: 0,
+    take: params.take || 12,
+    orderBy: GetAlphaPStatisticsSort.topReturns as any,
+    sortBy: Sort.DESC,
+    ...params,
+  };
+
   useEffect(() => {
-    fetchAlphaList({
-      page: 0,
-      take: take || 12,
-      orderBy: GetAlphaPStatisticsSort.topReturns as any,
-      sortBy: Sort.DESC,
-      status: status,
-      creatorId: creatorId,
-      ownerId: ownerId,
-    });
+    fetchAlphaList(paramsDefault);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const fetchAlphaList = (
-    params: GetAlphaPStatisticsDto,
-    filterReset = false
-  ) => {
-    let requestParams: GetAlphaPStatisticsDto = {
+  const fetchAlphaList = (params: GetAlphaListDto, filterReset = false) => {
+    let requestParams: GetAlphaListDto = {
       ...(!filterReset && { ...paramsGetAlphaMarketplace }),
       ...params,
     };
@@ -50,7 +37,7 @@ export function useFetchAlphaList({
     dispatch(getAllAlphaStart(requestParams));
   };
 
-  const handleFilter = (data: GetAlphaPStatisticsDto) => {
+  const handleFilter = (data: GetAlphaListDto) => {
     fetchAlphaList({
       ...data,
       page: 0,
@@ -60,6 +47,7 @@ export function useFetchAlphaList({
   const handleResetFilter = () => {
     fetchAlphaList(
       {
+        ...paramsDefault,
         orderBy: paramsGetAlphaMarketplace?.orderBy,
       },
       true
@@ -70,6 +58,13 @@ export function useFetchAlphaList({
     fetchAlphaList({
       orderBy,
       sortBy: Sort.DESC,
+      page: 0,
+    });
+  };
+
+  const handleChangeStatus = (status: AlphaStatus) => {
+    fetchAlphaList({
+      status,
       page: 0,
     });
   };
@@ -126,5 +121,11 @@ export function useFetchAlphaList({
     onReset: handleResetFilter,
   });
 
-  return { formik, handleChangePage, handleChangeSort, handleFilter };
+  return {
+    formik,
+    handleChangePage,
+    handleChangeSort,
+    handleFilter,
+    handleChangeStatus,
+  };
 }
