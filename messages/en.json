@@ -295,6 +295,11 @@
     "drag_drop_photos": "Drag and drop photos here to upload",
     "upload_photos": "You can upload photos from",
     "your_device": "your device",
-    "reupload": "Re-upload"
+    "reupload": "Re-upload",
+    "verify": "Verify",
+    "approve": "Approve",
+    "edit_alpha": "Edit alpha information",
+    "push_for_sale": "Push for sale",
+    "price_positive": "price must be greater than 0"
   }
 }

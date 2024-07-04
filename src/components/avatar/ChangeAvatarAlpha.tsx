@@ -77,7 +77,7 @@ export const DialogChangeAvatar = ({
       formData.append('uploadFiles', file);
       formData.append('type', 'ALPHA_AVATAR');
       const path = await uploadAuthAPI.image(formData);
-      await alphaAuthRequest.changeAvatarAlpha(id, { avatar: path });
+      await alphaAuthRequest.changeAlpha(id, { avatar: path });
       const res = await alphaRequest.alphaDetail(id);
       setData(res);
       onClose();
