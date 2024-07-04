@@ -16,11 +16,17 @@ import {
 } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { useAppSelector } from '@/redux/store';
 import { getUserSlice } from '@/redux/slices/user-slice';
+import { useSearchParams } from 'next/navigation';
 
 export const UserAlpha = () => {
   const t = useTranslations('index');
   const { myProfile } = useAppSelector(getUserSlice);
-  const [tab, setTab] = useState<string>(IUserAlphaBtn.CREATED_ALPHA);
+
+  const searchParams = useSearchParams();
+
+  const alphaTabParams = searchParams?.get('alphaTab');
+
+  const tab = alphaTabParams || IUserAlphaBtn.CREATED_ALPHA;
 
   const isOwnerFilter = tab === IUserAlphaBtn.OWNED_ALPHA;
 
@@ -36,13 +42,17 @@ export const UserAlpha = () => {
     handleClose: closeCreateAlpha,
   } = useVisible();
 
+  const onChangeTab = (tab) => {
+    window.location.href = `/my-profile?tab=ALPHA&alphaTab=${tab}`;
+  };
+
   return (
     <Fragment>
       <UserSubTabContainer gap={2}>
         <AppToggle
           width={300}
-          onChange={setTab}
-          defaultValue={IUserAlphaBtn.CREATED_ALPHA}
+          onChange={onChangeTab}
+          defaultValue={tab}
           data={{
             ariaLabel: 'user alpha tab toggle',
             options: [

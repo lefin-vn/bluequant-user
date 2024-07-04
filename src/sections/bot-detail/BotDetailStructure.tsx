@@ -1,14 +1,11 @@
 'use client';
 
-import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
+import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import { CardTopItem } from '@/components/Card';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
-import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
-import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
-import { Box, Button, Hidden, Stack, Typography } from '@mui/material';
+import { useAppSelector } from '@/redux/store';
+import { Box, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useSearchParams } from 'next/navigation';
 import 'swiper/css';
 
 // REFACTOR DON'T NEED SM MOBILE
