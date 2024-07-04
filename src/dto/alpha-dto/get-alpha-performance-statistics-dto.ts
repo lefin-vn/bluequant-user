@@ -21,6 +21,9 @@ export interface GetAlphaListDto extends QueryListDto {
   status?: AlphaStatus;
   creatorId?: number;
   ownerId?: number;
+
+  isForSale?: boolean;
+
   // AUM
   cAumFrom?: number;
   cAumTo?: number;
