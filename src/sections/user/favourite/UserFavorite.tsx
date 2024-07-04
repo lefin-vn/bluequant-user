@@ -1,4 +1,4 @@
-import { AlphaListShare } from '@/common/alpha/AlphaList';
+import { AlphaListShare } from '@/common/alpha/AlphaListShare';
 import { BotListShare } from '@/common/bot/BotList';
 import { AppToggle } from '@/components/toggle/AppToggle';
 import { useTranslations } from 'next-intl';

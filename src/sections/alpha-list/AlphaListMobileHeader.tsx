@@ -3,20 +3,20 @@ import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { FilterSvg } from '@/components/svgs/Filter';
 import {
+  AlphaStatus,
   GetAlphaPStatisticsSort,
-  GetAlphaStatus,
 } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { useVisible } from '@/hooks/use-visible';
 import {
   Button,
+  inputBaseClasses,
   MenuItem,
   Modal,
   Select,
   SelectChangeEvent,
-  Typography,
   Stack,
   styled,
-  inputBaseClasses,
+  Typography,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { Fragment } from 'react';
@@ -34,21 +34,21 @@ const StackFilter = styled(Stack)(({ theme }) => ({
 export interface IAlphaListMobileHeader {
   sortValue: GetAlphaPStatisticsSort;
   totalAlpha: number;
-  statusAlpha?: GetAlphaStatus;
-  handleFilterStatus?: (data: { status: GetAlphaStatus }) => void;
-  callBackSortSelect: (value: GetAlphaPStatisticsSort) => void;
+  statusAlpha?: AlphaStatus;
   formik: any;
   isFormBotProcess?: boolean;
+  callbackChangeStatus?: (status: AlphaStatus) => void;
+  callBackSortSelect: (value: GetAlphaPStatisticsSort) => void;
 }
 
 export function AlphaListMobileHeader({
   sortValue,
   totalAlpha = 0,
-  callBackSortSelect,
   statusAlpha,
-  handleFilterStatus,
   formik,
   isFormBotProcess = false,
+  callBackSortSelect,
+  callbackChangeStatus,
 }: IAlphaListMobileHeader) {
   const { open: showModalFilter, handleToggle: toggleBtnFilter } = useVisible();
 
@@ -58,11 +58,9 @@ export function AlphaListMobileHeader({
     callBackSortSelect(event.target.value as GetAlphaPStatisticsSort);
   };
 
-  const handleFilterStatusFC = (event: SelectChangeEvent) => {
-    handleFilterStatus &&
-      handleFilterStatus({
-        status: event.target.value as GetAlphaStatus,
-      });
+  const onChangeStatus = (event: SelectChangeEvent) => {
+    callbackChangeStatus &&
+      callbackChangeStatus(event.target.value as AlphaStatus);
   };
 
   return (
@@ -79,12 +77,10 @@ export function AlphaListMobileHeader({
             <AppSvgIcon width={22} height={16} icon={<FilterSvg />} />
           </FilterBtn>
           {statusAlpha && (
-            <Select value={statusAlpha} onChange={handleFilterStatusFC}>
-              <MenuItem value={GetAlphaStatus.APPROVE}>
-                {t('approval')}
-              </MenuItem>
-              <MenuItem value={GetAlphaStatus.PENDING}>{t('pending')}</MenuItem>
-              <MenuItem value={GetAlphaStatus.REJECT}>{t('reject')}</MenuItem>
+            <Select value={statusAlpha} onChange={onChangeStatus}>
+              <MenuItem value={AlphaStatus.APPROVE}>{t('approval')}</MenuItem>
+              <MenuItem value={AlphaStatus.PENDING}>{t('pending')}</MenuItem>
+              <MenuItem value={AlphaStatus.REJECT}>{t('reject')}</MenuItem>
             </Select>
           )}
           <Select

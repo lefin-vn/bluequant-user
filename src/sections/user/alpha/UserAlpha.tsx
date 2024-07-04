@@ -1,8 +1,8 @@
-import { AlphaListShare } from '@/common/alpha/AlphaList';
+import { AlphaListShare } from '@/common/alpha/AlphaListShare';
 import { AppToggle } from '@/components/toggle/AppToggle';
 import { useVisible } from '@/hooks/use-visible';
 import { IUserAlphaBtn } from '@/interface/user-interface/user-alpha-btn-interface';
-import { Button, Stack, Theme, useMediaQuery } from '@mui/material';
+import { Button } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { Fragment, useState } from 'react';
 import { CreateAlphaFC } from '../modal-create-alpha/UserCreateAlpha';
@@ -10,10 +10,25 @@ import {
   MainUserContentTab,
   UserSubTabContainer,
 } from '../styles/user-component-style';
+import {
+  AlphaStatus,
+  GetAlphaListDto,
+} from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { useAppSelector } from '@/redux/store';
+import { getUserSlice } from '@/redux/slices/user-slice';
 
 export const UserAlpha = () => {
   const t = useTranslations('index');
+  const { myProfile } = useAppSelector(getUserSlice);
   const [tab, setTab] = useState<string>(IUserAlphaBtn.CREATED_ALPHA);
+
+  const isOwnerFilter = tab === IUserAlphaBtn.OWNED_ALPHA;
+
+  const query: GetAlphaListDto = {
+    status: AlphaStatus.APPROVE,
+    ownerId: isOwnerFilter ? myProfile?.id : undefined,
+    creatorId: isOwnerFilter ? undefined : myProfile?.id,
+  };
 
   const {
     open: isOpenCreateAlpha,
@@ -41,7 +56,7 @@ export const UserAlpha = () => {
         </Button>
       </UserSubTabContainer>
       <MainUserContentTab>
-        <AlphaListShare />
+        <AlphaListShare params={query} />
         {/* <AlphaContextProvider
           isOwned={userAlphaBtn === IUserAlphaBtn.OWNED_ALPHA ? true : false}
         ></AlphaContextProvider> */}

@@ -1,6 +1,6 @@
 'use client';
 
-import { AlphaListShare } from '@/common/alpha/AlphaList';
+import { AlphaListShare } from '@/common/alpha/AlphaListShare';
 import { BotListShare } from '@/common/bot/BotList';
 import { UserOverview } from '@/sections/user/overview/UserOverview';
 import { AppContainer, ChildPaddingContainer } from '@/components/Container';

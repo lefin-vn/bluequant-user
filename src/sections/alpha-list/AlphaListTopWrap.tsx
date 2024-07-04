@@ -3,8 +3,8 @@
 import { CardWhiteShadow } from '@/components/Card';
 import { AppCheckbox } from '@/components/Checkbox';
 import {
+  AlphaStatus,
   GetAlphaPStatisticsSort,
-  GetAlphaStatus,
 } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import {
   Box,
@@ -16,32 +16,32 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 
+export interface IAlphaListTopWarp {
+  totalAlpha: number;
+  statusAlpha?: AlphaStatus;
+  sortValue: GetAlphaPStatisticsSort;
+  enableSelectOwner?: boolean;
+  enableCheckSelectAlpha?: boolean;
+  callBackSortSelect: (value: GetAlphaPStatisticsSort) => void;
+  callbackChangeStatus?: (status: AlphaStatus) => void;
+}
+
 export function AlphaListTopWrap({
   sortValue,
   statusAlpha,
   totalAlpha = 0,
-  handleFilterStatus,
-  callBackSortSelect,
   enableSelectOwner = false,
   enableCheckSelectAlpha = false,
-}: {
-  callBackSortSelect: (value: GetAlphaPStatisticsSort) => void;
-  totalAlpha: number;
-  handleFilterStatus?: (data: { status: GetAlphaStatus }) => void;
-  statusAlpha?: GetAlphaStatus;
-  sortValue: GetAlphaPStatisticsSort;
-  enableSelectOwner?: boolean;
-  enableCheckSelectAlpha?: boolean;
-}) {
+  callbackChangeStatus,
+  callBackSortSelect,
+}: IAlphaListTopWarp) {
   const t = useTranslations('index');
   const handleChangeSelect = (event: SelectChangeEvent) => {
     callBackSortSelect(event.target.value as GetAlphaPStatisticsSort);
   };
-  const handleFilterStatusFC = (event: SelectChangeEvent) => {
-    handleFilterStatus &&
-      handleFilterStatus({
-        status: event.target.value as GetAlphaStatus,
-      });
+  const onChangeStatus = (event: SelectChangeEvent) => {
+    callbackChangeStatus &&
+      callbackChangeStatus(event.target.value as AlphaStatus);
   };
 
   return (
@@ -72,15 +72,11 @@ export function AlphaListTopWrap({
                   width: 111,
                 }}
                 value={statusAlpha}
-                onChange={handleFilterStatusFC}
+                onChange={onChangeStatus}
               >
-                <MenuItem value={GetAlphaStatus.APPROVE}>
-                  {t('approval')}
-                </MenuItem>
-                <MenuItem value={GetAlphaStatus.PENDING}>
-                  {t('pending')}
-                </MenuItem>
-                <MenuItem value={GetAlphaStatus.REJECT}>{t('reject')}</MenuItem>
+                <MenuItem value={AlphaStatus.APPROVE}>{t('approval')}</MenuItem>
+                <MenuItem value={AlphaStatus.PENDING}>{t('pending')}</MenuItem>
+                <MenuItem value={AlphaStatus.REJECT}>{t('reject')}</MenuItem>
               </Select>
             </>
           )}
