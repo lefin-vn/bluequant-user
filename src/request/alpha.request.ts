@@ -10,6 +10,9 @@ class AlphaRequest extends AxiosCSRequest {
   ): Promise<PageDto<AlphaPerformanceDto>> => {
     return await this.get('/marketplace', params);
   };
+  alphaDetail = async (id): Promise<any> => {
+    return await this.get(`/${id}`);
+  };
 }
 
 class AlphaAuth extends AxiosCSRequest {
@@ -18,6 +21,9 @@ class AlphaAuth extends AxiosCSRequest {
   };
   encodeBuyAlpha = async (id): Promise<any> => {
     return await this.get(`/${id}/buy-encode`);
+  };
+  changeAvatarAlpha = async (id, body): Promise<any> => {
+    return await this.put(`/${id}`, body);
   };
 }
 

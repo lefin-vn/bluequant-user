@@ -9,6 +9,7 @@ class Constants {
   static formatDdMmmYyy = 'DD MMM YYYY';
 
   static supportChainId = `0x${Number(process.env.NEXT_PUBLIC_SUPPORT_CHAIN_ID).toString(16)}`;
+  static defaultAlphaImage = '/images/robot-avatar.png';
 }
 
 export default Constants;

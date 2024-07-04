@@ -290,6 +290,11 @@
     "trending": "Trending",
     "top": "Trending",
     "regular_bot": "Regular Bot",
-    "temporary_bot": "Temporary Bot"
+    "temporary_bot": "Temporary Bot",
+    "change_avatar_alpha": "Change alpha avatar",
+    "drag_drop_photos": "Drag and drop photos here to upload",
+    "upload_photos": "You can upload photos from",
+    "your_device": "your device",
+    "reupload": "Re-upload"
   }
 }

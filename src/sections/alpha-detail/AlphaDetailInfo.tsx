@@ -2,41 +2,142 @@
 
 import { CardDarkGrey, CardWhiteShadow } from '@/components/Card';
 import { AppGrid } from '@/components/Grid';
+
+import { DialogChangeAvatar } from '@/components/avatar/ChangeAvatarAlpha';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';
 import { BiggerRedHeartBorder } from '@/components/svgs/BiggerRedHeartBorder';
 import { ServerSideContext } from '@/context/ServerSideContext';
+import { useVisible } from '@/hooks/use-visible';
 import { useIntlRouter } from '@/navigation';
 import {
   SnackBarMessage,
   setSnackBarMessage,
 } from '@/redux/slices/layout-slice';
-import { useAppDispatch } from '@/redux/store';
+import { useContext, useEffect, useState } from 'react';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { alphaRequest } from '@/request/alpha.request';
+import { GenerateUtil } from '@/utils/generate';
+import Constants from '@/utils/constant';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import {
+  Avatar,
   Divider,
   Hidden,
   Theme,
   Typography,
+  avatarClasses,
+  boxClasses,
   useMediaQuery,
 } from '@mui/material';
 import { Box, Stack } from '@mui/system';
+import { useTheme } from '@mui/material/styles';
 import { useTranslations } from 'next-intl';
-import { useContext, useState } from 'react';
+
+const AlphaImage = ({
+  alpha,
+  myProfile,
+  alphaDetailData,
+  openChangeAvatar,
+}) => {
+  const canEditImage = () => {
+    if (alpha?.owner === null) {
+      if (myProfile?.id === alpha?.creatorId) {
+        return true;
+      }
+      return false;
+    } else {
+      if (alpha?.ownerId === alpha?.creatorId) {
+        return true;
+      }
+      return false;
+    }
+  };
+  return canEditImage() ? (
+    <Box
+      sx={{
+        position: 'relative',
+        display: 'inline-block',
+        height: 100,
+        cursor: 'pointer',
+        [`&:hover .${boxClasses.root}`]: {
+          opacity: 1,
+        },
+        [`&:hover .${avatarClasses.root}`]: {
+          filter: 'brightness(50%)',
+        },
+      }}
+      onClick={openChangeAvatar}
+    >
+      <Avatar
+        alt={'user avatar'}
+        src={
+          GenerateUtil.url(alphaDetailData.avatar) ||
+          Constants.defaultAlphaImage
+        }
+        sx={{
+          width: 100,
+          height: 100,
+        }}
+      />
+      <Box
+        sx={{
+          position: 'absolute',
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+          zIndex: 1,
+          opacity: 0,
+          transition: 'opacity 0.2s ease-in-out',
+        }}
+      >
+        <img
+          src='/images/camera.png'
+          width={25}
+          height={25}
+          alt='camera icon'
+        />
+      </Box>
+    </Box>
+  ) : (
+    <Avatar
+      src={Constants.defaultAlphaImage}
+      sx={{
+        width: 100,
+        height: 100,
+      }}
+    />
+  );
+};
 
 export function AlphaDetailInfo() {
   const t = useTranslations('index');
   const [isRedHeart, setIsRedHeart] = useState<boolean>(false);
+  const [alphaDetailData, setAlphaDetailData] = useState({ avatar: '' });
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
-
+  const {
+    open: visibleChangeAvatar,
+    handleClose: closeChangeAvatar,
+    handleOpen: openChangeAvatar,
+  } = useVisible();
+  const { myProfile } = useAppSelector(getUserSlice);
   const { alpha } = useContext(ServerSideContext);
   const alphaPerformance = alpha?.alphaPerformance;
-
   const dispatch = useAppDispatch();
   const router = useIntlRouter();
+  const theme = useTheme();
+
+  useEffect(() => {
+    const getAlphaDetaiData = async () => {
+      const res = await alphaRequest.alphaDetail(alpha?.id);
+      setAlphaDetailData(res);
+    };
+    getAlphaDetaiData();
+  }, []);
 
   return (
     <CardWhiteShadow sx={{ padding: 3 }}>
@@ -53,11 +154,11 @@ export function AlphaDetailInfo() {
         {isSmDown ? (
           <AppGrid container rowGap={3}>
             <AppGrid xs={6}>
-              <img
-                src='/images/robot-avatar.png'
-                width={80}
-                height={80}
-                alt='bot detail avatar'
+              <AlphaImage
+                alphaDetailData={alphaDetailData}
+                myProfile={myProfile}
+                alpha={alpha}
+                openChangeAvatar={openChangeAvatar}
               />
             </AppGrid>
             <AppGrid xs={6} sx={{ pr: 0, textAlign: 'end' }}>
@@ -102,14 +203,12 @@ export function AlphaDetailInfo() {
             </AppGrid>
           </AppGrid>
         ) : (
-          <Box>
-            <img
-              src='/images/robot-avatar.png'
-              width={80}
-              height={80}
-              alt='alpha detail avatar'
-            />
-          </Box>
+          <AlphaImage
+            alphaDetailData={alphaDetailData}
+            myProfile={myProfile}
+            alpha={alpha}
+            openChangeAvatar={openChangeAvatar}
+          />
         )}
 
         <AppGrid container columnSpacing={{ xs: 0, sm: 5 }} rowGap={3}>
@@ -245,6 +344,13 @@ export function AlphaDetailInfo() {
           </AppGrid>
         </AppGrid>
       </Stack>
+      <DialogChangeAvatar
+        open={visibleChangeAvatar}
+        onClose={closeChangeAvatar}
+        alphaName={alpha?.name}
+        id={alpha?.id}
+        setData={setAlphaDetailData}
+      />
     </CardWhiteShadow>
   );
 }
