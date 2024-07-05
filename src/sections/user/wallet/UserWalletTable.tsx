@@ -105,14 +105,16 @@ export function UserWalletTable({
             <>
               <TableHead>
                 <TableRow>
-                  <TitleTableCell>{`STT`}</TitleTableCell>
+                  <TitleTableCell
+                    sx={{ textAlign: 'center' }}
+                  >{`STT`}</TitleTableCell>
                   <TitleTableCell sx={{ width: '15%' }}>
                     {t('transaction_hash')}
                   </TitleTableCell>
-                  <TitleTableCell sx={{ width: '10%' }}>
+                  <TitleTableCell sx={{ width: '10%', textAlign: 'center' }}>
                     {t('type')}
                   </TitleTableCell>
-                  <TitleTableCell sx={{ width: '15%' }}>
+                  <TitleTableCell sx={{ width: '15%', textAlign: 'center' }}>
                     {t('date')}
                   </TitleTableCell>
                   <TitleTableCell sx={{ width: '15%' }}>
@@ -121,7 +123,7 @@ export function UserWalletTable({
                   <TitleTableCell sx={{ width: '10%' }}>
                     {t('fee')}
                   </TitleTableCell>
-                  <TitleTableCell sx={{ width: '10%' }}>
+                  <TitleTableCell sx={{ width: '10%', textAlign: 'center' }}>
                     {t('status')}
                   </TitleTableCell>
                   <TitleTableCell sx={{ width: '15%' }}>
@@ -134,7 +136,9 @@ export function UserWalletTable({
                 {React.Children.toArray(
                   transactions?.data?.map((row, index) => (
                     <TableRow>
-                      <TableCell>{row.id}</TableCell>
+                      <TableCell sx={{ textAlign: 'center' }}>
+                        {row.id}
+                      </TableCell>
                       <TableCell>
                         <Stack spacing={1} alignItems='center'>
                           <Typography
@@ -169,9 +173,9 @@ export function UserWalletTable({
                             NetworkTxStatus.PENDING && (
                             <BtnEdit
                               variant='contained'
-                              color='warning'
                               sx={{
                                 boxShadow: 'none',
+                                backgroundColor: '#ffa358',
                               }}
                               onClick={() => {}}
                             >
@@ -180,7 +184,7 @@ export function UserWalletTable({
                           )}
                         </Stack>
                       </TableCell>
-                      <TableCell>
+                      <TableCell sx={{ textAlign: 'center' }}>
                         <ChipTypeStatus
                           label={FormatUtil.formatTypeTransaction(
                             generateType(row)
@@ -188,7 +192,7 @@ export function UserWalletTable({
                           className={generateType(row)}
                         />
                       </TableCell>
-                      <TableCell>
+                      <TableCell sx={{ textAlign: 'center' }}>
                         {dayjs(row.createdAt)
                           .startOf('month')
                           .format('DD/MM/YYYY')}
@@ -216,7 +220,7 @@ export function UserWalletTable({
                         </AppTooltip>
                       </TableCell>
                       <TableCell>{row.networkTransaction?.gasPrice}</TableCell>
-                      <TableCell>
+                      <TableCell sx={{ textAlign: 'center' }}>
                         <ChipStatus
                           label={row.networkTransaction?.status}
                           className={row.networkTransaction?.status}

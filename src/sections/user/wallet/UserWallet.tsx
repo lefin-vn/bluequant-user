@@ -162,7 +162,10 @@ export function UserWallet() {
                   variant={isSmDown ? 'h5' : ('h2' as any)}
                   component='span'
                 >
-                  {FormatUtil.formatCurrency(usdtBalance)} USDT
+                  <span style={{ color: '#1976d2' }}>
+                    {FormatUtil.formatCurrency(usdtBalance)}{' '}
+                  </span>
+                  <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
                 </Typography>
               </StackHeader>
             </CardWhiteShadow>
@@ -175,7 +178,11 @@ export function UserWallet() {
                     <LabelItemTop variant={'body' as any} component='span'>
                       {t('available')} (USDT)
                     </LabelItemTop>
-                    <Typography variant={'h4' as any} component='span'>
+                    <Typography
+                      variant={'h4' as any}
+                      color={'#1976d2'}
+                      component='span'
+                    >
                       50,000
                     </Typography>
                   </Stack>
@@ -190,7 +197,11 @@ export function UserWallet() {
                     <LabelItemTop variant={'body' as any} component='span'>
                       {t('invest')} (USDT)
                     </LabelItemTop>
-                    <Typography variant={'h4' as any} component='span'>
+                    <Typography
+                      variant={'h4' as any}
+                      component='span'
+                      color={'#1976d2'}
+                    >
                       50,000
                     </Typography>
                   </Stack>
