@@ -2,9 +2,9 @@ import { AlphaStatus } from '@/dto/alpha-dto/get-alpha-performance-statistics-dt
 import { ActiveState } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
 import {
   NetworkTxStatus,
-  TActiveState,
+  TransactionTableType,
 } from '@/dto/transaction-dto/transaction-dto';
-import { styled, Chip } from '@mui/material';
+import { Chip, styled } from '@mui/material';
 
 // Hàm tạo Chip tùy chỉnh dựa trên trạng thái
 const createStatusChip = (
@@ -43,10 +43,10 @@ const contractDtoColors = {
   [ActiveState.Stoped]: '#D2311B',
 };
 
-const tActiveStateColors = {
-  [TActiveState.BUY_ALPHA]: '#1976d2',
-  [TActiveState.SELL_ALPHA]: '#D2311B',
-  [TActiveState.APPROVE]: '#E45F35',
+const transactionTableTypeColors = {
+  [TransactionTableType.BUY_ALPHA]: '#1976d2',
+  [TransactionTableType.SELL_ALPHA]: '#D2311B',
+  [TransactionTableType.ERC20_APPROVE]: '#E45F35',
 };
 
 const alphaStatusColors = {
@@ -67,7 +67,7 @@ export const ChipInvestmentStatus = createStatusChip(
   contractDtoColors
 );
 
-export const ChipTypeStatus = createStatusChip(
-  TActiveState,
-  tActiveStateColors
+export const ChipTransactionTableType = createStatusChip(
+  TransactionTableType,
+  transactionTableTypeColors
 );

@@ -1,7 +1,6 @@
 import BigNumber from 'bignumber.js';
 import dayjs from 'dayjs';
 import Constants from './constant';
-import { TActiveState } from '@/dto/transaction-dto/transaction-dto';
 
 const fmt = {
   prefix: '',
@@ -35,17 +34,7 @@ export class FormatUtil {
       value.length - endLength
     )}`;
   };
-  static formatTypeTransaction(type?: TActiveState) {
-    if (!type) return '';
-    switch (type) {
-      case TActiveState.SELL_ALPHA:
-        return 'Sell alpha';
-      case TActiveState.BUY_ALPHA:
-        return 'Buy alpha';
-      case TActiveState.APPROVE:
-        return 'Approve';
-      default:
-        return type;
-    }
-  }
+
+  static ellipsisAddress = (address: string) =>
+    FormatUtil.ellipsisCenter(address, 6, 6);
 }

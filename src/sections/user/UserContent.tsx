@@ -118,6 +118,7 @@ const UserChildContent = ({
       twitterUrl: '' as any,
       instagramUrl: '' as any,
       avatar: '' as any,
+      evmAddress: '' as any,
     },
     validationSchema: Yup.object({
       name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
