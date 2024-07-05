@@ -14,6 +14,7 @@ import { IThemeCustom } from '@/sections/theme/theme';
 import { FormatUtil } from '@/utils/format';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import {
+  Avatar,
   Box,
   Button,
   Chip,
@@ -34,6 +35,8 @@ import { HeartBorderSvg } from '../svgs/HeartBorder';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
 import { AlphaStatus } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { useParams, useSearchParams } from 'next/navigation';
+import Constants from '@/utils/constant';
+import { GenerateUtil } from '@/utils/generate';
 
 const StyleAlphaCard = styled(CardWhiteShadow)(({ theme }) => ({
   background: '#ffffff',
@@ -103,10 +106,12 @@ const AlphaInfo = ({ alpha }: { alpha?: AlphaDto }) => {
 
   return (
     <Stack alignItems='center' spacing={1}>
-      <img
-        src='/images/robot-avatar.png'
-        width={38}
-        height={38}
+      <Avatar
+        src={GenerateUtil.url(alpha?.avatar) || Constants.defaultAlphaImage}
+        sx={{
+          width: 38,
+          height: 38,
+        }}
         alt='robot avatar'
       />
       <Box>
