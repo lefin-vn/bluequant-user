@@ -306,6 +306,7 @@
     "alphas_not_yet_for_sale": "Alphas not yet for sale",
     "enum_SELL_ALPHA": "Sell Alpha",
     "enum_BUY_ALPHA": "Buy Alpha",
-    "enum_ERC20_APPROVE": "Token Approval"
+    "enum_ERC20_APPROVE": "Token Approval",
+    "others_owner": "Alpha I Made, Others' owner"
   }
 }

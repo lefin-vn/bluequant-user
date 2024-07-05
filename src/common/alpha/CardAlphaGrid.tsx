@@ -9,6 +9,7 @@ import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { useVisible } from '@/hooks/use-visible';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
+import { GenerateUtil } from '@/utils/generate';
 import { Grid2Props } from '@mui/material';
 import React, { useContext, useMemo, useState } from 'react';
 
@@ -51,7 +52,8 @@ export const CardAlphaGridShare = ({
           <AlphaCard
             alphaPerformance={alpha}
             {...alphaCardProps}
-            haveOwned={alpha?.alpha?.creator?.id == myProfile?.id}
+            haveOwned={GenerateUtil.isOwnerAlpha(myProfile?.id, alpha?.alpha)}
+            haveCreated={myProfile?.id === alpha?.alpha?.creator?.id}
             openModalBuyAlpha={openModalBuyAlpha}
             handleBuyAlpha={(alpha) => {
               setChooseBuyAlpha(alpha);
@@ -60,7 +62,7 @@ export const CardAlphaGridShare = ({
         </AppGrid>
       ))
     );
-  }, [alphas, isOwned]);
+  }, [alphas, isOwned, myProfile]);
 
   return (
     <AppGrid container spacing={spacing ? spacing : 2} {...containerProps}>

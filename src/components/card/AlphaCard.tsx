@@ -16,6 +16,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import {
   Box,
   Button,
+  Chip,
   Stack,
   SxProps,
   Typography,
@@ -31,6 +32,8 @@ import { AlphaPnlChart } from '../chart/AlphaPnlChart';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { HeartBorderSvg } from '../svgs/HeartBorder';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
+import { AlphaStatus } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { useParams, useSearchParams } from 'next/navigation';
 
 const StyleAlphaCard = styled(CardWhiteShadow)(({ theme }) => ({
   background: '#ffffff',
@@ -69,10 +72,10 @@ const AlphaValueDesTypography = styled(Typography)(({ theme }) => ({
   display: 'block',
 })) as typeof Typography;
 
-const HaveOwnerBox = styled(Box)(({ theme }) => ({
-  width: 'max-content',
-  margin: 'auto',
-  marginTop: 20,
+const HaveOwnerBox = styled(Stack)(({ theme }) => ({
+  flexDirection: 'column',
+  flex: '1',
+  alignItems: 'center',
   [`& .${typographyClasses.root}`]: {
     color: '#0F8A6F',
   } as SxProps,
@@ -133,6 +136,7 @@ export interface IAlphaCardProps {
   isChecked?: boolean;
   showBtnBuy?: boolean;
   haveOwned?: boolean;
+  haveCreated?: boolean;
   openModalBuyAlpha?: () => void;
   handleBuyAlpha?: (alpha: AlphaPerformanceDto) => void;
 }
@@ -144,13 +148,14 @@ export function AlphaCard({
   showBtnBuy = true,
   isChecked,
   haveOwned = false,
+  haveCreated = false,
   openModalBuyAlpha = () => {},
   handleBuyAlpha = (alpha: AlphaPerformanceDto) => {},
 }: { alphaPerformance: AlphaPerformanceDto } & IAlphaCardProps) {
   const isRedMode = (alphaPerformance?.rOneYear as number) < 0;
   const t = useTranslations('index');
   const { checkLogin } = useVerifyLogin();
-
+  const searchParams = useSearchParams();
   const dispatch = useAppDispatch();
 
   const handleBuyAlphaFC = () => {
@@ -205,16 +210,42 @@ export function AlphaCard({
         isRedMode={true}
         dataFilePath={alphaPerformance?.alpha?.pnlUrl}
       />
-      {haveOwned ? (
+
+      {(haveOwned || haveCreated) && !!searchParams?.get('tab') && (
         <HaveOwnerBox>
-          <Stack alignItems='center' spacing={0.5}>
-            <CheckCircleIcon />
-            <Typography variant='body2' component='span'>
-              Have owned
-            </Typography>
-          </Stack>
+          {alphaPerformance?.alpha?.isForSale ? (
+            <Chip
+              label={t('alpha_is_on_sale ')}
+              color='primary'
+              variant='outlined'
+              sx={{
+                marginTop: 1.8,
+                width: '100%',
+                borderRadius: 1,
+                '&.MuiChip-colorPrimary': {
+                  color: 'linear-gradient(to right, #00B9FF, #0045DB, #0033C7)',
+                },
+              }}
+            />
+          ) : (
+            <Chip
+              label={t('alphas_not_yet_for_sale')}
+              color='warning'
+              variant='outlined'
+              sx={{ marginTop: 1.8, width: '100%', borderRadius: 1 }}
+            />
+          )}
         </HaveOwnerBox>
-      ) : (
+      )}
+      {haveCreated && !haveOwned && (
+        <Chip
+          label={t('others_owner')}
+          color='warning'
+          variant='outlined'
+          sx={{ marginTop: 1.8, width: '100%', borderRadius: 1 }}
+        />
+      )}
+      {!haveCreated && !haveOwned && (
         <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
           <Typography variant={'body' as any} component='div'>
             <span>{t('price')}: </span>
@@ -231,6 +262,15 @@ export function AlphaCard({
             </Button>
           )}
         </Stack>
+      )}
+
+      {alphaPerformance?.alpha?.status === AlphaStatus.PENDING && (
+        <Chip
+          label={t('alpha_is_awaiting_approval')}
+          color='warning'
+          variant='outlined'
+          sx={{ marginTop: 1.5, width: '100%', borderRadius: 1 }}
+        />
       )}
     </StyleAlphaCard>
   );

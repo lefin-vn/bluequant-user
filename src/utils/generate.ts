@@ -1,5 +1,6 @@
 import { NestedKeyOf } from 'next-intl';
 import { RegexUtils } from './regex';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 
 export class GenerateUtil {
   static placeholder = (t: any, field: NestedKeyOf<IntlMessages['index']>) =>
@@ -19,5 +20,10 @@ export class GenerateUtil {
   static url = (path) => {
     if (!path || RegexUtils.testUrl(path || '')) return path;
     return `${process.env.NEXT_PUBLIC_STORAGE_URL}/${path}`;
+  };
+  static isOwnerAlpha = (userId, alpha?: AlphaDto) => {
+    if (Object.keys(alpha?.owner || {}).length === 0)
+      return userId === alpha?.creator?.id;
+    return userId === alpha?.owner?.id;
   };
 }

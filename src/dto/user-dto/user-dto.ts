@@ -11,4 +11,5 @@ export interface UserDto extends AbstractTimeEntityDto {
   instagramUrl: string;
   avatar: string;
   evmAddress: string;
+  id?: number;
 }
