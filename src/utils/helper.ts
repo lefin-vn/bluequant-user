@@ -1,4 +1,5 @@
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
+import { UserDto } from '@/dto/user-dto/user-dto';
 import { WalletStatus } from '@/redux/slices/wallet-slice';
 
 export class HelperUtil {
@@ -8,8 +9,18 @@ export class HelperUtil {
   static isConnectedWallet = (status: WalletStatus, wallet) => {
     return status == WalletStatus.IDLE && !!wallet;
   };
+
   static isOwnerAlpha = (userId, alpha: AlphaDto) => {
     if (!alpha.ownerId) return userId === alpha.creatorId;
     return userId === alpha.ownerId;
+  };
+
+  static getSenderOrReceiver = (
+    userId: number,
+    senderId: number,
+    sender: UserDto,
+    receiver: UserDto
+  ): UserDto => {
+    return senderId === userId ? receiver : sender;
   };
 }

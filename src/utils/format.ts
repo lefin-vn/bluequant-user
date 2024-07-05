@@ -34,4 +34,7 @@ export class FormatUtil {
       value.length - endLength
     )}`;
   };
+
+  static ellipsisAddress = (address: string) =>
+    FormatUtil.ellipsisCenter(address, 6, 6);
 }

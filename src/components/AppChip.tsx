@@ -1,0 +1,73 @@
+import { AlphaStatus } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { ActiveState } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
+import {
+  NetworkTxStatus,
+  TransactionTableType,
+} from '@/dto/transaction-dto/transaction-dto';
+import { Chip, styled } from '@mui/material';
+
+// Hàm tạo Chip tùy chỉnh dựa trên trạng thái
+const createStatusChip = (
+  statusMap: Record<string, string>,
+  colorMap: Record<string, string>
+) => {
+  return styled(Chip)(({ theme }) => {
+    const styles = {
+      fontWeight: '600 ',
+      height: 'unset',
+      color: '#fff',
+      borderRadius: '6px ',
+      padding: '1px 12px',
+    };
+
+    // Thêm kiểu nền cho từng trạng thái
+    Object.keys(statusMap).forEach((key) => {
+      styles[`&.${statusMap[key]}`] = {
+        background: colorMap[key],
+      };
+    });
+
+    return styles;
+  });
+};
+
+// color
+const networkTxColors = {
+  [NetworkTxStatus.PENDING]: '#E45F35',
+  [NetworkTxStatus.SUCCESS]: '#0F8A6F',
+  [NetworkTxStatus.FAIL]: '#D2311B',
+};
+
+const contractDtoColors = {
+  [ActiveState.Running]: '#0F8A6F',
+  [ActiveState.Stoped]: '#D2311B',
+};
+
+const transactionTableTypeColors = {
+  [TransactionTableType.BUY_ALPHA]: '#1976d2',
+  [TransactionTableType.SELL_ALPHA]: '#D2311B',
+  [TransactionTableType.ERC20_APPROVE]: '#E45F35',
+};
+
+const alphaStatusColors = {
+  [AlphaStatus.PENDING]: '#E45F35',
+  [AlphaStatus.APPROVE]: '#0F8A6F',
+  [AlphaStatus.REJECT]: '#D2311B',
+};
+
+export const ChipAlphaMarket = createStatusChip(AlphaStatus, alphaStatusColors);
+
+export const ChipAlphaStatus = createStatusChip(
+  NetworkTxStatus,
+  networkTxColors
+);
+
+export const ChipInvestmentStatus = createStatusChip(
+  ActiveState,
+  contractDtoColors
+);
+
+export const ChipTransactionTableType = createStatusChip(
+  TransactionTableType,
+  transactionTableTypeColors
+);

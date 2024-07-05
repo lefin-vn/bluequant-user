@@ -1,5 +1,5 @@
 import { AppModal } from '@/components/modal/AppModal';
-import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { TransactionType } from '@/dto/transaction-dto/transaction-dto';
 import { useVisible } from '@/hooks/use-visible';
 
@@ -79,10 +79,12 @@ export function ModalBuyAlpha({
   open,
   handleClose,
   alphaPerformance,
+  alpha,
 }: {
   open: boolean;
   handleClose: () => void;
   alphaPerformance?: AlphaPerformanceDto;
+  alpha?: AlphaDto;
 }) {
   const { wallet, usdtBalance } = useAppSelector(getWalletSlice);
   const [loadingBuyAlpha, setLoadingBuyAlpha] = useState(false);
@@ -91,6 +93,14 @@ export function ModalBuyAlpha({
   const [statusProcess, setStatusProcess] = useState<String>(
     GenerateUtil.pleaseMsg(t, BuyAlphaStatus.WAIT_ACCEPT_TRANSACTION)
   );
+  const alphaDetail = alphaPerformance || {
+    alpha: {
+      creator: alpha?.creator,
+      name: alpha?.name,
+      id: alpha?.id,
+    },
+    currentPrice: alpha?.alphaPerformance?.currentPrice,
+  };
 
   const {
     open: visibleModalBuyAlphaSuccessfully,
@@ -123,13 +133,13 @@ export function ModalBuyAlpha({
       setLoadingBuyAlpha(true);
 
       const isOkAllowance = await verifyAllowance(
-        parseUnits(String(alphaPerformance?.currentPrice as any), 18)
+        parseUnits(String(alphaDetail?.currentPrice as any), 18)
       );
 
       if (!isOkAllowance) return;
 
       const response = await alphaAuthRequest.encodeBuyAlpha(
-        alphaPerformance?.alpha?.id as number
+        alphaDetail?.alpha?.id as number
       );
 
       const buyTokenContract = new BuyTokenContract(
@@ -187,12 +197,12 @@ export function ModalBuyAlpha({
             <TitleCreateApi>{t('buy_alpha')}</TitleCreateApi>
             <BodyName>
               <LabelAlphaName>
-                <b>{alphaPerformance?.alpha?.name}</b>
+                <b>{alphaDetail?.alpha?.name}</b>
               </LabelAlphaName>
               <Stack alignItems='center' spacing={1}>
                 <img src='/images/background/avatar-default2.png' alt='' />
                 <LabelCreatorName>
-                  {alphaPerformance?.alpha?.creator?.name}
+                  {alphaDetail?.alpha?.creator?.name}
                 </LabelCreatorName>
               </Stack>
             </BodyName>
@@ -205,7 +215,7 @@ export function ModalBuyAlpha({
                   <b>{t('price')}</b>
                 </div>
                 <div style={{ marginTop: '12px' }}>
-                  <b>{`${alphaPerformance?.currentPrice} USDT`}</b>
+                  <b>{`${alphaDetail?.currentPrice} USDT`}</b>
                 </div>
               </Stack>
               <Stack
@@ -228,7 +238,7 @@ export function ModalBuyAlpha({
                   <b>{t('total')}</b>
                 </div>
                 <div>
-                  <b>{`${alphaPerformance?.currentPrice} USDT`}</b>
+                  <b>{`${alphaDetail?.currentPrice} USDT`}</b>
                 </div>
               </Stack>
             </Box>

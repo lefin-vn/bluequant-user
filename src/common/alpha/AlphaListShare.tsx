@@ -18,11 +18,14 @@ import {
 } from '@/sections/alpha-list/AlphaListTopWrap';
 import { Hidden, LinearProgress } from '@mui/material';
 import { CardAlphaGridShare } from './CardAlphaGrid';
+import { useEffect } from 'react';
 
 export const AlphaListShare = ({
   params = {},
+  tab,
 }: {
   params?: GetAlphaListDto;
+  tab?: string;
 }) => {
   const {
     alphaMarketplace,
@@ -41,6 +44,10 @@ export const AlphaListShare = ({
     callBackSortSelect: handleChangeSort,
     callbackChangeStatus: handleChangeStatus,
   };
+
+  useEffect(() => {
+    Object.entries(alphaMarketplace).length > 0 && formik.resetForm();
+  }, [tab]);
 
   return (
     <AppGrid container spacing={2.5}>

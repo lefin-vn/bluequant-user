@@ -8,6 +8,10 @@ export enum GetBotPStatisticsSort {
   topGeneratedFee = 'cumulativeGeneratedFee',
 }
 
+export enum ActiveState {
+  Running = 'Running',
+  Stoped = 'Stoped',
+}
 export interface GetBotPStatisticsDto extends QueryListDto {
   botName?: string;
 

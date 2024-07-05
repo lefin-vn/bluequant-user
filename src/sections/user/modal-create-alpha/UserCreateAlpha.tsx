@@ -159,12 +159,7 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
             </Stack>
           ) : (
             <>
-              <DialogContent
-                sx={{
-                  overflowY: 'scroll',
-                  maxHeight: '400px',
-                }}
-              >
+              <DialogContent>
                 <DialogContentText id='alert-dialog-slide-description'>
                   <Grid container>
                     <Grid item xs={12}>

@@ -1,5 +1,5 @@
 import { CardWhiteShadow } from '@/components/Card';
-import { ChipWalletStatus } from '@/components/chip/ChipWalletStatus';
+import { ChipAlphaStatus } from '@/components/AppChip';
 import { FormikInputDate } from '@/components/formik/FormikInputDate';
 import { ListWalletData } from '@/data/my-page-wallet-data';
 import {
@@ -17,6 +17,7 @@ import { useTranslations } from 'next-intl';
 import React, { Fragment } from 'react';
 import * as Yup from 'yup';
 import { IThemeCustom } from '../../theme/theme';
+import { NetworkTxStatus } from '@/dto/transaction-dto/transaction-dto';
 
 const TitleAmount = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -27,19 +28,19 @@ const DividerWallet = styled(Divider)(({ theme }) => ({
   marginTop: 24,
   marginBottom: 24,
 }));
-const ChipStatus = styled(ChipWalletStatus)(({ theme }) => ({
+const ChipStatus = styled(ChipAlphaStatus)(({ theme }) => ({
   borderRadius: '6px ',
   padding: '1px 12px',
 }));
 
 export function UserWalletHistoryMobile() {
   const t = useTranslations('index');
-  const [status, setStatus] = React.useState('Allstatus');
+  const [status, setStatus] = React.useState<NetworkTxStatus | 'ALL'>();
   const [history, setHistory] = React.useState('All');
   const handleSubmitFilter = (data: any) => {};
   const handleResetFilter = (data: any) => {};
   const handleChangeSelectStatus = (event: SelectChangeEvent) => {
-    setStatus(event.target.value as string);
+    setStatus(event.target.value as NetworkTxStatus);
   };
   const handleChangeSelectHistory = (event: SelectChangeEvent) => {
     setHistory(event.target.value as string);
@@ -72,15 +73,11 @@ export function UserWalletHistoryMobile() {
             <MenuItem value='Withdraw'>{t('divest')}</MenuItem>
           </Select>
 
-          <Select
-            value={status}
-            onChange={handleChangeSelectStatus}
-            defaultValue='Allstatus'
-          >
-            <MenuItem value='Allstatus'>{t('all_status')}</MenuItem>
-            <MenuItem value='Success'>{t('success')}</MenuItem>
-            <MenuItem value='Pending'>{t('pending')}</MenuItem>
-            <MenuItem value='Cencel'>{t('cencel')}</MenuItem>
+          <Select value={status} onChange={handleChangeSelectStatus}>
+            <MenuItem value='ALL'>{t('all_status')}</MenuItem>
+            <MenuItem value={NetworkTxStatus.SUCCESS}>{t('success')}</MenuItem>
+            <MenuItem value={NetworkTxStatus.PENDING}>{t('pending')}</MenuItem>
+            <MenuItem value={NetworkTxStatus.FAIL}>{t('fail')}</MenuItem>
           </Select>
         </Stack>
         <Stack spacing={1} marginTop={1.5}>
