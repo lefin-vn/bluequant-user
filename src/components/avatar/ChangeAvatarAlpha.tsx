@@ -44,15 +44,14 @@ export const DialogChangeAvatar = ({
   onClose,
   alphaName,
   id,
-  setData,
+  setAlpha,
 }: {
   open: boolean;
   onClose: any;
   alphaName?: string;
   id?: number;
-  setData: (d: any) => void;
+  setAlpha: (d: any) => void;
 }) => {
-  //   const { user } = useAppSelector(getUserSlice);
   const t = useTranslations('index');
   const dispatch = useAppDispatch();
   const [error, setError] = useState<string>();
@@ -77,9 +76,9 @@ export const DialogChangeAvatar = ({
       formData.append('uploadFiles', file);
       formData.append('type', 'ALPHA_AVATAR');
       const path = await uploadAuthAPI.image(formData);
-      await alphaAuthRequest.changeAvatarAlpha(id, { avatar: path });
+      await alphaAuthRequest.changeAlpha(id, { avatar: path });
       const res = await alphaRequest.alphaDetail(id);
-      setData(res);
+      setAlpha(res);
       onClose();
     } catch (err: any) {
       const data = err?.data;
