@@ -7,6 +7,8 @@ import { useContext } from 'react';
 import { ModalBuyAlpha } from '@/components/modal/ModalBuyAlpha';
 import { useVisible } from '@/hooks/use-visible';
 import { ServerSideContext } from '@/context/ServerSideContext';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppSelector } from '@/redux/store';
 
 export function AlphaDetailPrice() {
   const t = useTranslations('index');
@@ -17,24 +19,38 @@ export function AlphaDetailPrice() {
   } = useVisible();
 
   const { alpha } = useContext(ServerSideContext);
+  const { myProfile } = useAppSelector(getUserSlice);
   const alphaPerformance = alpha?.alphaPerformance;
-
+  const showBtnBuy = () => {
+    if (alpha?.isForSale) {
+      return false;
+    } else if (alpha?.owner === null) {
+      if (myProfile?.id !== alpha?.creatorId) {
+        return true;
+      }
+    } else {
+      return false;
+    }
+  };
   return (
     <CardWhiteShadow sx={{ mt: 2 }}>
       <Typography variant={'body2Semi' as any} sx={{ color: '#6F767E' }}>
         {t('price')}
+        {` (USDT)`}
       </Typography>
       <Typography variant={'h4' as any} sx={{ mt: 0.5 }}>
         {`${alphaPerformance?.currentPrice} USDT`}
       </Typography>
-      <Button
-        className='custom'
-        variant='contained'
-        sx={{ mt: 3, width: '100%' }}
-        onClick={handleOpenModalPrice}
-      >
-        {t('buy_alpha')}
-      </Button>
+      {showBtnBuy() && (
+        <Button
+          className='custom'
+          variant='contained'
+          sx={{ mt: 3, width: '100%' }}
+          onClick={handleOpenModalPrice}
+        >
+          {t('buy_alpha')}
+        </Button>
+      )}
       <ModalBuyAlpha
         open={openModalPrice}
         handleClose={handleCloseModalPrice}

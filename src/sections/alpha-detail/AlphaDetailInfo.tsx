@@ -101,18 +101,6 @@ export function AlphaDetailInfo() {
   const t = useTranslations('index');
   const [loading, setLoading] = useState<boolean>(true);
   const [isRedHeart, setIsRedHeart] = useState<boolean>(false);
-  const [alphaDetailData, setAlphaDetailData] = useState({
-    name: '',
-    creator: {
-      name: '',
-    },
-    avatar: '',
-    owner: {
-      name: '',
-    },
-    creatorId: 0,
-    ownerId: 0,
-  });
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
@@ -127,19 +115,19 @@ export function AlphaDetailInfo() {
     handleOpen: openModalAlphaInfo,
   } = useVisible();
   const { myProfile } = useAppSelector(getUserSlice);
-  const { alpha } = useContext(ServerSideContext);
+  const { alpha, setAlpha } = useContext(ServerSideContext);
   const alphaPerformance = alpha?.alphaPerformance;
   const dispatch = useAppDispatch();
   const router = useIntlRouter();
   const theme = useTheme();
   const canEdit = () => {
-    if (alphaDetailData?.owner === null) {
-      if (myProfile?.id === alphaDetailData?.creatorId) {
+    if (alpha?.owner === null) {
+      if (myProfile?.id === alpha?.creatorId) {
         return true;
       }
       return false;
     } else {
-      if (alphaDetailData?.ownerId === alphaDetailData?.creatorId) {
+      if (alpha?.ownerId === alpha?.creatorId) {
         return true;
       }
       return false;
@@ -149,7 +137,7 @@ export function AlphaDetailInfo() {
     const getAlphaDetailData = async () => {
       try {
         const res = await alphaRequest.alphaDetail(alpha?.id);
-        setAlphaDetailData(res);
+        setAlpha(res);
       } catch (error) {
         console.error('Error fetching alpha detail:', error);
       } finally {
@@ -177,7 +165,7 @@ export function AlphaDetailInfo() {
           <AppGrid container rowGap={3}>
             <AppGrid xs={6}>
               <AlphaImage
-                alphaDetailData={alphaDetailData}
+                alphaDetailData={alpha}
                 openChangeAvatar={openChangeAvatar}
                 canEdit={canEdit}
               />
@@ -205,9 +193,7 @@ export function AlphaDetailInfo() {
               />
             </AppGrid>
             <AppGrid xs={12}>
-              <Typography variant={'h5' as any}>
-                {alphaDetailData?.name}
-              </Typography>
+              <Typography variant={'h5' as any}>{alpha?.name}</Typography>
               <Stack spacing={{ xs: 1 }} sx={{ mt: 0.5 }}>
                 <img
                   src='/images/robot-avatar.png'
@@ -220,14 +206,14 @@ export function AlphaDetailInfo() {
                   sx={{ cursor: 'pointer' }}
                   onClick={() => router.push(`/author/example`)}
                 >
-                  {alphaDetailData?.creator?.name}
+                  {alpha?.creator?.name}
                 </Typography>
               </Stack>
             </AppGrid>
           </AppGrid>
         ) : (
           <AlphaImage
-            alphaDetailData={alphaDetailData}
+            alphaDetailData={alpha}
             openChangeAvatar={openChangeAvatar}
             canEdit={canEdit}
           />
@@ -236,9 +222,7 @@ export function AlphaDetailInfo() {
         <AppGrid container columnSpacing={{ xs: 0, sm: 5 }} rowGap={3}>
           <Hidden smDown>
             <AppGrid xs={4} sx={{ pl: 0 }}>
-              <Typography variant={'h4' as any}>
-                {alphaDetailData?.name}
-              </Typography>
+              <Typography variant={'h4' as any}>{alpha?.name}</Typography>
               <Stack spacing={{ xs: 1 }} sx={{ mt: 1.5 }}>
                 <img
                   src='/images/robot-avatar.png'
@@ -251,7 +235,7 @@ export function AlphaDetailInfo() {
                   sx={{ cursor: 'pointer' }}
                   onClick={() => router.push(`/author/example`)}
                 >
-                  {alphaDetailData?.creator?.name}
+                  {alpha?.creator?.name}
                 </Typography>
               </Stack>
             </AppGrid>
@@ -379,8 +363,8 @@ export function AlphaDetailInfo() {
               <ModalUpdateAlphaInfo
                 open={visibleModalAlphaInfo}
                 handleClose={closeModalAlphaInfo}
-                alpha={alphaDetailData}
-                setData={setAlphaDetailData}
+                alpha={alpha}
+                setAlpha={setAlpha}
               />
             </>
           )}
@@ -389,9 +373,9 @@ export function AlphaDetailInfo() {
       <DialogChangeAvatar
         open={visibleChangeAvatar}
         onClose={closeChangeAvatar}
-        alphaName={alphaDetailData?.name}
+        alphaName={alpha?.name}
         id={alpha?.id}
-        setData={setAlphaDetailData}
+        setAlpha={setAlpha}
       />
     </CardWhiteShadow>
   );

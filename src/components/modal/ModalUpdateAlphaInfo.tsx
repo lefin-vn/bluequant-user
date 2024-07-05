@@ -1,9 +1,7 @@
 import { FormikInputField } from '@/components/formik/FormikInputField';
-import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
+
 import { AlphaStatus } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 
-import { createAlpha, getAlphaSlice } from '@/redux/slices/alpha-slice';
-import { useAppSelector } from '@/redux/store';
 import { alphaAuthRequest, alphaRequest } from '@/request/alpha.request';
 import { IThemeCustom } from '@/sections/theme/theme';
 import { GenerateUtil } from '@/utils/generate';
@@ -37,7 +35,12 @@ const FilterLabel = styled(Typography)(({ theme }) => ({
   display: 'block',
 })) as typeof Typography;
 
-export const ModalUpdateAlphaInfo = ({ open, handleClose, alpha, setData }) => {
+export const ModalUpdateAlphaInfo = ({
+  open,
+  handleClose,
+  alpha,
+  setAlpha,
+}) => {
   console.log(alpha?.isForSale);
   const t = useTranslations('index');
 
@@ -70,7 +73,7 @@ export const ModalUpdateAlphaInfo = ({ open, handleClose, alpha, setData }) => {
         isForSale: values.isForSale,
       });
       const res = await alphaRequest.alphaDetail(alpha.id);
-      setData(res);
+      setAlpha(res);
       handleClose();
     },
     validateOnBlur: false,
@@ -149,7 +152,10 @@ export const ModalUpdateAlphaInfo = ({ open, handleClose, alpha, setData }) => {
               </Grid>
               <Grid item xs={12}>
                 <Box>
-                  <FilterLabel component='label'>{t('price')}</FilterLabel>
+                  <FilterLabel component='label'>
+                    {t('price')}
+                    {` (USDT)`}
+                  </FilterLabel>
                   <Stack spacing={1}>
                     <FormikInputField
                       name='price'
