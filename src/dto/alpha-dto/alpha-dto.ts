@@ -19,7 +19,7 @@ export interface AlphaDto extends AbstractTimeEntityDto {
   owner?: UserDto;
   alphaPerformance?: AlphaPerformanceDto;
   isFileXml?: boolean;
-  isForSale: boolean;
+  isForSale?: boolean;
 }
 
 export interface AlphaPerformanceDto extends AbstractTimeEntityDto {
