@@ -90,7 +90,9 @@ const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
     </Box>
   ) : (
     <Avatar
-      src={Constants.defaultAlphaImage}
+      src={
+        GenerateUtil.url(alphaDetailData.avatar) || Constants.defaultAlphaImage
+      }
       sx={{
         width: 100,
         height: 100,

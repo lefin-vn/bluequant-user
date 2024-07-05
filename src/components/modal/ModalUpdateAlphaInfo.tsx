@@ -172,30 +172,30 @@ export const ModalUpdateAlphaInfo = ({
                   )}
                 </Box>
               </Grid>
-              {alpha.status === AlphaStatus.APPROVE && (
-                <Grid item xs={12}>
-                  <Box mt={2}>
-                    <FormControlLabel
-                      control={
-                        <Checkbox
-                          checked={formik.values.isForSale}
-                          onChange={formik.handleChange}
-                          name='isForSale'
-                        />
-                      }
-                      label={
-                        <Typography
-                          variant='body1'
-                          fontWeight='bold'
-                          color='textPrimary'
-                        >
-                          {t('push_for_sale')}
-                        </Typography>
-                      }
-                    />
-                  </Box>
-                </Grid>
-              )}
+              {/* {alpha.status === AlphaStatus.APPROVE && ( */}
+              <Grid item xs={12}>
+                <Box mt={2}>
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        checked={formik.values.isForSale}
+                        onChange={formik.handleChange}
+                        name='isForSale'
+                      />
+                    }
+                    label={
+                      <Typography
+                        variant='body1'
+                        fontWeight='bold'
+                        color='textPrimary'
+                      >
+                        {t('push_for_sale')}
+                      </Typography>
+                    }
+                  />
+                </Box>
+              </Grid>
+              {/* )} */}
             </Grid>
           </DialogContentText>
         </DialogContent>
