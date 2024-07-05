@@ -23,10 +23,11 @@ export function AlphaDetailPrice() {
   const { myProfile } = useAppSelector(getUserSlice);
   const alphaPerformance = alpha?.alphaPerformance;
   const showBtnBuy = () => {
-    if (alpha?.isForSale) {
-      return false;
+    if (!alpha?.owner && alpha?.isForSale) {
+      return !HelperUtil.isOwnerAlpha(myProfile?.id, alpha as any);
     }
-    return HelperUtil.isOwnerAlpha(alpha, myProfile);
+    if (alpha?.isForSale) return true;
+    if (!alpha?.isForSale) return false;
   };
   return (
     <CardWhiteShadow sx={{ mt: 2 }}>

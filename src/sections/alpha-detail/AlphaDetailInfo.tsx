@@ -38,6 +38,7 @@ import { Box, Stack } from '@mui/system';
 import { useTheme } from '@mui/material/styles';
 import { useTranslations } from 'next-intl';
 import { ModalUpdateAlphaInfo } from '@/components/modal/ModalUpdateAlphaInfo';
+import { HelperUtil } from '@/utils/helper';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit() ? (
@@ -121,17 +122,7 @@ export function AlphaDetailInfo() {
   const router = useIntlRouter();
   const theme = useTheme();
   const canEdit = () => {
-    if (alpha?.owner === null) {
-      if (myProfile?.id === alpha?.creatorId) {
-        return true;
-      }
-      return false;
-    } else {
-      if (alpha?.ownerId === alpha?.creatorId) {
-        return true;
-      }
-      return false;
-    }
+    return HelperUtil.isOwnerAlpha(myProfile?.id, alpha as any);
   };
   useEffect(() => {
     const getAlphaDetailData = async () => {
