@@ -19,9 +19,11 @@ class AlphaAuth extends AxiosCSRequest {
   create = async (body): Promise<AlphaDto> => {
     return await this.post('', body);
   };
+
   encodeBuyAlpha = async (id): Promise<any> => {
     return await this.get(`/${id}/buy-encode`);
   };
+
   changeAlpha = async (id, body): Promise<any> => {
     return await this.put(`/${id}`, body);
   };
