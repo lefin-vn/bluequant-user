@@ -9,6 +9,7 @@ import { useVisible } from '@/hooks/use-visible';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
+import { HelperUtil } from '@/utils/helper';
 
 export function AlphaDetailPrice() {
   const t = useTranslations('index');
@@ -24,13 +25,8 @@ export function AlphaDetailPrice() {
   const showBtnBuy = () => {
     if (alpha?.isForSale) {
       return false;
-    } else if (alpha?.owner === null) {
-      if (myProfile?.id !== alpha?.creatorId) {
-        return true;
-      }
-    } else {
-      return false;
     }
+    return HelperUtil.isOwnerAlpha(alpha, myProfile);
   };
   return (
     <CardWhiteShadow sx={{ mt: 2 }}>

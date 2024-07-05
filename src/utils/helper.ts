@@ -7,4 +7,13 @@ export class HelperUtil {
   static isConnectedWallet = (status: WalletStatus, wallet) => {
     return status == WalletStatus.IDLE && !!wallet;
   };
+  static isOwnerAlpha = (alpha, myProfile) => {
+    if (alpha?.owner === null) {
+      if (myProfile?.id !== alpha?.creatorId) {
+        return true;
+      }
+    } else {
+      return false;
+    }
+  };
 }
