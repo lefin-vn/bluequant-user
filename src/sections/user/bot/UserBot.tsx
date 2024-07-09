@@ -19,16 +19,16 @@ export const UserBot = () => {
   const searchParams = useSearchParams();
 
   const botTabParams = searchParams?.get('botTab');
-  const tabOneParams = searchParams?.get('tabOne');
+  const botTypeParams = searchParams?.get('botType');
 
   const tab = botTabParams || IUserBotBtn.CREATED_BOT;
-  const tabOne = tabOneParams || IUserCreatedBotBtn.REGULAR_BOT;
+  const botType = botTypeParams || IUserCreatedBotBtn.REGULAR_BOT;
 
   const onChangeTab = (tab) => {
     window.location.href = `/my-profile?tab=BOT&botTab=${tab}`;
   };
   const onChangetabOne = (tab) => {
-    window.location.href = `/my-profile?tab=BOT&tabOne=${tab}`;
+    window.location.href = `/my-profile?tab=BOT&botType=${tab}`;
   };
   return (
     <Fragment>
@@ -49,7 +49,7 @@ export const UserBot = () => {
           <AppToggle
             width={300}
             onChange={onChangetabOne}
-            defaultValue={tabOne}
+            defaultValue={botType}
             data={{
               ariaLabel: 'user bot created tab toggle',
               options: [
@@ -68,14 +68,14 @@ export const UserBot = () => {
       </UserSubTabContainer>
       <MainUserContentTab>
         {tab === IUserBotBtn.CREATED_BOT &&
-          tabOne === IUserCreatedBotBtn.REGULAR_BOT && (
+          botType === IUserCreatedBotBtn.REGULAR_BOT && (
             <BotContextProvider isCreation={true}>
               <BotListShare />
             </BotContextProvider>
           )}
 
         {tab === IUserBotBtn.CREATED_BOT &&
-          tabOne === IUserCreatedBotBtn.TEMPORARY_BOT && (
+          botType === IUserCreatedBotBtn.TEMPORARY_BOT && (
             <UserBotTemporaryList />
           )}
         {tab === IUserBotBtn.COPIED_BOT && (
