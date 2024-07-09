@@ -343,7 +343,7 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
                 variant='contained'
                 onClick={handleCreateAlpha}
               >
-                {t('create')}
+                {t('submit')}
               </Button>
             </Stack>
           </DialogActions>

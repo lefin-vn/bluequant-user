@@ -39,7 +39,7 @@ export const AlphaListShare = ({
   const alphaListHeaderProps: IAlphaListTopWarp = {
     sortValue: paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort,
     statusAlpha:
-      paramsGetAlphaMarketplace.status || params.status || AlphaStatus.PENDING,
+      paramsGetAlphaMarketplace.status || params.status || AlphaStatus.ALL,
     totalAlpha: alphaMarketplace?.meta?.itemCount || 0,
     callBackSortSelect: handleChangeSort,
     callbackChangeStatus: handleChangeStatus,

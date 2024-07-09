@@ -9,6 +9,7 @@ export enum GetAlphaPStatisticsSort {
 }
 
 export enum AlphaStatus {
+  ALL = 'ALL',
   CREATED = 'CREATED',
   PENDING = 'PENDING',
   APPROVE = 'APPROVE',

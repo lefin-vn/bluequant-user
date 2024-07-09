@@ -22,7 +22,7 @@
     "setting": "Setting",
     "language": "Language",
     "log_out": "Log out",
-    "alpha_list": "Alpha list",
+    "alpha_marketplace": "Alpha Marketplace",
     "filter": "Filter",
     "search_alpha_name": "Search alpha name",
     "returns": "Returns",
@@ -307,6 +307,7 @@
     "enum_SELL_ALPHA": "Sell Alpha",
     "enum_BUY_ALPHA": "Buy Alpha",
     "enum_ERC20_APPROVE": "Token Approval",
-    "others_owner": "Alpha I Made, Others' owner"
+    "others_owner": "Alpha I Made, Others' owner",
+    "submit": "Submit"
   }
 }

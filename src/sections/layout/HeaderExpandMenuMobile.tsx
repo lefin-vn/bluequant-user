@@ -180,7 +180,7 @@ export function HeaderExpandMenu({ visible, onClose }) {
           </NavigationLink>
           <NavigationLink
             style={{ color: 'blue', textDecoration: 'none', fontSize: 25 }}
-            href='/alpha-list'
+            href='/alpha-marketplaces'
           >
             <b> Alpha</b>
           </NavigationLink>

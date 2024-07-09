@@ -10,7 +10,7 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { DefaultLayout } from '../layout/DefaultLayout';
-import { ContactBreadCrumbsNav } from './ContactBreadCrumbsNav';
+import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { AppGrid } from '@/components/Grid';
 
 const TitleContactUs = styled('h1')(({ theme }) => ({
@@ -99,7 +99,7 @@ export const ContactComponent = () => {
 
   return (
     <DefaultLayout background={isSmDOwn ? '#ffffff' : ''}>
-      <ContactBreadCrumbsNav />
+      <BreadCrumbsNav />
       <TitleContactUs>{t('contact_us')}</TitleContactUs>
       <BoxFirst>
         <AppGrid container sx={{ background: 'white' }}>

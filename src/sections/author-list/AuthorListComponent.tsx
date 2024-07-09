@@ -5,34 +5,25 @@ import { AppContainer, ChildPaddingContainer } from '@/components/Container';
 import { EmptyData } from '@/components/EmptyData';
 import { FormSearchAuthor } from '@/components/form/FormSearchAuthor';
 import { AppGrid } from '@/components/Grid';
+import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { AppPagination } from '@/components/Pagination';
 import { AuthorData } from '@/data/author-data';
-import { GetBotPStatisticsSort } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
-import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
-import { getBotSlice } from '@/redux/slices/bot-slice';
+import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
+import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
 import {
   Box,
   Grid,
   Hidden,
-  MenuItem,
-  Select,
-  Stack,
   SxProps,
   Theme,
-  Typography,
   styled,
   useMediaQuery,
 } from '@mui/material';
 import React from 'react';
-import { AlphaListBreadCrumbsNav } from '../alpha-list/AlphaListBreadCrumbsNav';
-import { BotListMobileHeader } from '../bot-list/BotListMobileHeader';
 import { DefaultLayout } from '../layout/DefaultLayout';
-import { AuthorListBreadCrumbsNav } from './AuthorListBreadCrumbsNav';
 import { AuthorListMobileHeader } from './AuthorListMobileHeader';
-import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
-import { getAlphaSlice } from '@/redux/slices/alpha-slice';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
 import { AuthorListTopWrap } from './AuthorListTopWrap';
 const Title = styled('div')(({ theme }) => ({
   marginTop: 40,
@@ -71,7 +62,7 @@ export const AuthorListComponent = () => {
 
   return (
     <DefaultLayout>
-      <AuthorListBreadCrumbsNav />
+      <BreadCrumbsNav />
       <AppContainer sx={{ pt: 10, pb: 20 }} maxWidth='xl'>
         <ChildPaddingContainer>
           <Title>

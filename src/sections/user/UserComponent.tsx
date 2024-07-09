@@ -11,7 +11,7 @@ import { Theme, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { useDispatch } from 'react-redux';
-import { UserBreadCrumbsNav } from './UserBreadCrumbsNav';
+import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { UserContent } from './UserContent';
 import { UserTab } from './UserTab';
 import { UserAlpha } from './alpha/UserAlpha';
@@ -50,7 +50,7 @@ export const UserComponent = ({
   return (
     userInfo && (
       <DefaultLayout background={isSmDown ? '#FCFCFC' : '#F4F4F4'}>
-        <UserBreadCrumbsNav />
+        <BreadCrumbsNav />
         <ProfileBannerShare isUserPage={true} />
         <UserContent userInfo={userInfo}>
           <UserTab
