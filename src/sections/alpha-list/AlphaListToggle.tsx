@@ -1,5 +1,5 @@
 import { AppGrid } from '@/components/Grid';
-import { AlphaStatus } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { AlphaStatus } from '@/dto/alpha-dto/enum';
 import {
   Box,
   Stack,

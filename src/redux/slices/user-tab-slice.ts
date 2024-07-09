@@ -1,16 +1,11 @@
-import { createSlice } from '@reduxjs/toolkit';
-import {
-  UserAlphaAction,
-  UserBotAction,
-  UserFavoriteAction,
-} from '../actions/user-tab-action';
-import { RootState } from '../store';
 import {
   IUserBotBtn,
   IUserCreatedBotBtn,
-} from '@/interface/user-interface/user-bot-btn-interface';
-import { IUserAlphaBtn } from '@/interface/user-interface/user-alpha-btn-interface';
-import { IUserFavoriteBtn } from '@/interface/user-interface/user-favorite-btn-interface';
+  IUserFavoriteBtn,
+} from '@/dto/user-dto/enum';
+import { createSlice } from '@reduxjs/toolkit';
+import { UserBotAction, UserFavoriteAction } from '../actions/user-tab-action';
+import { RootState } from '../store';
 
 export type IUserTabSlice = {
   userBotBtn: IUserBotBtn;

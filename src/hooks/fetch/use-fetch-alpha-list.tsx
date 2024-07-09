@@ -1,12 +1,9 @@
-import {
-  AlphaStatus,
-  GetAlphaListDto,
-  GetAlphaPStatisticsSort,
-} from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaStatus, GetAlphaPStatisticsSort } from '@/dto/alpha-dto/enum';
 import { Sort } from '@/dto/common.dto';
 import { getAllAlphaStart, getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { FilterUtils } from '@/utils/filter';
+import { FilterUtils } from '@/utils/mixed/filter';
 import { useFormik } from 'formik';
 import { useEffect } from 'react';
 import * as Yup from 'yup';

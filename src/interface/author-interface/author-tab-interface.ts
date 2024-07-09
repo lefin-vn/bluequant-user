@@ -1,5 +1,0 @@
-export enum AuthorPageTabName {
-  OVERVIEW = 'OVERVIEW',
-  CREATED_BOT = 'CREATED_BOT',
-  CREATED_ALPHA = 'CREATED_ALPHA',
-}

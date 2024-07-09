@@ -2,7 +2,7 @@
 
 import { ProfileBannerShare } from '@/common/profile/ProfileBanner';
 import { UserDto } from '@/dto/user-dto/user-dto';
-import { IUserPageTab } from '@/interface/user-interface/user-tab-interface';
+import { IUserPageTab } from '@/dto/user-dto/enum';
 import { useIntlRouter } from '@/navigation';
 import { getUserTabSlice } from '@/redux/slices/user-tab-slice';
 import { useAppSelector } from '@/redux/store';

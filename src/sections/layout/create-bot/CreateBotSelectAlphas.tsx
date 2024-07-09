@@ -6,7 +6,7 @@ import { AppGrid } from '@/components/Grid';
 import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlpha';
 import { AppPagination } from '@/components/Pagination';
 import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/enum';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { useVisible } from '@/hooks/use-visible';
 import { useIntlRouter } from '@/navigation';

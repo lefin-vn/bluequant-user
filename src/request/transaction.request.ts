@@ -1,4 +1,4 @@
-import { VerifyTransactionDto } from '@/dto/transaction-dto/verify-transaction-dto';
+import { VerifyTransactionDto } from '@/dto/transaction-dto/transaction-dto';
 import { AxiosCSRequest } from './base/axios';
 import { SSRequest } from './base/server-side';
 import { WriteErrorLogTransactionDto } from '@/dto/transaction-dto/write-transaction-error-log-dto';

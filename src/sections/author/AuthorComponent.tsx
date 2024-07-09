@@ -9,7 +9,6 @@ import { FacebookSvg } from '@/components/svgs/Facebook';
 import { InstagramSvg } from '@/components/svgs/Instagram';
 import { LinkedinSvg } from '@/components/svgs/Linkedin';
 import { TwitterSvg } from '@/components/svgs/Twitter';
-import { AuthorPageTabName } from '@/interface/author-interface/author-tab-interface';
 import { useIntlRouter } from '@/navigation';
 import {
   SnackBarMessage,
@@ -35,6 +34,7 @@ import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { IThemeCustom } from '../theme/theme';
 import { AuthorTab } from './AuthorTab';
+import { AuthorPageTabName } from '@/dto/user-dto/enum';
 
 const AuthorCoverImage = styled(Box)(({ theme }) => ({
   height: '280px',

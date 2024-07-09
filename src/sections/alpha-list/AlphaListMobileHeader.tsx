@@ -2,10 +2,7 @@ import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { FilterSvg } from '@/components/svgs/Filter';
-import {
-  AlphaStatus,
-  GetAlphaPStatisticsSort,
-} from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { AlphaStatus, GetAlphaPStatisticsSort } from '@/dto/alpha-dto/enum';
 import { useVisible } from '@/hooks/use-visible';
 import {
   Button,

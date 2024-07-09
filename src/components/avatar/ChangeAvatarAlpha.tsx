@@ -6,7 +6,7 @@ import AvatarEditor from 'react-avatar-editor';
 import { useDropzone } from 'react-dropzone';
 import { alphaAuthRequest, alphaRequest } from '@/request/alpha.request';
 import { uploadAuthAPI } from '@/request/upload.request';
-import { fileUtil } from '@/utils/file';
+import { fileUtil } from '@/utils/mixed/file';
 import { toast } from 'react-toastify';
 import { AppDialog } from '../dialog/Dialog';
 import UploadPlaceholder from './UploadPlaceholder';

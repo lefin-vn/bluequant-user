@@ -1,0 +1,21 @@
+export enum GetAlphaPStatisticsSort {
+  all = 'all',
+  topReturns = 'cumulativeReturn',
+  topAum = 'currentAum',
+  topPrice = 'currentPrice',
+  topGeneratedFee = 'cumulativeGeneratedFee',
+}
+
+export enum AlphaStatus {
+  ALL = 'ALL',
+  CREATED = 'CREATED',
+  PENDING = 'PENDING',
+  APPROVE = 'APPROVE',
+  REJECT = 'REJECT',
+}
+
+export enum BuyAlphaStatus {
+  WAIT_ACCEPT_TRANSACTION = 'wait_accept_transaction',
+  CONFIRM_ACCEPT_TRANSACTION = 'confirm_accept_transaction',
+  UPDATE_ALPHA = 'wait_update_alpha',
+}

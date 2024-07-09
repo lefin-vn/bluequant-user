@@ -4,13 +4,13 @@ import { CardWhiteShadow } from '@/components/Card';
 import { BarChart } from '@/components/chart/BarChart';
 import { AppGrid } from '@/components/Grid';
 import { botPStatsData, feesBotDetailData } from '@/data/bot-detail-data';
-import { FeeChartInterface } from '@/interface/chart-interface/chart-interface';
-import { ChartUtils } from '@/utils/chart';
+import { FeeChartInterface } from '@/dto/chart';
+import { ChartUtils } from '@/utils/mixed/chart';
 import { StorageUtils } from '@/utils/storage';
 import { Box, Theme, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { ITime } from '@/interface/time-interface/time-interface';
+import { ITime } from '@/dto/storage-dto/enum';
 import { BtnTime } from '@/components/button/BtnTime';
 
 export function BotDetailFeesChart() {

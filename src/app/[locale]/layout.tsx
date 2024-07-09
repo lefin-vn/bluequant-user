@@ -1,6 +1,6 @@
 import { MainClientSideProvider } from '@/components/provider/MainClientSideProvider';
 import { ReduxProvider } from '@/components/provider/ReduxProvider';
-import { RootProps } from '@/interface/app.interface';
+import { RootProps } from '@/dto/common.dto';
 import { ThemeRegistry } from '@/sections/theme/ThemeRegistry';
 import { NoSsr } from '@mui/material';
 import type { Metadata } from 'next';

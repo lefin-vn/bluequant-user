@@ -4,17 +4,17 @@ import { CardTopItem } from '@/components/Card';
 import { LineChart } from '@/components/chart/LineChart';
 import { AppGrid } from '@/components/Grid';
 import { pStatsData } from '@/data/profile-overview-data';
-import { PnlChartInterface } from '@/interface/chart-interface/chart-interface';
-import { ChartUtils } from '@/utils/chart';
+import { ChartUtils } from '@/utils/mixed/chart';
 import { FormatUtil } from '@/utils/format';
 import { StorageUtils } from '@/utils/storage';
 import { Box, Stack, Theme, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDirectionMonthLabel';
-import { ITime } from '@/interface/time-interface/time-interface';
 import { BtnTime } from '@/components/button/BtnTime';
 import { ValueDirectionChartShare } from '../value-direction/ValueDirectionChart';
+import { ITime } from '@/dto/storage-dto/enum';
+import { PnlChartInterface } from '@/dto/chart';
 
 export function ProfileStatsShare() {
   const t = useTranslations('index');

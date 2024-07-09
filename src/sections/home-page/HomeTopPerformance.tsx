@@ -8,7 +8,7 @@ import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMob
 import { AppToggle } from '@/components/toggle/AppToggle';
 import { BotAlphaToggleData } from '@/components/toggle/BotAlphaToggle';
 import { RangeTimeToggle } from '@/components/toggle/RangeTimeToggle';
-import { GetBotPStatisticsSort } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
+import { GetBotPStatisticsSort } from '@/dto/bot-dto/enum';
 import { Sort } from '@/dto/common.dto';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';

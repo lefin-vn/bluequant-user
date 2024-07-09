@@ -2,10 +2,7 @@
 
 import { AlphaListShare } from '@/common/alpha/AlphaListShare';
 import { AppContainer, ChildPaddingContainer } from '@/components/Container';
-import {
-  AlphaStatus,
-  GetAlphaPStatisticsSort,
-} from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { AlphaStatus, GetAlphaPStatisticsSort } from '@/dto/alpha-dto/enum';
 import { SxProps, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { DefaultLayout } from '../layout/DefaultLayout';

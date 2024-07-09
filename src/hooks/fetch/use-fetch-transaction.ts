@@ -6,7 +6,7 @@ import {
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { useEffect } from 'react';
 import { Sort } from '@/dto/common.dto';
-import { FilterUtils } from '@/utils/filter';
+import { FilterUtils } from '@/utils/mixed/filter';
 
 export const useFetchTransaction = (params: GetTransactionsDto) => {
   const dispatch = useAppDispatch();

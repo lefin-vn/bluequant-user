@@ -8,7 +8,7 @@ import { AppGrid } from '@/components/Grid';
 import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { AppPagination } from '@/components/Pagination';
 import { AuthorData } from '@/data/author-data';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/enum';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';

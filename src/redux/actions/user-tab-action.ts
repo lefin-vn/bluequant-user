@@ -1,10 +1,10 @@
 import { PayloadName } from '@/dto/common.dto';
-import { IUserAlphaBtn } from '@/interface/user-interface/user-alpha-btn-interface';
 import {
+  IUserAlphaBtn,
   IUserBotBtn,
   IUserCreatedBotBtn,
-} from '@/interface/user-interface/user-bot-btn-interface';
-import { IUserFavoriteBtn } from '@/interface/user-interface/user-favorite-btn-interface';
+  IUserFavoriteBtn,
+} from '@/dto/user-dto/enum';
 
 export type UserBotAction = Record<
   PayloadName,

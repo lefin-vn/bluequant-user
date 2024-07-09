@@ -1,7 +1,6 @@
 import { AlphaListShare } from '@/common/alpha/AlphaListShare';
 import { AppToggle } from '@/components/toggle/AppToggle';
 import { useVisible } from '@/hooks/use-visible';
-import { IUserAlphaBtn } from '@/interface/user-interface/user-alpha-btn-interface';
 import { Button } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { Fragment, useState } from 'react';
@@ -10,13 +9,12 @@ import {
   MainUserContentTab,
   UserSubTabContainer,
 } from '../styles/user-component-style';
-import {
-  AlphaStatus,
-  GetAlphaListDto,
-} from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
 import { useAppSelector } from '@/redux/store';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useSearchParams } from 'next/navigation';
+import { IUserAlphaBtn } from '@/dto/user-dto/enum';
+import { AlphaStatus } from '@/dto/alpha-dto/enum';
 
 export const UserAlpha = () => {
   const t = useTranslations('index');

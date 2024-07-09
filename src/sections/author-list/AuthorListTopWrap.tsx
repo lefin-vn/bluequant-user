@@ -2,7 +2,7 @@
 
 import { CardWhiteShadow } from '@/components/Card';
 import { AppCheckbox } from '@/components/Checkbox';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/enum';
 import {
   Box,
   MenuItem,

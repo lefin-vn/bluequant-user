@@ -5,8 +5,8 @@ import {
   PnlChartInterface,
   FeeChartInterface,
   ChartInterface,
-} from '@/interface/chart-interface/chart-interface';
-import { ITime } from '@/interface/time-interface/time-interface';
+} from '@/dto/chart';
+import { ITime } from '@/dto/storage-dto/enum';
 
 export class ChartUtils {
   static getChosenChartData(

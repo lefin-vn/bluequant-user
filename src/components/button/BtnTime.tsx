@@ -1,10 +1,10 @@
 'use client';
 
-import { ITime } from '@/interface/time-interface/time-interface';
 import { Box, Theme, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 import { AppGrid } from '../Grid';
+import { ITime } from '@/dto/storage-dto/enum';
 
 export const BtnTime = ({
   updateTime,

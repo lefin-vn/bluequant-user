@@ -5,7 +5,7 @@ import {
 } from '@/components/InputSearch';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { SearchSvg } from '@/components/svgs/Search';
-import { IUserPageTab } from '@/interface/user-interface/user-tab-interface';
+import { IUserPageTab } from '@/dto/user-dto/enum';
 import { TabContext } from '@mui/lab';
 import { Stack } from '@mui/material';
 import { useTheme } from '@mui/material/styles';

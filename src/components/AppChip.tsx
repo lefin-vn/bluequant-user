@@ -1,9 +1,9 @@
-import { AlphaStatus } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
-import { ActiveState } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
+import { AlphaStatus } from '@/dto/alpha-dto/enum';
+import { ActiveState } from '@/dto/bot-dto/enum';
 import {
   NetworkTxStatus,
   TransactionTableType,
-} from '@/dto/transaction-dto/transaction-dto';
+} from '@/dto/transaction-dto/enum';
 import { Chip, styled } from '@mui/material';
 
 // Hàm tạo Chip tùy chỉnh dựa trên trạng thái

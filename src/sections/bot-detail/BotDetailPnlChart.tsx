@@ -4,14 +4,14 @@ import { CardWhiteShadow } from '@/components/Card';
 import { AppGrid } from '@/components/Grid';
 import { StorageUtils } from '@/utils/storage';
 import { Box, Theme, Typography, useMediaQuery } from '@mui/material';
-import { PnlChartInterface } from '@/interface/chart-interface/chart-interface';
+import { PnlChartInterface } from '@/dto/chart';
 import { useState } from 'react';
-import { ChartUtils } from '@/utils/chart';
+import { ChartUtils } from '@/utils/mixed/chart';
 import { useTranslations } from 'next-intl';
 import { LineChart } from '@/components/chart/LineChart';
 import { botPStatsData, pnlBotDetailData } from '@/data/bot-detail-data';
 import { BtnTime } from '@/components/button/BtnTime';
-import { ITime } from '@/interface/time-interface/time-interface';
+import { ITime } from '@/dto/storage-dto/enum';
 import { ValueDirectionChartShare } from '@/common/value-direction/ValueDirectionChart';
 
 export const BotDetailPnlChart = () => {

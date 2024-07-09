@@ -1,5 +1,5 @@
 import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
-import { GetAlphaListDto } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
 import { ErrorAction, PageDto } from '@/dto/common.dto';
 import { createSlice } from '@reduxjs/toolkit';
 import {

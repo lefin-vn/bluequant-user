@@ -1,37 +1,11 @@
 import { QueryListDto } from '../common.dto';
 import { UserDto } from '../user-dto/user-dto';
+import {
+  NetworkTxStatus,
+  TransactionFilterType,
+  TransactionType,
+} from './enum';
 
-export enum NetworkTxStatus {
-  PENDING = 'PENDING',
-  SUCCESS = 'SUCCESS',
-  FAIL = 'FAIL',
-}
-
-export enum TransactionType {
-  ERC20_APPROVE = 'ERC20_APPROVE',
-  BUY_ALPHA = 'BUY_ALPHA',
-}
-
-export enum TransactionFilterType {
-  BUY = 'BUY',
-  APPROVE = 'APPROVE',
-  SELL = 'SELL',
-}
-
-export enum TransactionTableType {
-  ERC20_APPROVE = 'ERC20_APPROVE',
-  BUY_ALPHA = 'BUY_ALPHA',
-  SELL_ALPHA = 'SELL_ALPHA',
-}
-
-export enum ITransactionBtn {
-  ALL = 'ALL',
-  BUY = 'BUY',
-  SELL = 'SELL',
-  APPROVE = 'APPROVE',
-  INVEST = 'INVEST',
-  DIVEST = 'DIVEST',
-}
 export interface NetworkTransactionDto {
   txHash?: string;
   chainId?: number;
@@ -60,3 +34,8 @@ export interface GetTransactionsDto extends QueryListDto {
   startDate?: Date;
   endDate?: Date;
 }
+
+export type VerifyTransactionDto = {
+  type: TransactionType;
+  txHash: string;
+};

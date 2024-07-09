@@ -1,7 +1,7 @@
 'use client';
 
 import { AppContainer, ChildPaddingContainer } from '@/components/Container';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/enum';
 
 import {
   Button,

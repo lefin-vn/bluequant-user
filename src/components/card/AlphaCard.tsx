@@ -4,15 +4,16 @@ import { CardWhiteShadow } from '@/components/Card';
 import { NavigationLink } from '@/components/NavigationLink';
 import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
+import { useVerifyLogin } from '@/hooks/use-verify-login';
 import {
   SnackBarMessage,
   setSnackBarMessage,
 } from '@/redux/slices/layout-slice';
-import { getWalletSlice } from '@/redux/slices/wallet-slice';
-import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { useAppDispatch } from '@/redux/store';
 import { IThemeCustom } from '@/sections/theme/theme';
+import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import { GenerateUtil } from '@/utils/generate';
 import {
   Avatar,
   Box,
@@ -26,17 +27,14 @@ import {
   typographyClasses,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { AppCheckbox } from '../Checkbox';
 import { AppGrid } from '../Grid';
 import { AlphaPnlChart } from '../chart/AlphaPnlChart';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { HeartBorderSvg } from '../svgs/HeartBorder';
-import { useVerifyLogin } from '@/hooks/use-verify-login';
-import { AlphaStatus } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
-import { useParams, useSearchParams } from 'next/navigation';
-import Constants from '@/utils/constant';
-import { GenerateUtil } from '@/utils/generate';
+import { AlphaStatus } from '@/dto/alpha-dto/enum';
 
 const StyleAlphaCard = styled(CardWhiteShadow)(({ theme }) => ({
   background: '#ffffff',

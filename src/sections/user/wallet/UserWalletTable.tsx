@@ -6,10 +6,7 @@ import { AppTooltip } from '@/components/AppToolTip';
 import { EmptyData } from '@/components/EmptyData';
 import {
   GetTransactionsDto,
-  NetworkTxStatus,
   TransactionDto,
-  TransactionTableType,
-  TransactionType,
 } from '@/dto/transaction-dto/transaction-dto';
 import { useFetchTransaction } from '@/hooks/fetch/use-fetch-transaction';
 import { getTransactionSlice } from '@/redux/slices/transaction-slice';
@@ -35,6 +32,11 @@ import { useTranslations } from 'next-intl';
 import React, { Fragment } from 'react';
 import { IThemeCustom } from '../../theme/theme';
 import { BtnEdit } from '../styles/user-investment-status-content-style';
+import {
+  NetworkTxStatus,
+  TransactionTableType,
+  TransactionType,
+} from '@/dto/transaction-dto/enum';
 
 const TitleTableCell = styled(TableCell)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2,

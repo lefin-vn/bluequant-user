@@ -17,7 +17,7 @@ import { useTranslations } from 'next-intl';
 import React, { Fragment } from 'react';
 import * as Yup from 'yup';
 import { IThemeCustom } from '../../theme/theme';
-import { NetworkTxStatus } from '@/dto/transaction-dto/transaction-dto';
+import { NetworkTxStatus } from '@/dto/transaction-dto/enum';
 
 const TitleAmount = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
