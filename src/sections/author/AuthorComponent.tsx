@@ -17,7 +17,7 @@ import {
 } from '@/redux/slices/layout-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { AuthorBreadCrumbsNav } from '@/sections/author/AuthorBreadCrumbsNav';
+import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
 import {
   Avatar,
@@ -150,7 +150,7 @@ export const AuthorComponent = () => {
   return (
     <DefaultLayout>
       <Box>
-        <AuthorBreadCrumbsNav />
+        <BreadCrumbsNav />
         <AuthorCoverImage className='author-cover-image'>
           <CoverImage
             src='/images/cover-image-default.png'

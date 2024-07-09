@@ -190,7 +190,7 @@ export function Header({ height }) {
                     <NavLinkTopTypography href='/author-list'>
                       {t('author')}
                     </NavLinkTopTypography>
-                    <NavLinkTopTypography href='/alpha-list'>
+                    <NavLinkTopTypography href='/alpha-marketplaces'>
                       {t('alpha')}
                     </NavLinkTopTypography>
                     <NavLinkTopTypography href='/bot'>

@@ -22,7 +22,7 @@ import { useSearchParams } from 'next/navigation';
 import { useEffect } from 'react';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { IThemeCustom } from '../theme/theme';
-import { BotListBreadCrumbsNav } from './BotListBreadCrumbsNav';
+import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { BotListByPStatistics } from './BotListByPerformanceStatistics';
 import { BotListMobileHeader } from './BotListMobileHeader';
 import { BotListTopWrap } from './BotListTopWrap';
@@ -57,7 +57,7 @@ export const BotListComponent = () => {
 
   return (
     <DefaultLayout>
-      <BotListBreadCrumbsNav />
+      <BreadCrumbsNav />
       <AppContainer sx={{ pt: 10, pb: 20 }} maxWidth='xl'>
         <ChildPaddingContainer>
           <TextTitle variant='h3' component='h1'>

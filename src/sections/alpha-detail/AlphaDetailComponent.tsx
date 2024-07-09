@@ -1,9 +1,10 @@
 'use client';
 
+import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { AppContainer, ChildPaddingContainer } from '@/components/Container';
 import { AppGrid } from '@/components/Grid';
+import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { AlphaDetailAumChart } from '@/sections/alpha-detail/AlphaDetailAumChart';
-import { AlphaDetailBreadCrumbsNav } from '@/sections/alpha-detail/AlphaDetailBreadCrumbsNav';
 import { AlphaDetailCorrelation } from '@/sections/alpha-detail/AlphaDetailCorrelation';
 import { AlphaDetailFeesChart } from '@/sections/alpha-detail/AlphaDetailFeesChart';
 import { AlphaDetailInfo } from '@/sections/alpha-detail/AlphaDetailInfo';
@@ -11,19 +12,10 @@ import { AlphaDetailPnlChart } from '@/sections/alpha-detail/AlphaDetailPnlChart
 import { AlphaDetailPrice } from '@/sections/alpha-detail/AlphaDetailPrice';
 import { AlphaDetailStatistics } from '@/sections/alpha-detail/AlphaDetailStatistics';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
-import {
-  Box,
-  Hidden,
-  SxProps,
-  Theme,
-  Typography,
-  styled,
-  useMediaQuery,
-} from '@mui/material';
+import { Hidden, SxProps, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { AlphaDetailUsage } from './AlphaDetailUsage';
 import { AlphaDetailHistory } from './AlphaDetailHistory';
-import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
+import { AlphaDetailUsage } from './AlphaDetailUsage';
 
 const MainContainer = styled(AppContainer)(({ theme }) => ({
   paddingTop: 80,
@@ -43,7 +35,7 @@ export function AlphaDetailComponent({
 
   return (
     <DefaultLayout>
-      <AlphaDetailBreadCrumbsNav />
+      <BreadCrumbsNav />
       <MainContainer maxWidth='xl'>
         <ChildPaddingContainer>
           <Hidden smDown>

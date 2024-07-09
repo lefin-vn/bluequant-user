@@ -58,7 +58,7 @@ export const HomeMostValuable = () => {
             <Hidden smDown>
               <RangeTimeToggle lastMonth sinceDob totalSelect={2} width={297} />
             </Hidden>
-            <NavigationLink href={`/alpha-list?sortBy=${stateToggle}`}>
+            <NavigationLink href={`/alpha-marketplaces?sortBy=${stateToggle}`}>
               <Button sx={{ width: 82 }} variant='outlined'>
                 {t('see_all')}
               </Button>

@@ -5,7 +5,7 @@ import {
 import HomeIcon from '@mui/icons-material/Home';
 import { useTranslations } from 'next-intl';
 
-export const AlphaListBreadCrumbsNav = () => {
+export const BreadCrumbsNav = () => {
   const t = useTranslations('index');
 
   return (
@@ -14,7 +14,6 @@ export const AlphaListBreadCrumbsNav = () => {
         <HomeIcon sx={{ mr: 0.5 }} fontSize='inherit' />
         {t('home_page')}
       </BreadCrumbsNavLink>
-      <BreadCrumbsNavLink href='/'>{t('alpha_list')}</BreadCrumbsNavLink>
     </AppBreadCrumbsNav>
   );
 };

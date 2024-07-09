@@ -13,7 +13,7 @@ import { useTranslations } from 'next-intl';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { FaqContentLeft } from './FaqContentLeft';
 import { FaqContentRight } from './FaqContentRight';
-import { FaqBreadCrumbsNav } from './FaqNav';
+import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 
 const TitleFaq = styled('h2')(({ theme }) => ({
   color: '#29292E',
@@ -60,7 +60,7 @@ export function FaqComponent() {
   return (
     <>
       <DefaultLayout background='#ffffff'>
-        <FaqBreadCrumbsNav />
+        <BreadCrumbsNav />
         <MainContainer maxWidth='xl'>
           <ChildPaddingContainer>
             <TitleMainLeft>

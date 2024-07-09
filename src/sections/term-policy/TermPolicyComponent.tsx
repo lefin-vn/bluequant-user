@@ -1,7 +1,7 @@
 'use client';
 import { styled } from '@mui/material';
 import { DefaultLayout } from '../layout/DefaultLayout';
-import { TermPolicyBreadCrumbsNav } from './TermPolicyBreadCrumbsNav';
+import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 
 const TitleTermPolicy = styled('h1')(({ theme }) => ({
   textAlign: 'center',
@@ -31,7 +31,7 @@ export const TermPolicyComponent = () => {
   //   );
   return (
     <DefaultLayout background={'#FFFFFF'}>
-      <TermPolicyBreadCrumbsNav />
+      <BreadCrumbsNav />
       <TitleTermPolicy>Term & Policy</TitleTermPolicy>
       <Box1>
         <p>

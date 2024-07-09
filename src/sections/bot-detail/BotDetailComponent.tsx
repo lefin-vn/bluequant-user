@@ -15,8 +15,8 @@ import { BotDetailFeesChart } from './BotDetailFeesChart';
 import { BotDetailPnlChart } from './BotDetailPnlChart';
 import { BotDetailStats } from './BotDetailStats';
 import { BotDetailTab } from './BotDetailTab';
-import { BotDetailBreadCrumbsNav } from './BotDetailBreadCrumbsNav';
 import { BotDetailInfo } from './BotDetailInfo';
+import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { BotDetailStructure } from './BotDetailStructure';
 import { BotTemporaryDetailStructure } from './BotTemporaryDetailStructure';
 import { useSearchParams } from 'next/navigation';
@@ -40,7 +40,7 @@ export const BotDetailComponent = () => {
     <DefaultLayout>
       <Box>
         <Hidden smDown>
-          <BotDetailBreadCrumbsNav />
+          <BreadCrumbsNav />
         </Hidden>
         <AppContainer sx={{ pt: isSmDown ? 2 : 10, pb: 20 }} maxWidth='xl'>
           <ChildPaddingContainer>

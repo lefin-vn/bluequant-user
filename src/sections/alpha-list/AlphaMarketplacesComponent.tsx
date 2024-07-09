@@ -10,7 +10,7 @@ import { SxProps, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { IThemeCustom } from '../theme/theme';
-import { AlphaListBreadCrumbsNav } from './AlphaListBreadCrumbsNav';
+import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { Sort } from '@/dto/common.dto';
 
 const TextTitle = styled(Typography)(({ theme }) => ({
@@ -21,12 +21,12 @@ const TextTitle = styled(Typography)(({ theme }) => ({
   } as SxProps,
 })) as typeof Typography;
 
-export const AlphaListComponent = () => {
+export const AlphaMarketplacesComponent = () => {
   const t = useTranslations('index');
 
   return (
     <DefaultLayout>
-      <AlphaListBreadCrumbsNav />
+      <BreadCrumbsNav />
       <AppContainer sx={{ pt: 10, pb: 20 }} maxWidth='xl'>
         <ChildPaddingContainer>
           <TextTitle variant='h3' component='h1'>
@@ -34,7 +34,7 @@ export const AlphaListComponent = () => {
           </TextTitle>
           <AlphaListShare
             params={{
-              status: AlphaStatus.APPROVE,
+              status: AlphaStatus.ALL,
               page: 0,
               take: 12,
               orderBy: GetAlphaPStatisticsSort.topReturns as any,
