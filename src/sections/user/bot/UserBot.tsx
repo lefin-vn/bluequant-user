@@ -12,19 +12,31 @@ import {
   UserSubTabContainer,
 } from '../styles/user-component-style';
 import { UserBotTemporaryList } from './UserBotTemporaryList';
+import { useSearchParams } from 'next/navigation';
 
 export const UserBot = () => {
   const t = useTranslations('index');
-  const [tab, setTab] = useState<string>(IUserBotBtn.CREATED_BOT);
-  const [tabOne, setTabOne] = useState<string>(IUserCreatedBotBtn.REGULAR_BOT);
+  const searchParams = useSearchParams();
 
+  const botTabParams = searchParams?.get('botTab');
+  const tabOneParams = searchParams?.get('tabOne');
+
+  const tab = botTabParams || IUserBotBtn.CREATED_BOT;
+  const tabOne = tabOneParams || IUserCreatedBotBtn.REGULAR_BOT;
+
+  const onChangeTab = (tab) => {
+    window.location.href = `/my-profile?tab=BOT&botTab=${tab}`;
+  };
+  const onChangetabOne = (tab) => {
+    window.location.href = `/my-profile?tab=BOT&tabOne=${tab}`;
+  };
   return (
     <Fragment>
       <UserSubTabContainer gap={2}>
         <AppToggle
           width={300}
-          onChange={setTab}
-          defaultValue={IUserBotBtn.CREATED_BOT}
+          onChange={onChangeTab}
+          defaultValue={tab}
           data={{
             ariaLabel: 'user bot tab toggle',
             options: [
@@ -36,8 +48,8 @@ export const UserBot = () => {
         {tab === IUserBotBtn.CREATED_BOT && (
           <AppToggle
             width={300}
-            onChange={setTabOne}
-            defaultValue={IUserCreatedBotBtn.REGULAR_BOT}
+            onChange={onChangetabOne}
+            defaultValue={tabOne}
             data={{
               ariaLabel: 'user bot created tab toggle',
               options: [
