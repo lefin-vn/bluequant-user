@@ -31,7 +31,7 @@ export const UserAlpha = () => {
   const isOwnerFilter = tab === IUserAlphaBtn.OWNED_ALPHA;
 
   const query: GetAlphaListDto = {
-    status: AlphaStatus.APPROVE,
+    status: undefined,
     ownerId: isOwnerFilter ? myProfile?.id : undefined,
     creatorId: isOwnerFilter ? undefined : myProfile?.id,
   };

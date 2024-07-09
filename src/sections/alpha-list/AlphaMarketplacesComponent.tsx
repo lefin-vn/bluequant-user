@@ -30,11 +30,11 @@ export const AlphaMarketplacesComponent = () => {
       <AppContainer sx={{ pt: 10, pb: 20 }} maxWidth='xl'>
         <ChildPaddingContainer>
           <TextTitle variant='h3' component='h1'>
-            {t('alpha_list')}
+            {t('alpha_marketplace')}
           </TextTitle>
           <AlphaListShare
             params={{
-              status: AlphaStatus.ALL,
+              // status: undefined,
               page: 0,
               take: 12,
               orderBy: GetAlphaPStatisticsSort.topReturns as any,
