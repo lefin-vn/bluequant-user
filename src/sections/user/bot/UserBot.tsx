@@ -18,25 +18,25 @@ export const UserBot = () => {
   const t = useTranslations('index');
   const searchParams = useSearchParams();
 
-  const botTabParams = searchParams?.get('botTab');
-  const botTypeParams = searchParams?.get('botType');
+  const botOwnerTabParams = searchParams?.get('botOwnerTab');
+  const botStatusParams = searchParams?.get('botStatus');
 
-  const tab = botTabParams || IUserBotBtn.CREATED_BOT;
-  const botType = botTypeParams || IUserCreatedBotBtn.REGULAR_BOT;
+  const botOwnerTab = botOwnerTabParams || IUserBotBtn.CREATED_BOT;
+  const botStatus = botStatusParams || IUserCreatedBotBtn.REGULAR_BOT;
 
-  const onChangeTab = (tab) => {
-    window.location.href = `/my-profile?tab=BOT&botTab=${tab}`;
+  const onChangeBotOwnerTab = (valueParam) => {
+    window.location.href = `/my-profile?tab=BOT&botOwnerTab=${valueParam}`;
   };
-  const onChangetabOne = (tab) => {
-    window.location.href = `/my-profile?tab=BOT&botType=${tab}`;
+  const onChangetabOne = (valueParam) => {
+    window.location.href = `/my-profile?tab=BOT&botStatus=${valueParam}`;
   };
   return (
     <Fragment>
       <UserSubTabContainer gap={2}>
         <AppToggle
           width={300}
-          onChange={onChangeTab}
-          defaultValue={tab}
+          onChange={onChangeBotOwnerTab}
+          defaultValue={botOwnerTab}
           data={{
             ariaLabel: 'user bot tab toggle',
             options: [
@@ -45,11 +45,11 @@ export const UserBot = () => {
             ],
           }}
         />
-        {tab === IUserBotBtn.CREATED_BOT && (
+        {botOwnerTab === IUserBotBtn.CREATED_BOT && (
           <AppToggle
             width={300}
             onChange={onChangetabOne}
-            defaultValue={botType}
+            defaultValue={botStatus}
             data={{
               ariaLabel: 'user bot created tab toggle',
               options: [
@@ -67,18 +67,18 @@ export const UserBot = () => {
         )}
       </UserSubTabContainer>
       <MainUserContentTab>
-        {tab === IUserBotBtn.CREATED_BOT &&
-          botType === IUserCreatedBotBtn.REGULAR_BOT && (
+        {botOwnerTab === IUserBotBtn.CREATED_BOT &&
+          botStatus === IUserCreatedBotBtn.REGULAR_BOT && (
             <BotContextProvider isCreation={true}>
               <BotListShare />
             </BotContextProvider>
           )}
 
-        {tab === IUserBotBtn.CREATED_BOT &&
-          botType === IUserCreatedBotBtn.TEMPORARY_BOT && (
+        {botOwnerTab === IUserBotBtn.CREATED_BOT &&
+          botStatus === IUserCreatedBotBtn.TEMPORARY_BOT && (
             <UserBotTemporaryList />
           )}
-        {tab === IUserBotBtn.COPIED_BOT && (
+        {botOwnerTab === IUserBotBtn.COPIED_BOT && (
           <BotContextProvider isCreation={false}>
             <BotListShare />
           </BotContextProvider>
