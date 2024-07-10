@@ -1,6 +1,5 @@
 import { BotListShare } from '@/common/bot/BotList';
 import { AppToggle } from '@/components/toggle/AppToggle';
-import { BotContextProvider } from '@/context/BotContext';
 import { IUserBotBtn, IUserCreatedBotBtn } from '@/dto/user-dto/user.enum';
 import { useTranslations } from 'next-intl';
 import { Fragment, useState } from 'react';
@@ -65,21 +64,13 @@ export const UserBot = () => {
       </UserSubTabContainer>
       <MainUserContentTab>
         {botOwnerTab === IUserBotBtn.CREATED_BOT &&
-          botStatus === IUserCreatedBotBtn.REGULAR_BOT && (
-            <BotContextProvider isCreation={true}>
-              <BotListShare />
-            </BotContextProvider>
-          )}
+          botStatus === IUserCreatedBotBtn.REGULAR_BOT && <BotListShare />}
 
         {botOwnerTab === IUserBotBtn.CREATED_BOT &&
           botStatus === IUserCreatedBotBtn.TEMPORARY_BOT && (
             <UserBotTemporaryList />
           )}
-        {botOwnerTab === IUserBotBtn.COPIED_BOT && (
-          <BotContextProvider isCreation={false}>
-            <BotListShare />
-          </BotContextProvider>
-        )}
+        {botOwnerTab === IUserBotBtn.COPIED_BOT && <BotListShare />}
       </MainUserContentTab>
     </Fragment>
   );

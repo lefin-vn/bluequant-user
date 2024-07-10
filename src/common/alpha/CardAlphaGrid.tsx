@@ -4,7 +4,6 @@ import { AlphaCard, IAlphaCardProps } from '@/components/card/AlphaCard';
 import { EmptyData } from '@/components/EmptyData';
 import { AppGrid } from '@/components/Grid';
 import { ModalBuyAlpha } from '@/components/modal/ModalBuyAlpha';
-import { AlphaContext } from '@/context/AlphaContext';
 import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { useVisible } from '@/hooks/use-visible';
 import { getUserSlice } from '@/redux/slices/user-slice';
@@ -29,7 +28,6 @@ export const CardAlphaGridShare = ({
   const defaultXs = applyDefault ? 12 : undefined;
   const defaultSm = applyDefault ? 4 : undefined;
 
-  const { isOwned } = useContext(AlphaContext);
   const [chooseBuyAlpha, setChooseBuyAlpha] = useState<AlphaPerformanceDto>();
   const { myProfile } = useAppSelector(getUserSlice);
 
@@ -62,7 +60,7 @@ export const CardAlphaGridShare = ({
         </AppGrid>
       ))
     );
-  }, [alphas, isOwned, myProfile]);
+  }, [alphas, myProfile]);
 
   return (
     <AppGrid container spacing={spacing ? spacing : 2} {...containerProps}>
