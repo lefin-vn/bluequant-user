@@ -27,7 +27,7 @@ export const UserBot = () => {
   const onChangeBotOwnerTab = (valueParam) => {
     window.location.href = `/my-profile?tab=BOT&botOwnerTab=${valueParam}`;
   };
-  const onChangeBotStatus = (valueParam) => {
+  const onChangeBotStatusTab = (valueParam) => {
     window.location.href = `/my-profile?tab=BOT&botStatus=${valueParam}`;
   };
   return (
@@ -48,7 +48,7 @@ export const UserBot = () => {
         {botOwnerTab === IUserBotBtn.CREATED_BOT && (
           <AppToggle
             width={300}
-            onChange={onChangeBotStatus}
+            onChange={onChangeBotStatusTab}
             defaultValue={botStatus}
             data={{
               ariaLabel: 'user bot created tab toggle',
