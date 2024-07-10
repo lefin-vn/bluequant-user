@@ -78,6 +78,7 @@ export function AlphaListMobileHeader({
           </FilterBtn>
           {statusAlpha && (
             <Select value={statusAlpha} onChange={onChangeStatus}>
+              <MenuItem value={AlphaStatus.ALL}>{t('all')}</MenuItem>
               <MenuItem value={AlphaStatus.APPROVE}>{t('approval')}</MenuItem>
               <MenuItem value={AlphaStatus.PENDING}>{t('pending')}</MenuItem>
               <MenuItem value={AlphaStatus.REJECT}>{t('reject')}</MenuItem>

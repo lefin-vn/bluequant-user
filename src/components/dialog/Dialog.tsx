@@ -9,6 +9,7 @@ import {
   Grid,
   Modal,
   Stack,
+  styled,
   SxProps,
   Typography,
 } from '@mui/material';
@@ -49,22 +50,26 @@ export const AppDialog = ({
   width?: string;
 }) => {
   const t = useTranslations('index');
-
+  const Title = styled(DialogTitle)(({ theme }) => ({
+    [theme.breakpoints.down('sm')]: {
+      padding: 5,
+    },
+  }));
   return (
     <Modal keepMounted={false} open={open} onClose={onClose}>
       <Box
         sx={{
           ...style,
-          maxWidth: width || 500,
-          maxHeight: '100vh',
+          maxWidth: { xs: '100%', sm: width || 500 },
+          maxHeight: { xs: '60%', sm: '100vh' },
           overflow: 'auto',
         }}
       >
         <Grid container spacing={2} justifyContent='center' alignItems='center'>
           <Grid item>
-            <DialogTitle>
+            <Title>
               <Typography variant='h5'>{title}</Typography>
-            </DialogTitle>
+            </Title>
           </Grid>
         </Grid>
         {isLoading ? (

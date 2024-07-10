@@ -25,6 +25,13 @@ const DropzoneBeforeUpload = styled('div')(({ theme }) => ({
   backgroundColor: theme.palette.background.paper,
   border: `dashed 1px ${theme.palette.primary['main']}`,
   '&:hover': { opacity: 0.8, cursor: 'pointer' },
+  [theme.breakpoints.down('sm')]: {
+    padding: '0 7px 0 0 ',
+    width: '100%',
+    display: 'flex',
+    justifyContent: 'center',
+    marginBottom: 5,
+  },
 }));
 
 const DropzoneAfterUpload = styled(Stack)(({ theme }) => ({
