@@ -1,6 +1,6 @@
 import { AbstractTimeEntityDto, QueryListDto } from '../common.dto';
 import { UserDto } from '../user-dto/user-dto';
-import { AlphaStatus } from './enum';
+import { AlphaStatus } from './alpha.enum';
 
 export interface AlphaDto extends AbstractTimeEntityDto {
   name?: string;

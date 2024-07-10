@@ -1,4 +1,4 @@
-import { CardWhiteShadow } from '@/components/Card';
+import { CardWhiteShadow } from '@/components/card/Card';
 import {
   MenuItem,
   Select,

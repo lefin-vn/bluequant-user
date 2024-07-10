@@ -1,5 +1,5 @@
-import { CardWhiteShadow } from '@/components/Card';
-import { ChipAlphaStatus } from '@/components/AppChip';
+import { CardWhiteShadow } from '@/components/card/Card';
+import { ChipAlphaStatus } from '@/components/chip/AppChip';
 import { FormikInputDate } from '@/components/formik/FormikInputDate';
 import { ListWalletData } from '@/data/my-page-wallet-data';
 import {
@@ -17,7 +17,7 @@ import { useTranslations } from 'next-intl';
 import React, { Fragment } from 'react';
 import * as Yup from 'yup';
 import { IThemeCustom } from '../../theme/theme';
-import { NetworkTxStatus } from '@/dto/transaction-dto/enum';
+import { NetworkTxStatus } from '@/dto/transaction-dto/transaction.enum';
 
 const TitleAmount = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,

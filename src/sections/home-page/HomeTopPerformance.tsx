@@ -1,6 +1,9 @@
 'use client';
 
-import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import {
+  AppContainer,
+  ChildPaddingContainer,
+} from '@/components/card/Container';
 import { AppGrid } from '@/components/Grid';
 import { NavigationLink } from '@/components/NavigationLink';
 import { AlphaCard } from '@/components/card/AlphaCard';
@@ -8,7 +11,7 @@ import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMob
 import { AppToggle } from '@/components/toggle/AppToggle';
 import { BotAlphaToggleData } from '@/components/toggle/BotAlphaToggle';
 import { RangeTimeToggle } from '@/components/toggle/RangeTimeToggle';
-import { GetBotPStatisticsSort } from '@/dto/bot-dto/enum';
+import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
 import { Sort } from '@/dto/common.dto';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';

@@ -1,6 +1,6 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/Card';
+import { CardWhiteShadow } from '@/components/card/Card';
 import { Button, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useContext } from 'react';

@@ -1,7 +1,7 @@
 'use client';
 
 import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
-import { CardTopItem } from '@/components/Card';
+import { CardTopItem } from '@/components/card/Card';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
 import { Box, Stack, Typography } from '@mui/material';

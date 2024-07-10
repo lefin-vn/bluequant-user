@@ -1,5 +1,5 @@
 import { AppModal } from '@/components/modal/AppModal';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/enum';
+import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { useVisible } from '@/hooks/use-visible';
 import {
   Button,

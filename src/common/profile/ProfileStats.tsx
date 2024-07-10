@@ -1,10 +1,10 @@
 'use client';
 
-import { CardTopItem } from '@/components/Card';
+import { CardTopItem } from '@/components/card/Card';
 import { LineChart } from '@/components/chart/LineChart';
 import { AppGrid } from '@/components/Grid';
 import { pStatsData } from '@/data/profile-overview-data';
-import { ChartUtils } from '@/utils/mixed/chart';
+import { ChartUtils } from '@/utils/chart';
 import { FormatUtil } from '@/utils/format';
 import { StorageUtils } from '@/utils/storage';
 import { Box, Stack, Theme, Typography, useMediaQuery } from '@mui/material';
@@ -13,7 +13,7 @@ import { useState } from 'react';
 import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDirectionMonthLabel';
 import { BtnTime } from '@/components/button/BtnTime';
 import { ValueDirectionChartShare } from '../value-direction/ValueDirectionChart';
-import { ITime } from '@/dto/storage-dto/enum';
+import { ITime } from '@/dto/storage-dto/storage.enum';
 import { PnlChartInterface } from '@/dto/chart';
 
 export function ProfileStatsShare() {

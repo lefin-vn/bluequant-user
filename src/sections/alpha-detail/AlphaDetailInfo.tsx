@@ -1,6 +1,6 @@
 'use client';
 
-import { CardDarkGrey, CardWhiteShadow } from '@/components/Card';
+import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 
 import { DialogChangeAvatar } from '@/components/avatar/ChangeAvatarAlpha';
@@ -39,7 +39,7 @@ import { useTheme } from '@mui/material/styles';
 import { useTranslations } from 'next-intl';
 import { ModalUpdateAlphaInfo } from '@/components/modal/ModalUpdateAlphaInfo';
 import { HelperUtil } from '@/utils/helper';
-import { ChipAlphaMarket } from '@/components/AppChip';
+import { ChipAlphaMarket } from '@/components/chip/AppChip';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit() ? (

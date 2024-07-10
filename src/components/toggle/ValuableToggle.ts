@@ -1,6 +1,6 @@
 'use client';
 
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/enum';
+import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { NestedKeyOf } from 'next-intl';
 import { AppToggleData } from './AppToggle';
 

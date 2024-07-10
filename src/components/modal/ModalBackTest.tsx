@@ -1,5 +1,5 @@
 import { AppModal } from '@/components/modal/AppModal';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/enum';
+import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { Button, MenuItem, Select, Stack, styled } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import { useTranslations } from 'next-intl';

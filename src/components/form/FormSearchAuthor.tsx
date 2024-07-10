@@ -1,9 +1,9 @@
-import { CardWhiteShadow } from '@/components/Card';
+import { CardWhiteShadow } from '@/components/card/Card';
 import {
   InputIconSearch,
   InputSearch,
   SearchIconWrapper,
-} from '@/components/InputSearch';
+} from '@/components/input/InputSearch';
 import { FormikInputField } from '@/components/formik/FormikInputField';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { FilterSvg } from '@/components/svgs/Filter';

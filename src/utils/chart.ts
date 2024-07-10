@@ -6,7 +6,7 @@ import {
   FeeChartInterface,
   ChartInterface,
 } from '@/dto/chart';
-import { ITime } from '@/dto/storage-dto/enum';
+import { ITime } from '@/dto/storage-dto/storage.enum';
 
 export class ChartUtils {
   static getChosenChartData(

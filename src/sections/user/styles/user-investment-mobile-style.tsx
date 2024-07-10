@@ -1,4 +1,4 @@
-import { ChipInvestmentStatus } from '@/components/AppChip';
+import { ChipInvestmentStatus } from '@/components/chip/AppChip';
 import { IThemeCustom } from '@/sections/theme/theme';
 import { Button, InputBase, Typography, styled } from '@mui/material';
 

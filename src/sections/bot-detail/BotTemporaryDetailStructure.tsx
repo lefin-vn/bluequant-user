@@ -1,7 +1,7 @@
 'use client';
 
 import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
-import { CardTopItem } from '@/components/Card';
+import { CardTopItem } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';

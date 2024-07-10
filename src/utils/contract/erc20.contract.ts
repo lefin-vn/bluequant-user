@@ -1,4 +1,4 @@
-import { TransactionType } from '@/dto/transaction-dto/enum';
+import { TransactionType } from '@/dto/transaction-dto/transaction.enum';
 import { BrowserProvider, ContractTransactionResponse } from 'ethers';
 import { toast } from 'react-toastify';
 import ABI from './abi/ERC20.abi.json';

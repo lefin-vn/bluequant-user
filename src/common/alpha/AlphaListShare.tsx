@@ -3,7 +3,10 @@
 import { AppGrid } from '@/components/Grid';
 import { AppPagination } from '@/components/Pagination';
 import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
-import { AlphaStatus, GetAlphaPStatisticsSort } from '@/dto/alpha-dto/enum';
+import {
+  AlphaStatus,
+  GetAlphaPStatisticsSort,
+} from '@/dto/alpha-dto/alpha.enum';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';

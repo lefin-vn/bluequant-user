@@ -3,7 +3,10 @@
 import { AlphaListShare } from '@/common/alpha/AlphaListShare';
 import { BotListShare } from '@/common/bot/BotList';
 import { UserOverview } from '@/sections/user/overview/UserOverview';
-import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import {
+  AppContainer,
+  ChildPaddingContainer,
+} from '@/components/card/Container';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { FacebookSvg } from '@/components/svgs/Facebook';
 import { InstagramSvg } from '@/components/svgs/Instagram';
@@ -34,7 +37,7 @@ import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { IThemeCustom } from '../theme/theme';
 import { AuthorTab } from './AuthorTab';
-import { AuthorPageTabName } from '@/dto/user-dto/enum';
+import { AuthorPageTabName } from '@/dto/user-dto/user.enum';
 
 const AuthorCoverImage = styled(Box)(({ theme }) => ({
   height: '280px',

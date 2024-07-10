@@ -1,13 +1,13 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/Card';
+import { CardWhiteShadow } from '@/components/card/Card';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { ModalBackTest } from '@/components/modal/ModalBackTest';
 import { ModalCopyBot } from '@/components/modal/ModalCopyBot';
 import { ModalSubmitBot } from '@/components/modal/ModalSubmitBot';
 import { BotDetailTemporaryMoreInfoPopover } from '@/components/popover/BotDetailTemporaryPopoverActionInfo';
 import { Info24Svg } from '@/components/svgs/Info24';
-import { BotAction } from '@/dto/bot-dto/enum';
+import { BotAction } from '@/dto/bot-dto/bot.enum';
 import { useVisible } from '@/hooks/use-visible';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import {

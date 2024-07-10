@@ -1,6 +1,6 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/Card';
+import { CardWhiteShadow } from '@/components/card/Card';
 import { NavigationLink } from '@/components/NavigationLink';
 import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
@@ -29,12 +29,12 @@ import {
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
-import { AppCheckbox } from '../Checkbox';
+import { AppCheckbox } from '../input/Checkbox';
 import { AppGrid } from '../Grid';
 import { AlphaPnlChart } from '../chart/AlphaPnlChart';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { HeartBorderSvg } from '../svgs/HeartBorder';
-import { AlphaStatus } from '@/dto/alpha-dto/enum';
+import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 
 const StyleAlphaCard = styled(CardWhiteShadow)(({ theme }) => ({
   background: '#ffffff',

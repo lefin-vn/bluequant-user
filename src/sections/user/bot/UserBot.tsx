@@ -1,7 +1,7 @@
 import { BotListShare } from '@/common/bot/BotList';
 import { AppToggle } from '@/components/toggle/AppToggle';
 import { BotContextProvider } from '@/context/BotContext';
-import { IUserBotBtn, IUserCreatedBotBtn } from '@/dto/user-dto/enum';
+import { IUserBotBtn, IUserCreatedBotBtn } from '@/dto/user-dto/user.enum';
 import { useTranslations } from 'next-intl';
 import { Fragment, useState } from 'react';
 import {

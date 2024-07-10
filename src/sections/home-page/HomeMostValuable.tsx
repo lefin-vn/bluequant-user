@@ -1,13 +1,16 @@
 'use client';
 
 import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
-import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import {
+  AppContainer,
+  ChildPaddingContainer,
+} from '@/components/card/Container';
 import { NavigationLink } from '@/components/NavigationLink';
 import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
 import { AppToggle } from '@/components/toggle/AppToggle';
 import { RangeTimeToggle } from '@/components/toggle/RangeTimeToggle';
 import { ValuableToggleData } from '@/components/toggle/ValuableToggle';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/enum';
+import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { Sort } from '@/dto/common.dto';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';

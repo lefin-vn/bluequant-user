@@ -17,8 +17,8 @@ import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMob
 import { AlphaCard } from '@/components/card/AlphaCard';
 import 'swiper/css';
 import { NavigationLink } from '@/components/NavigationLink';
-import { IUserPageTab } from '@/dto/user-dto/enum';
-import { AuthorPageTabName } from '@/dto/user-dto/enum';
+import { IUserPageTab } from '@/dto/user-dto/user.enum';
+import { AuthorPageTabName } from '@/dto/user-dto/user.enum';
 
 export const UserOverviewTopAlpha = ({ isAuthorPage }) => {
   const { alphaMarketplace } = useAppSelector(getAlphaSlice);

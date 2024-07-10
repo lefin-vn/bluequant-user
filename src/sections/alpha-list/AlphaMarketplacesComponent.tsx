@@ -1,8 +1,14 @@
 'use client';
 
 import { AlphaListShare } from '@/common/alpha/AlphaListShare';
-import { AppContainer, ChildPaddingContainer } from '@/components/Container';
-import { AlphaStatus, GetAlphaPStatisticsSort } from '@/dto/alpha-dto/enum';
+import {
+  AppContainer,
+  ChildPaddingContainer,
+} from '@/components/card/Container';
+import {
+  AlphaStatus,
+  GetAlphaPStatisticsSort,
+} from '@/dto/alpha-dto/alpha.enum';
 import { SxProps, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { DefaultLayout } from '../layout/DefaultLayout';

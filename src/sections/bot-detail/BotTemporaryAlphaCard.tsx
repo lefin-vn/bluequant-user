@@ -1,8 +1,8 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/Card';
+import { CardWhiteShadow } from '@/components/card/Card';
 import { AlphaPnlChart } from '@/components/chart/AlphaPnlChart';
-import { AppCheckbox } from '@/components/Checkbox';
+import { AppCheckbox } from '@/components/input/Checkbox';
 import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { NavigationLink } from '@/components/NavigationLink';

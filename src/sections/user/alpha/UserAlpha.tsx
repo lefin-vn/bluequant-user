@@ -13,8 +13,8 @@ import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
 import { useAppSelector } from '@/redux/store';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useSearchParams } from 'next/navigation';
-import { IUserAlphaBtn } from '@/dto/user-dto/enum';
-import { AlphaStatus } from '@/dto/alpha-dto/enum';
+import { IUserAlphaBtn } from '@/dto/user-dto/user.enum';
+import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 
 export const UserAlpha = () => {
   const t = useTranslations('index');

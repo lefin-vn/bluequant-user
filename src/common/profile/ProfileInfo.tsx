@@ -1,6 +1,6 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/Card';
+import { CardWhiteShadow } from '@/components/card/Card';
 import { profileOverviewData } from '@/data/profile-overview-data';
 import { Typography } from '@mui/material';
 import { Stack } from '@mui/system';

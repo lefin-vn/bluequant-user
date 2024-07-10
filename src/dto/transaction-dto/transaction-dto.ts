@@ -4,7 +4,7 @@ import {
   NetworkTxStatus,
   TransactionFilterType,
   TransactionType,
-} from './enum';
+} from './transaction.enum';
 
 export interface NetworkTransactionDto {
   txHash?: string;

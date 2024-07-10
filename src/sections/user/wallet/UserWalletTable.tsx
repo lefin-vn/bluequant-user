@@ -1,8 +1,8 @@
 import {
   ChipAlphaStatus,
   ChipTransactionTableType,
-} from '@/components/AppChip';
-import { AppTooltip } from '@/components/AppToolTip';
+} from '@/components/chip/AppChip';
+import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import { EmptyData } from '@/components/EmptyData';
 import {
   GetTransactionsDto,
@@ -36,7 +36,7 @@ import {
   NetworkTxStatus,
   TransactionTableType,
   TransactionType,
-} from '@/dto/transaction-dto/enum';
+} from '@/dto/transaction-dto/transaction.enum';
 
 const TitleTableCell = styled(TableCell)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2,

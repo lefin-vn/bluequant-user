@@ -1,6 +1,6 @@
 import { FormikInputField } from '@/components/formik/FormikInputField';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
-import { UploadAlphaType } from '@/dto/storage-dto/enum';
+import { UploadAlphaType } from '@/dto/storage-dto/storage.enum';
 import { createAlpha, getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
 import { uploadAuthAPI } from '@/request/upload.request';

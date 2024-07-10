@@ -1,16 +1,16 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/Card';
+import { CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 import { StorageUtils } from '@/utils/storage';
 import { Box, Typography } from '@mui/material';
 import { PnlChartInterface } from '@/dto/chart';
 import { useState } from 'react';
-import { ChartUtils } from '@/utils/mixed/chart';
+import { ChartUtils } from '@/utils/chart';
 import { useTranslations } from 'next-intl';
 import { pnlAlphaDetailData } from '@/data/alpha-detail-data';
 import { LineChart } from '@/components/chart/LineChart';
-import { ITime } from '@/dto/storage-dto/enum';
+import { ITime } from '@/dto/storage-dto/storage.enum';
 import { BtnTime } from '@/components/button/BtnTime';
 
 export function AlphaDetailPnlChart() {

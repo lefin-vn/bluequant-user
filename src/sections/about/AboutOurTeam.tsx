@@ -1,4 +1,7 @@
-import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import {
+  AppContainer,
+  ChildPaddingContainer,
+} from '@/components/card/Container';
 import { AppGrid } from '@/components/Grid';
 import { ModalBlog } from '@/components/modal/ModalBlog';
 import { DownloadIcon } from '@/components/svgs/Download';

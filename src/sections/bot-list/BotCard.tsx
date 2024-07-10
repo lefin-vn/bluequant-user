@@ -1,6 +1,6 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/Card';
+import { CardWhiteShadow } from '@/components/card/Card';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { ModalCopyBot } from '@/components/modal/ModalCopyBot';
 import { NavigationLink } from '@/components/NavigationLink';

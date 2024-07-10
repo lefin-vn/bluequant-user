@@ -1,16 +1,16 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/Card';
+import { CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 import { Box, Typography } from '@mui/material';
 import { AumChartInterface } from '@/dto/chart';
 import { useState } from 'react';
-import { ChartUtils } from '@/utils/mixed/chart';
+import { ChartUtils } from '@/utils/chart';
 import { StorageUtils } from '@/utils/storage';
 import { useTranslations } from 'next-intl';
 import { LineChart } from '@/components/chart/LineChart';
 import { aumBotDetailData, botPStatsData } from '@/data/bot-detail-data';
-import { ITime } from '@/dto/storage-dto/enum';
+import { ITime } from '@/dto/storage-dto/storage.enum';
 import { BtnTime } from '@/components/button/BtnTime';
 import { ValueDirectionChartShare } from '@/common/value-direction/ValueDirectionChart';
 

@@ -1,5 +1,5 @@
 import { AppGrid } from '@/components/Grid';
-import { AlphaStatus } from '@/dto/alpha-dto/enum';
+import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import {
   Box,
   Stack,

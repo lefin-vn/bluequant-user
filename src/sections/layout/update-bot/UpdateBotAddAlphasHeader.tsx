@@ -1,6 +1,6 @@
 'use client';
 
-import { AppCheckbox } from '@/components/Checkbox';
+import { AppCheckbox } from '@/components/input/Checkbox';
 import {
   AlphaListMobileHeader,
   IAlphaListMobileHeader,

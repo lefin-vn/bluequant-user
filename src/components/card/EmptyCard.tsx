@@ -1,6 +1,6 @@
 import AddIcon from '@mui/icons-material/Add';
 import { Theme, useMediaQuery } from '@mui/material';
-import { CardWhiteShadow } from '../Card';
+import { CardWhiteShadow } from '../card/Card';
 
 export function EmptyCard({ onClick }: { onClick?: any }) {
   const isSmDown = useMediaQuery((theme: Theme) =>

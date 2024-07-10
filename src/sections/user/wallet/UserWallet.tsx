@@ -35,7 +35,10 @@ import { AppToggle } from '@/components/toggle/AppToggle';
 import { useState } from 'react';
 import { getTransactionSlice } from '@/redux/slices/transaction-slice';
 import { useFetchTransaction } from '@/hooks/fetch/use-fetch-transaction';
-import { ITransactionBtn, NetworkTxStatus } from '@/dto/transaction-dto/enum';
+import {
+  ITransactionBtn,
+  NetworkTxStatus,
+} from '@/dto/transaction-dto/transaction.enum';
 
 const LabelItemTop = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,

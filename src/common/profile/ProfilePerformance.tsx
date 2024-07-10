@@ -1,6 +1,6 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/Card';
+import { CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 import { profilePerformanceData } from '@/data/profile-overview-data';
 import { FormatUtil } from '@/utils/format';

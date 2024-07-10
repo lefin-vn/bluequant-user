@@ -1,6 +1,9 @@
 'use client';
 
-import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import {
+  AppContainer,
+  ChildPaddingContainer,
+} from '@/components/card/Container';
 import { AppGrid } from '@/components/Grid';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
@@ -18,7 +21,7 @@ import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { BotDetailStructure } from './BotDetailStructure';
 import { BotTemporaryDetailStructure } from './BotTemporaryDetailStructure';
 import { useSearchParams } from 'next/navigation';
-import { BotAction, BotTabName } from '@/dto/bot-dto/enum';
+import { BotAction, BotTabName } from '@/dto/bot-dto/bot.enum';
 
 // #RESPONSIVE
 export const BotDetailComponent = () => {

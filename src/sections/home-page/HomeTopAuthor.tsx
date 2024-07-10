@@ -1,6 +1,9 @@
 'use client';
 
-import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import {
+  AppContainer,
+  ChildPaddingContainer,
+} from '@/components/card/Container';
 import { NavigationLink } from '@/components/NavigationLink';
 import { TopAuthorTable } from '@/components/table/TopAuthorTable';
 import { AppToggle } from '@/components/toggle/AppToggle';

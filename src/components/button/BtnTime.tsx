@@ -4,7 +4,7 @@ import { Box, Theme, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 import { AppGrid } from '../Grid';
-import { ITime } from '@/dto/storage-dto/enum';
+import { ITime } from '@/dto/storage-dto/storage.enum';
 
 export const BtnTime = ({
   updateTime,

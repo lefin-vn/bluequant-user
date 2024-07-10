@@ -1,9 +1,9 @@
 import { GetBotPStatisticsDto } from '@/dto/bot-dto/bot-dto';
-import { GetBotPStatisticsSort } from '@/dto/bot-dto/enum';
+import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
 import { Sort } from '@/dto/common.dto';
 import { getBotPStatsStart, getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { FilterUtils } from '@/utils/mixed/filter';
+import { FilterUtils } from '@/utils/filter';
 import { useFormik } from 'formik';
 import { useEffect } from 'react';
 import * as Yup from 'yup';

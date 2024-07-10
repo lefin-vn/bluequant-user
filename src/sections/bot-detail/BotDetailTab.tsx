@@ -8,7 +8,7 @@ import {
 import { Stack } from '@mui/material';
 import { useSearchParams } from 'next/navigation';
 import { useIntlRouter } from '@/navigation';
-import { BotTabName } from '@/dto/bot-dto/enum';
+import { BotTabName } from '@/dto/bot-dto/bot.enum';
 
 export function BotDetailTab() {
   const t = useTranslations('index');

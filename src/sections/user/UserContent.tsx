@@ -1,4 +1,7 @@
-import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import {
+  AppContainer,
+  ChildPaddingContainer,
+} from '@/components/card/Container';
 import { FormikInputField } from '@/components/formik/FormikInputField';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { BadgeCameraSvg } from '@/components/svgs/BadgeCamera';

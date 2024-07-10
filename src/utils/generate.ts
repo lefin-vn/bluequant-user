@@ -1,6 +1,6 @@
 import { NestedKeyOf } from 'next-intl';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
-import { RegexUtils } from './mixed/regex';
+import { RegexUtils } from './regex';
 
 export class GenerateUtil {
   static placeholder = (t: any, field: NestedKeyOf<IntlMessages['index']>) =>

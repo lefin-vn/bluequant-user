@@ -1,6 +1,9 @@
 'use client';
 
-import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import {
+  AppContainer,
+  ChildPaddingContainer,
+} from '@/components/card/Container';
 
 import { Button, Stack, styled } from '@mui/material';
 

@@ -1,7 +1,10 @@
 /* eslint-disable react/no-unescaped-entities */
 'use client';
 
-import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import {
+  AppContainer,
+  ChildPaddingContainer,
+} from '@/components/card/Container';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { NavigationLink } from '@/components/NavigationLink';
 import { FacebookSvg } from '@/components/svgs/Facebook';

@@ -2,7 +2,7 @@ import { FormSearchBots } from '@/components/form/FormSearchBot';
 import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { FilterSvg } from '@/components/svgs/Filter';
-import { GetBotPStatisticsSort } from '@/dto/bot-dto/enum';
+import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
 import { useVisible } from '@/hooks/use-visible';
 import {
   Button,

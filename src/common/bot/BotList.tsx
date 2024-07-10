@@ -6,7 +6,7 @@ import { AppPagination } from '@/components/Pagination';
 import { BotListByPStatistics } from '@/sections/bot-list/BotListByPerformanceStatistics';
 import { BotListMobileHeader } from '@/sections/bot-list/BotListMobileHeader';
 import { BotListTopWrap } from '@/sections/bot-list/BotListTopWrap';
-import { GetBotPStatisticsSort } from '@/dto/bot-dto/enum';
+import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
 import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
 import { getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
