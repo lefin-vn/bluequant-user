@@ -1,7 +1,13 @@
 import { FormikInputField } from '@/components/formik/FormikInputField';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { UploadAlphaType } from '@/dto/storage-dto/storage.enum';
-import { createAlpha, getAlphaSlice } from '@/redux/slices/alpha-slice';
+import {
+  createAlpha,
+  createAlphaSuccess,
+  getAllAlphaStart,
+  getAlphaPStatsError,
+  getAlphaSlice,
+} from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
 import { uploadAuthAPI } from '@/request/upload.request';
 import { GenerateUtil } from '@/utils/generate';
@@ -26,11 +32,12 @@ import {
 import { useMutation } from '@tanstack/react-query';
 import { useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { IThemeCustom } from '../../theme/theme';
+import { alphaAuthRequest } from '@/request/alpha.request';
 
 interface ICreateAlpha {
   open: boolean;
@@ -45,25 +52,31 @@ const FilterLabel = styled(Typography)(({ theme }) => ({
 })) as typeof Typography;
 
 export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
+  const [errorMessage, setErrorMessage] = useState('');
   const t = useTranslations('index');
-  const {
-    loadingGetAlphaPStatsList,
-    paramsGetAlphaMarketplace,
-    errorMessage,
-    updateSuccess,
-  } = useAppSelector(getAlphaSlice);
+  const { loadingGetAlphaPStatsList, paramsGetAlphaMarketplace } =
+    useAppSelector(getAlphaSlice);
   const dispatch = useDispatch();
   const handleCreateAlpha = () => {
     formik.handleSubmit();
   };
-  const handleUpdateProfile = (data: AlphaDto) => {
+  const handleUpdateProfile = async (data: AlphaDto) => {
     const postData = { ...data };
     delete postData.isFileXml;
     const payload = {
       data: postData,
       params: paramsGetAlphaMarketplace,
     };
-    dispatch(createAlpha(payload));
+    await dispatch(createAlpha(payload));
+    try {
+      await alphaAuthRequest.create(postData);
+      await dispatch(getAllAlphaStart(paramsGetAlphaMarketplace));
+      toast.success(GenerateUtil.CreateSuccessMsg(t, 'alpha'));
+      handleClose();
+    } catch (error: any) {
+      await dispatch(getAlphaPStatsError(error));
+      setErrorMessage(error.data.message);
+    }
   };
 
   const uploadFile = useMutation({
@@ -126,11 +139,6 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
     formData.append('type', fieldType);
     uploadFile.mutate({ formData, fieldName: e.target.name });
   };
-
-  useEffect(() => {
-    updateSuccess && handleClose();
-    updateSuccess && toast.success(GenerateUtil.CreateSuccessMsg(t, 'alpha'));
-  }, [updateSuccess]);
 
   useEffect(() => {
     formik.resetForm();

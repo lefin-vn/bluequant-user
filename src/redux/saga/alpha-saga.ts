@@ -1,9 +1,7 @@
-import { alphaAuthRequest, alphaRequest } from '@/request/alpha.request';
+import { alphaRequest } from '@/request/alpha.request';
 import { put, takeLatest } from 'redux-saga/effects';
-import { CreateAlpha, GetAlphaPStatisticsStart } from '../actions/alpha-action';
+import { GetAlphaPStatisticsStart } from '../actions/alpha-action';
 import {
-  createAlpha,
-  createAlphaSuccess,
   getAllAlphaStart,
   getAlphaPStatsError,
   getAlphaPStatsSuccess,
@@ -17,17 +15,7 @@ function* watchGetAlphaPStats({ payload }: GetAlphaPStatisticsStart) {
     yield put(getAlphaPStatsError(error));
   }
 }
-function* watchCreateAlpha({ payload }: CreateAlpha) {
-  try {
-    const response = yield alphaAuthRequest.create(payload.data);
-    yield put(createAlphaSuccess(response));
-    yield put(getAllAlphaStart(payload.params));
-  } catch (error: any) {
-    yield put(getAlphaPStatsError(error));
-  }
-}
 
 export default function* alphaSaga() {
   yield takeLatest(getAllAlphaStart, watchGetAlphaPStats);
-  yield takeLatest(createAlpha, watchCreateAlpha);
 }

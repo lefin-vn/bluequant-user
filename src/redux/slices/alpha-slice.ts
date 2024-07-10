@@ -21,8 +21,6 @@ const initialState: IAlphaSlice = {
   paramsGetAlphaMarketplace: {},
   loadingGetAlphaPStatsList: false,
   alphaMarketplace: {} as any,
-  errorMessage: undefined,
-  updateSuccess: false,
 };
 
 const sliceName = 'alphaSlice';
@@ -47,14 +45,12 @@ const alphaSlice = createSlice({
     },
     getAlphaPStatsError: (state: IAlphaSlice, { payload }: ErrorAction) => {
       state.loadingGetAlphaPStatsList = false;
-      state.errorMessage = payload.data.message;
     },
     createAlpha: (state: IAlphaSlice, { payload }: CreateAlpha) => {
       state.loadingGetAlphaPStatsList = true;
     },
     createAlphaSuccess: (state: IAlphaSlice, { payload }: CreateAlpha) => {
       state.loadingGetAlphaPStatsList = false;
-      state.updateSuccess = true;
     },
   },
 });
