@@ -1,14 +1,9 @@
 import { FormikInputField } from '@/components/formik/FormikInputField';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { UploadAlphaType } from '@/dto/storage-dto/storage.enum';
-import {
-  createAlpha,
-  createAlphaSuccess,
-  getAllAlphaStart,
-  getAlphaPStatsError,
-  getAlphaSlice,
-} from '@/redux/slices/alpha-slice';
+import { getAllAlphaStart, getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
+import { alphaAuthRequest } from '@/request/alpha.request';
 import { uploadAuthAPI } from '@/request/upload.request';
 import { GenerateUtil } from '@/utils/generate';
 import {
@@ -37,7 +32,6 @@ import { useDispatch } from 'react-redux';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { IThemeCustom } from '../../theme/theme';
-import { alphaAuthRequest } from '@/request/alpha.request';
 
 interface ICreateAlpha {
   open: boolean;
@@ -53,9 +47,9 @@ const FilterLabel = styled(Typography)(({ theme }) => ({
 
 export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
   const [errorMessage, setErrorMessage] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
   const t = useTranslations('index');
-  const { loadingGetAlphaPStatsList, paramsGetAlphaMarketplace } =
-    useAppSelector(getAlphaSlice);
+  const { paramsGetAlphaMarketplace } = useAppSelector(getAlphaSlice);
   const dispatch = useDispatch();
   const handleCreateAlpha = () => {
     formik.handleSubmit();
@@ -63,19 +57,16 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
   const handleUpdateProfile = async (data: AlphaDto) => {
     const postData = { ...data };
     delete postData.isFileXml;
-    const payload = {
-      data: postData,
-      params: paramsGetAlphaMarketplace,
-    };
-    await dispatch(createAlpha(payload));
     try {
+      setIsLoading(true);
       await alphaAuthRequest.create(postData);
       await dispatch(getAllAlphaStart(paramsGetAlphaMarketplace));
       toast.success(GenerateUtil.CreateSuccessMsg(t, 'alpha'));
       handleClose();
+      setIsLoading(false);
     } catch (error: any) {
-      await dispatch(getAlphaPStatsError(error));
       setErrorMessage(error.data.message);
+      setIsLoading(false);
     }
   };
 
@@ -156,7 +147,7 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
           <DialogTitle textAlign={'center'}>
             <Typography variant='h5'>{t('create_new_alpha')}</Typography>
           </DialogTitle>
-          {loadingGetAlphaPStatsList ? (
+          {isLoading ? (
             <Stack
               justifyContent='center'
               alignItems='center'
