@@ -22,11 +22,11 @@ export const UserAlpha = () => {
 
   const searchParams = useSearchParams();
 
-  const alphaTabParams = searchParams?.get('alphaTab');
+  const alphaOwnerTabParams = searchParams?.get('alphaOwnerTab');
 
-  const tab = alphaTabParams || IUserAlphaBtn.CREATED_ALPHA;
+  const alphaOwnertab = alphaOwnerTabParams || IUserAlphaBtn.CREATED_ALPHA;
 
-  const isOwnerFilter = tab === IUserAlphaBtn.OWNED_ALPHA;
+  const isOwnerFilter = alphaOwnertab === IUserAlphaBtn.OWNED_ALPHA;
 
   const query: GetAlphaListDto = {
     status: undefined,
@@ -40,8 +40,8 @@ export const UserAlpha = () => {
     handleClose: closeCreateAlpha,
   } = useVisible();
 
-  const onChangeTab = (tab) => {
-    window.location.href = `/my-profile?tab=ALPHA&alphaTab=${tab}`;
+  const onChangeAlphaOwnerTab = (valueParam) => {
+    window.location.href = `/my-profile?tab=ALPHA&alphaOwnerTab=${valueParam}`;
   };
 
   return (
@@ -49,8 +49,8 @@ export const UserAlpha = () => {
       <UserSubTabContainer gap={2}>
         <AppToggle
           width={300}
-          onChange={onChangeTab}
-          defaultValue={tab}
+          onChange={onChangeAlphaOwnerTab}
+          defaultValue={alphaOwnertab}
           data={{
             ariaLabel: 'user alpha tab toggle',
             options: [
@@ -64,7 +64,7 @@ export const UserAlpha = () => {
         </Button>
       </UserSubTabContainer>
       <MainUserContentTab>
-        <AlphaListShare params={query} tab={tab} />
+        <AlphaListShare params={query} tab={alphaOwnertab} />
         {/* <AlphaContextProvider
           isOwned={userAlphaBtn === IUserAlphaBtn.OWNED_ALPHA ? true : false}
         ></AlphaContextProvider> */}
