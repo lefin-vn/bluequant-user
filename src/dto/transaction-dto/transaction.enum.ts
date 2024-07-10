@@ -2,6 +2,7 @@ export enum NetworkTxStatus {
   PENDING = 'PENDING',
   SUCCESS = 'SUCCESS',
   FAIL = 'FAIL',
+  ALL = 'ALL',
 }
 
 export enum TransactionType {

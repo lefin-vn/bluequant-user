@@ -21,8 +21,10 @@ import {
   InputBase,
   Stack,
   TextField,
+  Theme,
   Typography,
   styled,
+  useMediaQuery,
 } from '@mui/material';
 import { useMutation } from '@tanstack/react-query';
 import { useFormik } from 'formik';
@@ -132,9 +134,11 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
   };
 
   useEffect(() => {
-    formik.resetForm();
+    errorMessage && setErrorMessage('');
   }, [open]);
-
+  const isSmDown = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down('sm')
+  );
   return (
     <>
       <Dialog
@@ -142,8 +146,20 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
         keepMounted
         onClose={handleClose}
         aria-describedby='alert-dialog-slide-description'
+        sx={{
+          '& .MuiPaper-root': {
+            marginX: 2,
+          },
+        }}
       >
-        <Box sx={{ p: 0.5, py: 0.5, width: 510, minHeight: 350 }}>
+        <Box
+          sx={{
+            p: 0.5,
+            py: 0.5,
+            width: isSmDown ? '100%' : 510,
+            minHeight: 350,
+          }}
+        >
           <DialogTitle textAlign={'center'}>
             <Typography variant='h5'>{t('create_new_alpha')}</Typography>
           </DialogTitle>
