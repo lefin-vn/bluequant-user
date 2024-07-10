@@ -98,7 +98,14 @@ export const ModalUpdateAlphaInfo = ({
       onClose={handleClose}
       aria-describedby='alert-dialog-slide-description'
     >
-      <Box sx={{ p: 0.5, py: 0.5, width: 510, minHeight: 350 }}>
+      <Box
+        sx={{
+          p: 0.5,
+          py: 0.5,
+          width: { xs: '100%', sm: 510 },
+          minHeight: { xs: 100, sm: 350 },
+        }}
+      >
         <DialogTitle textAlign={'center'}>
           <Typography variant='h5'>{t('edit_alpha')}</Typography>
         </DialogTitle>
