@@ -1,14 +1,17 @@
 'use client';
 
 import { AuthorCard } from '@/components/card/AuthorCard';
-import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import {
+  AppContainer,
+  ChildPaddingContainer,
+} from '@/components/card/Container';
 import { EmptyData } from '@/components/EmptyData';
 import { FormSearchAuthor } from '@/components/form/FormSearchAuthor';
 import { AppGrid } from '@/components/Grid';
 import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { AppPagination } from '@/components/Pagination';
 import { AuthorData } from '@/data/author-data';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';

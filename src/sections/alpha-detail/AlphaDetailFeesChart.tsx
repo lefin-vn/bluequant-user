@@ -1,16 +1,16 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/Card';
+import { CardWhiteShadow } from '@/components/card/Card';
 import { BarChart } from '@/components/chart/BarChart';
 import { AppGrid } from '@/components/Grid';
 import { feesAlphaDetailData } from '@/data/alpha-detail-data';
-import { FeeChartInterface } from '@/interface/chart-interface/chart-interface';
+import { FeeChartInterface } from '@/dto/chart';
 import { ChartUtils } from '@/utils/chart';
 import { StorageUtils } from '@/utils/storage';
 import { Box, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { ITime } from '@/interface/time-interface/time-interface';
+import { ITime } from '@/dto/storage-dto/storage.enum';
 import { BtnTime } from '@/components/button/BtnTime';
 
 export function AlphaDetailFeesChart() {

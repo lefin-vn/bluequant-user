@@ -1,7 +1,5 @@
-import {
-  GetBotPStatisticsDto,
-  GetBotPStatisticsSort,
-} from '@/dto/bot-dto/get-bot-performance-statistics-dto';
+import { GetBotPStatisticsDto } from '@/dto/bot-dto/bot-dto';
+import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
 import { Sort } from '@/dto/common.dto';
 import { getBotPStatsStart, getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';

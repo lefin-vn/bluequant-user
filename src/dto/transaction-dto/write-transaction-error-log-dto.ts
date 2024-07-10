@@ -1,4 +1,4 @@
-import { TransactionType } from './transaction-dto';
+import { TransactionType } from './transaction.enum';
 
 export type ErrorTxMetadata = {
   type: TransactionType;

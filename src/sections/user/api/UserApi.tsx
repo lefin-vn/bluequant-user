@@ -1,6 +1,6 @@
 import React, { Fragment } from 'react';
 
-import { CardWhiteShadow } from '@/components/Card';
+import { CardWhiteShadow } from '@/components/card/Card';
 import { EmptyData } from '@/components/EmptyData';
 import { AppPagination } from '@/components/Pagination';
 import { FormikInputDate } from '@/components/formik/FormikInputDate';

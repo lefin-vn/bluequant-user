@@ -1,7 +1,7 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/Card';
-import { GetBotPStatisticsSort } from '@/dto/bot-dto/get-bot-performance-statistics-dto';
+import { CardWhiteShadow } from '@/components/card/Card';
+import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
 import {
   MenuItem,
   Select,

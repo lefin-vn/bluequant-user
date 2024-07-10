@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CardWhiteShadow } from '@/components/Card';
+import { CardWhiteShadow } from '@/components/card/Card';
 import {
   Stack,
   Typography,

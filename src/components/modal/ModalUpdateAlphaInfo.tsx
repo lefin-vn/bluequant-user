@@ -1,7 +1,5 @@
 import { FormikInputField } from '@/components/formik/FormikInputField';
 
-import { AlphaStatus } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
-
 import { alphaAuthRequest, alphaRequest } from '@/request/alpha.request';
 import { IThemeCustom } from '@/sections/theme/theme';
 import { GenerateUtil } from '@/utils/generate';

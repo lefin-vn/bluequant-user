@@ -1,6 +1,4 @@
-export enum StorageFolder {
-  alpha = 'alpha',
-}
+import { StorageFolder } from './storage.enum';
 
 export interface GetStorageDto {
   p: string;

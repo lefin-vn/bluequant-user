@@ -1,6 +1,6 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/Card';
+import { CardWhiteShadow } from '@/components/card/Card';
 import { BotPnlChart } from '@/components/chart/BotPnlChart';
 import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';

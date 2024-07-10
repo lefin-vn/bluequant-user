@@ -17,9 +17,9 @@ import {
 import { useTranslations } from 'next-intl';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { IUserPageTab } from '@/interface/user-interface/user-tab-interface';
+import { IUserPageTab } from '@/dto/user-dto/user.enum';
 import 'swiper/css';
-import { AuthorPageTabName } from '@/interface/author-interface/author-tab-interface';
+import { AuthorPageTabName } from '@/dto/user-dto/user.enum';
 import { BoxSwiperHorizontal } from '@/components/swiper/BoxSwiper';
 
 export function UserOverviewTopBot({ isAuthorPage }) {

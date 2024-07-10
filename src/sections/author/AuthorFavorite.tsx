@@ -1,5 +1,5 @@
 import { AuthorCard } from '@/components/card/AuthorCard';
-import { ChildPaddingContainer } from '@/components/Container';
+import { ChildPaddingContainer } from '@/components/card/Container';
 import { EmptyData } from '@/components/EmptyData';
 import { AppPagination } from '@/components/Pagination';
 import { AuthorData } from '@/data/author-data';

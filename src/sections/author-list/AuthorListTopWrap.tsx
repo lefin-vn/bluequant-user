@@ -1,8 +1,8 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/Card';
-import { AppCheckbox } from '@/components/Checkbox';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+import { CardWhiteShadow } from '@/components/card/Card';
+import { AppCheckbox } from '@/components/input/Checkbox';
+import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import {
   Box,
   MenuItem,

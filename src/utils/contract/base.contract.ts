@@ -1,4 +1,4 @@
-import { TransactionType } from '@/dto/transaction-dto/transaction-dto';
+import { TransactionType } from '@/dto/transaction-dto/transaction.enum';
 import { ErrorTxMetadata } from '@/dto/transaction-dto/write-transaction-error-log-dto';
 import { transactionAuthAPI } from '@/request/transaction.request';
 import { BrowserProvider, Contract, JsonRpcSigner, ethers } from 'ethers';

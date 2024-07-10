@@ -1,17 +1,17 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/Card';
+import { CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 import { StorageUtils } from '@/utils/storage';
 import { Box, Theme, Typography, useMediaQuery } from '@mui/material';
-import { PnlChartInterface } from '@/interface/chart-interface/chart-interface';
+import { PnlChartInterface } from '@/dto/chart';
 import { useState } from 'react';
 import { ChartUtils } from '@/utils/chart';
 import { useTranslations } from 'next-intl';
 import { LineChart } from '@/components/chart/LineChart';
 import { botPStatsData, pnlBotDetailData } from '@/data/bot-detail-data';
 import { BtnTime } from '@/components/button/BtnTime';
-import { ITime } from '@/interface/time-interface/time-interface';
+import { ITime } from '@/dto/storage-dto/storage.enum';
 import { ValueDirectionChartShare } from '@/common/value-direction/ValueDirectionChart';
 
 export const BotDetailPnlChart = () => {

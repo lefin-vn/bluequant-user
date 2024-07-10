@@ -1,8 +1,8 @@
+import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
 import {
   AlphaStatus,
-  GetAlphaListDto,
   GetAlphaPStatisticsSort,
-} from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+} from '@/dto/alpha-dto/alpha.enum';
 import { Sort } from '@/dto/common.dto';
 import { getAllAlphaStart, getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';

@@ -5,7 +5,7 @@ import { FilterSvg } from '@/components/svgs/Filter';
 import {
   AlphaStatus,
   GetAlphaPStatisticsSort,
-} from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+} from '@/dto/alpha-dto/alpha.enum';
 import { useVisible } from '@/hooks/use-visible';
 import {
   Button,

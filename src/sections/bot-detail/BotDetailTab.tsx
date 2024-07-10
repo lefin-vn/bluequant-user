@@ -1,4 +1,3 @@
-import { BotTabName } from '@/interface/bot-interface/bot-tab-interface';
 import { TabContext } from '@mui/lab';
 import { useTranslations } from 'next-intl';
 import {
@@ -9,6 +8,7 @@ import {
 import { Stack } from '@mui/material';
 import { useSearchParams } from 'next/navigation';
 import { useIntlRouter } from '@/navigation';
+import { BotTabName } from '@/dto/bot-dto/bot.enum';
 
 export function BotDetailTab() {
   const t = useTranslations('index');

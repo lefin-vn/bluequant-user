@@ -1,4 +1,4 @@
-import { CardWhiteShadow } from '@/components/Card';
+import { CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 import { getBotSlice } from '@/redux/slices/bot-slice';
 import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';

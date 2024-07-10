@@ -2,7 +2,7 @@
 
 import { IThemeCustom } from '@/sections/theme/theme';
 import { Box, Breadcrumbs, styled } from '@mui/material';
-import { AppContainer, ChildPaddingContainer } from './Container';
+import { AppContainer, ChildPaddingContainer } from './card/Container';
 import { NavigationLink } from './NavigationLink';
 
 const BreadCrumbsApp = styled(Box)(({ theme }) => ({

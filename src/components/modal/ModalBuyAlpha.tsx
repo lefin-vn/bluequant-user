@@ -1,9 +1,9 @@
 import { AppModal } from '@/components/modal/AppModal';
 import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
-import { TransactionType } from '@/dto/transaction-dto/transaction-dto';
+import { TransactionType } from '@/dto/transaction-dto/transaction.enum';
 import { useVisible } from '@/hooks/use-visible';
 
-import { BuyAlphaStatus } from '@/dto/alpha-dto/upload';
+import { BuyAlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppSelector } from '@/redux/store';
 import { alphaAuthRequest } from '@/request/alpha.request';

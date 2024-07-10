@@ -1,7 +1,7 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/Card';
-import { CardDarkGrey } from '@/components/Card';
+import { CardWhiteShadow } from '@/components/card/Card';
+import { CardDarkGrey } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import {

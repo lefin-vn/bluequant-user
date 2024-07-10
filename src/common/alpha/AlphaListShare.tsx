@@ -5,9 +5,8 @@ import { AppPagination } from '@/components/Pagination';
 import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import {
   AlphaStatus,
-  GetAlphaListDto,
   GetAlphaPStatisticsSort,
-} from '@/dto/alpha-dto/get-alpha-performance-statistics-dto';
+} from '@/dto/alpha-dto/alpha.enum';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
@@ -19,6 +18,7 @@ import {
 import { Hidden, LinearProgress } from '@mui/material';
 import { CardAlphaGridShare } from './CardAlphaGrid';
 import { useEffect } from 'react';
+import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
 
 export const AlphaListShare = ({
   params = {},

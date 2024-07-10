@@ -1,6 +1,9 @@
 'use client';
 
-import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import {
+  AppContainer,
+  ChildPaddingContainer,
+} from '@/components/card/Container';
 import { Box, Stack, SxProps, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { DefaultLayout } from '../layout/DefaultLayout';

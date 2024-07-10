@@ -1,0 +1,41 @@
+export enum AuthorPageTabName {
+  OVERVIEW = 'OVERVIEW',
+  CREATED_BOT = 'CREATED_BOT',
+  CREATED_ALPHA = 'CREATED_ALPHA',
+}
+
+export enum IUserAlphaBtn {
+  CREATED_ALPHA = 'created_alpha',
+  OWNED_ALPHA = 'owned_alpha',
+}
+
+export enum UserBotBtnInterface {
+  REGULAR_BOT,
+  TEMPORARY_BOT,
+}
+
+export enum IUserCreatedBotBtn {
+  REGULAR_BOT = 'regular_bot',
+  TEMPORARY_BOT = 'temporary_bot',
+}
+
+export enum IUserBotBtn {
+  CREATED_BOT = 'created_bot',
+  COPIED_BOT = 'copied_bot',
+}
+
+export enum IUserFavoriteBtn {
+  AUTHOR = 'author',
+  BOT = 'bot',
+  ALPHA = 'alpha',
+}
+
+export enum IUserPageTab {
+  OVERVIEW = 'OVERVIEW',
+  BOT = 'BOT',
+  ALPHA = 'ALPHA',
+  FAVORITE = 'FAVORITE',
+  WALLET = 'WALLET',
+  INVESTMENT = 'INVESTMENT',
+  API = 'API',
+}

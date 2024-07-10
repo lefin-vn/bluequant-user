@@ -1,16 +1,16 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/Card';
+import { CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 import { Box, Typography } from '@mui/material';
-import { AumChartInterface } from '@/interface/chart-interface/chart-interface';
+import { AumChartInterface } from '@/dto/chart';
 import { useState } from 'react';
 import { ChartUtils } from '@/utils/chart';
 import { StorageUtils } from '@/utils/storage';
 import { useTranslations } from 'next-intl';
 import { aumAlphaDetailData } from '@/data/alpha-detail-data';
 import { LineChart } from '@/components/chart/LineChart';
-import { ITime } from '@/interface/time-interface/time-interface';
+import { ITime } from '@/dto/storage-dto/storage.enum';
 import { BtnTime } from '@/components/button/BtnTime';
 
 export function AlphaDetailAumChart() {

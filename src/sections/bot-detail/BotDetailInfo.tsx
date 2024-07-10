@@ -1,6 +1,6 @@
 'use client';
 
-import { CardDarkGrey, CardWhiteShadow } from '@/components/Card';
+import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';

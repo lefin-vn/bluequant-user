@@ -74,3 +74,7 @@ export type AppCreate<T1, T2> = {
   data: T1;
   params: T2;
 };
+
+export interface RootProps {
+  children: React.ReactElement;
+}

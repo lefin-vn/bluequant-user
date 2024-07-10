@@ -3,9 +3,9 @@ import {
   InputIconSearch,
   InputSearch,
   SearchIconWrapper,
-} from '@/components/InputSearch';
+} from '@/components/input/InputSearch';
 import { SearchSvg } from '@/components/svgs/Search';
-import { AuthorPageTabName } from '@/interface/author-interface/author-tab-interface';
+import { AuthorPageTabName } from '@/dto/user-dto/user.enum';
 import { TabContext, TabList } from '@mui/lab';
 import { Stack, SxProps, Tab, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';

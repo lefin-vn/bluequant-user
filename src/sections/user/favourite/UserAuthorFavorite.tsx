@@ -1,5 +1,5 @@
 import { AuthorCard } from '@/components/card/AuthorCard';
-import { ChildPaddingContainer } from '@/components/Container';
+import { ChildPaddingContainer } from '@/components/card/Container';
 import { AppPagination } from '@/components/Pagination';
 import { AuthorData } from '@/data/author-data';
 import { Card, Grid, Typography } from '@mui/material';

@@ -1,17 +1,15 @@
 'use client';
 
+import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { ProfileBannerShare } from '@/common/profile/ProfileBanner';
 import { UserDto } from '@/dto/user-dto/user-dto';
-import { IUserPageTab } from '@/interface/user-interface/user-tab-interface';
+import { IUserPageTab } from '@/dto/user-dto/user.enum';
 import { useIntlRouter } from '@/navigation';
-import { getUserTabSlice } from '@/redux/slices/user-tab-slice';
-import { useAppSelector } from '@/redux/store';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
 import { Theme, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { useDispatch } from 'react-redux';
-import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { UserContent } from './UserContent';
 import { UserTab } from './UserTab';
 import { UserAlpha } from './alpha/UserAlpha';

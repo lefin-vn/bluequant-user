@@ -1,7 +1,10 @@
 'use client';
 
 import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
-import { AppContainer, ChildPaddingContainer } from '@/components/Container';
+import {
+  AppContainer,
+  ChildPaddingContainer,
+} from '@/components/card/Container';
 import { AppGrid } from '@/components/Grid';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { AlphaDetailAumChart } from '@/sections/alpha-detail/AlphaDetailAumChart';
