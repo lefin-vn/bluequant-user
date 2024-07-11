@@ -20,6 +20,7 @@ import {
 } from '@mui/material';
 import { CreateAlphaModal } from '../user/modal-create-alpha/CreateAlphaModal';
 import { useTranslations } from 'next-intl';
+import { useVerifyLogin } from '@/hooks/use-verify-login';
 
 const BoxFour = styled('div')(({ theme }) => ({
   borderRadius: 16,
@@ -81,6 +82,7 @@ const ExpandMenuMobile = styled(Drawer)(({ theme }) => ({
 }));
 export function HeaderExpandMenu({ visible, onClose }) {
   const t = useTranslations('index');
+  const { checkLogin } = useVerifyLogin();
 
   const {
     handleOpen: openExpandMenuMobile,
@@ -198,7 +200,7 @@ export function HeaderExpandMenu({ visible, onClose }) {
         </Stack>
         <Stack justifyContent='center' alignItems='center'>
           <Button
-            onClick={openCreateAlpha}
+            onClick={checkLogin(openCreateAlpha)}
             className='custom'
             variant='outlined'
             sx={{

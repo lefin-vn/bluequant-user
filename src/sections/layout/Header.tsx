@@ -52,6 +52,7 @@ import { IThemeCustom } from '../theme/theme';
 import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
 import WalletIcon from '@mui/icons-material/Wallet';
 import { CreateAlphaModal } from '../user/modal-create-alpha/CreateAlphaModal';
+import { useVerifyLogin } from '@/hooks/use-verify-login';
 
 const NavLinkTopTypography = styled(NavigationLink)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -139,6 +140,8 @@ export function Header({ height }) {
     null
   );
 
+  const { checkLogin } = useVerifyLogin();
+
   const {
     open: visibleExpandMenuMobile,
     handleOpen: openExpandMenuMobile,
@@ -150,7 +153,6 @@ export function Header({ height }) {
     handleOpen: openCreateAlpha,
     handleClose: closeCreateAlpha,
   } = useVisible();
-
   const handleClick = (event: any) => {
     setOpenDrawer(event.currentTarget);
   };
@@ -237,7 +239,7 @@ export function Header({ height }) {
                   </Hidden> */}
                   <Hidden smDown>
                     <Button
-                      onClick={openCreateAlpha}
+                      onClick={checkLogin(openCreateAlpha)}
                       className='custom'
                       variant='outlined'
                     >
