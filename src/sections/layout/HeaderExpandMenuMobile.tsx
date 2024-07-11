@@ -18,7 +18,7 @@ import {
   drawerClasses,
   styled,
 } from '@mui/material';
-import { CreateAlphaFC } from '../user/modal-create-alpha/UserCreateAlpha';
+import { CreateAlphaModal } from '../user/modal-create-alpha/CreateAlphaModal';
 import { useTranslations } from 'next-intl';
 
 const BoxFour = styled('div')(({ theme }) => ({
@@ -209,7 +209,7 @@ export function HeaderExpandMenu({ visible, onClose }) {
           >
             {t('create_new_alpha')}
           </Button>
-          <CreateAlphaFC
+          <CreateAlphaModal
             open={isOpenCreateAlpha}
             handleClose={closeCreateAlpha}
             url='/my-profile?tab=ALPHA&alphaOwnerTab=created_alpha'

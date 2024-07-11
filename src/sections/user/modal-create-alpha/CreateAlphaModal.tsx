@@ -49,7 +49,7 @@ const FilterLabel = styled(Typography)(({ theme }) => ({
   display: 'block',
 })) as typeof Typography;
 
-export const CreateAlphaFC = ({ open, handleClose, url }: ICreateAlpha) => {
+export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const t = useTranslations('index');

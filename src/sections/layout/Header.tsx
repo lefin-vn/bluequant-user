@@ -51,7 +51,7 @@ import { useState } from 'react';
 import { IThemeCustom } from '../theme/theme';
 import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
 import WalletIcon from '@mui/icons-material/Wallet';
-import { CreateAlphaFC } from '../user/modal-create-alpha/UserCreateAlpha';
+import { CreateAlphaModal } from '../user/modal-create-alpha/CreateAlphaModal';
 
 const NavLinkTopTypography = styled(NavigationLink)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -243,7 +243,7 @@ export function Header({ height }) {
                     >
                       {t('create_new_alpha')}
                     </Button>
-                    <CreateAlphaFC
+                    <CreateAlphaModal
                       open={isOpenCreateAlpha}
                       handleClose={closeCreateAlpha}
                       url='/my-profile?tab=ALPHA&alphaOwnerTab=created_alpha'
