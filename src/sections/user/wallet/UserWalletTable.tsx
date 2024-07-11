@@ -194,12 +194,12 @@ export function UserWalletTable({
                           >
                             <AppTooltip
                               className='primary'
-                              title={senderOrReceiver.evmAddress}
+                              title={senderOrReceiver?.evmAddress}
                               arrow
                             >
                               <span>
                                 {FormatUtil.ellipsisAddress(
-                                  senderOrReceiver.evmAddress
+                                  senderOrReceiver?.evmAddress
                                 )}
                               </span>
                             </AppTooltip>

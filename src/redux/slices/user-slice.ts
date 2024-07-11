@@ -40,34 +40,12 @@ const userSlice = createSlice({
     getMyProfileError: (state: IUserSlice, { payload }: ErrorAction) => {
       state.loadingGetMyProfile = false;
     },
-    updateMyProfile: (state: IUserSlice, { payload }: UpdateMyProfile) => {
-      state.loadingGetMyProfile = true;
-    },
-    updateMyProfileError: (state: IUserSlice, { payload }: ErrorAction) => {
-      state.loadingGetMyProfile = false;
-      state.errorMessage = payload.data.message;
-    },
-    clearNotification: (state: IUserSlice) => {
-      state.errorMessage = undefined;
-      state.updateSuccess = false;
-    },
-    updateMyProfileSuccess: (state: IUserSlice) => {
-      state.loadingGetMyProfile = false;
-      state.updateSuccess = true;
-    },
   },
 });
 
 export const getUserSlice = (state: RootState): IUserSlice => state[sliceName];
 
-export const {
-  updateMyProfile,
-  updateMyProfileError,
-  getMyProfileStart,
-  getMyProfileSuccess,
-  getMyProfileError,
-  clearNotification,
-  updateMyProfileSuccess,
-} = userSlice.actions;
+export const { getMyProfileStart, getMyProfileSuccess, getMyProfileError } =
+  userSlice.actions;
 
 export default userSlice.reducer;

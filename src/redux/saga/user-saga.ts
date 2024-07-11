@@ -3,9 +3,6 @@ import {
   getMyProfileError,
   getMyProfileStart,
   getMyProfileSuccess,
-  updateMyProfile,
-  updateMyProfileError,
-  updateMyProfileSuccess,
 } from '@/redux/slices/user-slice';
 import { userAuthRequest, userRequest } from '@/request/user.request';
 import { put, takeLatest } from 'redux-saga/effects';
@@ -25,16 +22,6 @@ function* watchLoginByWallet({ payload }: LoginByWallet) {
   }
 }
 
-function* watchUpdateMyProfile({ payload }: UpdateMyProfile) {
-  try {
-    yield userAuthRequest.updateMyProfile(payload);
-    yield put(getMyProfileStart());
-    yield put(updateMyProfileSuccess());
-  } catch (error: any) {
-    yield put(updateMyProfileError(error));
-  }
-}
-
 function* watchGetMyProfile() {
   try {
     const response = yield userAuthRequest.getMyProfile();
@@ -46,6 +33,5 @@ function* watchGetMyProfile() {
 
 export default function* userSaga() {
   yield takeLatest(loginByWallet, watchLoginByWallet);
-  yield takeLatest(updateMyProfile, watchUpdateMyProfile);
   yield takeLatest(getMyProfileStart, watchGetMyProfile);
 }

@@ -65,9 +65,6 @@ export const UserAlpha = () => {
       </UserSubTabContainer>
       <MainUserContentTab>
         <AlphaListShare params={query} tab={alphaOwnertab} />
-        {/* <AlphaContextProvider
-          isOwned={userAlphaBtn === IUserAlphaBtn.OWNED_ALPHA ? true : false}
-        ></AlphaContextProvider> */}
       </MainUserContentTab>
       <CreateAlphaFC open={isOpenCreateAlpha} handleClose={closeCreateAlpha} />
     </Fragment>

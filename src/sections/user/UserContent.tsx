@@ -12,11 +12,7 @@ import { LinkedinSvg } from '@/components/svgs/Linkedin';
 import { TwitterSvg } from '@/components/svgs/Twitter';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useVisible } from '@/hooks/use-visible';
-import {
-  clearNotification,
-  getUserSlice,
-  updateMyProfile,
-} from '@/redux/slices/user-slice';
+import { getMyProfileStart } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { IThemeCustom } from '@/sections/theme/theme';
 import { GenerateUtil } from '@/utils/generate';
@@ -44,10 +40,11 @@ import {
 } from '@mui/material';
 import { useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { UserAvatar } from './styles/user-component-style';
+import { userAuthRequest } from '@/request/user.request';
 
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -102,12 +99,23 @@ const UserChildContent = ({
     handleClose: closeModalEditProflile,
   } = useVisible();
   const dispatch = useAppDispatch();
-  const { errorMessage, loadingGetMyProfile, updateSuccess } =
-    useAppSelector(getUserSlice);
+  const [errorMessage, setErrorMessage] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+
   const t = useTranslations('index');
 
-  const handleUpdateProfile = (data: UserDto) => {
-    dispatch(updateMyProfile(data));
+  const handleUpdateProfile = async (data: UserDto) => {
+    try {
+      setIsLoading(true);
+      await userAuthRequest.updateMyProfile(data);
+      await dispatch(getMyProfileStart());
+      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'user_information'));
+      closeModalEditProflile();
+      setIsLoading(false);
+    } catch (error: any) {
+      setErrorMessage(error.data.message);
+      setIsLoading(false);
+    }
   };
 
   const formik = useFormik({
@@ -129,26 +137,13 @@ const UserChildContent = ({
     onSubmit: handleUpdateProfile,
   });
 
-  const handleApplyEditProfile = () => {
-    formik.handleSubmit();
-  };
-
   useEffect(() => {
     for (const [key, value] of Object.entries(userInfo)) {
       if (!!value) {
         formik.setFieldValue(key, value);
       }
     }
-  }, [visibleModalEditProflile]);
-
-  useEffect(() => {
-    updateSuccess && closeModalEditProflile();
-    updateSuccess &&
-      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'user_information'));
-  }, [updateSuccess]);
-
-  useEffect(() => {
-    dispatch(clearNotification());
+    errorMessage && setErrorMessage('');
   }, [visibleModalEditProflile]);
 
   return (
@@ -270,9 +265,22 @@ const UserChildContent = ({
         keepMounted
         onClose={closeModalEditProflile}
         aria-describedby='alert-dialog-slide-description'
+        sx={{
+          '& .MuiPaper-root': {
+            marginX: 2,
+            width: '100%',
+          },
+        }}
       >
-        <Box sx={{ p: 0.5, py: 0.5, minWidth: 400, minHeight: 220 }}>
-          {loadingGetMyProfile ? (
+        <Box
+          sx={{
+            p: 0.5,
+            py: 0.5,
+            width: isSmDown ? '100%' : 400,
+            minHeight: 220,
+          }}
+        >
+          {isLoading ? (
             <Stack
               justifyContent='center'
               alignItems='center'
@@ -336,7 +344,7 @@ const UserChildContent = ({
                     className='custom'
                     sx={{ width: '30%' }}
                     variant='contained'
-                    onClick={handleApplyEditProfile}
+                    onClick={() => formik.handleSubmit()}
                   >
                     {t('confirm')}
                   </Button>

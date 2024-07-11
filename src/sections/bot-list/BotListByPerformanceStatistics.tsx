@@ -8,15 +8,14 @@ import { memo, useContext } from 'react';
 import { BotCard } from './BotCard';
 import React from 'react';
 import { EmptyData } from '@/components/EmptyData';
-import { BotContext } from '@/context/BotContext';
+import { useSearchParams } from 'next/navigation';
 
 const BotListByPStatisticsBase = ({
   data: { data: botPStatistics },
 }: {
   data: PageDto<BotPStatisticDto>;
 }) => {
-  const { isCreation } = useContext(BotContext);
-
+  const searchParams = useSearchParams();
   if (!botPStatistics || botPStatistics?.length == 0) {
     return <EmptyData />;
   }
@@ -28,7 +27,7 @@ const BotListByPStatisticsBase = ({
             <AppGrid xs={12} sm={4}>
               <BotCard
                 botPStatistic={item}
-                haveOwned={!isCreation ? true : index % 3 === 0}
+                haveOwned={searchParams?.get('tab') == 'BOT' || index % 3 === 0}
               />
             </AppGrid>
           ))
