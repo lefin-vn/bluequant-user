@@ -114,7 +114,7 @@ const AlphaInfo = ({ alpha }: { alpha?: AlphaDto }) => {
       />
       <Box>
         <NavigationLink
-          href={`/alpha/${alpha?.id}`}
+          href={`/alpha/${alpha?.slug}_${alpha?.id}`}
           style={{ textDecoration: 'none' }}
         >
           <AlphaNameTypography

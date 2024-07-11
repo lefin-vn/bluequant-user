@@ -174,7 +174,9 @@ export function BotTemporaryAlphaCard({
           {FormatUtil.formatCurrency(alphaPerformance.currentPrice)} USDT
         </Typography>
         {showBtnBuy && (
-          <NavigationLink href={`/alpha/${alphaPerformance.alphaId}`}>
+          <NavigationLink
+            href={`/alpha/${alphaPerformance.alpha?.slug}_${alphaPerformance?.id}`}
+          >
             <Button sx={{ height: 30 }} className='custom' variant='contained'>
               {t('buy')}
             </Button>
