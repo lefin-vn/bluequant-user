@@ -4,7 +4,7 @@ import { useVisible } from '@/hooks/use-visible';
 import { Button } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { Fragment, useState } from 'react';
-import { CreateAlphaFC } from '../modal-create-alpha/UserCreateAlpha';
+import { CreateAlphaModal } from '../modal-create-alpha/CreateAlphaModal';
 import {
   MainUserContentTab,
   UserSubTabContainer,
@@ -66,7 +66,10 @@ export const UserAlpha = () => {
       <MainUserContentTab>
         <AlphaListShare params={query} tab={alphaOwnertab} />
       </MainUserContentTab>
-      <CreateAlphaFC open={isOpenCreateAlpha} handleClose={closeCreateAlpha} />
+      <CreateAlphaModal
+        open={isOpenCreateAlpha}
+        handleClose={closeCreateAlpha}
+      />
     </Fragment>
   );
 };

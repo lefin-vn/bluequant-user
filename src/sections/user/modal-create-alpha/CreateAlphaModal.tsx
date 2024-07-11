@@ -34,10 +34,12 @@ import { useDispatch } from 'react-redux';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { IThemeCustom } from '../../theme/theme';
+import { useIntlRouter } from '@/navigation';
 
 interface ICreateAlpha {
   open: boolean;
   handleClose: () => void;
+  url?: string;
 }
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -47,10 +49,11 @@ const FilterLabel = styled(Typography)(({ theme }) => ({
   display: 'block',
 })) as typeof Typography;
 
-export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
+export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const t = useTranslations('index');
+  const router = useIntlRouter();
   const { paramsGetAlphaMarketplace } = useAppSelector(getAlphaSlice);
   const dispatch = useDispatch();
   const handleCreateAlpha = () => {
@@ -64,6 +67,7 @@ export const CreateAlphaFC = ({ open, handleClose }: ICreateAlpha) => {
       await alphaAuthRequest.create(postData);
       await dispatch(getAllAlphaStart(paramsGetAlphaMarketplace));
       toast.success(GenerateUtil.CreateSuccessMsg(t, 'alpha'));
+      if (url) router.push(url);
       handleClose();
       setIsLoading(false);
     } catch (error: any) {
