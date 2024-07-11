@@ -23,6 +23,7 @@ export interface AlphaDto extends AbstractTimeEntityDto {
   isFileXml?: boolean;
   isForSale?: boolean;
   avatar?: string;
+  slug?: string;
 }
 
 export interface AlphaPerformanceDto extends AbstractTimeEntityDto {
