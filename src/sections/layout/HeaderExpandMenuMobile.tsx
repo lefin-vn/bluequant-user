@@ -10,6 +10,7 @@ import { FormatUtil } from '@/utils/format';
 import CloseIcon from '@mui/icons-material/Close';
 import {
   Badge,
+  Box,
   Button,
   Drawer,
   Stack,
@@ -17,6 +18,8 @@ import {
   drawerClasses,
   styled,
 } from '@mui/material';
+import { CreateAlphaFC } from '../user/modal-create-alpha/UserCreateAlpha';
+import { useTranslations } from 'next-intl';
 
 const BoxFour = styled('div')(({ theme }) => ({
   borderRadius: 16,
@@ -77,9 +80,17 @@ const ExpandMenuMobile = styled(Drawer)(({ theme }) => ({
   },
 }));
 export function HeaderExpandMenu({ visible, onClose }) {
+  const t = useTranslations('index');
+
   const {
     handleOpen: openExpandMenuMobile,
     handleClose: closeExpandMenuMobile,
+  } = useVisible();
+
+  const {
+    open: isOpenCreateAlpha,
+    handleOpen: openCreateAlpha,
+    handleClose: closeCreateAlpha,
   } = useVisible();
 
   const { wallet, status } = useAppSelector(getWalletSlice);
@@ -185,22 +196,25 @@ export function HeaderExpandMenu({ visible, onClose }) {
             <b> Alpha</b>
           </NavigationLink>
         </Stack>
-        <BoxSix sx={{ position: 'relative' }}>
-          <Stack
-            direction='row'
-            justifyContent='center'
-            alignItems='center'
-            sx={{ height: '100%' }}
+        <Stack justifyContent='center' alignItems='center'>
+          <Button
+            onClick={openCreateAlpha}
+            className='custom'
+            variant='outlined'
+            sx={{
+              width: '70%',
+              marginTop: 5,
+              height: 50,
+            }}
           >
-            <AppSvgIcon width={16} height={17} icon={<IconAddSvg />} />
-            <ButtonCreate>Create</ButtonCreate>
-          </Stack>
-          <BadgeComingSoon
-            sx={{ position: 'absolute', right: 40, top: 14 }}
-            color='error'
-            badgeContent='Coming soon'
-          ></BadgeComingSoon>
-        </BoxSix>
+            {t('create_new_alpha')}
+          </Button>
+          <CreateAlphaFC
+            open={isOpenCreateAlpha}
+            handleClose={closeCreateAlpha}
+            url='/my-profile?tab=ALPHA&alphaOwnerTab=created_alpha'
+          />
+        </Stack>
       </BoxFour>
     </ExpandMenuMobile>
   );

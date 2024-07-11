@@ -51,6 +51,7 @@ import { useState } from 'react';
 import { IThemeCustom } from '../theme/theme';
 import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
 import WalletIcon from '@mui/icons-material/Wallet';
+import { CreateAlphaFC } from '../user/modal-create-alpha/UserCreateAlpha';
 
 const NavLinkTopTypography = styled(NavigationLink)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -144,6 +145,12 @@ export function Header({ height }) {
     handleClose: closeExpandMenuMobile,
   } = useVisible();
 
+  const {
+    open: isOpenCreateAlpha,
+    handleOpen: openCreateAlpha,
+    handleClose: closeCreateAlpha,
+  } = useVisible();
+
   const handleClick = (event: any) => {
     setOpenDrawer(event.currentTarget);
   };
@@ -221,13 +228,28 @@ export function Header({ height }) {
             {status != WalletStatus.LOADING && (
               <AppGrid lg={5} md={4} display='flex' justifyContent='flex-end'>
                 <Stack alignItems='center' spacing={1}>
-                  <Hidden smDown>
+                  {/* <Hidden smDown>
                     <BadgeComingSoon color='error' badgeContent='Coming soon'>
                       <Button disabled sx={{ width: 102 }} variant='outlined'>
                         + {t('create')}
                       </Button>
                     </BadgeComingSoon>
+                  </Hidden> */}
+                  <Hidden smDown>
+                    <Button
+                      onClick={openCreateAlpha}
+                      className='custom'
+                      variant='outlined'
+                    >
+                      {t('create_new_alpha')}
+                    </Button>
+                    <CreateAlphaFC
+                      open={isOpenCreateAlpha}
+                      handleClose={closeCreateAlpha}
+                      url='/my-profile?tab=ALPHA&alphaOwnerTab=created_alpha'
+                    />
                   </Hidden>
+
                   {isConnected && (
                     <>
                       <Hidden smDown>
