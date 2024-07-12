@@ -308,6 +308,11 @@
     "enum_BUY_ALPHA": "Buy Alpha",
     "enum_ERC20_APPROVE": "Token Approval",
     "others_owner": "Alpha I Made, Others' owner",
-    "submit": "Submit"
+    "submit": "Submit",
+    "update_market": "Update Market",
+    "create_bot": "Create Bot",
+    "form": "Form ",
+    "alpha_is_rejected": "Alpha is rejected",
+    "created_by_you": "Created by you"
   }
 }

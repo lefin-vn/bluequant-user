@@ -23,9 +23,11 @@ import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
 export const AlphaListShare = ({
   params = {},
   tab,
+  isOnProfile,
 }: {
   params?: GetAlphaListDto;
   tab?: string;
+  isOnProfile?: boolean;
 }) => {
   const {
     alphaMarketplace,
@@ -69,7 +71,11 @@ export const AlphaListShare = ({
         {loadingGetAlphaPStatsList && (
           <LinearProgress sx={{ marginBottom: 2 }} />
         )}
-        <CardAlphaGridShare applyDefault alphas={alphaMarketplace?.data} />
+        <CardAlphaGridShare
+          applyDefault
+          alphas={alphaMarketplace?.data}
+          isOnProfile={isOnProfile}
+        />
         {!!alphaMarketplace?.meta?.itemCount && (
           <AppPagination
             callbackChangePage={handleChangePage}

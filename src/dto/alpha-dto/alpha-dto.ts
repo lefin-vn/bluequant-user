@@ -21,7 +21,7 @@ export interface AlphaDto extends AbstractTimeEntityDto {
   owner?: UserDto;
   alphaPerformance?: AlphaPerformanceDto;
   isFileXml?: boolean;
-  isForSale?: boolean;
+  isSelling?: boolean;
   avatar?: string;
   slug?: string;
 }
@@ -92,7 +92,7 @@ export interface GetAlphaListDto extends QueryListDto {
   creatorId?: number;
   ownerId?: number;
 
-  isForSale?: boolean;
+  isSelling?: boolean;
 
   // AUM
   cAumFrom?: number;

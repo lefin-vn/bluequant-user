@@ -9,7 +9,7 @@ import {
   SnackBarMessage,
   setSnackBarMessage,
 } from '@/redux/slices/layout-slice';
-import { useAppDispatch } from '@/redux/store';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { IThemeCustom } from '@/sections/theme/theme';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
@@ -35,6 +35,7 @@ import { AlphaPnlChart } from '../chart/AlphaPnlChart';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { HeartBorderSvg } from '../svgs/HeartBorder';
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
+import { getUserSlice } from '@/redux/slices/user-slice';
 
 const StyleAlphaCard = styled(CardWhiteShadow)(({ theme }) => ({
   background: '#ffffff',
@@ -125,9 +126,15 @@ const AlphaInfo = ({ alpha }: { alpha?: AlphaDto }) => {
             {alpha?.name}
           </AlphaNameTypography>
         </NavigationLink>
-        <CreatorNameTypography component='h3'>
-          {creator?.name || alpha?.creator?.name || ''}
-        </CreatorNameTypography>
+        {alpha?.owner === null ? (
+          <CreatorNameTypography component='h3'>
+            {creator?.name || alpha?.creator?.name || ''}
+          </CreatorNameTypography>
+        ) : (
+          <CreatorNameTypography component='h3'>
+            {alpha?.owner?.name}
+          </CreatorNameTypography>
+        )}
       </Box>
     </Stack>
   );
@@ -140,6 +147,7 @@ export interface IAlphaCardProps {
   showBtnBuy?: boolean;
   haveOwned?: boolean;
   haveCreated?: boolean;
+  isOnProfile?: boolean;
   openModalBuyAlpha?: () => void;
   handleBuyAlpha?: (alpha: AlphaPerformanceDto) => void;
 }
@@ -152,6 +160,7 @@ export function AlphaCard({
   isChecked,
   haveOwned = false,
   haveCreated = false,
+  isOnProfile = false,
   openModalBuyAlpha = () => {},
   handleBuyAlpha = (alpha: AlphaPerformanceDto) => {},
 }: { alphaPerformance: AlphaPerformanceDto } & IAlphaCardProps) {
@@ -188,6 +197,31 @@ export function AlphaCard({
         )}
         {/* <AppSvgIcon height={24} width={24} icon={<HeartFillSvg />} /> */}
       </Stack>
+      {haveCreated ? (
+        <Chip
+          label={t('created_by_you')}
+          color='success'
+          variant='outlined'
+          sx={{
+            fontSize: 10,
+            height: 15,
+            ml: 5,
+            borderRadius: 1,
+            '& .MuiChip-label': {
+              padding: '0 5px',
+            },
+          }}
+        />
+      ) : (
+        <Chip
+          label=''
+          sx={{
+            height: 15,
+            visibility: 'hidden',
+          }}
+        />
+      )}
+
       <AppGrid mt={2} mb={1} container>
         <AppGrid xs={6}>
           <AlphaValueTypography
@@ -214,9 +248,9 @@ export function AlphaCard({
         dataFilePath={alphaPerformance?.alpha?.pnlUrl}
       />
 
-      {(haveOwned || haveCreated) && !!searchParams?.get('tab') && (
+      {(haveOwned || haveCreated) && isOnProfile && (
         <HaveOwnerBox>
-          {alphaPerformance?.alpha?.isForSale ? (
+          {alphaPerformance?.alpha?.isSelling ? (
             <Chip
               label={t('alpha_is_on_sale ')}
               color='primary'
@@ -248,28 +282,38 @@ export function AlphaCard({
           sx={{ marginTop: 1.8, width: '100%', borderRadius: 1 }}
         />
       )}
-      {!haveCreated && !haveOwned && (
-        <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
-          <Typography variant={'body' as any} component='div'>
-            <span>{t('price')}: </span>
-            {FormatUtil.formatCurrency(alphaPerformance.currentPrice)} USDT
-          </Typography>
-          {showBtnBuy && (
-            <Button
-              sx={{ height: 30 }}
-              className='custom'
-              variant='contained'
-              onClick={checkLogin(() => handleBuyAlphaFC())}
-            >
-              {t('buy')}
-            </Button>
-          )}
-        </Stack>
-      )}
+      {!haveCreated &&
+        !haveOwned &&
+        alphaPerformance?.alpha?.status === AlphaStatus.APPROVE && (
+          <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
+            <Typography variant={'body' as any} component='div'>
+              <span>{t('price')}: </span>
+              {FormatUtil.formatCurrency(alphaPerformance.currentPrice)} USDT
+            </Typography>
+            {showBtnBuy && (
+              <Button
+                sx={{ height: 30 }}
+                className='custom'
+                variant='contained'
+                onClick={checkLogin(() => handleBuyAlphaFC())}
+              >
+                {t('buy')}
+              </Button>
+            )}
+          </Stack>
+        )}
 
       {alphaPerformance?.alpha?.status === AlphaStatus.PENDING && (
         <Chip
           label={t('alpha_is_awaiting_approval')}
+          color='warning'
+          variant='outlined'
+          sx={{ marginTop: 1.5, width: '100%', borderRadius: 1 }}
+        />
+      )}
+      {alphaPerformance?.alpha?.status === AlphaStatus.REJECT && (
+        <Chip
+          label={t('alpha_is_rejected')}
           color='warning'
           variant='outlined'
           sx={{ marginTop: 1.5, width: '100%', borderRadius: 1 }}

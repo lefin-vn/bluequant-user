@@ -64,7 +64,7 @@ export const UserAlpha = () => {
         </Button>
       </UserSubTabContainer>
       <MainUserContentTab>
-        <AlphaListShare params={query} tab={alphaOwnertab} />
+        <AlphaListShare params={query} tab={alphaOwnertab} isOnProfile />
       </MainUserContentTab>
       <CreateAlphaModal
         open={isOpenCreateAlpha}
