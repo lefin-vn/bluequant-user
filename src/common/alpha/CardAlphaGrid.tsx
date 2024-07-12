@@ -18,12 +18,14 @@ export const CardAlphaGridShare = ({
   applyDefault = false,
   alphaCardProps,
   spacing,
+  isOnProfile = false,
   ...containerProps
 }: {
   alphas: AlphaPerformanceDto[];
   applyDefault?: boolean;
   itemProps?: Grid2Props;
   alphaCardProps?: IAlphaCardProps;
+  isOnProfile?: boolean;
 } & Grid2Props) => {
   const defaultXs = applyDefault ? 12 : undefined;
   const defaultSm = applyDefault ? 4 : undefined;
@@ -56,6 +58,7 @@ export const CardAlphaGridShare = ({
             handleBuyAlpha={(alpha) => {
               setChooseBuyAlpha(alpha);
             }}
+            isOnProfile={isOnProfile}
           />
         </AppGrid>
       ))

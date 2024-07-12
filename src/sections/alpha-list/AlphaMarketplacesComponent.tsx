@@ -44,7 +44,7 @@ export const AlphaMarketplacesComponent = () => {
               sortBy: Sort.DESC,
               creatorId: undefined,
               ownerId: undefined,
-              isForSale: true,
+              isSelling: true,
             }}
           />
         </ChildPaddingContainer>

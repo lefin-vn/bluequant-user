@@ -39,20 +39,19 @@ export const ModalUpdateAlphaInfo = ({
   alpha,
   setAlpha,
 }) => {
-  console.log(alpha?.isForSale);
   const t = useTranslations('index');
 
   const formik = useFormik<{
     name: string;
     description: string;
     price: number;
-    isForSale: boolean;
+    isSelling: boolean;
   }>({
     initialValues: {
       name: alpha?.name,
       description: alpha?.description,
       price: alpha?.alphaPerformance?.currentPrice,
-      isForSale: alpha?.isForSale,
+      isSelling: alpha?.isSelling,
     },
     validationSchema: Yup.object({
       name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
@@ -68,7 +67,7 @@ export const ModalUpdateAlphaInfo = ({
         description: values.description,
         name: values.name,
         price: values.price,
-        isForSale: values.isForSale,
+        isSelling: values.isSelling,
       });
       const res = await alphaRequest.alphaDetail(alpha.id);
       setAlpha(res);
@@ -85,7 +84,7 @@ export const ModalUpdateAlphaInfo = ({
         name: alpha?.name,
         description: alpha?.description,
         price: alpha?.alphaPerformance?.currentPrice,
-        isForSale: alpha?.isForSale,
+        isSelling: alpha?.isSelling,
       });
     }
   }, [open]);
@@ -183,9 +182,9 @@ export const ModalUpdateAlphaInfo = ({
                   <FormControlLabel
                     control={
                       <Checkbox
-                        checked={formik.values.isForSale}
+                        checked={formik.values.isSelling}
                         onChange={formik.handleChange}
-                        name='isForSale'
+                        name='isSelling'
                       />
                     }
                     label={
