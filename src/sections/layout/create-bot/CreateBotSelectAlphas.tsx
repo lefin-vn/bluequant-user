@@ -1,5 +1,6 @@
 'use client';
 
+import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import {
   AppContainer,
   ChildPaddingContainer,
@@ -8,15 +9,13 @@ import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { AppGrid } from '@/components/Grid';
 import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlpha';
 import { AppPagination } from '@/components/Pagination';
-import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
-import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { useVisible } from '@/hooks/use-visible';
 import { useIntlRouter } from '@/navigation';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
-import { CreateBotState } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
-import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
+import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import {
   Hidden,
@@ -26,9 +25,10 @@ import {
   Typography,
   styled,
 } from '@mui/material';
-import { Fragment, useEffect } from 'react';
+import { useEffect } from 'react';
 import { CreateBotSelectAlphasFooter } from './CreateBotSelectAlphasFooter';
 import { CreateBotSelectAlphasHeader } from './CreateBotSelectAlphasHeader';
+import { useTranslations } from 'next-intl';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',
@@ -47,16 +47,20 @@ const MainContainer = styled(AppContainer)(({ theme }) => ({
 export function CreateBotSelectAlphas({
   handleUpdateState,
   handleCancel,
+  alphasChecked,
+  handleChangePage,
+  handleChangeSort,
+  formik,
 }: {
-  handleUpdateState: (state: CreateBotState) => void;
+  handleUpdateState: () => void;
   handleCancel: () => void;
+  alphasChecked: AlphaDto[];
+  handleChangePage: (value: number) => void;
+  handleChangeSort: (value: GetAlphaPStatisticsSort) => void;
+  formik: any;
 }) {
   const { alphaMarketplace, loadingGetAlphaPStatsList } =
     useAppSelector(getAlphaSlice);
-
-  const router = useIntlRouter();
-
-  const { handleChangePage, handleChangeSort, formik } = useFetchAlphaList({});
 
   const { paramsGetAlphaMarketplace } = useAppSelector(getAlphaSlice);
 
@@ -67,13 +71,15 @@ export function CreateBotSelectAlphas({
   } = useVisible();
 
   const onSaveBot = () => {
-    handleCancel();
-    router.push('/bot-detail?bot_temporary=example');
+    handleUpdateState();
+    // router.push('/bot-detail?bot_temporary=example');
   };
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const t = useTranslations('index');
 
   return (
     <MainComponent sx={{ position: 'relative' }}>
@@ -83,7 +89,7 @@ export function CreateBotSelectAlphas({
             <Stack alignItems='center' spacing={3}>
               <ArrowBackIcon className='hv' onClick={handleCancel} />
               <Typography component='div' variant='h3'>
-                Select alphas
+                {t('select_alphas')}
               </Typography>
             </Stack>
           </Hidden>
@@ -145,7 +151,7 @@ export function CreateBotSelectAlphas({
       <ModalReviewSelectAlpha
         open={visibleModalReviewSelectAlpha}
         onClose={closeModalReviewSelectAlpha}
-        alphas={alphaMarketplace?.data}
+        alphas={alphasChecked}
       />
     </MainComponent>
   );

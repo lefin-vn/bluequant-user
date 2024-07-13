@@ -1,21 +1,20 @@
 import { CardWhiteShadow } from '@/components/card/Card';
+import { EmptyCard } from '@/components/card/EmptyCard';
+import { TemporaryBotCard } from '@/components/card/TemporaryBotCard';
+import { EmptyData } from '@/components/EmptyData';
 import { AppGrid } from '@/components/Grid';
 import { getBotSlice } from '@/redux/slices/bot-slice';
 import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { Typography } from '@mui/material';
+import { Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React from 'react';
-import { EmptyCard } from '@/components/card/EmptyCard';
-import { EmptyData } from '@/components/EmptyData';
-import { TemporaryBotCard } from '@/components/card/TemporaryBotCard';
 
 export function UserBotTemporaryList() {
   const { botPStatsList } = useAppSelector(getBotSlice);
   const t = useTranslations('index');
   const dispatch = useAppDispatch();
   const temporaryBotPStatsList = botPStatsList?.data?.slice(0, 3);
-
   return (
     <CardWhiteShadow
       sx={(theme) => ({
@@ -38,25 +37,37 @@ export function UserBotTemporaryList() {
           {React.Children.toArray(
             temporaryBotPStatsList?.map((item, index) => (
               <AppGrid xs={12} sm={3}>
-                {index === 2 && (
-                  <EmptyCard
-                    onClick={() =>
-                      dispatch(
-                        setModalFullLayout({
-                          visible: true,
-                          modalLayout: ModalLayout.CREATE_BOT,
-                        })
-                      )
-                    }
-                  />
-                )}
-                {index !== 2 && <TemporaryBotCard botPStatistic={item} />}
+                <TemporaryBotCard botPStatistic={item} />
               </AppGrid>
             ))
           )}
+          <AppGrid xs={12} sm={3}>
+            <EmptyCard
+              onClick={() =>
+                dispatch(
+                  setModalFullLayout({
+                    visible: true,
+                    modalLayout: ModalLayout.CREATE_BOT,
+                  })
+                )
+              }
+            />
+          </AppGrid>
         </AppGrid>
       ) : (
-        <EmptyData />
+        <Stack flexDirection={'column'}>
+          <EmptyData />
+          <EmptyCard
+            onClick={() =>
+              dispatch(
+                setModalFullLayout({
+                  visible: true,
+                  modalLayout: ModalLayout.CREATE_BOT,
+                })
+              )
+            }
+          />
+        </Stack>
       )}
     </CardWhiteShadow>
   );

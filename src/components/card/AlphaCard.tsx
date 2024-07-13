@@ -41,6 +41,7 @@ import { HeartBorderSvg } from '../svgs/HeartBorder';
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { HelperUtil } from '@/utils/helper';
+import { changeAlphasChecked, getBotSlice } from '@/redux/slices/bot-slice';
 
 const StyleAlphaCard = styled(CardWhiteShadow)(({ theme }) => ({
   background: '#ffffff',
@@ -209,7 +210,7 @@ export function AlphaCard({
   const { checkLogin } = useVerifyLogin();
   const { myProfile } = useAppSelector(getUserSlice);
   const dispatch = useAppDispatch();
-
+  const { alphasChecked } = useAppSelector(getBotSlice);
   const handleBuyAlphaFC = () => {
     handleBuyAlpha(alphaPerformance);
     openModalBuyAlpha();
@@ -232,11 +233,30 @@ export function AlphaCard({
         return 'success';
     }
   };
+
+  const handleCheck = (value: boolean) => {
+    if (value) {
+      dispatch(changeAlphasChecked([...alphasChecked, alphaPerformance]));
+      return;
+    }
+    dispatch(
+      changeAlphasChecked(
+        alphasChecked.filter((a) => a.id !== alphaPerformance.id)
+      )
+    );
+  };
+
   return (
     <StyleAlphaCard className='alpha-card'>
       <Stack justifyContent='space-between'>
         <AlphaInfo alpha={alphaPerformance?.alpha} myProfile={myProfile} />
-        {enableCheckBox && <AppCheckbox noMarginRight isChecked={isChecked} />}
+        {enableCheckBox && (
+          <AppCheckbox
+            noMarginRight
+            isChecked={alphasChecked.some((a) => a.id === alphaPerformance.id)}
+            onChange={handleCheck}
+          />
+        )}
         {enableFollowHeart && (
           <AppSvgIcon
             onClick={checkLogin(() => {

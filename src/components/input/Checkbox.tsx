@@ -6,22 +6,25 @@ export const AppCheckbox = ({
   sx = {},
   noMarginRight = false,
   disabled = false,
+  onChange = (value) => {},
 }: {
   partChecked?: boolean;
   isChecked?: boolean;
   noMarginRight?: boolean;
   disabled?: boolean;
   sx?: SxProps;
+  onChange?: (value: boolean) => void;
 }) => {
   return (
     <Checkbox
       sx={{ padding: 0, mr: noMarginRight ? 0 : 1, ...sx }}
-      defaultChecked={isChecked}
       icon={<CheckBoxBlankIcon />}
       disabled={disabled}
       checkedIcon={
         partChecked ? <CheckBoxPartCheckedIcon /> : <CheckBoxCheckedIcon />
       }
+      checked={isChecked}
+      onChange={(e) => onChange(e.target.checked)}
     />
   );
 };
