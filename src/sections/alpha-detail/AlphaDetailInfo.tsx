@@ -3,7 +3,6 @@
 import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 
-import { DialogChangeAvatar } from '@/components/avatar/ChangeAvatarAlpha';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';
 import { BiggerRedHeartBorder } from '@/components/svgs/BiggerRedHeartBorder';
@@ -22,8 +21,10 @@ import { GenerateUtil } from '@/utils/generate';
 import Constants from '@/utils/constant';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
+import { BadgeCameraSvg } from '@/components/svgs/BadgeCamera';
 import {
   Avatar,
+  Badge,
   Button,
   Divider,
   Hidden,
@@ -40,6 +41,7 @@ import { useTranslations } from 'next-intl';
 import { ModalUpdateAlphaInfo } from '@/components/modal/ModalUpdateAlphaInfo';
 import { HelperUtil } from '@/utils/helper';
 import { ChipAlphaMarket } from '@/components/chip/AppChip';
+import { DialogChangeAlphaAvatar } from '@/components/avatar/ChangeAlphaAvatar';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit() ? (
@@ -59,7 +61,7 @@ const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
       onClick={openChangeAvatar}
     >
       <Avatar
-        alt={'user avatar'}
+        alt={'alpha avatar'}
         src={
           GenerateUtil.url(alphaDetailData.avatar) ||
           Constants.defaultAlphaImage
@@ -158,11 +160,38 @@ export function AlphaDetailInfo() {
         {isSmDown ? (
           <AppGrid container rowGap={3}>
             <AppGrid xs={6}>
-              <AlphaImage
-                alphaDetailData={alpha}
-                openChangeAvatar={openChangeAvatar}
-                canEdit={canEdit}
-              />
+              {canEdit() ? (
+                <Badge
+                  overlap='circular'
+                  anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+                  badgeContent={<BadgeCameraSvg />}
+                  onClick={openChangeAvatar}
+                  sx={{ cursor: 'pointer' }}
+                >
+                  <Avatar
+                    alt={'alpha avatar'}
+                    src={
+                      GenerateUtil.url(alpha?.avatar) ||
+                      Constants.defaultAlphaImage
+                    }
+                    sx={{
+                      width: 100,
+                      height: 100,
+                    }}
+                  />
+                </Badge>
+              ) : (
+                <Avatar
+                  src={
+                    GenerateUtil.url(alpha?.avatar) ||
+                    Constants.defaultAlphaImage
+                  }
+                  sx={{
+                    width: 100,
+                    height: 100,
+                  }}
+                />
+              )}
             </AppGrid>
             <AppGrid xs={6} sx={{ pr: 0, textAlign: 'end' }}>
               <AppSvgIcon
@@ -377,7 +406,7 @@ export function AlphaDetailInfo() {
           )}
         </AppGrid>
       </Stack>
-      <DialogChangeAvatar
+      <DialogChangeAlphaAvatar
         open={visibleChangeAvatar}
         onClose={closeChangeAvatar}
         alphaName={alpha?.name}

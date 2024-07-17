@@ -11,6 +11,9 @@ import { toast } from 'react-toastify';
 import { AppDialog } from '../dialog/Dialog';
 import UploadPlaceholder from './UploadPlaceholder';
 import { useTranslations } from 'next-intl';
+import { getMyProfileStart } from '@/redux/slices/user-slice';
+import { AvatarType } from '@/dto/avatar';
+import { userAuthRequest } from '@/request/user.request';
 
 const debounce = require('lodash.debounce');
 
@@ -45,18 +48,14 @@ const DropzoneAfterUpload = styled(Stack)(({ theme }) => ({
   border: `dashed 1px ${theme.palette.primary['main']}`,
 }));
 
-export const DialogChangeAvatar = ({
+export const DialogChangeUserAvatar = ({
   open,
   onClose,
-  alphaName,
-  id,
-  setAlpha,
+  userName,
 }: {
   open: boolean;
   onClose: any;
-  alphaName?: string;
-  id?: number;
-  setAlpha: (d: any) => void;
+  userName?: string;
 }) => {
   const t = useTranslations('index');
   const dispatch = useAppDispatch();
@@ -77,14 +76,24 @@ export const DialogChangeAvatar = ({
     try {
       const canvasScaled = avatarRef.current.getImageScaledToCanvas();
       const base64 = canvasScaled.toDataURL();
-      const file = fileUtil.dataURLtoFile(base64, `${alphaName}.png`);
+      const file = fileUtil.dataURLtoFile(base64, `${userName}.png`);
       const formData = new FormData();
       formData.append('uploadFiles', file);
-      formData.append('type', 'ALPHA_AVATAR');
+      formData.append('type', AvatarType.USER_AVATAR);
       const path = await uploadAuthAPI.image(formData);
-      await alphaAuthRequest.changeAlpha(id, { avatar: path });
-      const res = await alphaRequest.alphaDetail(id);
-      setAlpha(res);
+      await userAuthRequest.updateMyProfile({
+        avatar: path,
+        name: userName as string,
+        email: '',
+        phoneNumber: '',
+        degree: '',
+        region: '',
+        description: '',
+        twitterUrl: '',
+        instagramUrl: '',
+        evmAddress: '',
+      });
+      await dispatch(getMyProfileStart());
       onClose();
     } catch (err: any) {
       const data = err?.data;
@@ -119,7 +128,7 @@ export const DialogChangeAvatar = ({
 
   return (
     <AppDialog
-      title={t('change_avatar_alpha')}
+      title={t('change_avatar_user')}
       isLoading={isLoading}
       open={open}
       onClose={onClose}
@@ -168,7 +177,7 @@ export const DialogChangeAvatar = ({
             width={250}
             height={250}
             border={50}
-            color={[0, 0, 0, 0.4]} // RGBA
+            color={[0, 0, 0, 0.4]}
             scale={zoom}
             rotate={0}
           />

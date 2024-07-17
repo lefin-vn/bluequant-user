@@ -12,7 +12,7 @@ import { LinkedinSvg } from '@/components/svgs/Linkedin';
 import { TwitterSvg } from '@/components/svgs/Twitter';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useVisible } from '@/hooks/use-visible';
-import { getMyProfileStart } from '@/redux/slices/user-slice';
+import { getMyProfileStart, getUserSlice } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { IThemeCustom } from '@/sections/theme/theme';
 import { GenerateUtil } from '@/utils/generate';
@@ -45,6 +45,8 @@ import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { UserAvatar } from './styles/user-component-style';
 import { userAuthRequest } from '@/request/user.request';
+import { DialogChangeUserAvatar } from '@/components/avatar/ChangeUserAvatar';
+import Constants from '@/utils/constant';
 
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -98,10 +100,15 @@ const UserChildContent = ({
     handleOpen: openModalEditProflile,
     handleClose: closeModalEditProflile,
   } = useVisible();
+  const {
+    open: visibleChangeAvatar,
+    handleClose: closeChangeAvatar,
+    handleOpen: openChangeAvatar,
+  } = useVisible();
   const dispatch = useAppDispatch();
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-
+  const { myProfile } = useAppSelector(getUserSlice);
   const t = useTranslations('index');
 
   const handleUpdateProfile = async (data: UserDto) => {
@@ -165,10 +172,15 @@ const UserChildContent = ({
             overlap='circular'
             anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
             badgeContent={<BadgeCameraSvg />}
+            onClick={openChangeAvatar}
+            sx={{ cursor: 'pointer' }}
           >
             <UserAvatar
-              alt={'author avatar'}
-              src={userInfo?.avatar || '/images/avatar_default.png'}
+              alt={'user avatar'}
+              src={
+                GenerateUtil.url(myProfile?.avatar) ||
+                Constants.defaultUserImage
+              }
               sx={{
                 width: '100px !important',
                 height: '100px !important',
@@ -182,6 +194,7 @@ const UserChildContent = ({
               sx={{
                 position: 'relative',
                 display: 'inline-block',
+                cursor: 'pointer',
                 width: 150,
                 [`&:hover .${boxClasses.root}`]: {
                   opacity: 1,
@@ -190,11 +203,15 @@ const UserChildContent = ({
                   filter: 'brightness(50%)',
                 },
               }}
+              onClick={openChangeAvatar}
             >
               <UserAvatar
                 className='user-avatar'
                 alt={'user avatar'}
-                src={userInfo?.avatar || '/images/avatar_default.png'}
+                src={
+                  GenerateUtil.url(myProfile?.avatar) ||
+                  Constants.defaultUserImage
+                }
                 sx={{ width: 150, height: 150, border: '2px solid #ffffff' }}
               />
               <Box
@@ -354,6 +371,11 @@ const UserChildContent = ({
           )}
         </Box>
       </Dialog>
+      <DialogChangeUserAvatar
+        open={visibleChangeAvatar}
+        onClose={closeChangeAvatar}
+        userName={myProfile?.name}
+      />
     </ChildPaddingContainer>
   );
 };
