@@ -72,7 +72,7 @@ const ButtonCreateApi = styled(Button)(({ theme }) => ({
   width: 110,
 }));
 
-const buyNFTAddress = process.env.NEXT_PUBLIC_BUY_NFT_ADDRESS || '';
+const buyNFTAddress = process.env.NEXT_PUBLIC_BQMARKET_ADDRESS || '';
 const usdtAddress = process.env.NEXT_PUBLIC_ERC20_TOKEN_ADDRESS || '';
 
 export function ModalBuyAlpha({

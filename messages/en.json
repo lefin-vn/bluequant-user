@@ -313,6 +313,9 @@
     "create_bot": "Create Bot",
     "form": "Form ",
     "alpha_is_rejected": "Alpha is rejected",
-    "created_by_you": "Created by you"
+    "created_by_you": "Created by you",
+    "change_avatar_user": "Change user avatar",
+    "select_alphas": "Select alphas",
+    "have_owned": "Have owned"
   }
 }

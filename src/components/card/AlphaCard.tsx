@@ -167,7 +167,7 @@ export function AlphaCard({
   const isRedMode = (alphaPerformance?.rOneYear as number) < 0;
   const t = useTranslations('index');
   const { checkLogin } = useVerifyLogin();
-  const searchParams = useSearchParams();
+  const { myProfile } = useAppSelector(getUserSlice);
   const dispatch = useAppDispatch();
 
   const handleBuyAlphaFC = () => {
@@ -277,6 +277,14 @@ export function AlphaCard({
       {haveCreated && !haveOwned && (
         <Chip
           label={t('others_owner')}
+          color='warning'
+          variant='outlined'
+          sx={{ marginTop: 1.8, width: '100%', borderRadius: 1 }}
+        />
+      )}
+      {alphaPerformance.alpha?.owner?.id === myProfile?.id && (
+        <Chip
+          label={t('have_owned')}
           color='warning'
           variant='outlined'
           sx={{ marginTop: 1.8, width: '100%', borderRadius: 1 }}
