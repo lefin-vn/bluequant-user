@@ -16,6 +16,7 @@ import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { HelperUtil } from '@/utils/helper';
 import {
+  Chip,
   Paper,
   Stack,
   Table,
@@ -66,9 +67,60 @@ export function UserWalletTable({
   const { handleFilter, handleResetFilter } = useFetchTransaction(params);
 
   const calculateAmount = (transaction) => {
-    return transaction;
+    switch (transaction.type) {
+      case TransactionType.BUY_ALPHA:
+        const price = JSON.parse(
+          transaction.networkTransaction.transactionLogs
+        ).price;
+        const convertPrice = price / 1e18;
+        return convertPrice;
+      case TransactionType.ERC20_APPROVE:
+        const tokenId = JSON.parse(
+          transaction.networkTransaction.transactionLogs
+        ).tokenId;
+        const converttokenId = tokenId / 1e18;
+        return converttokenId;
+    }
   };
-
+  const ValueColumnAmount = (transaction) => {
+    const isReceiver = transaction.receiverId === myProfile?.id;
+    switch (transaction.type) {
+      case TransactionType.BUY_ALPHA:
+        if (!!transaction.alphaId) {
+          return isReceiver
+            ? `- ${calculateAmount(transaction)}$ `
+            : `+ ${calculateAmount(transaction)}$ `;
+        }
+      case TransactionType.ERC20_APPROVE:
+        return (
+          <AppTooltip
+            className='primary'
+            title={<>{`${calculateAmount(transaction)}$`}</>}
+            arrow
+          >
+            <Chip
+              label={'Big int'}
+              sx={{
+                backgroundColor: '#800080b3',
+                color: 'white',
+                padding: '1px 12px',
+                borderRadius: '6px',
+                height: 'unset',
+              }}
+            />
+          </AppTooltip>
+        );
+    }
+  };
+  const ColorColumnAmount = (transaction) => {
+    const isReceiver = transaction.receiverId === myProfile?.id;
+    switch (transaction.type) {
+      case TransactionType.BUY_ALPHA:
+        if (!!transaction.alphaId) {
+          return isReceiver ? '#D2311B' : '#0F8A6F';
+        }
+    }
+  };
   const generateFilterType = (transaction: TransactionDto) => {
     const isReceiver = transaction.receiverId === myProfile?.id;
     switch (transaction.type) {
@@ -101,8 +153,8 @@ export function UserWalletTable({
                   <TitleTableCell sx={{ textAlign: 'center' }}>
                     {t('date')}
                   </TitleTableCell>
-                  <TitleTableCell sx={{}}>
-                    {t('sender_or_receiver')}
+                  <TitleTableCell sx={{ textAlign: 'center' }}>
+                    {t('to')}
                   </TitleTableCell>
                   <TitleTableCell sx={{}}>{t('fee')}</TitleTableCell>
                   <TitleTableCell sx={{ textAlign: 'center' }}>
@@ -121,9 +173,14 @@ export function UserWalletTable({
                       row.sender as any,
                       row.receiver as any
                     );
-                    const amount = calculateAmount(
-                      row.networkTransaction?.transactionLogs
-                    );
+                    const ValueColumnTo = () => {
+                      switch (row.type) {
+                        case TransactionType.BUY_ALPHA:
+                          return senderOrReceiver.evmAddress;
+                        default:
+                          return row?.networkTransaction?.to;
+                      }
+                    };
 
                     const filterType = generateFilterType(row);
 
@@ -132,7 +189,11 @@ export function UserWalletTable({
                         <TableCell sx={{ textAlign: 'center' }}>
                           {row.id}
                         </TableCell>
-                        <TableCell>
+                        <TableCell
+                          onClick={() =>
+                            (window.location.href = `${urlTransactionHash}${row.networkTransaction?.txHash}`)
+                          }
+                        >
                           <Stack spacing={1} alignItems='center'>
                             <Typography
                               variant={'body2Semi' as any}
@@ -140,17 +201,7 @@ export function UserWalletTable({
                             >
                               <AppTooltip
                                 className='primary'
-                                title={
-                                  <Link
-                                    href={`${urlTransactionHash}${row.networkTransaction?.txHash}`}
-                                    target='_blank'
-                                    rel='noopener noreferrer' // Đảm bảo an toàn
-                                    underline='hover' // Kiểu underline khi hover
-                                    style={{ color: 'inherit' }} // Giữ nguyên màu của link
-                                  >
-                                    {`${urlTransactionHash}${row.networkTransaction?.txHash}`}
-                                  </Link>
-                                }
+                                title={row.networkTransaction?.txHash}
                                 arrow
                               >
                                 <span>
@@ -187,19 +238,23 @@ export function UserWalletTable({
                             Constants.formatOnlyFullDate
                           )}
                         </TableCell>
-                        <TableCell>
+                        <TableCell
+                          onClick={() =>
+                            (window.location.href = `${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${ValueColumnTo()}`)
+                          }
+                        >
                           <Typography
                             variant={'body2Semi' as any}
                             color='text.primary'
                           >
                             <AppTooltip
                               className='primary'
-                              title={senderOrReceiver?.evmAddress}
+                              title={ValueColumnTo()}
                               arrow
                             >
                               <span>
                                 {FormatUtil.ellipsisAddress(
-                                  senderOrReceiver?.evmAddress
+                                  ValueColumnTo() as string
                                 )}
                               </span>
                             </AppTooltip>
@@ -217,11 +272,9 @@ export function UserWalletTable({
                         <TitleAmount>
                           <Typography
                             variant={'body2Semi' as any}
-                            color={amount < 0 ? '#D2311B' : '#0F8A6F'}
+                            color={ColorColumnAmount(row)}
                           >
-                            {amount < 0
-                              ? `- ${Math.abs(amount)} (USDT)`
-                              : `+ ${Math.abs(amount)} (USDT)`}
+                            {ValueColumnAmount(row)}
                           </Typography>
                         </TitleAmount>
                       </TableRow>
