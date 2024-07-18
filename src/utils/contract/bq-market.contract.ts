@@ -1,7 +1,8 @@
 import { BrowserProvider } from 'ethers';
-import ABI from './abi/BuyNFT.json';
+import ABI from './abi/BQMarket.json';
 import { ContractService } from './base.contract';
-export class BuyTokenContract extends ContractService {
+
+export class BQMarketContract extends ContractService {
   constructor(library: BrowserProvider, contractAddress: string) {
     super(library, contractAddress, ABI);
   }
