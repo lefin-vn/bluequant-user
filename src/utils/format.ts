@@ -37,4 +37,7 @@ export class FormatUtil {
 
   static ellipsisAddress = (address: string) =>
     FormatUtil.ellipsisCenter(address, 6, 6);
+
+  static convertCurrency = (value: number) =>
+    value < 1 ? value.toFixed(5) : value.toFixed(2);
 }

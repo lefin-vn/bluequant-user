@@ -16,6 +16,7 @@ import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { HelperUtil } from '@/utils/helper';
 import {
+  Box,
   Chip,
   Paper,
   Stack,
@@ -28,7 +29,6 @@ import {
   Typography,
   styled,
 } from '@mui/material';
-import Link from '@mui/material/Link';
 import { useTranslations } from 'next-intl';
 import React, { Fragment } from 'react';
 import { IThemeCustom } from '../../theme/theme';
@@ -54,7 +54,7 @@ const ChipStatus = styled(ChipAlphaStatus)(({ theme }) => ({
   padding: '1px 12px',
 }));
 
-const urlTransactionHash = 'https://sepolia.etherscan.io/tx/';
+const urlTransactionHash = `${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/tx/`;
 
 export function UserWalletTable({
   params = {},
@@ -112,6 +112,10 @@ export function UserWalletTable({
         );
     }
   };
+  const ValueColumnFee = (transaction) => {
+    const fee = (Number(transaction.gasPrice) * transaction.gas) / 1e18;
+    return FormatUtil.convertCurrency(fee);
+  };
   const ColorColumnAmount = (transaction) => {
     const isReceiver = transaction.receiverId === myProfile?.id;
     switch (transaction.type) {
@@ -160,7 +164,7 @@ export function UserWalletTable({
                   <TitleTableCell sx={{ textAlign: 'center' }}>
                     {t('status')}
                   </TitleTableCell>
-                  <TitleTableCell sx={{}}>{t('amount')}</TitleTableCell>
+                  <TitleTableCell sx={{}}>{t('amount')}($)</TitleTableCell>
                 </TableRow>
               </TableHead>
 
@@ -189,11 +193,7 @@ export function UserWalletTable({
                         <TableCell sx={{ textAlign: 'center' }}>
                           {row.id}
                         </TableCell>
-                        <TableCell
-                          onClick={() =>
-                            (window.location.href = `${urlTransactionHash}${row.networkTransaction?.txHash}`)
-                          }
-                        >
+                        <TableCell>
                           <Stack spacing={1} alignItems='center'>
                             <Typography
                               variant={'body2Semi' as any}
@@ -203,12 +203,31 @@ export function UserWalletTable({
                                 className='primary'
                                 title={row.networkTransaction?.txHash}
                                 arrow
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  e.preventDefault();
+                                }}
                               >
-                                <span>
+                                <Box
+                                  onClick={() =>
+                                    window.open(
+                                      `${urlTransactionHash}${row.networkTransaction?.txHash}`,
+                                      '_blank',
+                                      'noopener,noreferrer'
+                                    )
+                                  }
+                                  sx={{
+                                    cursor: 'pointer',
+                                    transition: 'opacity 0.3s',
+                                    '&:hover': {
+                                      opacity: 0.6,
+                                    },
+                                  }}
+                                >
                                   {FormatUtil.ellipsisAddress(
                                     row.networkTransaction?.txHash as any
                                   )}
-                                </span>
+                                </Box>
                               </AppTooltip>
                             </Typography>
                             {row.networkTransaction?.status ===
@@ -238,11 +257,7 @@ export function UserWalletTable({
                             Constants.formatOnlyFullDate
                           )}
                         </TableCell>
-                        <TableCell
-                          onClick={() =>
-                            (window.location.href = `${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${ValueColumnTo()}`)
-                          }
-                        >
+                        <TableCell>
                           <Typography
                             variant={'body2Semi' as any}
                             color='text.primary'
@@ -252,16 +267,31 @@ export function UserWalletTable({
                               title={ValueColumnTo()}
                               arrow
                             >
-                              <span>
+                              <Box
+                                onClick={() =>
+                                  window.open(
+                                    `${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${ValueColumnTo()}`,
+                                    '_blank',
+                                    'noopener,noreferrer'
+                                  )
+                                }
+                                sx={{
+                                  cursor: 'pointer',
+                                  transition: 'opacity 0.3s',
+                                  '&:hover': {
+                                    opacity: 0.6,
+                                  },
+                                }}
+                              >
                                 {FormatUtil.ellipsisAddress(
                                   ValueColumnTo() as string
                                 )}
-                              </span>
+                              </Box>
                             </AppTooltip>
                           </Typography>
                         </TableCell>
                         <TableCell>
-                          {row.networkTransaction?.gasPrice}
+                          {`${ValueColumnFee(row.networkTransaction)}`}
                         </TableCell>
                         <TableCell sx={{ textAlign: 'center' }}>
                           <ChipStatus
