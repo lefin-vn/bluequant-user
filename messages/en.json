@@ -316,6 +316,9 @@
     "created_by_you": "Created by you",
     "change_avatar_user": "Change user avatar",
     "select_alphas": "Select alphas",
-    "have_owned": "Have owned"
+    "have_owned": "Have owned",
+    "mint": "Mint",
+    "mint_alpha": "Mint Alpha",
+    "is_selling": "Is selling"
   }
 }
