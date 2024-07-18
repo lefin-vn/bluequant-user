@@ -1,7 +1,7 @@
 import { TransactionType } from '@/dto/transaction-dto/transaction.enum';
 import { alphaAuthRequest } from '@/request/alpha.request';
 import { IThemeCustom } from '@/sections/theme/theme';
-import { BuyTokenContract } from '@/utils/contract/buy-token.contract';
+import { BQMarketContract } from '@/utils/contract/bq-market.contract';
 import CheckIcon from '@mui/icons-material/Check';
 import {
   Box,
@@ -31,11 +31,11 @@ export const ModalMintAlpha = ({ open, handleClose, alpha }) => {
       const response = await alphaAuthRequest.encodeMintAlpha(
         alpha?.id as number
       );
-      const buyTokenContract = new BuyTokenContract(
+      const bqMarketContract = new BQMarketContract(
         new ethers.BrowserProvider(window.ethereum) as any,
         buyNFTAddress
       );
-      const receipt = await buyTokenContract.sendTransaction(
+      const receipt = await bqMarketContract.sendTransaction(
         response,
         buyNFTAddress,
         TransactionType.BUY_ALPHA
