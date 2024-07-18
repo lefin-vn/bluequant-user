@@ -42,6 +42,7 @@ import { ModalUpdateAlphaInfo } from '@/components/modal/ModalUpdateAlphaInfo';
 import { HelperUtil } from '@/utils/helper';
 import { ChipAlphaMarket } from '@/components/chip/AppChip';
 import { DialogChangeAlphaAvatar } from '@/components/avatar/ChangeAlphaAvatar';
+import { ModalMintAlpha } from '@/components/modal/ModalMintAlpha';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit() ? (
@@ -119,6 +120,11 @@ export function AlphaDetailInfo() {
     open: visibleModalAlphaInfo,
     handleClose: closeModalAlphaInfo,
     handleOpen: openModalAlphaInfo,
+  } = useVisible();
+  const {
+    open: visibleModalMintAlpha,
+    handleClose: closeModalMintAlpha,
+    handleOpen: openModalMintAlpha,
   } = useVisible();
   const { myProfile } = useAppSelector(getUserSlice);
   const { alpha, setAlpha } = useContext(ServerSideContext);
@@ -396,6 +402,19 @@ export function AlphaDetailInfo() {
               >
                 {t('edit')}
               </Button>
+              <Button
+                variant='contained'
+                className='custom'
+                sx={{ width: '120px', marginLeft: '10px' }}
+                onClick={openModalMintAlpha}
+              >
+                {t('mint_alpha')}
+              </Button>
+              <ModalMintAlpha
+                open={visibleModalMintAlpha}
+                handleClose={closeModalMintAlpha}
+                alpha={alpha}
+              />
               <ModalUpdateAlphaInfo
                 open={visibleModalAlphaInfo}
                 handleClose={closeModalAlphaInfo}
