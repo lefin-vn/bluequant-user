@@ -39,7 +39,7 @@ export class FormatUtil {
     FormatUtil.ellipsisCenter(address, 6, 6);
 
   static convertCurrency = (value: number) => {
-    if (value > 1) return FormatUtil.formatCurrency(value);
+    if (value > 1 || value < -1) return FormatUtil.formatCurrency(value);
     else return value.toFixed(5);
   };
 }

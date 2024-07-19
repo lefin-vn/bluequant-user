@@ -91,15 +91,6 @@ const WalletInfoContainer = styled(Stack)(({ theme }) => ({
   borderRadius: 8,
 }));
 
-const AvatarImage = styled('img')(({ theme }) => ({
-  width: 38,
-  height: 38,
-  cursor: 'pointer',
-  '&:hover': {
-    opacity: 0.7,
-  } as SxProps,
-}));
-
 const BoxMetamask = styled(Stack)(({ theme }) => ({
   height: '100%',
   width: 40,

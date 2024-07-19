@@ -7,6 +7,7 @@ import { FormikInputDate } from '@/components/formik/FormikInputDate';
 import { ListWalletData } from '@/data/my-page-wallet-data';
 import {
   Box,
+  Chip,
   Divider,
   MenuItem,
   Select,
@@ -93,9 +94,68 @@ export function UserWalletHistoryMobile() {
     onSubmit: handleSubmitFilter,
     onReset: handleResetFilter,
   });
+
   const calculateAmount = (transaction) => {
-    return transaction;
+    switch (transaction.type) {
+      case TransactionType.BUY_ALPHA:
+        const price = JSON.parse(
+          transaction?.networkTransaction?.transactionLogs
+        )?.price;
+        const convertPrice = price / 1e18;
+        return convertPrice;
+      case TransactionType.ERC20_APPROVE:
+        const tokenId = JSON.parse(
+          transaction?.networkTransaction?.transactionLogs
+        )?.tokenId;
+        const converttokenId = tokenId / 1e18;
+        return converttokenId;
+    }
   };
+  const ValueAmount = (transaction) => {
+    console.log(transaction);
+    const isReceiver = transaction.receiverId === myProfile?.id;
+    switch (transaction.type) {
+      case TransactionType.BUY_ALPHA:
+        if (!!transaction.alphaId) {
+          return isReceiver
+            ? `- ${calculateAmount(transaction)}$ `
+            : `+ ${calculateAmount(transaction)}$ `;
+        }
+      case TransactionType.ERC20_APPROVE:
+        return (
+          <AppTooltip
+            className='primary'
+            title={<>{`${calculateAmount(transaction)}$`}</>}
+            arrow
+          >
+            <Chip
+              label={'Big int'}
+              sx={{
+                backgroundColor: '#800080b3',
+                color: 'white',
+                padding: '1px 12px',
+                borderRadius: '6px',
+                height: 'unset',
+              }}
+            />
+          </AppTooltip>
+        );
+    }
+  };
+  const ColorAmount = (transaction) => {
+    const isReceiver = transaction.receiverId === myProfile?.id;
+    switch (transaction.type) {
+      case TransactionType.BUY_ALPHA:
+        if (!!transaction.alphaId) {
+          return isReceiver ? '#D2311B' : '#0F8A6F';
+        }
+    }
+  };
+  const ValueFee = (transaction) => {
+    const fee = (Number(transaction.gasPrice) * transaction.gas) / 1e18;
+    return FormatUtil.convertCurrency(fee);
+  };
+
   const generateFilterType = (transaction: TransactionDto) => {
     const isReceiver = transaction.receiverId === myProfile?.id;
     switch (transaction.type) {
@@ -153,10 +213,15 @@ export function UserWalletHistoryMobile() {
                 item.sender as any,
                 item.receiver as any
               );
-              const amount = calculateAmount(
-                item.networkTransaction?.transactionLogs
-              );
 
+              const ValueTo = () => {
+                switch (item.type) {
+                  case TransactionType.BUY_ALPHA:
+                    return senderOrReceiver?.evmAddress;
+                  default:
+                    return item?.networkTransaction?.to;
+                }
+              };
               const filterType = generateFilterType(item);
 
               return (
@@ -173,6 +238,13 @@ export function UserWalletHistoryMobile() {
                         variant={'body2Semi' as any}
                         component='span'
                         color='text.primary'
+                        onClick={() =>
+                          window.open(
+                            `${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${ValueTo()}`,
+                            '_blank',
+                            'noopener,noreferrer'
+                          )
+                        }
                       >
                         <AppTooltip
                           className='primary'
@@ -194,17 +266,15 @@ export function UserWalletHistoryMobile() {
                       </Typography>
 
                       <Typography variant={'body2' as any} component='span'>
-                        {`Fee - ${item.networkTransaction?.gasPrice}`}
+                        {`Fee - ${ValueFee(item.networkTransaction)}`}
                       </Typography>
                     </Stack>
                     <Stack gap={1} flexDirection='column'>
                       <Typography
                         variant={'body2Semi' as any}
-                        color={amount < 0 ? '#D2311B' : '#0F8A6F'}
+                        color={ColorAmount(item)}
                       >
-                        {amount < 0
-                          ? `- ${Math.abs(amount)} (USDT)`
-                          : `+ ${Math.abs(amount)} (USDT)`}
+                        {ValueAmount(item)}
                       </Typography>
                       <Box>
                         <ChipStatus
