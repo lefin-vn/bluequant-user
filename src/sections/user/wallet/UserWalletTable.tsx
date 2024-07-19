@@ -70,14 +70,14 @@ export function UserWalletTable({
     switch (transaction.type) {
       case TransactionType.BUY_ALPHA:
         const price = JSON.parse(
-          transaction.networkTransaction.transactionLogs
-        ).price;
+          transaction?.networkTransaction?.transactionLogs
+        )?.price;
         const convertPrice = price / 1e18;
         return convertPrice;
       case TransactionType.ERC20_APPROVE:
         const tokenId = JSON.parse(
-          transaction.networkTransaction.transactionLogs
-        ).tokenId;
+          transaction?.networkTransaction?.transactionLogs
+        )?.tokenId;
         const converttokenId = tokenId / 1e18;
         return converttokenId;
     }
@@ -180,7 +180,7 @@ export function UserWalletTable({
                     const ValueColumnTo = () => {
                       switch (row.type) {
                         case TransactionType.BUY_ALPHA:
-                          return senderOrReceiver.evmAddress;
+                          return senderOrReceiver?.evmAddress;
                         default:
                           return row?.networkTransaction?.to;
                       }
@@ -216,13 +216,7 @@ export function UserWalletTable({
                                       'noopener,noreferrer'
                                     )
                                   }
-                                  sx={{
-                                    cursor: 'pointer',
-                                    transition: 'opacity 0.3s',
-                                    '&:hover': {
-                                      opacity: 0.6,
-                                    },
-                                  }}
+                                  className='hover'
                                 >
                                   {FormatUtil.ellipsisAddress(
                                     row.networkTransaction?.txHash as any
@@ -275,13 +269,7 @@ export function UserWalletTable({
                                     'noopener,noreferrer'
                                   )
                                 }
-                                sx={{
-                                  cursor: 'pointer',
-                                  transition: 'opacity 0.3s',
-                                  '&:hover': {
-                                    opacity: 0.6,
-                                  },
-                                }}
+                                className='hover'
                               >
                                 {FormatUtil.ellipsisAddress(
                                   ValueColumnTo() as string
