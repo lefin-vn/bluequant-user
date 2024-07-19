@@ -54,6 +54,8 @@ export function useWalletTransaction() {
             />
           </AppTooltip>
         );
+      case TransactionType.MINT_ALPHA:
+        return <></>;
     }
   };
   const colorAmount = (transaction) => {
