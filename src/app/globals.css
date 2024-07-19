@@ -16,3 +16,12 @@ a:hover,
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.hover {
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.hover:hover {
+  opacity: 0.6;
+}

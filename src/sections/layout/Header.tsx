@@ -53,6 +53,10 @@ import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
 import WalletIcon from '@mui/icons-material/Wallet';
 import { CreateAlphaModal } from '../user/modal-create-alpha/CreateAlphaModal';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
+import { GenerateUtil } from '@/utils/generate';
+import Constants from '@/utils/constant';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { UserAvatar } from '../user/styles/user-component-style';
 
 const NavLinkTopTypography = styled(NavigationLink)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -85,15 +89,6 @@ const WalletInfoContainer = styled(Stack)(({ theme }) => ({
   height: 40,
   border: `1px solid #E7E7E1`,
   borderRadius: 8,
-}));
-
-const AvatarImage = styled('img')(({ theme }) => ({
-  width: 38,
-  height: 38,
-  cursor: 'pointer',
-  '&:hover': {
-    opacity: 0.7,
-  } as SxProps,
 }));
 
 const BoxMetamask = styled(Stack)(({ theme }) => ({
@@ -162,7 +157,7 @@ export function Header({ height }) {
   };
 
   const t = useTranslations('index');
-
+  const { myProfile } = useAppSelector(getUserSlice);
   const { wallet, status } = useAppSelector(getWalletSlice);
   const dispatch = useAppDispatch();
   const isConnected = HelperUtil.isConnectedWallet(status, wallet);
@@ -279,9 +274,19 @@ export function Header({ height }) {
                         </WalletInfoContainer>
                       </Hidden>
                       <Box>
-                        <AvatarImage
-                          src='/images/robot-avatar.png'
-                          alt='robot avatar'
+                        <UserAvatar
+                          className='user-avatar'
+                          alt={'user avatar'}
+                          src={
+                            GenerateUtil.url(myProfile?.avatar) ||
+                            Constants.defaultUserImage
+                          }
+                          sx={{
+                            width: 36,
+                            height: 36,
+                            border: '2px solid #ffffff',
+                            cursor: 'pointer',
+                          }}
                           onClick={handleClick}
                         />
                         <PopoverUserAnchor

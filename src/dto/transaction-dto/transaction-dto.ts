@@ -13,6 +13,7 @@ export interface NetworkTransactionDto {
   gasPrice?: number;
   transactionLogs?: any;
   status?: NetworkTxStatus;
+  to?: string;
 }
 
 export interface TransactionDto {

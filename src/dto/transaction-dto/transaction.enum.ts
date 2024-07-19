@@ -8,6 +8,9 @@ export enum NetworkTxStatus {
 export enum TransactionType {
   ERC20_APPROVE = 'ERC20_APPROVE',
   BUY_ALPHA = 'BUY_ALPHA',
+  MINT_ALPHA = 'MINT_ALPHA',
+  TOKEN_WITHDRAW = 'TOKEN_WITHDRAW',
+  MINT_BOT = 'MINT_BOT',
 }
 
 export enum TransactionFilterType {
@@ -20,6 +23,7 @@ export enum TransactionTableType {
   ERC20_APPROVE = 'ERC20_APPROVE',
   BUY_ALPHA = 'BUY_ALPHA',
   SELL_ALPHA = 'SELL_ALPHA',
+  MINT_ALPHA = 'MINT_ALPHA',
 }
 
 export enum ITransactionBtn {
