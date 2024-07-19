@@ -3,6 +3,7 @@
 import { CardWhiteShadow } from '@/components/card/Card';
 import { NavigationLink } from '@/components/NavigationLink';
 import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
 import {
@@ -33,12 +34,11 @@ import CloseIcon from '@mui/icons-material/Close';
 import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { AppCheckbox } from '../input/Checkbox';
-import { AppGrid } from '../Grid';
 import { AlphaPnlChart } from '../chart/AlphaPnlChart';
+import { AppGrid } from '../Grid';
 import { AppSvgIcon } from '../icon/SvgIcon';
+import { AppCheckbox } from '../input/Checkbox';
 import { HeartBorderSvg } from '../svgs/HeartBorder';
-import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { HelperUtil } from '@/utils/helper';
 import { changeAlphasChecked, getBotSlice } from '@/redux/slices/bot-slice';
@@ -191,6 +191,7 @@ export interface IAlphaCardProps {
   isOnProfile?: boolean;
   openModalBuyAlpha?: () => void;
   handleBuyAlpha?: (alpha: AlphaPerformanceDto) => void;
+  onCheckSelect?: (alphas: AlphaPerformanceDto, checked: boolean) => void;
 }
 
 export function AlphaCard({
@@ -204,14 +205,14 @@ export function AlphaCard({
   isOnProfile = false,
   openModalBuyAlpha = () => {},
   handleBuyAlpha = (alpha: AlphaPerformanceDto) => {},
+  onCheckSelect = () => {},
 }: { alphaPerformance: AlphaPerformanceDto } & IAlphaCardProps) {
   const isRedMode = (alphaPerformance?.rOneYear as number) < 0;
   const t = useTranslations('index');
   const { checkLogin } = useVerifyLogin();
   const { myProfile } = useAppSelector(getUserSlice);
   const dispatch = useAppDispatch();
-  const { alphasChecked } = useAppSelector(getBotSlice);
-  const handleBuyAlphaFC = () => {
+  const buyAlpha = () => {
     handleBuyAlpha(alphaPerformance);
     openModalBuyAlpha();
   };
@@ -235,15 +236,7 @@ export function AlphaCard({
   };
 
   const handleCheck = (value: boolean) => {
-    if (value) {
-      dispatch(changeAlphasChecked([...alphasChecked, alphaPerformance]));
-      return;
-    }
-    dispatch(
-      changeAlphasChecked(
-        alphasChecked.filter((a) => a.id !== alphaPerformance.id)
-      )
-    );
+    onCheckSelect && onCheckSelect(alphaPerformance, value);
   };
 
   return (
@@ -253,7 +246,7 @@ export function AlphaCard({
         {enableCheckBox && (
           <AppCheckbox
             noMarginRight
-            isChecked={alphasChecked.some((a) => a.id === alphaPerformance.id)}
+            isChecked={isChecked}
             onChange={handleCheck}
           />
         )}
@@ -374,7 +367,7 @@ export function AlphaCard({
                 sx={{ height: 30 }}
                 className='custom'
                 variant='contained'
-                onClick={checkLogin(() => handleBuyAlphaFC())}
+                onClick={checkLogin(() => buyAlpha())}
               >
                 {t('buy')}
               </Button>

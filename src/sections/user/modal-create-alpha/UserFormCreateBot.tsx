@@ -1,9 +1,8 @@
 import { CardTopItem } from '@/components/card/Card';
-import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
-import { useAppSelector } from '@/redux/store';
-import { GenerateUtil } from '@/utils/generate';
+import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import {
+  Alert,
   Box,
   Button,
   Grid,
@@ -13,9 +12,7 @@ import {
   styled,
   useMediaQuery,
 } from '@mui/material';
-import { useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
-import * as Yup from 'yup';
 import { IThemeCustom } from '../../theme/theme';
 
 import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
@@ -23,12 +20,14 @@ import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
-import { getBotSlice } from '@/redux/slices/bot-slice';
 import { FormGroup } from '@/components/form/FormGroup';
 
-interface ICreateAlpha {
+interface ICreateBot {
   handleBack: () => void;
   handleSubmit: (value) => void;
+  errorMessage: string;
+  formik: any;
+  alphasChecked: AlphaPerformanceDto[];
 }
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -41,29 +40,14 @@ const FilterLabel = styled(Typography)(({ theme }) => ({
 export const UserFormCreateBot = ({
   handleBack,
   handleSubmit,
-}: ICreateAlpha) => {
+  errorMessage,
+  formik,
+  alphasChecked,
+}: ICreateBot) => {
   const t = useTranslations('index');
   const handleCreateAlpha = () => {
     handleSubmit(formik.values);
   };
-  const { alphasChecked } = useAppSelector(getBotSlice);
-
-  const formik = useFormik<AlphaDto>({
-    initialValues: {
-      name: '',
-      description: '',
-      price: 0,
-    },
-    validationSchema: Yup.object({
-      name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
-      description: Yup.string().required(
-        GenerateUtil.requireMsg(t, 'description')
-      ),
-      price: Yup.string().required(GenerateUtil.requireMsg(t, 'price')),
-    }),
-    onSubmit: (values) => {},
-    validateOnBlur: false,
-  });
 
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
@@ -121,6 +105,11 @@ export const UserFormCreateBot = ({
                 }}
               />
             </Box>
+            {errorMessage && (
+              <Alert variant='filled' severity='error' sx={{ mt: 2 }}>
+                {errorMessage}
+              </Alert>
+            )}
 
             <Stack
               justifyContent='center'

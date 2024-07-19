@@ -1,4 +1,4 @@
-import botRequest from '@/request/bot.request';
+import { botAuthRequest, botRequest } from '@/request/bot.request';
 import { put, takeLatest } from 'redux-saga/effects';
 import { GetBotPStatisticsStart } from '../actions/bot-action';
 import {
@@ -9,7 +9,7 @@ import {
 
 function* watchGetBotPStats({ payload }: GetBotPStatisticsStart) {
   try {
-    const response = yield botRequest.getPStatistics(payload);
+    const response = yield botAuthRequest.getAll();
     yield put(getBotPStatsSuccess(response));
   } catch (error: any) {
     yield put(getBotPStatsError(error));

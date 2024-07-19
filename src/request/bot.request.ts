@@ -4,7 +4,7 @@ import { PageDto } from '@/dto/common.dto';
 import { AxiosCSRequest } from './base/axios';
 import { SSRequest } from './base/server-side';
 
-class AlphaRequest extends AxiosCSRequest {
+class BotRequest extends AxiosCSRequest {
   getPStatistics = async (
     params: GetBotPStatisticsDto
   ): Promise<PageDto<BotPStatisticDto>> => {
@@ -12,6 +12,19 @@ class AlphaRequest extends AxiosCSRequest {
   };
 }
 
-const botRequest = new AlphaRequest(SSRequest.alphaUrl);
+class BotAuthRequest extends AxiosCSRequest {
+  create = async (data: Promise<BotPStatisticDto>) => {
+    return await this.post('', data);
+  };
 
-export default botRequest;
+  getAll = async (): Promise<PageDto<BotPStatisticDto>> => {
+    return await this.get('/all');
+  };
+
+  getDetail = async (id: number): Promise<BotPStatisticDto> => {
+    return await this.get(`/${id}`);
+  };
+}
+
+export const botRequest = new BotRequest(SSRequest.alphaUrl);
+export const botAuthRequest = new BotAuthRequest(SSRequest.botAuthUrl);

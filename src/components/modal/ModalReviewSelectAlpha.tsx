@@ -20,7 +20,7 @@ const CloseBtn = styled(Button)(({ theme }) => ({
 export function ModalReviewSelectAlpha({
   open,
   onClose,
-  alphas,
+  alphas = [],
 }: {
   open: boolean;
   onClose?: any;

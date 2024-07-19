@@ -1,6 +1,7 @@
 'use client';
 
 import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
+import { IAlphaCardProps } from '@/components/card/AlphaCard';
 import {
   AppContainer,
   ChildPaddingContainer,
@@ -12,7 +13,6 @@ import { AppPagination } from '@/components/Pagination';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { useVisible } from '@/hooks/use-visible';
-import { useIntlRouter } from '@/navigation';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
 import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
@@ -25,10 +25,10 @@ import {
   Typography,
   styled,
 } from '@mui/material';
+import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { CreateBotSelectAlphasFooter } from './CreateBotSelectAlphasFooter';
 import { CreateBotSelectAlphasHeader } from './CreateBotSelectAlphasHeader';
-import { useTranslations } from 'next-intl';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',
@@ -51,6 +51,7 @@ export function CreateBotSelectAlphas({
   handleChangePage,
   handleChangeSort,
   formik,
+  onCheckSelect,
 }: {
   handleUpdateState: () => void;
   handleCancel: () => void;
@@ -58,6 +59,7 @@ export function CreateBotSelectAlphas({
   handleChangePage: (value: number) => void;
   handleChangeSort: (value: GetAlphaPStatisticsSort) => void;
   formik: any;
+  onCheckSelect: IAlphaCardProps['onCheckSelect'];
 }) {
   const { alphaMarketplace, loadingGetAlphaPStatsList } =
     useAppSelector(getAlphaSlice);
@@ -119,7 +121,9 @@ export function CreateBotSelectAlphas({
                 alphaCardProps={{
                   enableCheckBox: true,
                   enableFollowHeart: false,
+                  onCheckSelect,
                 }}
+                alphasChecked={alphasChecked}
               />
               {!!alphaMarketplace?.meta?.itemCount && (
                 <AppPagination

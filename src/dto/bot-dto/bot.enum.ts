@@ -20,3 +20,8 @@ export enum ActiveState {
   Running = 'Running',
   Stoped = 'Stoped',
 }
+
+export enum BotStatus {
+  REGULAR = 'REGULAR',
+  TEMPORARY = 'TEMPORARY',
+}

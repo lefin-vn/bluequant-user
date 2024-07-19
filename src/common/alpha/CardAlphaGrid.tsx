@@ -10,7 +10,7 @@ import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import { GenerateUtil } from '@/utils/generate';
 import { Grid2Props } from '@mui/material';
-import React, { useContext, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 
 export const CardAlphaGridShare = ({
   alphas,
@@ -19,6 +19,7 @@ export const CardAlphaGridShare = ({
   alphaCardProps,
   spacing,
   isOnProfile = false,
+  alphasChecked,
   ...containerProps
 }: {
   alphas: AlphaPerformanceDto[];
@@ -26,6 +27,7 @@ export const CardAlphaGridShare = ({
   itemProps?: Grid2Props;
   alphaCardProps?: IAlphaCardProps;
   isOnProfile?: boolean;
+  alphasChecked?: AlphaPerformanceDto[];
 } & Grid2Props) => {
   const defaultXs = applyDefault ? 12 : undefined;
   const defaultSm = applyDefault ? 4 : undefined;
@@ -51,7 +53,6 @@ export const CardAlphaGridShare = ({
         >
           <AlphaCard
             alphaPerformance={alpha}
-            {...alphaCardProps}
             haveOwned={GenerateUtil.isOwnerAlpha(myProfile?.id, alpha?.alpha)}
             haveCreated={myProfile?.id === alpha?.alpha?.creator?.id}
             openModalBuyAlpha={openModalBuyAlpha}
@@ -59,11 +60,13 @@ export const CardAlphaGridShare = ({
               setChooseBuyAlpha(alpha);
             }}
             isOnProfile={isOnProfile}
+            isChecked={alphasChecked?.includes(alpha)}
+            {...alphaCardProps}
           />
         </AppGrid>
       ))
     );
-  }, [alphas, myProfile]);
+  }, [alphas, myProfile, alphasChecked]);
 
   return (
     <AppGrid container spacing={spacing ? spacing : 2} {...containerProps}>

@@ -8,16 +8,17 @@ import { useFormik } from 'formik';
 import { useEffect } from 'react';
 import * as Yup from 'yup';
 
-export function useFetchBotList({ take }: { take?: number }) {
+export function useFetchBotList(params?: GetBotPStatisticsDto) {
   const dispatch = useAppDispatch();
   const { paramsGetBotPStatsList } = useAppSelector(getBotSlice);
 
   useEffect(() => {
     fetchBotList({
       page: 0,
-      take: take || 12,
+      take: 12,
       orderBy: GetBotPStatisticsSort.topReturns as any,
       sortBy: Sort.DESC,
+      ...params,
     });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 

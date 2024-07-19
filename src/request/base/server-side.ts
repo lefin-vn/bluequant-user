@@ -1,4 +1,5 @@
 import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
 import queryString from 'query-string';
 
 // server side request (fetch)
@@ -8,11 +9,11 @@ export class SSRequest {
   static alphaAuthUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/alpha-auth`;
   static userUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/user`;
   static userAuthUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/user-auth`;
-  static botUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/bots`;
+  static botUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/bot`;
   static storageUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/storage`;
   static uploadAuthAPIUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/upload-auth`;
   static transactionAuthAPIUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/transaction-auth`;
-
+  static botAuthUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/bot-auth`;
   // revalidate
   static reRenderExample = Number(process.env.REVALIDATE_ALPHA_LIST);
   // static reRenderBotList = Number(process.env.REVALIDATE_BOT_LIST);
@@ -43,6 +44,18 @@ export class SSRequest {
   > => {
     return await this.get(
       `${this.alphaUrl}/1/correlations`,
+      {}
+
+      // {
+      //   next: { revalidate: this.reRenderExample },
+      // }
+    );
+  };
+
+  static getBotDetailById = async (id): Promise<BotPStatisticDto> => {
+    // console.log(process.env.NODE_ENV);
+    return await this.get(
+      `${this.botAuthUrl}/${id}`,
       {}
       // {
       //   next: { revalidate: this.reRenderExample },
