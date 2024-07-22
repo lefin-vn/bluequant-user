@@ -319,6 +319,7 @@
     "have_owned": "Have owned",
     "mint": "Mint",
     "mint_alpha": "Mint Alpha",
-    "is_selling": "Is selling"
+    "is_selling": "Is selling",
+    "mint_alpha_successfully": "Mint alpha successfully"
   }
 }

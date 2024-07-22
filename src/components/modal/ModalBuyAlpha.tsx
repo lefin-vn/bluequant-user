@@ -27,7 +27,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { UserWalletMetamask } from '../svgs/MypageWalletMetamask';
-import { ModalBuyAlphaSuccessfully } from './ModalBuyAlphaSuccessfully';
+import { ModalAlphaSuccessfully } from './ModalAlphaSuccessfully';
 
 const TitleCreateApi = styled('h1')(({ theme }) => ({
   fontSize: '24px',
@@ -293,9 +293,10 @@ export function ModalBuyAlpha({
         )}
       </AppModal>
 
-      <ModalBuyAlphaSuccessfully
+      <ModalAlphaSuccessfully
         handleClose={closeModalBuyAlphaSuccessfully}
         open={visibleModalBuyAlphaSuccessfully}
+        title={t('buy_alpha_successfully')}
       />
     </Box>
   );

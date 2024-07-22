@@ -6,12 +6,14 @@ import { useTranslations } from 'next-intl';
 const Images1 = styled('img')(({ theme }) => ({
   marginLeft: 133.5,
 }));
-export function ModalBuyAlphaSuccessfully({
+export function ModalAlphaSuccessfully({
   open,
   handleClose,
+  title,
 }: {
   open: boolean;
   handleClose: () => void;
+  title: string;
 }) {
   const t = useTranslations('index');
   return (
@@ -33,7 +35,7 @@ export function ModalBuyAlphaSuccessfully({
             component='h1'
             style={{ fontSize: 24 }}
           >
-            {t('buy_alpha_successfully')}
+            {title}
           </Typography>
           <Stack
             direction={'column'}
