@@ -45,6 +45,7 @@ export const AlphaMarketplacesComponent = () => {
               creatorId: undefined,
               ownerId: undefined,
               isSelling: true,
+              isMinted: true,
             }}
           />
         </ChildPaddingContainer>
