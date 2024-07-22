@@ -13,20 +13,22 @@ import {
   Grid,
   Stack,
   Typography,
-  styled,
+  CircularProgress,
 } from '@mui/material';
 import { ethers } from 'ethers';
 import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
+import { useState } from 'react';
 
 export const ModalMintAlpha = ({ open, handleClose, alpha }) => {
+  const [loadingMintAlpha, setLoadingMintAlpha] = useState(false);
+
   const t = useTranslations('index');
-  const buyNFTAddress = process.env.NEXT_PUBLIC_BQMARKET_ADDRESS || '';
-  const usdtAddress = process.env.NEXT_PUBLIC_ERC20_TOKEN_ADDRESS || '';
+  const buyNFTAddress = process.env.NEXT_PUBLIC_BQ_MARKET_ADDRESS || '';
 
   const handleMintAlpha = async () => {
     try {
-      // setLoadingMintAlpha(true);
+      setLoadingMintAlpha(true);
 
       const response = await alphaAuthRequest.encodeMintAlpha(
         alpha?.id as number
@@ -38,17 +40,14 @@ export const ModalMintAlpha = ({ open, handleClose, alpha }) => {
       const receipt = await bqMarketContract.sendTransaction(
         response,
         buyNFTAddress,
-        TransactionType.BUY_ALPHA
+        TransactionType.MINT_ALPHA
       );
       handleClose();
-      // receipt && openModalMintAlphaSuccessfully();
+      receipt && toast.success('Mint Alpha success');
     } catch (e: any) {
-      console.log(1);
-      toast.error(e.data.message);
-
-      console.log('e: ', e);
+      toast.error(e?.data?.message);
     }
-    // setLoadingMintAlpha(false);
+    setLoadingMintAlpha(false);
   };
 
   return (
@@ -58,83 +57,100 @@ export const ModalMintAlpha = ({ open, handleClose, alpha }) => {
       onClose={handleClose}
       aria-describedby='alert-dialog-slide-description'
     >
-      <Box
-        sx={{
-          p: 0.5,
-          py: 0.5,
-          width: { xs: '100%', sm: 510 },
-          minHeight: { xs: 100, sm: 250 },
-        }}
-      >
-        <DialogTitle textAlign={'center'}>
-          <Typography variant='h5'> {t('mint_alpha')}</Typography>
-        </DialogTitle>
-        <DialogContent
+      {loadingMintAlpha ? (
+        <Stack
+          justifyContent='center'
+          alignItems='center'
+          width={250}
+          minHeight={200}
+          flexDirection={'column'}
+        >
+          <CircularProgress />
+          <Typography variant='h6' sx={{ marginTop: 3 }}>
+            In progress
+          </Typography>
+        </Stack>
+      ) : (
+        <Box
           sx={{
-            overflowY: 'auto',
-            // maxHeight: '400px',
+            p: 0.5,
+            py: 0.5,
+            width: { xs: '100%', sm: 510 },
+            minHeight: { xs: 100, sm: 250 },
           }}
         >
-          <Grid container spacing={2} mt={2} mb={4}>
-            <Grid item xs={12} sm={4}>
-              <Stack
-                direction='column'
-                alignItems='center'
-                justifyContent='center'
-              >
-                <Typography sx={{ fontWeight: 'bold', mb: 1 }}>
-                  {t('alpha_name')}{' '}
-                </Typography>
-                <Typography sx={{ textAlign: 'center', width: '100%' }}>
-                  {alpha?.name}
-                </Typography>
-              </Stack>
-            </Grid>
-            <Grid item xs={12} sm={4}>
-              <Stack direction='column' alignItems='center'>
-                <Typography sx={{ fontWeight: 'bold', mb: 1 }}>
-                  {t('price')} (USDT)
-                </Typography>
-                <Typography>{alpha?.alphaPerformance?.currentPrice}</Typography>
-              </Stack>
-            </Grid>
-            <Grid item xs={12} sm={4}>
-              <Stack direction='column' alignItems='center'>
-                <Typography sx={{ fontWeight: 'bold', mb: 1 }}>
-                  {t('is_selling')}
-                </Typography>
-                <CheckIcon sx={{ color: 'blue' }}></CheckIcon>
-              </Stack>
-            </Grid>
-          </Grid>
-        </DialogContent>
-        <DialogActions>
-          <Stack
-            justifyContent='center'
-            alignItems='center'
-            spacing={2}
-            width={'100%'}
+          <DialogTitle textAlign={'center'}>
+            <Typography variant='h5'> {t('mint_alpha')}</Typography>
+          </DialogTitle>
+          <DialogContent
+            sx={{
+              overflowY: 'auto',
+              // maxHeight: '400px',
+            }}
           >
-            <Button
-              variant='text'
-              color='primary'
-              className='custom'
-              onClick={handleClose}
-              sx={{ width: '20%' }}
+            <Grid container spacing={2} mt={2} mb={4}>
+              <Grid item xs={12} sm={4}>
+                <Stack
+                  direction='column'
+                  alignItems='center'
+                  justifyContent='center'
+                >
+                  <Typography sx={{ fontWeight: 'bold', mb: 1 }}>
+                    {t('alpha_name')}{' '}
+                  </Typography>
+                  <Typography sx={{ textAlign: 'center', width: '100%' }}>
+                    {alpha?.name}
+                  </Typography>
+                </Stack>
+              </Grid>
+              <Grid item xs={12} sm={4}>
+                <Stack direction='column' alignItems='center'>
+                  <Typography sx={{ fontWeight: 'bold', mb: 1 }}>
+                    {t('price')} (USDT)
+                  </Typography>
+                  <Typography>
+                    {alpha?.alphaPerformance?.currentPrice}
+                  </Typography>
+                </Stack>
+              </Grid>
+              <Grid item xs={12} sm={4}>
+                <Stack direction='column' alignItems='center'>
+                  <Typography sx={{ fontWeight: 'bold', mb: 1 }}>
+                    {t('is_selling')}
+                  </Typography>
+                  <CheckIcon sx={{ color: 'blue' }}></CheckIcon>
+                </Stack>
+              </Grid>
+            </Grid>
+          </DialogContent>
+          <DialogActions>
+            <Stack
+              justifyContent='center'
+              alignItems='center'
+              spacing={2}
+              width={'100%'}
             >
-              {t('cancel')}
-            </Button>
-            <Button
-              className='custom'
-              sx={{ width: '20%' }}
-              variant='contained'
-              onClick={handleMintAlpha}
-            >
-              {t('mint')}
-            </Button>
-          </Stack>
-        </DialogActions>
-      </Box>
+              <Button
+                variant='text'
+                color='primary'
+                className='custom'
+                onClick={handleClose}
+                sx={{ width: '20%' }}
+              >
+                {t('cancel')}
+              </Button>
+              <Button
+                className='custom'
+                sx={{ width: '20%' }}
+                variant='contained'
+                onClick={handleMintAlpha}
+              >
+                {t('mint')}
+              </Button>
+            </Stack>
+          </DialogActions>
+        </Box>
+      )}
     </Dialog>
   );
 };
