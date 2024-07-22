@@ -1,17 +1,20 @@
 import { AppModal } from '@/components/modal/AppModal';
 import { Stack, styled } from '@mui/material';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import Typography from '@mui/material/Typography';
 import { useTranslations } from 'next-intl';
 
 const Images1 = styled('img')(({ theme }) => ({
   marginLeft: 133.5,
 }));
-export function ModalBuyAlphaSuccessfully({
+export function ModalAlphaSuccessfully({
   open,
   handleClose,
+  title,
 }: {
   open: boolean;
   handleClose: () => void;
+  title: string;
 }) {
   const t = useTranslations('index');
   return (
@@ -23,30 +26,19 @@ export function ModalBuyAlphaSuccessfully({
           spacing={1}
           alignItems={'center'}
         >
-          <Images1
+          <CheckCircleIcon sx={{ fontSize: '65px', color: 'green' }} />
+          {/* <Images1
             src='images/background/login-back-ground6.png'
             alt=''
-          ></Images1>
+          ></Images1> */}
           <Typography
             id='title'
             variant='h5'
             component='h1'
             style={{ fontSize: 24 }}
           >
-            {t('buy_alpha_successfully')}
+            {title}
           </Typography>
-          <Stack
-            direction={'column'}
-            alignItems={'center'}
-            justifyContent={'center'}
-          >
-            <Typography style={{ fontSize: '14px' }}>
-              {t('your_request_has_sent')}
-            </Typography>
-            <Typography style={{ fontSize: '14px' }}>
-              {t('as_soon_as_notify')}
-            </Typography>
-          </Stack>
         </Stack>
       </AppModal>
     </div>

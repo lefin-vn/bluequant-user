@@ -93,6 +93,7 @@ export interface GetAlphaListDto extends QueryListDto {
   ownerId?: number;
 
   isSelling?: boolean;
+  isMinted?: boolean;
 
   // AUM
   cAumFrom?: number;

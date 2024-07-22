@@ -250,8 +250,6 @@
     "submitting": "Submiting",
     "wait_a_second": "Wait a second!",
     "buy_alpha_successfully": "Buy alpha successfully",
-    "your_request_has_sent": "Your request has been sent. We will process it",
-    "as_soon_as_notify": "as soon as possible and notify you.",
     "submit_request_failed": "Submit request failed",
     "looks_like_there_description": "Looks like there was some problem. Make sure",
     "your_network_connection_description": "your network connection is up and try again.",
@@ -316,6 +314,10 @@
     "created_by_you": "Created by you",
     "change_avatar_user": "Change user avatar",
     "select_alphas": "Select alphas",
-    "have_owned": "Have owned"
+    "have_owned": "Have owned",
+    "mint": "Mint",
+    "mint_alpha": "Mint Alpha",
+    "is_selling": "Is selling",
+    "mint_alpha_successfully": "Mint alpha successfully"
   }
 }

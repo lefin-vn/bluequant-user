@@ -7,7 +7,7 @@ import { BuyAlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppSelector } from '@/redux/store';
 import { alphaAuthRequest } from '@/request/alpha.request';
-import { BuyTokenContract } from '@/utils/contract/buy-token.contract';
+import { BQMarketContract } from '@/utils/contract/bq-market.contract';
 import { ERC20Contract } from '@/utils/contract/erc20.contract';
 import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
@@ -20,14 +20,14 @@ import {
   Stack,
   Typography,
   styled,
+  Button,
 } from '@mui/material';
-import Button from '@mui/material/Button';
 import { MaxUint256, ethers, parseUnits } from 'ethers';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { UserWalletMetamask } from '../svgs/MypageWalletMetamask';
-import { ModalBuyAlphaSuccessfully } from './ModalBuyAlphaSuccessfully';
+import { ModalAlphaSuccessfully } from './ModalAlphaSuccessfully';
 
 const TitleCreateApi = styled('h1')(({ theme }) => ({
   fontSize: '24px',
@@ -142,12 +142,12 @@ export function ModalBuyAlpha({
         alphaDetail?.alpha?.id as number
       );
 
-      const buyTokenContract = new BuyTokenContract(
+      const bqMarketContract = new BQMarketContract(
         new ethers.BrowserProvider(window.ethereum) as any,
         buyNFTAddress
       );
 
-      const receipt = await buyTokenContract.sendTransaction(
+      const receipt = await bqMarketContract.sendTransaction(
         response,
         buyNFTAddress,
         TransactionType.BUY_ALPHA,
@@ -293,9 +293,10 @@ export function ModalBuyAlpha({
         )}
       </AppModal>
 
-      <ModalBuyAlphaSuccessfully
+      <ModalAlphaSuccessfully
         handleClose={closeModalBuyAlphaSuccessfully}
         open={visibleModalBuyAlphaSuccessfully}
+        title={t('buy_alpha_successfully')}
       />
     </Box>
   );
