@@ -24,6 +24,7 @@ export interface AlphaDto extends AbstractTimeEntityDto {
   isSelling?: boolean;
   avatar?: string;
   slug?: string;
+  tokenId?: number;
 }
 
 export interface AlphaPerformanceDto extends AbstractTimeEntityDto {
