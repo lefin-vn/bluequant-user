@@ -7,7 +7,7 @@ import {
 } from '../user/styles/bot-tab-style';
 import { Stack } from '@mui/material';
 import { useSearchParams } from 'next/navigation';
-import { useIntlRouter } from '@/navigation';
+import { useIntlPathname, useIntlRouter } from '@/navigation';
 import { BotTabName } from '@/dto/bot-dto/bot.enum';
 
 export function BotDetailTab() {
@@ -18,6 +18,7 @@ export function BotDetailTab() {
   const isBotTemporary = !!search?.get('bot_temporary');
   const tabSearch = search?.get('bot_tab');
   const tab = BotTabName[tabSearch || ''] || BotTabName.CHART;
+  const pathname = useIntlPathname();
 
   return (
     <Stack
@@ -33,14 +34,14 @@ export function BotDetailTab() {
             onChange={(_, value) => {
               if (value === BotTabName.CHART) {
                 isBotTemporary
-                  ? router.push(`/bot-detail?bot_temporary=example`)
-                  : router.push(`/bot-detail`);
+                  ? router.push(`${pathname}?bot_temporary=example`)
+                  : router.push(`${pathname}`);
               } else {
                 isBotTemporary
                   ? router.push(
-                      `/bot-detail?bot_temporary=example&bot_tab=${value}`
+                      `${pathname}?bot_temporary=example&bot_tab=${value}`
                     )
-                  : router.push(`/bot-detail?bot_tab=${value}`);
+                  : router.push(`${pathname}?bot_tab=${value}`);
               }
             }}
             variant='fullWidth'

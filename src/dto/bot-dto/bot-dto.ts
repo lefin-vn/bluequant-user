@@ -12,39 +12,40 @@ export interface BotDto {
   owner?: UserDto;
   status?: BotStatus;
   price?: number;
-  botAlphas?: AlphaPerformanceDto[];
+  botAlphas: AlphaPerformanceDto[];
   slug?: string;
   avatar?: string;
   id?: number;
+  creator?: UserDto;
+  botPerformance?: BotPStatisticDto;
 }
 
 export interface BotPStatisticDto extends AbstractTimeEntityDto {
-  rSinceDOB: number;
-  rOneWeek: number;
-  rOneMonth: number;
-  rThreeMonths: number;
-  rOneYear: number;
-  sSinceDOB: number;
-  sOneWeek: number;
-  sOneMonth: number;
-  sThreeMonths: number;
-  sOneYear: number;
-  tSinceDOB: number;
-  tOneWeek: number;
-  tOneMonth: number;
-  tThreeMonths: number;
-  tOneYear: number;
-  ddSinceDOB: number;
-  ddOneWeek: number;
-  ddOneMonth: number;
-  ddThreeMonths: number;
-  ddOneYear: number;
-  currentAum: number;
-  aumOneMonth: number;
-  currentPrice: number;
-  botId: number;
+  rSinceDOB?: number;
+  rOneWeek?: number;
+  rOneMonth?: number;
+  rThreeMonths?: number;
+  rOneYear?: number;
+  sSinceDOB?: number;
+  sOneWeek?: number;
+  sOneMonth?: number;
+  sThreeMonths?: number;
+  sOneYear?: number;
+  tSinceDOB?: number;
+  tOneWeek?: number;
+  tOneMonth?: number;
+  tThreeMonths?: number;
+  tOneYear?: number;
+  ddSinceDOB?: number;
+  ddOneWeek?: number;
+  ddOneMonth?: number;
+  ddThreeMonths?: number;
+  ddOneYear?: number;
+  currentAum?: number;
+  aumOneMonth?: number;
+  currentPrice?: number;
+  botId?: number;
   bot: BotDto;
-  creator: UserDto;
 }
 
 export interface GetBotPStatisticsDto extends QueryListDto {

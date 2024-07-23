@@ -12,10 +12,10 @@ import React from 'react';
 import 'swiper/css';
 import { BotTemporaryAlphaCard } from './BotTemporaryAlphaCard';
 import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
+import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
 
-export const BotTemporaryDetailStructure = () => {
+export const BotTemporaryDetailStructure = ({ bot }: { bot?: BotDto }) => {
   const t = useTranslations('index');
-  const { alphaMarketplace } = useAppSelector(getAlphaSlice);
   const dispatch = useAppDispatch();
 
   return (
@@ -31,7 +31,7 @@ export const BotTemporaryDetailStructure = () => {
     >
       <Stack justifyContent='space-between' alignItems='center'>
         <Typography variant={'body2' as any}>
-          {t('total_alphas_val', { totalAlpha: 8 })}
+          {t('total_alphas_val', { value: 8 })}
         </Typography>
         <Button
           startIcon={<BlackEditIconSvg />}
@@ -50,6 +50,7 @@ export const BotTemporaryDetailStructure = () => {
               setModalFullLayout({
                 visible: true,
                 modalLayout: ModalLayout.UPDATE_BOT,
+                botUpdate: bot,
               })
             )
           }
@@ -63,7 +64,7 @@ export const BotTemporaryDetailStructure = () => {
         spacing={1}
       >
         {React.Children.toArray(
-          alphaMarketplace?.data?.map((item, index) => (
+          bot?.botAlphas?.map((item, index) => (
             <AppGrid key={index} xs={12} sm={6}>
               <BotTemporaryAlphaCard alphaPerformance={item} />
             </AppGrid>

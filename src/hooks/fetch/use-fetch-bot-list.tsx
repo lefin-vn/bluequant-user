@@ -16,7 +16,7 @@ export function useFetchBotList(params?: GetBotPStatisticsDto) {
     fetchBotList({
       page: 0,
       take: 12,
-      orderBy: GetBotPStatisticsSort.topReturns as any,
+      orderBy: '' as any,
       sortBy: Sort.DESC,
       ...params,
     });

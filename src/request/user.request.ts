@@ -5,7 +5,7 @@ import { SSRequest } from './base/server-side';
 
 class UserRequest extends AxiosCSRequest {
   getInfoById = async (id: number): Promise<UserDto> => {
-    return await this.get(`/${id}/info`);
+    return await this.get(`/${id}`);
   };
 
   loginByWallet = async (body): Promise<LoginResponse> => {

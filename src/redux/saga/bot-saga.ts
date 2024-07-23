@@ -9,7 +9,7 @@ import {
 
 function* watchGetBotPStats({ payload }: GetBotPStatisticsStart) {
   try {
-    const response = yield botAuthRequest.getAll();
+    const response = yield botRequest.getAll(payload);
     yield put(getBotPStatsSuccess(response));
   } catch (error: any) {
     yield put(getBotPStatsError(error));

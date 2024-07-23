@@ -16,21 +16,26 @@ const BotListByPStatisticsBase = ({
   data: PageDto<BotPStatisticDto>;
 }) => {
   const searchParams = useSearchParams();
+
   if (!botPStatistics || botPStatistics?.length == 0) {
     return <EmptyData />;
   }
+
   return (
     <Box>
       <AppGrid container spacing={2}>
         {React.Children.toArray(
-          botPStatistics.map((item, index) => (
-            <AppGrid xs={12} sm={4}>
-              <BotCard
-                botPStatistic={item}
-                haveOwned={searchParams?.get('tab') == 'BOT' || index % 3 === 0}
-              />
-            </AppGrid>
-          ))
+          botPStatistics?.length > 0 &&
+            botPStatistics?.map((item: any, index) => (
+              <AppGrid xs={12} sm={4}>
+                <BotCard
+                  botPStatistic={{ bot: item } as BotPStatisticDto}
+                  haveOwned={
+                    searchParams?.get('tab') == 'BOT' || index % 3 === 0
+                  }
+                />
+              </AppGrid>
+            ))
         )}
       </AppGrid>
     </Box>

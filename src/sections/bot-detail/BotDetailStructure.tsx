@@ -2,15 +2,18 @@
 
 import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import { CardTopItem } from '@/components/card/Card';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
 import { Box, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import 'swiper/css';
 
+type IBotDetailStructure = {
+  bot?: BotDto;
+};
 // REFACTOR DON'T NEED SM MOBILE
-export const BotDetailStructure = () => {
-  const { alphaMarketplace } = useAppSelector(getAlphaSlice);
+export const BotDetailStructure = ({ bot }: IBotDetailStructure) => {
   const t = useTranslations('index');
 
   return (
@@ -29,7 +32,7 @@ export const BotDetailStructure = () => {
         sx={(theme) => ({ [theme.breakpoints.down('sm')]: { mt: 2 } })}
       >
         <Typography variant={'body2' as any}>
-          {t('total_alphas_val', { value: 8 })}
+          {t('total_alphas_val', { value: bot?.botAlphas?.length })}
         </Typography>
       </Stack>
       <Box
@@ -37,7 +40,7 @@ export const BotDetailStructure = () => {
       >
         <CardAlphaGridShare
           itemProps={{ xs: 12, sm: 6 }}
-          alphas={alphaMarketplace?.data}
+          alphas={bot?.botAlphas || []}
           spacing={2}
         />
       </Box>

@@ -18,6 +18,7 @@ import { userRequest } from '@/request/user.request';
 import { FormatUtil } from '@/utils/format';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import {
+  Avatar,
   Box,
   Button,
   Stack,
@@ -32,6 +33,8 @@ import { useEffect, useState } from 'react';
 import { BotPnlChart } from '../../components/chart/BotPnlChart';
 import { AppGrid } from '../../components/Grid';
 import { IThemeCustom } from '../theme/theme';
+import { GenerateUtil } from '@/utils/generate';
+import Constants from '@/utils/constant';
 
 const StyleBotCard = styled(CardWhiteShadow)(({ theme }) => ({
   height: '100%',
@@ -95,18 +98,22 @@ export const BotInfo = ({ bot }: { bot?: BotDto }) => {
   //   }
   //   // eslint-disable-next-line react-hooks/exhaustive-deps
   // }, [bot?.ownerId]);
-
+  const linkToDetail = bot?.slug
+  ? `/bot/${bot?.slug}'_'${bot?.id}`
+  : `/bot/${bot?.id}`;
   return (
     <Stack alignItems='center' spacing={1}>
-      <img
-        src='/images/robot-avatar.png'
-        width={38}
-        height={38}
+      <Avatar
+        src={GenerateUtil.url(bot?.avatar) || Constants.defaultAlphaImage}
+        sx={{
+          width: 38,
+          height: 38,
+        }}
         alt='robot avatar'
       />
       <Box>
         <NavigationLink
-          href={`/bot-detail?botname=${bot?.name}`}
+          href={linkToDetail}
           style={{ textDecoration: 'none' }}
         >
           <BotNameTypography
@@ -118,7 +125,7 @@ export const BotInfo = ({ bot }: { bot?: BotDto }) => {
           </BotNameTypography>
         </NavigationLink>
         <OwnerNameTypography component='h3'>
-          {owner?.name || bot?.owner?.name || 'Owner name'}
+          {bot?.owner?.name || bot?.creator?.name || 'Owner name'}
         </OwnerNameTypography>
       </Box>
     </Stack>
@@ -140,7 +147,7 @@ export function BotCard({
   } = useVisible();
   const { checkLogin } = useVerifyLogin();
 
-  const isRedMode = botPStatistic.rOneYear < 0;
+  const isRedMode = Number(botPStatistic?.rOneYear) < 0;
 
   const dispatch = useAppDispatch();
 

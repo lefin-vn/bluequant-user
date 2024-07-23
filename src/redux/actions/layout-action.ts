@@ -1,5 +1,6 @@
 import { PayloadName } from '@/dto/common.dto';
 import { ModalLayout, SnackBarMessage } from '../slices/layout-slice';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
 
 export type OpenModalFullLayout = Record<
   PayloadName,
@@ -7,6 +8,7 @@ export type OpenModalFullLayout = Record<
     modalLayout: ModalLayout;
     visible: boolean;
     isHideMainContent?: boolean;
+    botUpdate?: BotDto;
   }
 >;
 

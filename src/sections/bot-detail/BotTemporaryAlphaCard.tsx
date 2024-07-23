@@ -17,9 +17,19 @@ import {
 import { useAppDispatch } from '@/redux/store';
 import { userRequest } from '@/request/user.request';
 import { FormatUtil } from '@/utils/format';
-import { Box, Button, Divider, Stack, Typography, styled } from '@mui/material';
+import {
+  Avatar,
+  Box,
+  Button,
+  Divider,
+  Stack,
+  Typography,
+  styled,
+} from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
+import Constants from '@/utils/constant';
+import { GenerateUtil } from '@/utils/generate';
 
 const StyleAlphaCard = styled(CardWhiteShadow)(
   ({ theme }) => ({})
@@ -69,17 +79,20 @@ const AlphaInfo = ({ alpha }: { alpha: AlphaDto }) => {
     }
   }, [alpha.creatorId]);
 
+
   return (
     <Stack alignItems='center' spacing={1}>
-      <img
-        src='/images/robot-avatar.png'
-        width={38}
-        height={38}
+      <Avatar
+        src={GenerateUtil.url(alpha?.avatar) || Constants.defaultAlphaImage}
+        sx={{
+          width: 38,
+          height: 38,
+        }}
         alt='robot avatar'
       />
       <Box>
         <NavigationLink
-          href={`/alpha-detail?alphaName=${alpha.name}`}
+          href={`/alpha/${alpha.slug + '_' + alpha.id}`}
           style={{
             textDecoration: 'none',
           }}
@@ -119,6 +132,7 @@ export function BotTemporaryAlphaCard({
 
   const dispatch = useAppDispatch();
 
+  console.log('alphaPerformance: ', alphaPerformance);
   return (
     <StyleAlphaCard>
       <Stack justifyContent='space-between'>

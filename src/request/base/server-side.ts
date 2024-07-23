@@ -1,5 +1,5 @@
 import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
-import { BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
+import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
 import queryString from 'query-string';
 
 // server side request (fetch)
@@ -52,10 +52,10 @@ export class SSRequest {
     );
   };
 
-  static getBotDetailById = async (id): Promise<BotPStatisticDto> => {
+  static getBotDetailById = async (id): Promise<BotDto> => {
     // console.log(process.env.NODE_ENV);
     return await this.get(
-      `${this.botAuthUrl}/${id}`,
+      `${this.botUrl}/${id}`,
       {}
       // {
       //   next: { revalidate: this.reRenderExample },

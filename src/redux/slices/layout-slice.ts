@@ -1,9 +1,11 @@
+import { all } from 'redux-saga/effects';
 import { createSlice } from '@reduxjs/toolkit';
 import {
   OpenModalFullLayout,
   OpenSnackBarMessage,
 } from '../actions/layout-action';
 import { RootState } from '../store';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
 
 export enum ModalLayout {
   CREATE_BOT = 'CREATE_BOT',
@@ -21,6 +23,7 @@ export type ILayoutSlice = {
   snackbarMessage: SnackBarMessage;
   visibleSnackBarMess: boolean;
   isHideMainContent: boolean;
+  botUpdate: BotDto;
 };
 
 const initialState: ILayoutSlice = {
@@ -29,6 +32,7 @@ const initialState: ILayoutSlice = {
   snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
   visibleSnackBarMess: false,
   isHideMainContent: false,
+  botUpdate: {} as BotDto,
 };
 
 const sliceName = 'layoutSlice';
@@ -49,7 +53,9 @@ const layoutSlice = createSlice({
           : state.visibleModalLayout
             ? true
             : false;
+      state.botUpdate = payload.botUpdate || ({} as BotDto);
     },
+
     setSnackBarMessage: (
       state: ILayoutSlice,
       { payload }: OpenSnackBarMessage

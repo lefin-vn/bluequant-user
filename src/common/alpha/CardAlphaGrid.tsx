@@ -60,7 +60,7 @@ export const CardAlphaGridShare = ({
               setChooseBuyAlpha(alpha);
             }}
             isOnProfile={isOnProfile}
-            isChecked={alphasChecked?.includes(alpha)}
+            isChecked={alphasChecked?.some((a) => a.alpha?.id === alpha.id)}
             {...alphaCardProps}
           />
         </AppGrid>

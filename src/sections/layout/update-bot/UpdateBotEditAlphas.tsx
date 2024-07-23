@@ -27,9 +27,12 @@ import {
   buttonBaseClasses,
   styled,
 } from '@mui/material';
-import { Fragment, useEffect } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { UpdateBotSelectAlphasFooter } from './UpdateBotSelectAlphasFooter';
 import { UpdateBotSelectAlphasHeader } from './UpdateBotSelectAlphasHeader';
+import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { useModalLayout } from '@/hooks/use-modal-layout';
+import { getLayoutSlice } from '@/redux/slices/layout-slice';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',
@@ -57,12 +60,18 @@ const MainContainer = styled(AppContainer)(({ theme }) => ({
 export function UpdateBotEditAlphasComponent({
   handleUpdateState,
   handleCancel,
+  alphasChecked,
+  setAlphasChecked,
 }: {
   handleUpdateState: (state: UpdateBotState) => void;
   handleCancel: () => void;
+  alphasChecked: AlphaPerformanceDto[];
+  setAlphasChecked: (alpha: AlphaPerformanceDto[]) => void;
 }) {
   const { alphaMarketplace, loadingGetAlphaPStatsList } =
     useAppSelector(getAlphaSlice);
+
+  const { botUpdate } = useAppSelector(getLayoutSlice);
 
   const { handleChangePage, handleChangeSort, formik } = useFetchAlphaList({});
 
@@ -77,6 +86,12 @@ export function UpdateBotEditAlphasComponent({
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const onCheckAlpha = (alpha: AlphaPerformanceDto, isChecked) => {
+    isChecked
+      ? setAlphasChecked([...alphasChecked, alpha])
+      : setAlphasChecked(alphasChecked.filter((a) => a.id !== alpha.id));
+  };
 
   return (
     <MainComponent sx={{ position: 'relative' }}>
@@ -122,11 +137,14 @@ export function UpdateBotEditAlphasComponent({
               )}
               <CardAlphaGridShare
                 applyDefault
-                alphas={alphaMarketplace?.data}
+                alphas={botUpdate?.botAlphas || []}
                 alphaCardProps={{
                   enableCheckBox: true,
                   enableFollowHeart: false,
+                  onCheckSelect: onCheckAlpha,
+                  isChecked: true,
                 }}
+                // alphasChecked={alphasChecked}
               />
               {!!alphaMarketplace?.meta?.itemCount && (
                 <AppPagination
@@ -159,7 +177,7 @@ export function UpdateBotEditAlphasComponent({
       <ModalReviewSelectAlpha
         open={visibleModalReviewSelectAlpha}
         onClose={closeModalReviewSelectAlpha}
-        alphas={alphaMarketplace?.data}
+        alphas={botUpdate?.botAlphas || []}
       />
     </MainComponent>
   );

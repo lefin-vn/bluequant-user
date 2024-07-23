@@ -91,7 +91,7 @@ export function UserRegularBotCard({
   botPStatistic: BotPStatisticDto;
 }) {
   const t = useTranslations('index');
-  const isRedMode = botPStatistic.rOneYear < 0;
+  const isRedMode = Number(botPStatistic?.rOneYear) < 0;
   const dispatch = useAppDispatch();
 
   return (
