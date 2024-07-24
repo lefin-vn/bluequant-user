@@ -51,6 +51,8 @@ import { useState } from 'react';
 import { IThemeCustom } from '../theme/theme';
 import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
 import WalletIcon from '@mui/icons-material/Wallet';
+import SmartToyIcon from '@mui/icons-material/SmartToy';
+import InsertChartIcon from '@mui/icons-material/InsertChart';
 import { CreateAlphaModal } from '../user/modal-create-alpha/CreateAlphaModal';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
 import { GenerateUtil } from '@/utils/generate';
@@ -314,6 +316,33 @@ export function Header({ height }) {
                               </ListItemIcon>
                               <ListItemText>{t('profile')}</ListItemText>
                             </PopoverUserMenuItem>
+                            <PopoverUserMenuItem
+                              LinkComponent={IntLink}
+                              href='/my-profile?tab=ALPHA'
+                            >
+                              <ListItemIcon>
+                                <AppSvgIcon
+                                  width={24}
+                                  height={24}
+                                  icon={<InsertChartIcon />}
+                                />
+                              </ListItemIcon>
+                              <ListItemText>{t('alpha')}</ListItemText>
+                            </PopoverUserMenuItem>
+                            <PopoverUserMenuItem
+                              LinkComponent={IntLink}
+                              href='/my-profile?tab=BOT'
+                            >
+                              <ListItemIcon>
+                                <AppSvgIcon
+                                  width={24}
+                                  height={24}
+                                  icon={<SmartToyIcon />}
+                                />
+                              </ListItemIcon>
+                              <ListItemText>{t('bot')}</ListItemText>
+                            </PopoverUserMenuItem>
+
                             {/* <PopoverUserMenuItem onClick={handleClose}>
                               <ListItemIcon>
                                 <AppSvgIcon

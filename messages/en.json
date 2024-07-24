@@ -318,6 +318,7 @@
     "mint": "Mint",
     "mint_alpha": "Mint Alpha",
     "is_selling": "Is selling",
-    "mint_alpha_successfully": "Mint alpha successfully"
+    "mint_alpha_successfully": "Mint alpha successfully",
+    "is_minted": "Is minted"
   }
 }

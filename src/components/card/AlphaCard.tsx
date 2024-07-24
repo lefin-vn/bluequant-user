@@ -19,15 +19,19 @@ import {
   Box,
   Button,
   Chip,
+  IconButton,
   Stack,
   SxProps,
+  Tooltip,
   Typography,
   styled,
   svgIconClasses,
   typographyClasses,
 } from '@mui/material';
+import CheckIcon from '@mui/icons-material/Check';
+import CloseIcon from '@mui/icons-material/Close';
+import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
 import { useTranslations } from 'next-intl';
-import { useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { AppCheckbox } from '../input/Checkbox';
 import { AppGrid } from '../Grid';
@@ -87,6 +91,27 @@ const HaveOwnerBox = styled(Stack)(({ theme }) => ({
     color: '#0F8A6F',
   } as SxProps,
 }));
+const CustomTooltip = ({ title, children }) => (
+  <Tooltip
+    title={title}
+    arrow
+    componentsProps={{
+      tooltip: {
+        sx: {
+          backgroundColor: '#66aee3',
+          color: 'white',
+        },
+      },
+      arrow: {
+        sx: {
+          color: '#66aee3',
+        },
+      },
+    }}
+  >
+    {children}
+  </Tooltip>
+);
 
 const AlphaInfo = ({ alpha }: { alpha?: AlphaDto }) => {
   const [creator, setCreator] = useState<UserDto>();
@@ -127,9 +152,21 @@ const AlphaInfo = ({ alpha }: { alpha?: AlphaDto }) => {
           </AlphaNameTypography>
         </NavigationLink>
         {alpha?.owner === null ? (
-          <CreatorNameTypography component='h3'>
-            {creator?.name || alpha?.creator?.name || ''}
-          </CreatorNameTypography>
+          <Stack>
+            <CreatorNameTypography component='h3' sx={{ marginRight: '6px' }}>
+              {creator?.name || alpha?.creator?.name || ''}
+            </CreatorNameTypography>
+            <CustomTooltip title='Created by you'>
+              <IconButton sx={{ padding: 0 }}>
+                <ManageAccountsIcon
+                  sx={{
+                    color: '#66aee3',
+                    fontSize: '15px',
+                  }}
+                />
+              </IconButton>
+            </CustomTooltip>
+          </Stack>
         ) : (
           <CreatorNameTypography component='h3'>
             {alpha?.owner?.name}
@@ -174,7 +211,24 @@ export function AlphaCard({
     handleBuyAlpha(alphaPerformance);
     openModalBuyAlpha();
   };
-
+  const TitleStatusTooltip = (status) => {
+    switch (status) {
+      case AlphaStatus.PENDING:
+        return t('alpha_is_awaiting_approval');
+      case AlphaStatus.REJECT:
+        return t('alpha_is_rejected');
+    }
+  };
+  const colorStatus = (status: string) => {
+    switch (status) {
+      case AlphaStatus.REJECT:
+        return 'error';
+      case AlphaStatus.PENDING:
+        return 'primary';
+      case AlphaStatus.APPROVE:
+        return 'success';
+    }
+  };
   return (
     <StyleAlphaCard className='alpha-card'>
       <Stack justifyContent='space-between'>
@@ -197,31 +251,6 @@ export function AlphaCard({
         )}
         {/* <AppSvgIcon height={24} width={24} icon={<HeartFillSvg />} /> */}
       </Stack>
-      {haveCreated ? (
-        <Chip
-          label={t('created_by_you')}
-          color='success'
-          variant='outlined'
-          sx={{
-            fontSize: 10,
-            height: 15,
-            ml: 5,
-            borderRadius: 1,
-            '& .MuiChip-label': {
-              padding: '0 5px',
-            },
-          }}
-        />
-      ) : (
-        <Chip
-          label=''
-          sx={{
-            height: 15,
-            visibility: 'hidden',
-          }}
-        />
-      )}
-
       <AppGrid mt={2} mb={1} container>
         <AppGrid xs={6}>
           <AlphaValueTypography
@@ -243,46 +272,65 @@ export function AlphaCard({
           </AlphaValueDesTypography>
         </AppGrid>
       </AppGrid>
+      {(haveOwned || haveCreated) && isOnProfile && (
+        <Stack justifyContent='space-between' mb={2}>
+          <Stack direction='column' alignItems='center'>
+            <Typography sx={{ fontWeight: 400, fontSize: '12px' }}>
+              {t('status')}
+            </Typography>
+            <CustomTooltip
+              title={TitleStatusTooltip(alphaPerformance?.alpha?.status)}
+            >
+              <Chip
+                label={alphaPerformance?.alpha?.status}
+                color={colorStatus(alphaPerformance?.alpha?.status as string)}
+                variant='outlined'
+                sx={{
+                  cursor: 'pointer',
+                  fontSize: 10,
+                  height: 15,
+                  marginTop: '2px',
+                  borderRadius: 1,
+                  '& .MuiChip-label': {
+                    padding: '0 5px',
+                  },
+                }}
+              />
+            </CustomTooltip>
+          </Stack>
+
+          <Stack direction='column' alignItems='center'>
+            <Typography
+              sx={{ fontWeight: 400, fontSize: '12px', marginBottom: '2px' }}
+            >
+              {FormatUtil.capitalizeFirstLetter(t('is_selling'))}
+            </Typography>
+            {alphaPerformance?.alpha?.isSelling ? (
+              <CheckIcon sx={{ color: '#66aee3', fontSize: '15px' }} />
+            ) : (
+              <CloseIcon sx={{ color: '#ff00009e', fontSize: '15px' }} />
+            )}
+          </Stack>
+          <Stack direction='column' alignItems='center'>
+            <Typography
+              sx={{ fontWeight: 400, fontSize: '12px', marginBottom: '2px' }}
+            >
+              {FormatUtil.capitalizeFirstLetter(t('is_minted'))}
+            </Typography>
+            {alphaPerformance?.alpha?.tokenId ? (
+              <CheckIcon sx={{ color: '#66aee3', fontSize: '15px' }} />
+            ) : (
+              <CloseIcon sx={{ color: '#ff00009e', fontSize: '15px' }} />
+            )}
+          </Stack>
+        </Stack>
+      )}
       <AlphaPnlChart
         isRedMode={true}
         dataFilePath={alphaPerformance?.alpha?.pnlUrl}
       />
 
-      {(haveOwned || haveCreated) && isOnProfile && (
-        <HaveOwnerBox>
-          {alphaPerformance?.alpha?.isSelling ? (
-            <Chip
-              label={t('alpha_is_on_sale ')}
-              color='primary'
-              variant='outlined'
-              sx={{
-                marginTop: 1.8,
-                width: '100%',
-                borderRadius: 1,
-                '&.MuiChip-colorPrimary': {
-                  color: 'linear-gradient(to right, #00B9FF, #0045DB, #0033C7)',
-                },
-              }}
-            />
-          ) : (
-            <Chip
-              label={t('alphas_not_yet_for_sale')}
-              color='warning'
-              variant='outlined'
-              sx={{ marginTop: 1.8, width: '100%', borderRadius: 1 }}
-            />
-          )}
-        </HaveOwnerBox>
-      )}
-      {haveCreated && !haveOwned && (
-        <Chip
-          label={t('others_owner')}
-          color='warning'
-          variant='outlined'
-          sx={{ marginTop: 1.8, width: '100%', borderRadius: 1 }}
-        />
-      )}
-      {alphaPerformance.alpha?.owner?.id === myProfile?.id && (
+      {alphaPerformance.alpha?.owner?.id === myProfile?.id && !isOnProfile && (
         <Chip
           label={t('have_owned')}
           color='warning'
@@ -311,22 +359,24 @@ export function AlphaCard({
           </Stack>
         )}
 
-      {alphaPerformance?.alpha?.status === AlphaStatus.PENDING && (
-        <Chip
-          label={t('alpha_is_awaiting_approval')}
-          color='warning'
-          variant='outlined'
-          sx={{ marginTop: 1.5, width: '100%', borderRadius: 1 }}
-        />
-      )}
-      {alphaPerformance?.alpha?.status === AlphaStatus.REJECT && (
-        <Chip
-          label={t('alpha_is_rejected')}
-          color='warning'
-          variant='outlined'
-          sx={{ marginTop: 1.5, width: '100%', borderRadius: 1 }}
-        />
-      )}
+      {alphaPerformance?.alpha?.status === AlphaStatus.PENDING &&
+        !isOnProfile && (
+          <Chip
+            label={t('alpha_is_awaiting_approval')}
+            color='warning'
+            variant='outlined'
+            sx={{ marginTop: 1.5, width: '100%', borderRadius: 1 }}
+          />
+        )}
+      {alphaPerformance?.alpha?.status === AlphaStatus.REJECT &&
+        !isOnProfile && (
+          <Chip
+            label={t('alpha_is_rejected')}
+            color='warning'
+            variant='outlined'
+            sx={{ marginTop: 1.5, width: '100%', borderRadius: 1 }}
+          />
+        )}
     </StyleAlphaCard>
   );
 }
