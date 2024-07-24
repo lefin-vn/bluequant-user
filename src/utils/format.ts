@@ -34,7 +34,12 @@ export class FormatUtil {
       value.length - endLength
     )}`;
   };
-
+  static capitalizeFirstLetter = (string) => {
+    return string
+      .split(' ')
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
+  };
   static ellipsisAddress = (address: string) =>
     FormatUtil.ellipsisCenter(address, 6, 6);
 

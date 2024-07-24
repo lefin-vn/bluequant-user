@@ -112,12 +112,6 @@ const CustomTooltip = ({ title, children }) => (
     {children}
   </Tooltip>
 );
-const capitalizeFirstLetter = (string) => {
-  return string
-    .split(' ')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
-};
 
 const AlphaInfo = ({ alpha }: { alpha?: AlphaDto }) => {
   const [creator, setCreator] = useState<UserDto>();
@@ -218,12 +212,21 @@ export function AlphaCard({
     openModalBuyAlpha();
   };
   const TitleStatusTooltip = (status) => {
-    console.log(status);
     switch (status) {
       case AlphaStatus.PENDING:
         return t('alpha_is_awaiting_approval');
       case AlphaStatus.REJECT:
         return t('alpha_is_rejected');
+    }
+  };
+  const colorStatus = (status: string) => {
+    switch (status) {
+      case AlphaStatus.REJECT:
+        return 'error';
+      case AlphaStatus.PENDING:
+        return 'primary';
+      case AlphaStatus.APPROVE:
+        return 'success';
     }
   };
   return (
@@ -279,8 +282,8 @@ export function AlphaCard({
               title={TitleStatusTooltip(alphaPerformance?.alpha?.status)}
             >
               <Chip
-                label={t('status')}
-                color='primary'
+                label={alphaPerformance?.alpha?.status}
+                color={colorStatus(alphaPerformance?.alpha?.status as string)}
                 variant='outlined'
                 sx={{
                   cursor: 'pointer',
@@ -300,7 +303,7 @@ export function AlphaCard({
             <Typography
               sx={{ fontWeight: 400, fontSize: '12px', marginBottom: '2px' }}
             >
-              {capitalizeFirstLetter(t('is_selling'))}
+              {FormatUtil.capitalizeFirstLetter(t('is_selling'))}
             </Typography>
             {alphaPerformance?.alpha?.isSelling ? (
               <CheckIcon sx={{ color: '#66aee3', fontSize: '15px' }} />
@@ -312,7 +315,7 @@ export function AlphaCard({
             <Typography
               sx={{ fontWeight: 400, fontSize: '12px', marginBottom: '2px' }}
             >
-              {capitalizeFirstLetter(t('is_minted'))}
+              {FormatUtil.capitalizeFirstLetter(t('is_minted'))}
             </Typography>
             {alphaPerformance?.alpha?.tokenId ? (
               <CheckIcon sx={{ color: '#66aee3', fontSize: '15px' }} />
