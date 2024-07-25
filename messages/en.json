@@ -319,6 +319,7 @@
     "mint_alpha": "Mint Alpha",
     "is_selling": "Is selling",
     "mint_alpha_successfully": "Mint alpha successfully",
-    "is_minted": "Is minted"
+    "is_minted": "Is minted",
+    "enum_MINT_ALPHA": "Mint Alpha"
   }
 }

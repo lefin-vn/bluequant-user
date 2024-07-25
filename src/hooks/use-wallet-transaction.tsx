@@ -33,8 +33,8 @@ export function useWalletTransaction() {
     switch (transaction.type) {
       case TransactionType.BUY_ALPHA:
         return isReceiver
-          ? `- ${calculateAmount(transaction)}$ `
-          : `+ ${calculateAmount(transaction)}$ `;
+          ? `+ ${calculateAmount(transaction)}$ `
+          : `- ${calculateAmount(transaction)}$ `;
       case TransactionType.ERC20_APPROVE:
         return (
           <AppTooltip
@@ -62,7 +62,7 @@ export function useWalletTransaction() {
     const isReceiver = transaction.receiverId === myProfile?.id;
     switch (transaction.type) {
       case TransactionType.BUY_ALPHA:
-        return isReceiver ? '#D2311B' : '#0F8A6F';
+        return isReceiver ? '#0F8A6F' : '#D2311B';
     }
   };
   const valueFee = (transaction) => {
