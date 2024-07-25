@@ -11,9 +11,7 @@ class BotRequest extends AxiosCSRequest {
     return await this.get('/marketplace', params);
   };
 
-  getAll = async (
-    params: GetBotPStatisticsDto
-  ): Promise<PageDto<BotPStatisticDto>> => {
+  getAll = async (params: GetBotPStatisticsDto): Promise<PageDto<BotDto>> => {
     return await this.get('/all', params);
   };
 

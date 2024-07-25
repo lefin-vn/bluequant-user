@@ -58,7 +58,7 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
     setCreateBotState(value);
   };
 
-  const postNewBot = async (data?: any) => {
+  const handleCreateBot = async (data?: any) => {
     try {
       setIsLoading(true);
       await botAuthRequest.create(data);
@@ -81,7 +81,7 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
         ...value,
         botAlphas: alphasChecked,
       };
-      postNewBot(dataPost);
+      handleCreateBot(dataPost);
     }
   };
 
