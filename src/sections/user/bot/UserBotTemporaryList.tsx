@@ -24,7 +24,6 @@ export function UserBotTemporaryList() {
   const t = useTranslations('index');
   const dispatch = useAppDispatch();
   console.log('render2', botPStatsList);
-  const temporaryBotPStatsList = botPStatsList?.data?.slice(0, 3);
   return (
     <CardWhiteShadow
       sx={(theme) => ({

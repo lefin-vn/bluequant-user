@@ -9,12 +9,14 @@ import {
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { UpdateBotEditAlphasComponent } from './UpdateBotEditAlphas';
 import { UpdateBotAddMoreAlphaComponent } from './UpdateBotAddAlphas';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import {
+  getAlphaPStatsSuccess,
+  getAlphaSlice,
+} from '@/redux/slices/alpha-slice';
 
 export function UpdateBotComponent({ onClose }: { onClose: any }) {
-  useFetchAlphaList({ take: 9 });
-
   const { updateBotState } = useAppSelector(getBotSlice);
   const [alphasChecked, setAlphasChecked] = useState<AlphaPerformanceDto[]>([]);
 

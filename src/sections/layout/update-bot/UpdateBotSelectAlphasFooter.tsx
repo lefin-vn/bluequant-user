@@ -6,6 +6,7 @@ import {
 } from '@/components/card/Container';
 
 import { Button, Stack, styled } from '@mui/material';
+import { useTranslations } from 'next-intl';
 
 const MainComponent = styled(Stack)(({ theme }) => ({
   position: 'fixed',
@@ -19,24 +20,34 @@ const MainComponent = styled(Stack)(({ theme }) => ({
 export function UpdateBotSelectAlphasFooter({
   onReview,
   onCancel,
+  onConfirm,
+  onDelete,
 }: {
   onReview: any;
   onCancel: any;
+  onConfirm: any;
+  onDelete: any;
 }) {
+  const t = useTranslations('index');
   return (
     <MainComponent>
       <AppContainer maxWidth='xl'>
         <ChildPaddingContainer>
           <Stack justifyContent='space-between'>
-            <Button variant='outlined' onClick={onReview}>
-              Review
-            </Button>
             <Stack alignItems='center' spacing={2}>
               <Button variant='outlined' onClick={onCancel}>
-                Cancel
+                {t('cancel')}
               </Button>
-              <Button variant='contained' color='error' onClick={onCancel}>
-                Remove
+              <Button variant='contained' color='error' onClick={onDelete}>
+                {t('delete_val', { value: '' })}
+              </Button>
+            </Stack>
+            <Stack spacing={2} alignItems='center'>
+              <Button variant='outlined' onClick={onReview}>
+                {t('review_val', { value: '' })}
+              </Button>
+              <Button variant='outlined' onClick={onConfirm} className='custom'>
+                {t('confirm')}
               </Button>
             </Stack>
           </Stack>

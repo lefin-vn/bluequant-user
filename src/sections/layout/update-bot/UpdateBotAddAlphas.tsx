@@ -194,6 +194,7 @@ export function UpdateBotAddMoreAlphaComponent({
         open={visibleModalReviewSelectAlpha}
         onClose={closeModalReviewSelectAlpha}
         alphas={alphasCheckedTemporary}
+        onCheckSelect={onCheckAlpha}
       />
     </MainComponent>
   );

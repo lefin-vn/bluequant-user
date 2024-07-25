@@ -6,6 +6,7 @@ import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import { Box, Button, Stack, SxProps, Typography, styled } from '@mui/material';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { useTranslations } from 'next-intl';
+import { IAlphaCardProps } from '../card/AlphaCard';
 
 const CloseBtn = styled(Button)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -21,10 +22,12 @@ export function ModalReviewSelectAlpha({
   open,
   onClose,
   alphas = [],
+  onCheckSelect,
 }: {
   open: boolean;
   onClose?: any;
   alphas: AlphaPerformanceDto[];
+  onCheckSelect: IAlphaCardProps['onCheckSelect'];
 }) {
   const t = useTranslations('index');
   return (
@@ -45,7 +48,9 @@ export function ModalReviewSelectAlpha({
             isChecked: true,
             enableFollowHeart: false,
             showBtnBuy: false,
+            onCheckSelect: onCheckSelect,
           }}
+          overflowLazyLoad
         />
       </Box>
     </AppModal>

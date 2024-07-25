@@ -15,25 +15,30 @@ import {
   Typography,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 
 export interface IAlphaListTopWarp {
   totalAlpha: number;
   statusAlpha?: AlphaStatus;
   sortValue: GetAlphaPStatisticsSort;
+  isChecked?: boolean;
   enableSelectOwner?: boolean;
   enableCheckSelectAlpha?: boolean;
   callBackSortSelect: (value: GetAlphaPStatisticsSort) => void;
   callbackChangeStatus?: (status: AlphaStatus) => void;
+  callBackSelect?: (value: boolean) => void;
 }
 
 export function AlphaListTopWrap({
   sortValue,
   statusAlpha,
   totalAlpha = 0,
+  isChecked = false,
   enableSelectOwner = false,
   enableCheckSelectAlpha = false,
   callbackChangeStatus,
   callBackSortSelect,
+  callBackSelect,
 }: IAlphaListTopWarp) {
   const t = useTranslations('index');
   const handleChangeSelect = (event: SelectChangeEvent) => {
@@ -44,11 +49,17 @@ export function AlphaListTopWrap({
       callbackChangeStatus(event.target.value as AlphaStatus);
   };
 
+  const handleCheck = (value) => {
+    callBackSelect && callBackSelect(value);
+  };
+
   return (
     <CardWhiteShadow sx={{ marginBottom: 2.5, p: 2 }}>
       <Stack justifyContent='space-between' alignItems='center'>
         <Box>
-          {enableCheckSelectAlpha && <AppCheckbox partChecked />}
+          {enableCheckSelectAlpha && (
+            <AppCheckbox onChange={handleCheck} isChecked={isChecked} />
+          )}
           <Typography
             variant={'body' as any}
             color={'body' as any}

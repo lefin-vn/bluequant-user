@@ -8,8 +8,11 @@ import { CreateBotComponent } from './create-bot/CreateBotComponent';
 import { UpdateBotComponent } from './update-bot/UpdateBotComponent';
 
 export function ModalFullLayout() {
-  const { modalLayout, handleClose } = useModalLayout();
+  const { visibleModalLayout, modalLayout, handleClose } = useModalLayout();
 
+  if (!visibleModalLayout) {
+    return <></>;
+  }
   switch (modalLayout) {
     case ModalLayout.CREATE_BOT:
       return (

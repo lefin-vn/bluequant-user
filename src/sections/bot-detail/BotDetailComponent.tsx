@@ -29,8 +29,6 @@ type IBotDetailComponent = {
 };
 // #RESPONSIVE
 export const BotDetailComponent = ({ bot }: IBotDetailComponent) => {
-  useFetchAlphaList({ take: 8 });
-
   const t = useTranslations('index');
 
   const isSmDown = useMediaQuery((theme: Theme) =>

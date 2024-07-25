@@ -1,5 +1,6 @@
 'use client';
 
+import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import {
   AppContainer,
   ChildPaddingContainer,
@@ -7,32 +8,35 @@ import {
 import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { AppGrid } from '@/components/Grid';
 import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlpha';
-import { AppPagination } from '@/components/Pagination';
-import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
+import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { useVisible } from '@/hooks/use-visible';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { UpdateBotState } from '@/redux/slices/bot-slice';
-import { useAppSelector } from '@/redux/store';
-import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
+import {
+  getLayoutSlice,
+  ModalLayout,
+  setModalFullLayout,
+} from '@/redux/slices/layout-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { botAuthRequest } from '@/request/bot.request';
+import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import {
   Button,
+  buttonBaseClasses,
   Hidden,
   LinearProgress,
   Stack,
+  styled,
   SxProps,
   Typography,
-  buttonBaseClasses,
-  styled,
 } from '@mui/material';
-import { Fragment, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
 import { UpdateBotSelectAlphasFooter } from './UpdateBotSelectAlphasFooter';
 import { UpdateBotSelectAlphasHeader } from './UpdateBotSelectAlphasHeader';
-import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
-import { useModalLayout } from '@/hooks/use-modal-layout';
-import { getLayoutSlice } from '@/redux/slices/layout-slice';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',
@@ -68,14 +72,20 @@ export function UpdateBotEditAlphasComponent({
   alphasChecked: AlphaPerformanceDto[];
   setAlphasChecked: (alpha: AlphaPerformanceDto[]) => void;
 }) {
-  const { alphaMarketplace, loadingGetAlphaPStatsList } =
-    useAppSelector(getAlphaSlice);
+  const {
+    alphaMarketplace,
+    loadingGetAlphaPStatsList,
+    paramsGetAlphaMarketplace,
+  } = useAppSelector(getAlphaSlice);
 
+  const [alphasOld, setAlphasOld] = useState<AlphaPerformanceDto[]>([]);
   const { botUpdate } = useAppSelector(getLayoutSlice);
 
-  const { handleChangePage, handleChangeSort, formik } = useFetchAlphaList({});
+  const dispatch = useAppDispatch();
 
-  const { paramsGetAlphaMarketplace } = useAppSelector(getAlphaSlice);
+  const { handleChangeSort, formik } = useFetchAlphaList({
+    take: 10000,
+  });
 
   const {
     open: visibleModalReviewSelectAlpha,
@@ -85,14 +95,55 @@ export function UpdateBotEditAlphasComponent({
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    setAlphasChecked(botUpdate.botAlphas);
   }, []);
 
   const onCheckAlpha = (alpha: AlphaPerformanceDto, isChecked) => {
     isChecked
       ? setAlphasChecked([...alphasChecked, alpha])
-      : setAlphasChecked(alphasChecked.filter((a) => a.id !== alpha.id));
+      : setAlphasChecked(
+          alphasChecked.filter((a) => a.alpha?.id !== alpha?.alpha?.id)
+        );
+  };
+  const handleUpdateBot = async () => {
+    try {
+      const postData = { name: botUpdate.name, botAlphas: alphasChecked };
+      await botAuthRequest.update(botUpdate.id, postData);
+      dispatch(
+        setModalFullLayout({
+          visible: false,
+          modalLayout: ModalLayout.UPDATE_BOT,
+        })
+      );
+    } catch (error: any) {
+      toast.error(error.data.message);
+    }
+  };
+  const handleDeleteBot = () => {
+    console.log('botID', botUpdate?.id);
   };
 
+  const handleSelectAll = (value) => {
+    if (value) {
+      setAlphasOld(alphasChecked);
+      const combinedArray = [...alphaMarketplace.data, ...botUpdate?.botAlphas];
+      const uniqueArray = combinedArray.filter(
+        (obj, index, self) =>
+          index === self.findIndex((t) => t.alpha?.id === obj.alpha?.id)
+      );
+      setAlphasChecked(uniqueArray);
+    } else {
+      setAlphasChecked(alphasOld);
+    }
+  };
+  const isChecked = () => {
+    if (!alphasChecked.length || !alphaMarketplace.data?.length) return false;
+    const setArray1 = new Set(alphasChecked.map((obj) => obj.alpha?.id));
+    const isArray2InArray1 = alphaMarketplace.data.every((obj) =>
+      setArray1.has(obj.alpha?.id)
+    );
+    return isArray2InArray1;
+  };
   return (
     <MainComponent sx={{ position: 'relative' }}>
       <MainContainer maxWidth='xl'>
@@ -105,14 +156,14 @@ export function UpdateBotEditAlphasComponent({
                   Edit bot
                 </Typography>
               </Stack>
-              <ButtonAdd
+              {/* <ButtonAdd
                 onClick={() => handleUpdateState(UpdateBotState.ADD_MORE_ALPHA)}
                 variant='outlined'
                 size='small'
                 className='custom'
               >
                 + Add new alpha
-              </ButtonAdd>
+              </ButtonAdd> */}
             </Stack>
           </Hidden>
           <AppGrid container spacing={2.5} mt={3}>
@@ -127,9 +178,11 @@ export function UpdateBotEditAlphasComponent({
                   sortValue={
                     paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
                   }
-                  totalAlpha={alphaMarketplace?.meta?.itemCount || 0}
+                  totalAlpha={alphaMarketplace.meta?.itemCount || 0}
                   callBackSortSelect={handleChangeSort}
                   enableCheckSelectAlpha
+                  callBackSelect={handleSelectAll}
+                  isChecked={isChecked()}
                 />
               </Hidden>
               {loadingGetAlphaPStatsList && (
@@ -137,22 +190,21 @@ export function UpdateBotEditAlphasComponent({
               )}
               <CardAlphaGridShare
                 applyDefault
-                alphas={botUpdate?.botAlphas || []}
+                alphas={alphaMarketplace.data}
                 alphaCardProps={{
                   enableCheckBox: true,
                   enableFollowHeart: false,
                   onCheckSelect: onCheckAlpha,
-                  isChecked: true,
                 }}
-                // alphasChecked={alphasChecked}
+                alphasChecked={alphasChecked}
               />
-              {!!alphaMarketplace?.meta?.itemCount && (
+              {/* {!!alphaMarketplace?.meta?.itemCount && (
                 <AppPagination
                   callbackChangePage={handleChangePage}
                   count={alphaMarketplace.meta.pageCount}
                   page={alphaMarketplace.meta.page + 1}
                 />
-              )}
+              )} */}
             </AppGrid>
           </AppGrid>
         </ChildPaddingContainer>
@@ -173,11 +225,14 @@ export function UpdateBotEditAlphasComponent({
       <UpdateBotSelectAlphasFooter
         onReview={openModalReviewSelectAlpha}
         onCancel={handleCancel}
+        onConfirm={handleUpdateBot}
+        onDelete={handleDeleteBot}
       />
       <ModalReviewSelectAlpha
         open={visibleModalReviewSelectAlpha}
         onClose={closeModalReviewSelectAlpha}
-        alphas={botUpdate?.botAlphas || []}
+        alphas={alphasChecked}
+        onCheckSelect={onCheckAlpha}
       />
     </MainComponent>
   );

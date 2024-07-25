@@ -11,6 +11,7 @@ import { useAppSelector } from '@/redux/store';
 import { GenerateUtil } from '@/utils/generate';
 import { Grid2Props } from '@mui/material';
 import React, { useMemo, useState } from 'react';
+import LazyLoad from 'react-lazyload';
 
 export const CardAlphaGridShare = ({
   alphas,
@@ -20,10 +21,12 @@ export const CardAlphaGridShare = ({
   spacing,
   isOnProfile = false,
   alphasChecked,
+  overflowLazyLoad = false,
   ...containerProps
 }: {
   alphas: AlphaPerformanceDto[];
   applyDefault?: boolean;
+  overflowLazyLoad?: boolean;
   itemProps?: Grid2Props;
   alphaCardProps?: IAlphaCardProps;
   isOnProfile?: boolean;
@@ -51,18 +54,26 @@ export const CardAlphaGridShare = ({
           xs={itemProps?.xs || defaultXs}
           sm={itemProps?.sm || defaultSm}
         >
-          <AlphaCard
-            alphaPerformance={alpha}
-            haveOwned={GenerateUtil.isOwnerAlpha(myProfile?.id, alpha?.alpha)}
-            haveCreated={myProfile?.id === alpha?.alpha?.creator?.id}
-            openModalBuyAlpha={openModalBuyAlpha}
-            handleBuyAlpha={(alpha) => {
-              setChooseBuyAlpha(alpha);
-            }}
-            isOnProfile={isOnProfile}
-            isChecked={alphasChecked?.some((a) => a.alpha?.id === alpha.id)}
-            {...alphaCardProps}
-          />
+          <LazyLoad
+            style={{ height: '100%' }}
+            height={200}
+            overflow={overflowLazyLoad}
+          >
+            <AlphaCard
+              alphaPerformance={alpha}
+              haveOwned={GenerateUtil.isOwnerAlpha(myProfile?.id, alpha?.alpha)}
+              haveCreated={myProfile?.id === alpha?.alpha?.creator?.id}
+              openModalBuyAlpha={openModalBuyAlpha}
+              handleBuyAlpha={(alpha) => {
+                setChooseBuyAlpha(alpha);
+              }}
+              isOnProfile={isOnProfile}
+              isChecked={alphasChecked?.some(
+                (a) => a.alpha?.id === alpha.alpha?.id
+              )}
+              {...alphaCardProps}
+            />
+          </LazyLoad>
         </AppGrid>
       ))
     );

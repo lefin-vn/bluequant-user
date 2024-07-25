@@ -10,12 +10,15 @@ import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { AppGrid } from '@/components/Grid';
 import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlpha';
 import { AppPagination } from '@/components/Pagination';
-import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { useVisible } from '@/hooks/use-visible';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
-import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
+import {
+  AlphaListTopWrap,
+  IAlphaListTopWarp,
+} from '@/sections/alpha-list/AlphaListTopWrap';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import {
   Hidden,
@@ -52,13 +55,15 @@ export function CreateBotSelectAlphas({
   handleChangeSort,
   formik,
   onCheckSelect,
+  handleSelectAll,
 }: {
   handleUpdateState: () => void;
   handleCancel: () => void;
-  alphasChecked: AlphaDto[];
+  alphasChecked: AlphaPerformanceDto[];
   handleChangePage: (value: number) => void;
   handleChangeSort: (value: GetAlphaPStatisticsSort) => void;
   formik: any;
+  handleSelectAll: IAlphaListTopWarp['callBackSelect'];
   onCheckSelect: IAlphaCardProps['onCheckSelect'];
 }) {
   const { alphaMarketplace, loadingGetAlphaPStatsList } =
@@ -82,6 +87,15 @@ export function CreateBotSelectAlphas({
   }, []);
 
   const t = useTranslations('index');
+
+  const isChecked = () => {
+    if (!alphasChecked.length || !alphaMarketplace.data?.length) return false;
+    const setArray1 = new Set(alphasChecked.map((obj) => obj.alpha?.id));
+    const isArray2InArray1 = alphaMarketplace.data.every((obj) =>
+      setArray1.has(obj.alpha?.id)
+    );
+    return isArray2InArray1;
+  };
 
   return (
     <MainComponent sx={{ position: 'relative' }}>
@@ -110,6 +124,8 @@ export function CreateBotSelectAlphas({
                   totalAlpha={alphaMarketplace?.meta?.itemCount || 0}
                   callBackSortSelect={handleChangeSort}
                   enableCheckSelectAlpha
+                  callBackSelect={handleSelectAll}
+                  isChecked={isChecked()}
                 />
               </Hidden>
               {loadingGetAlphaPStatsList && (
@@ -156,6 +172,7 @@ export function CreateBotSelectAlphas({
         open={visibleModalReviewSelectAlpha}
         onClose={closeModalReviewSelectAlpha}
         alphas={alphasChecked}
+        onCheckSelect={onCheckSelect}
       />
     </MainComponent>
   );

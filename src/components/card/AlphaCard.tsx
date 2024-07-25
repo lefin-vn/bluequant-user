@@ -150,7 +150,7 @@ const AlphaInfo = ({ alpha, myProfile }: { alpha?: AlphaDto; myProfile }) => {
             className='ellipsis'
             component='h2'
           >
-            {alpha?.name}
+            {alpha?.name || 'Alpha name'}
           </AlphaNameTypography>
         </NavigationLink>
         {alpha?.owner === null ? (
@@ -173,7 +173,7 @@ const AlphaInfo = ({ alpha, myProfile }: { alpha?: AlphaDto; myProfile }) => {
           </Stack>
         ) : (
           <CreatorNameTypography component='h3'>
-            {alpha?.owner?.name}
+            {alpha?.owner?.name || alpha?.creator?.name || ''}
           </CreatorNameTypography>
         )}
       </Box>

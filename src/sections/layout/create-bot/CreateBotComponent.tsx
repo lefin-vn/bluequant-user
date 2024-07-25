@@ -14,19 +14,22 @@ import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { CreateBotSelectAlphas } from './CreateBotSelectAlphas';
+import { getAlphaSlice } from '@/redux/slices/alpha-slice';
+import { useAppSelector } from '@/redux/store';
 
 export function CreateBotComponent({ onClose }: { onClose: any }) {
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [alphasChecked, setAlphasChecked] = useState<AlphaPerformanceDto[]>([]);
   const t = useTranslations('index');
-
+  const [alphasOld, setAlphasOld] = useState<AlphaPerformanceDto[]>([]);
+  const { alphaMarketplace } = useAppSelector(getAlphaSlice);
   const {
     handleChangePage,
     handleChangeSort,
     formik: formikUseFetch,
   } = useFetchAlphaList({
-    take: 9,
+    take: 1000,
   });
 
   const [createBotState, setCreateBotState] = useState<CreateBotState>(
@@ -92,7 +95,23 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
   const onCheckSelect = (alpha: AlphaPerformanceDto, isChecked) => {
     isChecked
       ? setAlphasChecked([...alphasChecked, alpha])
-      : setAlphasChecked(alphasChecked.filter((a) => a.id !== alpha.id));
+      : setAlphasChecked(
+          alphasChecked.filter((a) => a.alpha?.id !== alpha.alpha?.id)
+        );
+  };
+
+  const handleSelectAll = (value) => {
+    if (value) {
+      setAlphasOld(alphasChecked);
+      const combinedArray = [...alphaMarketplace.data, ...alphasChecked];
+      const uniqueArray = combinedArray.filter(
+        (obj, index, self) =>
+          index === self.findIndex((t) => t.alpha?.id === obj.alpha?.id)
+      );
+      setAlphasChecked(uniqueArray);
+    } else {
+      setAlphasChecked(alphasOld);
+    }
   };
 
   const renderMainContent = () => {
@@ -107,6 +126,7 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
             handleChangeSort={handleChangeSort}
             formik={formikUseFetch}
             onCheckSelect={onCheckSelect}
+            handleSelectAll={handleSelectAll}
           />
         );
       case CreateBotState.FORM_INPUT:
