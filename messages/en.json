@@ -305,6 +305,7 @@
     "enum_SELL_ALPHA": "Sell Alpha",
     "enum_BUY_ALPHA": "Buy Alpha",
     "enum_ERC20_APPROVE": "Token Approval",
+    "enum_MINT_ALPHA": "Mint Alpha",
     "others_owner": "Alpha I Made, Others' owner",
     "submit": "Submit",
     "update_market": "Update Market",
@@ -320,6 +321,14 @@
     "is_selling": "Is selling",
     "mint_alpha_successfully": "Mint alpha successfully",
     "is_minted": "Is minted",
-    "enum_MINT_ALPHA": "Mint Alpha"
+    "facebook": "Facebook",
+    "linkedin": "Linkedin",
+    "x": "X",
+    "instagram": "Instagram",
+    "review_val": "Review {value}",
+    "delete_val": "Delete {value}",
+    "change_val": "Change {value}",
+    "update_on-chain": "Update on-chain",
+    "update_alpha_on-chain": "Update alpha on-chain"
   }
 }
