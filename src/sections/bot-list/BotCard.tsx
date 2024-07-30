@@ -99,8 +99,8 @@ export const BotInfo = ({ bot }: { bot?: BotDto }) => {
   //   // eslint-disable-next-line react-hooks/exhaustive-deps
   // }, [bot?.ownerId]);
   const linkToDetail = bot?.slug
-  ? `/bot/${bot?.slug}'_'${bot?.id}`
-  : `/bot/${bot?.id}`;
+    ? `/bot/${bot?.slug}_${bot?.id}`
+    : `/bot/${bot?.id}`;
   return (
     <Stack alignItems='center' spacing={1}>
       <Avatar
@@ -112,10 +112,7 @@ export const BotInfo = ({ bot }: { bot?: BotDto }) => {
         alt='robot avatar'
       />
       <Box>
-        <NavigationLink
-          href={linkToDetail}
-          style={{ textDecoration: 'none' }}
-        >
+        <NavigationLink href={linkToDetail} style={{ textDecoration: 'none' }}>
           <BotNameTypography
             title={bot?.name}
             className='ellipsis'

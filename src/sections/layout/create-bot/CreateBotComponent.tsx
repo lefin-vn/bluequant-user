@@ -16,6 +16,7 @@ import * as Yup from 'yup';
 import { CreateBotSelectAlphas } from './CreateBotSelectAlphas';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
+import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 
 export function CreateBotComponent({ onClose }: { onClose: any }) {
   const [errorMessage, setErrorMessage] = useState('');
@@ -30,6 +31,8 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
     formik: formikUseFetch,
   } = useFetchAlphaList({
     take: 1000,
+    status: AlphaStatus.APPROVE,
+    isSelling: true,
   });
 
   const [createBotState, setCreateBotState] = useState<CreateBotState>(
@@ -62,7 +65,7 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
     try {
       setIsLoading(true);
       await botAuthRequest.create(data);
-      await toast.success(GenerateUtil.CreateSuccessMsg(t, 'bot'));
+      await toast.success(GenerateUtil.CreateSuccessMsg(t, 'temporary_bot'));
       setIsLoading(false);
       onClose();
     } catch (error: any) {

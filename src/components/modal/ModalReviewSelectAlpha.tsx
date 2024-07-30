@@ -43,7 +43,7 @@ export function ModalReviewSelectAlpha({
 
   useEffect(() => {
     alphas && setAlphasChecked(alphas);
-  }, [alphas]);
+  }, [alphas, open]);
 
   return (
     <AppModal width={857} open={open} onClose={onClose}>

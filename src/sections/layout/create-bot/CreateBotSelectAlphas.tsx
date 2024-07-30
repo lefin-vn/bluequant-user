@@ -141,6 +141,7 @@ export function CreateBotSelectAlphas({
                   enableCheckBox: true,
                   enableFollowHeart: false,
                   onCheckSelect,
+                  showBtnBuy: false,
                 }}
                 alphasChecked={alphasChecked}
               />

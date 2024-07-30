@@ -44,7 +44,7 @@ export const BotInfo = ({ bot }: { bot: BotDto }) => {
   // }, [bot.ownerId]);
 
   const linkToDetail = bot?.slug
-    ? `/bot/${bot?.slug}'_'${bot?.id}`
+    ? `/bot/${bot?.slug}_${bot?.id}`
     : `/bot/${bot?.id}`;
   return (
     <Stack alignItems='center' spacing={1}>

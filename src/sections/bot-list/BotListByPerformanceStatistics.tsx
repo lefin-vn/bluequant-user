@@ -9,6 +9,7 @@ import { BotCard } from './BotCard';
 import React from 'react';
 import { EmptyData } from '@/components/EmptyData';
 import { useSearchParams } from 'next/navigation';
+import LazyLoad from 'react-lazyload';
 
 const BotListByPStatisticsBase = ({
   data: { data: botPStatistics },
@@ -28,12 +29,14 @@ const BotListByPStatisticsBase = ({
           botPStatistics?.length > 0 &&
             botPStatistics?.map((item: any, index) => (
               <AppGrid xs={12} sm={4}>
-                <BotCard
-                  botPStatistic={{ bot: item } as BotPStatisticDto}
-                  haveOwned={
-                    searchParams?.get('tab') == 'BOT' || index % 3 === 0
-                  }
-                />
+                <LazyLoad style={{ height: '100%' }} height={200} offset={50}>
+                  <BotCard
+                    botPStatistic={{ bot: item } as BotPStatisticDto}
+                    haveOwned={
+                      searchParams?.get('tab') == 'BOT' || index % 3 === 0
+                    }
+                  />
+                </LazyLoad>
               </AppGrid>
             ))
         )}

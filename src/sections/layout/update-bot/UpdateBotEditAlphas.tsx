@@ -9,7 +9,10 @@ import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { AppGrid } from '@/components/Grid';
 import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlpha';
 import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
+import {
+  AlphaStatus,
+  GetAlphaPStatisticsSort,
+} from '@/dto/alpha-dto/alpha.enum';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { useVisible } from '@/hooks/use-visible';
@@ -24,6 +27,7 @@ import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import {
   Button,
   buttonBaseClasses,
+  CircularProgress,
   Hidden,
   LinearProgress,
   Stack,
@@ -86,11 +90,15 @@ export function UpdateBotEditAlphasComponent({
 
   const [alphasOld, setAlphasOld] = useState<AlphaPerformanceDto[]>([]);
 
+  const [isLoading, setIsLoading] = useState(false);
+
   const dispatch = useAppDispatch();
   const t = useTranslations('index');
 
   const { handleChangeSort, formik } = useFetchAlphaList({
     take: 10000,
+    status: AlphaStatus.APPROVE,
+    isSelling: true,
   });
 
   const {
@@ -115,24 +123,25 @@ export function UpdateBotEditAlphasComponent({
           alphasChecked.filter((a) => a.alpha?.id !== alpha?.alpha?.id)
         );
   };
-  const handleUpdateBot = async (dataInfo?: any) => {
+  const handleUpdateBot = async () => {
     try {
-      const postData = !!dataInfo
-        ? { ...dataInfo, botAlphas: alphasChecked }
-        : {
-            name: bot?.name,
-            botAlphas: alphasChecked,
-          };
+      setIsLoading(true);
+      const postData = {
+        name: bot?.name,
+        botAlphas: alphasChecked,
+      };
       const response = await botAuthRequest.update(bot?.id, postData);
       setBot && setBot(response);
-      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'bot'));
+      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'temporary_bot'));
       dispatch(
         setModalFullLayout({
-          visible: dataInfo ? true : false,
+          visible: false,
           modalLayout: ModalLayout.UPDATE_BOT,
         })
       );
+      setIsLoading(false);
     } catch (error: any) {
+      setIsLoading(false);
       toast.error(error.data.message);
     }
   };
@@ -165,26 +174,36 @@ export function UpdateBotEditAlphasComponent({
   };
   return (
     <MainComponent sx={{ position: 'relative' }}>
-      <MainContainer maxWidth='xl'>
-        <ChildPaddingContainer>
-          <Hidden smDown>
-            <Stack alignItems='center' justifyContent='space-between'>
-              <Stack alignItems='center'>
-                <ArrowBackIcon className='hv' onClick={handleCancel} />
-                <Typography component='h3' variant='h3' ml={3}>
-                  Edit bot
-                </Typography>
-              </Stack>
-              <ButtonAdd
-                onClick={openModalUpdateInformationAlpha}
-                variant='outlined'
-                size='small'
-                className='custom'
-                startIcon={<BlueEditIconSvg />}
-              >
-                {t('change_val', { value: 'Information' })}
-              </ButtonAdd>
-              {/* <ButtonAdd
+      {isLoading ? (
+        <Stack
+          justifyContent='center'
+          alignItems='center'
+          height='100%'
+          minHeight={'100vh'}
+        >
+          <CircularProgress />
+        </Stack>
+      ) : (
+        <MainContainer maxWidth='xl'>
+          <ChildPaddingContainer>
+            <Hidden smDown>
+              <Stack alignItems='center' justifyContent='space-between'>
+                <Stack alignItems='center'>
+                  <ArrowBackIcon className='hv' onClick={handleCancel} />
+                  <Typography component='h3' variant='h3' ml={3}>
+                    Edit bot
+                  </Typography>
+                </Stack>
+                <ButtonAdd
+                  onClick={openModalUpdateInformationAlpha}
+                  variant='outlined'
+                  size='small'
+                  className='custom'
+                  startIcon={<BlueEditIconSvg />}
+                >
+                  {t('change_val', { value: 'Information' })}
+                </ButtonAdd>
+                {/* <ButtonAdd
                 onClick={() => handleUpdateState(UpdateBotState.ADD_MORE_ALPHA)}
                 variant='outlined'
                 size='small'
@@ -192,51 +211,53 @@ export function UpdateBotEditAlphasComponent({
               >
                 + Add new alpha
               </ButtonAdd> */}
-            </Stack>
-          </Hidden>
-          <AppGrid container spacing={2.5} mt={3}>
-            <Hidden smDown>
-              <AppGrid sm={3}>
-                <FormSearchAlphas formik={formik} />
-              </AppGrid>
+              </Stack>
             </Hidden>
-            <AppGrid xs={12} sm={9}>
+            <AppGrid container spacing={2.5} mt={3}>
               <Hidden smDown>
-                <AlphaListTopWrap
-                  sortValue={
-                    paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
-                  }
-                  totalAlpha={alphaMarketplace.meta?.itemCount || 0}
-                  callBackSortSelect={handleChangeSort}
-                  enableCheckSelectAlpha
-                  callBackSelect={handleSelectAll}
-                  isChecked={isChecked()}
-                />
+                <AppGrid sm={3}>
+                  <FormSearchAlphas formik={formik} />
+                </AppGrid>
               </Hidden>
-              {loadingGetAlphaPStatsList && (
-                <LinearProgress sx={{ marginBottom: 2 }} />
-              )}
-              <CardAlphaGridShare
-                applyDefault
-                alphas={alphaMarketplace.data}
-                alphaCardProps={{
-                  enableCheckBox: true,
-                  enableFollowHeart: false,
-                  onCheckSelect: onCheckAlpha,
-                }}
-                alphasChecked={alphasChecked}
-              />
-              {/* {!!alphaMarketplace?.meta?.itemCount && (
+              <AppGrid xs={12} sm={9}>
+                <Hidden smDown>
+                  <AlphaListTopWrap
+                    sortValue={
+                      paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
+                    }
+                    totalAlpha={alphaMarketplace.meta?.itemCount || 0}
+                    callBackSortSelect={handleChangeSort}
+                    enableCheckSelectAlpha
+                    callBackSelect={handleSelectAll}
+                    isChecked={isChecked()}
+                  />
+                </Hidden>
+                {loadingGetAlphaPStatsList && (
+                  <LinearProgress sx={{ marginBottom: 2 }} />
+                )}
+                <CardAlphaGridShare
+                  applyDefault
+                  alphas={alphaMarketplace.data}
+                  alphaCardProps={{
+                    enableCheckBox: true,
+                    enableFollowHeart: false,
+                    onCheckSelect: onCheckAlpha,
+                    showBtnBuy: false,
+                  }}
+                  alphasChecked={alphasChecked}
+                />
+                {/* {!!alphaMarketplace?.meta?.itemCount && (
                 <AppPagination
                   callbackChangePage={handleChangePage}
                   count={alphaMarketplace.meta.pageCount}
                   page={alphaMarketplace.meta.page + 1}
                 />
               )} */}
+              </AppGrid>
             </AppGrid>
-          </AppGrid>
-        </ChildPaddingContainer>
-      </MainContainer>
+          </ChildPaddingContainer>
+        </MainContainer>
+      )}
       <Hidden smUp>
         <UpdateBotSelectAlphasHeader
           handleUpdateState={handleUpdateState}
@@ -266,8 +287,8 @@ export function UpdateBotEditAlphasComponent({
       <ModalUpdateInformationAlpha
         open={visibleModalUpdateInformationAlpha}
         onClose={closeModalUpdateInformationAlpha}
-        handleSubmit={handleUpdateBot}
         bot={bot}
+        setBot={setBot}
       />
     </MainComponent>
   );
