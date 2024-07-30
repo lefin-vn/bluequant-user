@@ -15,6 +15,10 @@ export class HelperUtil {
     return userId === alpha.ownerId;
   };
 
+  static isCreatorByYou = (userId, creatorId) => {
+    return userId === creatorId;
+  };
+
   static getSenderOrReceiver = (
     userId: number,
     senderId: number,
