@@ -45,9 +45,6 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
     },
     validationSchema: Yup.object({
       name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
-      description: Yup.string().required(
-        GenerateUtil.requireMsg(t, 'description')
-      ),
       price: Yup.string().required(GenerateUtil.requireMsg(t, 'price')),
     }),
     onSubmit: (values) => {},
@@ -100,6 +97,7 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
         );
   };
 
+  // save oldAlphasSelected before select all & save newalphasSlected = join all alphas searched & current selected in one array
   const handleSelectAll = (value) => {
     if (value) {
       setAlphasOld(alphasChecked);
@@ -122,6 +120,7 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
             handleCancel={() => handleCancel(CreateBotState.SELECT_ALPHAS)}
             handleUpdateState={handleNext}
             alphasChecked={alphasChecked}
+            setAlphasChecked={setAlphasChecked}
             handleChangePage={handleChangePage}
             handleChangeSort={handleChangeSort}
             formik={formikUseFetch}

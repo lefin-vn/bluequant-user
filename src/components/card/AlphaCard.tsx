@@ -189,6 +189,7 @@ export interface IAlphaCardProps {
   haveOwned?: boolean;
   haveCreated?: boolean;
   isOnProfile?: boolean;
+  unCheckedRed?: boolean;
   openModalBuyAlpha?: () => void;
   handleBuyAlpha?: (alpha: AlphaPerformanceDto) => void;
   onCheckSelect?: (alphas: AlphaPerformanceDto, checked: boolean) => void;
@@ -203,6 +204,7 @@ export function AlphaCard({
   haveOwned = false,
   haveCreated = false,
   isOnProfile = false,
+  unCheckedRed = false,
   openModalBuyAlpha = () => {},
   handleBuyAlpha = (alpha: AlphaPerformanceDto) => {},
   onCheckSelect = () => {},
@@ -248,6 +250,7 @@ export function AlphaCard({
             noMarginRight
             isChecked={isChecked}
             onChange={handleCheck}
+            unCheckedRed={unCheckedRed}
           />
         )}
         {enableFollowHeart && (

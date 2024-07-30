@@ -8,7 +8,6 @@ export type OpenModalFullLayout = Record<
     modalLayout: ModalLayout;
     visible: boolean;
     isHideMainContent?: boolean;
-    botUpdate?: BotDto;
   }
 >;
 

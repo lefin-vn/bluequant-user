@@ -8,18 +8,25 @@ import { useFormik } from 'formik';
 import { useEffect } from 'react';
 import * as Yup from 'yup';
 
-export function useFetchBotList(params?: GetBotPStatisticsDto) {
+export function useFetchBotList(
+  params?: GetBotPStatisticsDto,
+  isFirstGetData: boolean = true
+) {
   const dispatch = useAppDispatch();
   const { paramsGetBotPStatsList } = useAppSelector(getBotSlice);
 
   useEffect(() => {
-    fetchBotList({
-      page: 0,
-      take: 12,
-      orderBy: '' as any,
-      sortBy: Sort.DESC,
-      ...params,
-    });
+    isFirstGetData &&
+      fetchBotList(
+        {
+          page: 0,
+          take: 12,
+          orderBy: '' as any,
+          sortBy: Sort.DESC,
+          ...params,
+        },
+        true
+      );
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const fetchBotList = (params: GetBotPStatisticsDto, filterReset = false) => {

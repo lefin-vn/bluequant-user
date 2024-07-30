@@ -47,10 +47,6 @@ export const AlphaListShare = ({
     callbackChangeStatus: handleChangeStatus,
   };
 
-  useEffect(() => {
-    Object.entries(alphaMarketplace).length > 0 && formik.resetForm();
-  }, [tab]);
-
   return (
     <AppGrid container spacing={2.5}>
       <Hidden smUp>

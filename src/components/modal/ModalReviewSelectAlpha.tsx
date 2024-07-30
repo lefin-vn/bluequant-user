@@ -7,6 +7,7 @@ import { Box, Button, Stack, SxProps, Typography, styled } from '@mui/material';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { useTranslations } from 'next-intl';
 import { IAlphaCardProps } from '../card/AlphaCard';
+import { useEffect, useState } from 'react';
 
 const CloseBtn = styled(Button)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -22,14 +23,28 @@ export function ModalReviewSelectAlpha({
   open,
   onClose,
   alphas = [],
-  onCheckSelect,
+  handleSaveChange,
 }: {
   open: boolean;
   onClose?: any;
   alphas: AlphaPerformanceDto[];
-  onCheckSelect: IAlphaCardProps['onCheckSelect'];
+  handleSaveChange: (alphas: AlphaPerformanceDto[]) => void;
 }) {
+  const [alphasChecked, setAlphasChecked] = useState(alphas);
   const t = useTranslations('index');
+
+  const onSelect = (alpha: AlphaPerformanceDto, isChecked) => {
+    isChecked
+      ? setAlphasChecked([...alphasChecked, alpha])
+      : setAlphasChecked(
+          alphasChecked.filter((a) => a.alpha?.id !== alpha.alpha?.id)
+        );
+  };
+
+  useEffect(() => {
+    alphas && setAlphasChecked(alphas);
+  }, [alphas]);
+
   return (
     <AppModal width={857} open={open} onClose={onClose}>
       <Stack justifyContent='space-between' alignItems='center'>
@@ -45,14 +60,39 @@ export function ModalReviewSelectAlpha({
           alphas={alphas}
           alphaCardProps={{
             enableCheckBox: true,
-            isChecked: true,
             enableFollowHeart: false,
             showBtnBuy: false,
-            onCheckSelect: onCheckSelect,
+            onCheckSelect: onSelect,
+            unCheckedRed: true,
           }}
+          alphasChecked={alphasChecked}
           overflowLazyLoad
         />
       </Box>
+      <Stack spacing={2} mt={3} justifyContent='end'>
+        <Button
+          variant='outlined'
+          onClick={onClose}
+          sx={{
+            width: '15%',
+          }}
+        >
+          {t('cancel')}
+        </Button>
+        <Button
+          className='custom'
+          variant='contained'
+          sx={{
+            width: '15%',
+          }}
+          onClick={() => {
+            handleSaveChange(alphasChecked);
+            onClose();
+          }}
+        >
+          {t('save')}
+        </Button>
+      </Stack>
     </AppModal>
   );
 }

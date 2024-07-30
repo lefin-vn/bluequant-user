@@ -39,7 +39,7 @@ export function UserBotTemporaryList() {
       })}
     >
       <Typography variant={'body2' as any}>
-        {t('total_alphas_val', { value: 3 })}
+        {t('total_bots', { totalBot: botPStatsList.meta?.itemCount || 0 })}
       </Typography>
       {botPStatsList && botPStatsList.data?.length > 0 ? (
         <AppGrid container spacing={2.5} sx={{ pt: 1.5 }}>

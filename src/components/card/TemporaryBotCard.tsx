@@ -96,7 +96,9 @@ export function TemporaryBotCard({
         >
           {t('structure_val', { value: 50 })}
         </Typography>
-        <Typography variant={'body' as any}>{'12 Alphas'}</Typography>
+        <Typography
+          variant={'body' as any}
+        >{`${botPStatistic?.bot?.botAlphas?.length} ${t('alpha')}`}</Typography>
       </Stack>
       <BotPnlChart isRedMode={isRedMode} dataFilePath={''} />
     </StyleBotCard>

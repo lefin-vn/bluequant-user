@@ -51,6 +51,7 @@ export function CreateBotSelectAlphas({
   handleUpdateState,
   handleCancel,
   alphasChecked,
+  setAlphasChecked,
   handleChangePage,
   handleChangeSort,
   formik,
@@ -60,6 +61,7 @@ export function CreateBotSelectAlphas({
   handleUpdateState: () => void;
   handleCancel: () => void;
   alphasChecked: AlphaPerformanceDto[];
+  setAlphasChecked: (value: AlphaPerformanceDto[]) => void;
   handleChangePage: (value: number) => void;
   handleChangeSort: (value: GetAlphaPStatisticsSort) => void;
   formik: any;
@@ -88,6 +90,7 @@ export function CreateBotSelectAlphas({
 
   const t = useTranslations('index');
 
+  // check alphas selected includes all alphas on search
   const isChecked = () => {
     if (!alphasChecked.length || !alphaMarketplace.data?.length) return false;
     const setArray1 = new Set(alphasChecked.map((obj) => obj.alpha?.id));
@@ -172,7 +175,7 @@ export function CreateBotSelectAlphas({
         open={visibleModalReviewSelectAlpha}
         onClose={closeModalReviewSelectAlpha}
         alphas={alphasChecked}
-        onCheckSelect={onCheckSelect}
+        handleSaveChange={setAlphasChecked}
       />
     </MainComponent>
   );

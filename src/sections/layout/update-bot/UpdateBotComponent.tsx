@@ -1,24 +1,24 @@
 'use client';
 
-import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
+import { ServerSideContext } from '@/context/ServerSideContext';
+import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import {
   UpdateBotState,
   changeUpdateBotState,
   getBotSlice,
 } from '@/redux/slices/bot-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { UpdateBotEditAlphasComponent } from './UpdateBotEditAlphas';
+import { useContext, useState } from 'react';
 import { UpdateBotAddMoreAlphaComponent } from './UpdateBotAddAlphas';
-import { useEffect, useState } from 'react';
-import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
-import {
-  getAlphaPStatsSuccess,
-  getAlphaSlice,
-} from '@/redux/slices/alpha-slice';
+import { UpdateBotEditAlphasComponent } from './UpdateBotEditAlphas';
 
 export function UpdateBotComponent({ onClose }: { onClose: any }) {
   const { updateBotState } = useAppSelector(getBotSlice);
-  const [alphasChecked, setAlphasChecked] = useState<AlphaPerformanceDto[]>([]);
+  const { bot, setBot } = useContext(ServerSideContext);
+
+  const [alphasChecked, setAlphasChecked] = useState<AlphaPerformanceDto[]>(
+    bot?.botAlphas || []
+  );
 
   const dispatch = useAppDispatch();
 
@@ -46,6 +46,8 @@ export function UpdateBotComponent({ onClose }: { onClose: any }) {
             handleUpdateState={handleUpdateState}
             alphasChecked={alphasChecked}
             setAlphasChecked={setAlphasChecked}
+            bot={bot}
+            setBot={setBot}
           />
         );
       case UpdateBotState.ADD_MORE_ALPHA:

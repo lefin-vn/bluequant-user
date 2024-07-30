@@ -7,13 +7,13 @@ import {
 } from '@/components/card/Container';
 import { AppGrid } from '@/components/Grid';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
-import { BotAction, BotTabName } from '@/dto/bot-dto/bot.enum';
+import { BotAction, BotStatus, BotTabName } from '@/dto/bot-dto/bot.enum';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
 import { Box, Hidden, Theme, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
-import { Fragment } from 'react';
+import { Fragment, useContext, useState } from 'react';
 import { BotDetailAction } from './BotDetailAction';
 import { BotDetailAumChart } from './BotDetailAumChart';
 import { BotDetailFeesChart } from './BotDetailFeesChart';
@@ -23,13 +23,12 @@ import { BotDetailStats } from './BotDetailStats';
 import { BotDetailStructure } from './BotDetailStructure';
 import { BotDetailTab } from './BotDetailTab';
 import { BotTemporaryDetailStructure } from './BotTemporaryDetailStructure';
+import { ServerSideContext } from '@/context/ServerSideContext';
 
-type IBotDetailComponent = {
-  bot: BotDto;
-};
 // #RESPONSIVE
-export const BotDetailComponent = ({ bot }: IBotDetailComponent) => {
+export const BotDetailComponent = () => {
   const t = useTranslations('index');
+  const { bot } = useContext(ServerSideContext);
 
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
@@ -39,7 +38,7 @@ export const BotDetailComponent = ({ bot }: IBotDetailComponent) => {
   // const isBotTemporary =
   //   botdetail?.bot?.status === BotStatus.TEMPORARY ||
   //   !!search?.get('bot_temporary');
-  const isBotTemporary = '11';
+  const isBotTemporary = bot?.status === BotStatus.TEMPORARY;
   const tabSearch = search?.get('bot_tab');
   const tab = BotTabName[tabSearch || ''] || BotTabName.CHART;
   return (

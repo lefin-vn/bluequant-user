@@ -58,9 +58,9 @@ export function UpdateBotAddMoreAlphaComponent({
   setAlphasChecked,
 }: {
   handleUpdateState: (state: UpdateBotState) => void;
-  handleCancel: () => void;
-  alphasChecked: AlphaPerformanceDto[];
-  setAlphasChecked: (alphas: AlphaPerformanceDto[]) => void;
+  handleCancel?: () => void;
+  alphasChecked?: AlphaPerformanceDto[];
+  setAlphasChecked?: (alphas: AlphaPerformanceDto[]) => void;
 }) {
   const {
     alphaMarketplace,
@@ -68,13 +68,11 @@ export function UpdateBotAddMoreAlphaComponent({
     paramsGetAlphaMarketplace,
   } = useAppSelector(getAlphaSlice);
 
-  const { botUpdate } = useAppSelector(getLayoutSlice);
-
   const dispatch = useAppDispatch();
 
   const [alphasCheckedTemporary, setAlphasCheckedTemporary] = useState<
     AlphaPerformanceDto[]
-  >(botUpdate?.botAlphas || []);
+  >([]);
 
   const { handleChangePage, handleChangeSort, formik } = useFetchAlphaList({
     ...paramsGetAlphaMarketplace,
@@ -100,22 +98,21 @@ export function UpdateBotAddMoreAlphaComponent({
   };
 
   const handleUpdateBot = async () => {
-    try {
-      const postData = { ...botUpdate, botAlphas: alphasCheckedTemporary };
-      await botAuthRequest.update(botUpdate.id, postData);
-      dispatch(
-        setModalFullLayout({
-          visible: true,
-          modalLayout: ModalLayout.UPDATE_BOT,
-          botUpdate: { ...botUpdate, botAlphas: alphasCheckedTemporary },
-        })
-      );
-    } catch (error: any) {
-      toast.error(error.data.message);
-    }
+    // try {
+    //   const postData = { ...botUpdate, botAlphas: alphasCheckedTemporary };
+    //   await botAuthRequest.update(botUpdate.id, postData);
+    //   dispatch(
+    //     setModalFullLayout({
+    //       visible: true,
+    //       modalLayout: ModalLayout.UPDATE_BOT,
+    //       botUpdate: { ...botUpdate, botAlphas: alphasCheckedTemporary },
+    //     })
+    //   );
+    // } catch (error: any) {
+    //   toast.error(error.data.message);
+    // }
   };
 
-  console.log('alphasChecked', alphaMarketplace);
   return (
     <MainComponent sx={{ position: 'relative' }}>
       <MainContainer maxWidth='xl'>
@@ -194,7 +191,7 @@ export function UpdateBotAddMoreAlphaComponent({
         open={visibleModalReviewSelectAlpha}
         onClose={closeModalReviewSelectAlpha}
         alphas={alphasCheckedTemporary}
-        onCheckSelect={onCheckAlpha}
+        handleSaveChange={handleUpdateBot}
       />
     </MainComponent>
   );

@@ -23,7 +23,6 @@ export type ILayoutSlice = {
   snackbarMessage: SnackBarMessage;
   visibleSnackBarMess: boolean;
   isHideMainContent: boolean;
-  botUpdate: BotDto;
 };
 
 const initialState: ILayoutSlice = {
@@ -32,7 +31,6 @@ const initialState: ILayoutSlice = {
   snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
   visibleSnackBarMess: false,
   isHideMainContent: false,
-  botUpdate: {} as BotDto,
 };
 
 const sliceName = 'layoutSlice';
@@ -53,7 +51,6 @@ const layoutSlice = createSlice({
           : state.visibleModalLayout
             ? true
             : false;
-      state.botUpdate = payload.botUpdate || ({} as BotDto);
     },
 
     setSnackBarMessage: (

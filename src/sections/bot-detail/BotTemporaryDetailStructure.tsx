@@ -1,18 +1,16 @@
 'use client';
 
-import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
 import { CardTopItem } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
-import { getAlphaSlice } from '@/redux/slices/alpha-slice';
-import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { Button, Hidden, Stack, Typography } from '@mui/material';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
+import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
+import { useAppDispatch } from '@/redux/store';
+import { Button, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React from 'react';
 import 'swiper/css';
 import { BotTemporaryAlphaCard } from './BotTemporaryAlphaCard';
-import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
-import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
 
 export const BotTemporaryDetailStructure = ({ bot }: { bot?: BotDto }) => {
   const t = useTranslations('index');
@@ -50,7 +48,6 @@ export const BotTemporaryDetailStructure = ({ bot }: { bot?: BotDto }) => {
               setModalFullLayout({
                 visible: true,
                 modalLayout: ModalLayout.UPDATE_BOT,
-                botUpdate: bot,
               })
             )
           }

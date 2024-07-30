@@ -1,4 +1,4 @@
-import ServerSideContextProvider from '@/context/ServerSideContext';
+import { ServerSideContextBot } from '@/context/ServerSideContext';
 import { SSRequest } from '@/request/base/server-side';
 import { BotDetailComponent } from '@/sections/bot-detail/BotDetailComponent';
 
@@ -10,5 +10,9 @@ export default async function BotDetailPage({
   const arrSlug = params.slug.join('').split('_');
   const id = arrSlug[arrSlug.length - 1];
   const bot = await SSRequest.getBotDetailById(id);
-  return <BotDetailComponent bot={bot} />;
+  return (
+    <ServerSideContextBot bot={bot}>
+      <BotDetailComponent />
+    </ServerSideContextBot>
+  );
 }

@@ -28,7 +28,7 @@ export function useFetchAlphaList(
   };
 
   useEffect(() => {
-    isFirstGetData && fetchAlphaList(paramsDefault);
+    isFirstGetData && fetchAlphaList(paramsDefault, true);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const fetchAlphaList = (params: GetAlphaListDto, filterReset = false) => {

@@ -10,18 +10,16 @@ import { AppGrid } from '@/components/Grid';
 import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlpha';
 import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { useVisible } from '@/hooks/use-visible';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { UpdateBotState } from '@/redux/slices/bot-slice';
-import {
-  getLayoutSlice,
-  ModalLayout,
-  setModalFullLayout,
-} from '@/redux/slices/layout-slice';
+import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { botAuthRequest } from '@/request/bot.request';
 import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
+import { GenerateUtil } from '@/utils/generate';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import {
   Button,
@@ -33,10 +31,14 @@ import {
   SxProps,
   Typography,
 } from '@mui/material';
+import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { UpdateBotSelectAlphasFooter } from './UpdateBotSelectAlphasFooter';
 import { UpdateBotSelectAlphasHeader } from './UpdateBotSelectAlphasHeader';
+import { ModalUpdateInformationAlpha } from '@/components/modal/ModalUpdateInformationAlpha';
+import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
+import { BlueEditIconSvg } from '@/components/svgs/BlueEditIcon';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',
@@ -66,11 +68,15 @@ export function UpdateBotEditAlphasComponent({
   handleCancel,
   alphasChecked,
   setAlphasChecked,
+  bot,
+  setBot,
 }: {
   handleUpdateState: (state: UpdateBotState) => void;
   handleCancel: () => void;
   alphasChecked: AlphaPerformanceDto[];
   setAlphasChecked: (alpha: AlphaPerformanceDto[]) => void;
+  bot?: BotDto;
+  setBot?: (bot: BotDto) => void;
 }) {
   const {
     alphaMarketplace,
@@ -79,9 +85,9 @@ export function UpdateBotEditAlphasComponent({
   } = useAppSelector(getAlphaSlice);
 
   const [alphasOld, setAlphasOld] = useState<AlphaPerformanceDto[]>([]);
-  const { botUpdate } = useAppSelector(getLayoutSlice);
 
   const dispatch = useAppDispatch();
+  const t = useTranslations('index');
 
   const { handleChangeSort, formik } = useFetchAlphaList({
     take: 10000,
@@ -92,10 +98,14 @@ export function UpdateBotEditAlphasComponent({
     handleOpen: openModalReviewSelectAlpha,
     handleClose: closeModalReviewSelectAlpha,
   } = useVisible();
+  const {
+    open: visibleModalUpdateInformationAlpha,
+    handleOpen: openModalUpdateInformationAlpha,
+    handleClose: closeModalUpdateInformationAlpha,
+  } = useVisible();
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    setAlphasChecked(botUpdate.botAlphas);
   }, []);
 
   const onCheckAlpha = (alpha: AlphaPerformanceDto, isChecked) => {
@@ -105,13 +115,20 @@ export function UpdateBotEditAlphasComponent({
           alphasChecked.filter((a) => a.alpha?.id !== alpha?.alpha?.id)
         );
   };
-  const handleUpdateBot = async () => {
+  const handleUpdateBot = async (dataInfo?: any) => {
     try {
-      const postData = { name: botUpdate.name, botAlphas: alphasChecked };
-      await botAuthRequest.update(botUpdate.id, postData);
+      const postData = !!dataInfo
+        ? { ...dataInfo, botAlphas: alphasChecked }
+        : {
+            name: bot?.name,
+            botAlphas: alphasChecked,
+          };
+      const response = await botAuthRequest.update(bot?.id, postData);
+      setBot && setBot(response);
+      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'bot'));
       dispatch(
         setModalFullLayout({
-          visible: false,
+          visible: dataInfo ? true : false,
           modalLayout: ModalLayout.UPDATE_BOT,
         })
       );
@@ -120,13 +137,14 @@ export function UpdateBotEditAlphasComponent({
     }
   };
   const handleDeleteBot = () => {
-    console.log('botID', botUpdate?.id);
+    console.log('botID', bot?.id);
   };
 
+  // save oldAlphasSelected before select all & save newalphasSlected = join all alphas searched & current selected in one array
   const handleSelectAll = (value) => {
     if (value) {
       setAlphasOld(alphasChecked);
-      const combinedArray = [...alphaMarketplace.data, ...botUpdate?.botAlphas];
+      const combinedArray = [...alphaMarketplace.data, ...alphasChecked];
       const uniqueArray = combinedArray.filter(
         (obj, index, self) =>
           index === self.findIndex((t) => t.alpha?.id === obj.alpha?.id)
@@ -136,6 +154,7 @@ export function UpdateBotEditAlphasComponent({
       setAlphasChecked(alphasOld);
     }
   };
+  // check alphas selected includes all alphas on select
   const isChecked = () => {
     if (!alphasChecked.length || !alphaMarketplace.data?.length) return false;
     const setArray1 = new Set(alphasChecked.map((obj) => obj.alpha?.id));
@@ -156,6 +175,15 @@ export function UpdateBotEditAlphasComponent({
                   Edit bot
                 </Typography>
               </Stack>
+              <ButtonAdd
+                onClick={openModalUpdateInformationAlpha}
+                variant='outlined'
+                size='small'
+                className='custom'
+                startIcon={<BlueEditIconSvg />}
+              >
+                {t('change_val', { value: 'Information' })}
+              </ButtonAdd>
               {/* <ButtonAdd
                 onClick={() => handleUpdateState(UpdateBotState.ADD_MORE_ALPHA)}
                 variant='outlined'
@@ -232,7 +260,14 @@ export function UpdateBotEditAlphasComponent({
         open={visibleModalReviewSelectAlpha}
         onClose={closeModalReviewSelectAlpha}
         alphas={alphasChecked}
-        onCheckSelect={onCheckAlpha}
+        handleSaveChange={setAlphasChecked}
+      />
+
+      <ModalUpdateInformationAlpha
+        open={visibleModalUpdateInformationAlpha}
+        onClose={closeModalUpdateInformationAlpha}
+        handleSubmit={handleUpdateBot}
+        bot={bot}
       />
     </MainComponent>
   );
