@@ -89,7 +89,6 @@ export const DialogChangeUserAvatar = ({
         degree: '',
         region: '',
         description: '',
-        twitterUrl: '',
         instagramUrl: '',
         evmAddress: '',
       });

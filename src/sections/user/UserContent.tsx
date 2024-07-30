@@ -111,7 +111,7 @@ const UserChildContent = ({
   const { myProfile } = useAppSelector(getUserSlice);
   const t = useTranslations('index');
 
-  const handleUpdateProfile = async (data: UserDto) => {
+  const handleUpdateProfile = async (data) => {
     try {
       setIsLoading(true);
       await userAuthRequest.updateMyProfile(data);
@@ -120,26 +120,36 @@ const UserChildContent = ({
       closeModalEditProflile();
       setIsLoading(false);
     } catch (error: any) {
-      setErrorMessage(error.data.message);
+      toast.error(error.data.message);
       setIsLoading(false);
     }
   };
 
   const formik = useFormik({
     initialValues: {
-      name: '' as any,
-      email: '' as any,
-      phoneNumber: '' as any,
-      degree: '' as any,
-      region: '' as any,
-      description: '' as any,
-      twitterUrl: '' as any,
-      instagramUrl: '' as any,
-      avatar: '' as any,
-      evmAddress: '' as any,
+      name: '',
+      facebookUrl: '',
+      xUrl: '',
+      instagramUrl: '',
+      linkedinUrl: '',
     },
     validationSchema: Yup.object({
       name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
+      facebookUrl: Yup.string()
+        .url('Invalid URL')
+        .matches(/^https:\/\/www\.facebook\.com\/.*$/, 'Invalid Facebook URL.'),
+      linkedinUrl: Yup.string()
+        .url('Invalid URL')
+        .matches(/^https:\/\/www\.linkedin\.com\/.*$/, 'Invalid LinkedIn URL.'),
+      xUrl: Yup.string()
+        .url('Invalid URL')
+        .matches(/^https:\/\/x\.com\/.*$/, 'Invalid X URL. '),
+      instagramUrl: Yup.string()
+        .url('Invalid URL')
+        .matches(
+          /^https:\/\/www\.instagram\.com\/.*$/,
+          'Invalid Instagram URL. '
+        ),
     }),
     onSubmit: handleUpdateProfile,
   });
@@ -255,10 +265,30 @@ const UserChildContent = ({
               alignItems: 'center',
             }}
           >
-            <AppSvgIcon width={27} height={27} icon={<FacebookSvg />} />
-            <AppSvgIcon width={27} height={27} icon={<LinkedinSvg />} />
-            <AppSvgIcon width={27} height={27} icon={<TwitterSvg />} />
-            <AppSvgIcon width={27} height={27} icon={<InstagramSvg />} />
+            <AppSvgIcon
+              width={27}
+              height={27}
+              icon={<FacebookSvg />}
+              socialLink={myProfile?.facebookUrl}
+            />
+            <AppSvgIcon
+              width={27}
+              height={27}
+              icon={<LinkedinSvg />}
+              socialLink={myProfile?.linkedinUrl}
+            />
+            <AppSvgIcon
+              width={27}
+              height={27}
+              icon={<TwitterSvg />}
+              socialLink={myProfile?.xUrl}
+            />
+            <AppSvgIcon
+              width={27}
+              height={27}
+              icon={<InstagramSvg />}
+              socialLink={myProfile?.instagramUrl}
+            />
             <Button
               variant='outlined'
               startIcon={<BlackEditIconSvg />}
@@ -285,7 +315,7 @@ const UserChildContent = ({
         sx={{
           '& .MuiPaper-root': {
             marginX: 2,
-            width: '100%',
+            width: isSmDown ? '100%' : '450px',
           },
         }}
       >
@@ -293,7 +323,7 @@ const UserChildContent = ({
           sx={{
             p: 0.5,
             py: 0.5,
-            width: isSmDown ? '100%' : 400,
+            width: isSmDown ? '100%' : '100%',
             minHeight: 220,
           }}
         >
@@ -329,14 +359,84 @@ const UserChildContent = ({
                         {String(formik.errors.name)}
                       </FormHelperText>
                     )}
-                    {errorMessage && (
-                      <Alert
-                        variant='filled'
-                        severity='error'
-                        sx={{ mt: 2, paddingY: 0.2 }}
-                      >
-                        {errorMessage}
-                      </Alert>
+                  </Box>
+                  <Box>
+                    <FilterLabel component='label'>{t('facebook')}</FilterLabel>
+                    <Stack spacing={1}>
+                      <FormikInputField
+                        name='facebookUrl'
+                        type='text'
+                        placeholder={
+                          GenerateUtil.placeholder(t, 'facebook') + 'link'
+                        }
+                        formik={formik}
+                        inputField={InputBase}
+                      />
+                    </Stack>
+                    {formik.touched.facebookUrl &&
+                      formik.errors.facebookUrl && (
+                        <FormHelperText error id='helper-text-name'>
+                          {String(formik.errors.facebookUrl)}
+                        </FormHelperText>
+                      )}
+                  </Box>
+                  <Box>
+                    <FilterLabel component='label'>{t('linkedin')}</FilterLabel>
+                    <Stack spacing={1}>
+                      <FormikInputField
+                        name='linkedinUrl'
+                        type='text'
+                        placeholder={
+                          GenerateUtil.placeholder(t, 'linkedin') + 'link'
+                        }
+                        formik={formik}
+                        inputField={InputBase}
+                      />
+                    </Stack>
+                    {formik.touched.linkedinUrl &&
+                      formik.errors.linkedinUrl && (
+                        <FormHelperText error id='helper-text-name'>
+                          {String(formik.errors.linkedinUrl)}
+                        </FormHelperText>
+                      )}
+                  </Box>
+                  <Box>
+                    <FilterLabel component='label'>
+                      {t('instagram')}
+                    </FilterLabel>
+                    <Stack spacing={1}>
+                      <FormikInputField
+                        name='instagramUrl'
+                        type='text'
+                        placeholder={
+                          GenerateUtil.placeholder(t, 'instagram') + 'link'
+                        }
+                        formik={formik}
+                        inputField={InputBase}
+                      />
+                    </Stack>
+                    {formik.touched.instagramUrl &&
+                      formik.errors.instagramUrl && (
+                        <FormHelperText error id='helper-text-name'>
+                          {String(formik.errors.instagramUrl)}
+                        </FormHelperText>
+                      )}
+                  </Box>
+                  <Box>
+                    <FilterLabel component='label'>{t('x')}</FilterLabel>
+                    <Stack spacing={1}>
+                      <FormikInputField
+                        name='xUrl'
+                        type='text'
+                        placeholder={GenerateUtil.placeholder(t, 'x') + 'link'}
+                        formik={formik}
+                        inputField={InputBase}
+                      />
+                    </Stack>
+                    {formik.touched.xUrl && formik.errors.xUrl && (
+                      <FormHelperText error id='helper-text-name'>
+                        {String(formik.errors.xUrl)}
+                      </FormHelperText>
                     )}
                   </Box>
                 </DialogContentText>
