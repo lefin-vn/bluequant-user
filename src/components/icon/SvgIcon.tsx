@@ -23,7 +23,7 @@ export const AppSvgIcon = ({
   return (
     <SvgIcon
       onClick={socialLink ? handleClickSocialLink : props?.onClick}
-      className={clsx(props?.onClick && 'hv')}
+      className={clsx(props?.onClick && 'hv', socialLink && 'hover')}
       viewBox={`0 0 ${width} ${height}`}
       sx={{
         width,
