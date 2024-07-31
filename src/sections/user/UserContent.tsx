@@ -375,7 +375,11 @@ const UserChildContent = ({
                     </Stack>
                     {formik.touched.facebookUrl &&
                       formik.errors.facebookUrl && (
-                        <FormHelperText error id='helper-text-name'>
+                        <FormHelperText
+                          error
+                          id='helper-text-name'
+                          sx={{ color: 'red !important' }}
+                        >
                           {String(formik.errors.facebookUrl)}
                         </FormHelperText>
                       )}
@@ -395,7 +399,11 @@ const UserChildContent = ({
                     </Stack>
                     {formik.touched.linkedinUrl &&
                       formik.errors.linkedinUrl && (
-                        <FormHelperText error id='helper-text-name'>
+                        <FormHelperText
+                          error
+                          id='helper-text-name'
+                          sx={{ color: 'red !important' }}
+                        >
                           {String(formik.errors.linkedinUrl)}
                         </FormHelperText>
                       )}
@@ -417,7 +425,11 @@ const UserChildContent = ({
                     </Stack>
                     {formik.touched.instagramUrl &&
                       formik.errors.instagramUrl && (
-                        <FormHelperText error id='helper-text-name'>
+                        <FormHelperText
+                          error
+                          id='helper-text-name'
+                          sx={{ color: 'red !important' }}
+                        >
                           {String(formik.errors.instagramUrl)}
                         </FormHelperText>
                       )}
@@ -434,7 +446,11 @@ const UserChildContent = ({
                       />
                     </Stack>
                     {formik.touched.xUrl && formik.errors.xUrl && (
-                      <FormHelperText error id='helper-text-name'>
+                      <FormHelperText
+                        error
+                        id='helper-text-name'
+                        sx={{ color: 'red !important' }}
+                      >
                         {String(formik.errors.xUrl)}
                       </FormHelperText>
                     )}
