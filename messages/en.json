@@ -329,6 +329,7 @@
     "delete_val": "Delete {value}",
     "change_val": "Change {value}",
     "update_on-chain": "Update on-chain",
-    "update_alpha_on-chain": "Update alpha on-chain"
+    "update_alpha_on-chain": "Update alpha on-chain",
+    "save_change": "Save change"
   }
 }

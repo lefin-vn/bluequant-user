@@ -3,6 +3,7 @@ import { alphaAuthRequest } from '@/request/alpha.request';
 import { IThemeCustom } from '@/sections/theme/theme';
 import { BQMarketContract } from '@/utils/contract/bq-market.contract';
 import CheckIcon from '@mui/icons-material/Check';
+import CloseIcon from '@mui/icons-material/Close';
 import {
   Box,
   Button,
@@ -124,7 +125,11 @@ export const ModalMintAlpha = ({ open, handleClose, alpha }) => {
                     <Typography sx={{ fontWeight: 'bold', mb: 1 }}>
                       {t('is_selling')}
                     </Typography>
-                    <CheckIcon sx={{ color: 'blue' }}></CheckIcon>
+                    {alpha?.isSelling ? (
+                      <CheckIcon sx={{ color: '#66aee3' }} />
+                    ) : (
+                      <CloseIcon sx={{ color: '#ff00009e' }} />
+                    )}
                   </Stack>
                 </Grid>
               </Grid>

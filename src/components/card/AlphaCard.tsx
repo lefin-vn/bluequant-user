@@ -40,6 +40,7 @@ import { AppSvgIcon } from '../icon/SvgIcon';
 import { HeartBorderSvg } from '../svgs/HeartBorder';
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { getUserSlice } from '@/redux/slices/user-slice';
+import { HelperUtil } from '@/utils/helper';
 
 const StyleAlphaCard = styled(CardWhiteShadow)(({ theme }) => ({
   background: '#ffffff',
@@ -113,7 +114,7 @@ const CustomTooltip = ({ title, children }) => (
   </Tooltip>
 );
 
-const AlphaInfo = ({ alpha }: { alpha?: AlphaDto }) => {
+const AlphaInfo = ({ alpha, myProfile }: { alpha?: AlphaDto; myProfile }) => {
   const [creator, setCreator] = useState<UserDto>();
 
   // const getCreator = async (creatorId: number) => {
@@ -156,16 +157,18 @@ const AlphaInfo = ({ alpha }: { alpha?: AlphaDto }) => {
             <CreatorNameTypography component='h3' sx={{ marginRight: '6px' }}>
               {creator?.name || alpha?.creator?.name || ''}
             </CreatorNameTypography>
-            <CustomTooltip title='Created by you'>
-              <IconButton sx={{ padding: 0 }}>
-                <ManageAccountsIcon
-                  sx={{
-                    color: '#66aee3',
-                    fontSize: '15px',
-                  }}
-                />
-              </IconButton>
-            </CustomTooltip>
+            {HelperUtil.isCreatorByYou(myProfile?.id, alpha?.creator?.id) && (
+              <CustomTooltip title='Created by you'>
+                <IconButton sx={{ padding: 0 }}>
+                  <ManageAccountsIcon
+                    sx={{
+                      color: '#66aee3',
+                      fontSize: '15px',
+                    }}
+                  />
+                </IconButton>
+              </CustomTooltip>
+            )}
           </Stack>
         ) : (
           <CreatorNameTypography component='h3'>
@@ -232,7 +235,7 @@ export function AlphaCard({
   return (
     <StyleAlphaCard className='alpha-card'>
       <Stack justifyContent='space-between'>
-        <AlphaInfo alpha={alphaPerformance?.alpha} />
+        <AlphaInfo alpha={alphaPerformance?.alpha} myProfile={myProfile} />
         {enableCheckBox && <AppCheckbox noMarginRight isChecked={isChecked} />}
         {enableFollowHeart && (
           <AppSvgIcon
