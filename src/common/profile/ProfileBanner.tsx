@@ -6,6 +6,7 @@ import { BlueEditIconSvg } from '@/components/svgs/BlueEditIcon';
 import { useVisible } from '@/hooks/use-visible';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
+import Constants from '@/utils/constant';
 import { GenerateUtil } from '@/utils/generate';
 import { Box, Button, Theme, styled } from '@mui/material';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -42,8 +43,11 @@ export const ProfileBannerShare = ({ isUserPage }: { isUserPage: boolean }) => {
         }}
       >
         <CoverImage
-          src={GenerateUtil.url(myProfile?.coverPhoto)}
-          alt='author cover image'
+          src={
+            GenerateUtil.url(myProfile?.coverPhoto) ||
+            Constants.defaultCoverPhoto
+          }
+          alt='Cover photo'
         />
       </Box>
       {isUserPage && (
