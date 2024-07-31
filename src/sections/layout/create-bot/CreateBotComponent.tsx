@@ -1,9 +1,12 @@
 'use client';
 
 import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
+import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { CreateBotState } from '@/redux/slices/bot-slice';
+import { useAppSelector } from '@/redux/store';
 import { botAuthRequest } from '@/request/bot.request';
 import { UserFormCreateBot } from '@/sections/user/modal-create-alpha/UserFormCreateBot';
 import { GenerateUtil } from '@/utils/generate';
@@ -14,9 +17,6 @@ import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { CreateBotSelectAlphas } from './CreateBotSelectAlphas';
-import { getAlphaSlice } from '@/redux/slices/alpha-slice';
-import { useAppSelector } from '@/redux/store';
-import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 
 export function CreateBotComponent({ onClose }: { onClose: any }) {
   const [errorMessage, setErrorMessage] = useState('');
@@ -94,8 +94,8 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
 
   const onCheckSelect = (alpha: AlphaPerformanceDto, isChecked) => {
     isChecked
-      ? setAlphasChecked([...alphasChecked, alpha])
-      : setAlphasChecked(
+      ? setAlphasChecked((alphasChecked) => [...alphasChecked, alpha])
+      : setAlphasChecked((alphasChecked) =>
           alphasChecked.filter((a) => a.alpha?.id !== alpha.alpha?.id)
         );
   };

@@ -91,9 +91,9 @@ export function UpdateBotAddMoreAlphaComponent({
 
   const onCheckAlpha = (alpha: AlphaPerformanceDto, isChecked) => {
     isChecked
-      ? setAlphasCheckedTemporary([...alphasCheckedTemporary, alpha])
-      : setAlphasCheckedTemporary(
-          alphasCheckedTemporary.filter((a) => a.id !== alpha.id)
+      ? setAlphasCheckedTemporary((prev) => [...prev, alpha])
+      : setAlphasCheckedTemporary((prev) =>
+          prev.filter((a) => a.id !== alpha.id)
         );
   };
 

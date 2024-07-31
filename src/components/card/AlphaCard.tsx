@@ -33,7 +33,7 @@ import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
 import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { AlphaPnlChart } from '../chart/AlphaPnlChart';
 import { AppGrid } from '../Grid';
 import { AppSvgIcon } from '../icon/SvgIcon';
@@ -195,12 +195,12 @@ export interface IAlphaCardProps {
   onCheckSelect?: (alphas: AlphaPerformanceDto, checked: boolean) => void;
 }
 
-export function AlphaCard({
+function AlphaCardCompornent({
   alphaPerformance,
   enableCheckBox = false,
   enableFollowHeart = true,
   showBtnBuy = true,
-  isChecked,
+  isChecked = false,
   haveOwned = false,
   haveCreated = false,
   isOnProfile = false,
@@ -399,3 +399,13 @@ export function AlphaCard({
     </StyleAlphaCard>
   );
 }
+const areEqual = (prevProps, nextProps) => {
+  return (
+    prevProps.isChecked === nextProps.isChecked &&
+    prevProps.haveOwned === nextProps.haveOwned &&
+    prevProps.haveCreated === nextProps.haveCreated &&
+    prevProps.alphaPerformance === nextProps.alphaPerformance
+  );
+};
+
+export const AlphaCard = React.memo(AlphaCardCompornent, areEqual);

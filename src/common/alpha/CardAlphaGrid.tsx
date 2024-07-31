@@ -13,7 +13,7 @@ import { Grid2Props } from '@mui/material';
 import React, { useMemo, useState } from 'react';
 import LazyLoad from 'react-lazyload';
 
-export const CardAlphaGridShare = ({
+const CardAlphaGridShareLazy = ({
   alphas,
   itemProps,
   applyDefault = false,
@@ -44,44 +44,44 @@ export const CardAlphaGridShare = ({
     handleClose: closeModalBuyAlpha,
   } = useVisible();
 
-  const renderAlphaCards = useMemo(() => {
-    if (!alphas || alphas?.length == 0) {
-      return <EmptyData />;
-    }
-    return React.Children.toArray(
-      alphas?.map((alpha, index) => (
-        <AppGrid
-          xs={itemProps?.xs || defaultXs}
-          sm={itemProps?.sm || defaultSm}
-        >
-          <LazyLoad
-            style={{ height: '100%' }}
-            height={200}
-            overflow={overflowLazyLoad}
-          >
-            <AlphaCard
-              alphaPerformance={alpha}
-              haveOwned={GenerateUtil.isOwnerAlpha(myProfile?.id, alpha?.alpha)}
-              haveCreated={myProfile?.id === alpha?.alpha?.creator?.id}
-              openModalBuyAlpha={openModalBuyAlpha}
-              handleBuyAlpha={(alpha) => {
-                setChooseBuyAlpha(alpha);
-              }}
-              isOnProfile={isOnProfile}
-              isChecked={alphasChecked?.some(
-                (a) => a.alpha?.id === alpha.alpha?.id
-              )}
-              {...alphaCardProps}
-            />
-          </LazyLoad>
-        </AppGrid>
-      ))
-    );
-  }, [alphas, myProfile, alphasChecked]);
-
   return (
     <AppGrid container spacing={spacing ? spacing : 2} {...containerProps}>
-      {renderAlphaCards}
+      {!alphas || alphas?.length == 0 ? (
+        <EmptyData />
+      ) : (
+        React.Children.toArray(
+          alphas?.map((alpha, index) => (
+            <AppGrid
+              xs={itemProps?.xs || defaultXs}
+              sm={itemProps?.sm || defaultSm}
+            >
+              <LazyLoad
+                style={{ height: '100%' }}
+                height={200}
+                overflow={overflowLazyLoad}
+              >
+                <AlphaCard
+                  alphaPerformance={alpha}
+                  haveOwned={GenerateUtil.isOwnerAlpha(
+                    myProfile?.id,
+                    alpha?.alpha
+                  )}
+                  haveCreated={myProfile?.id === alpha?.alpha?.creator?.id}
+                  openModalBuyAlpha={openModalBuyAlpha}
+                  handleBuyAlpha={(alpha) => {
+                    setChooseBuyAlpha(alpha);
+                  }}
+                  isOnProfile={isOnProfile}
+                  isChecked={alphasChecked?.some(
+                    (a) => a.alpha?.id === alpha.alpha?.id
+                  )}
+                  {...alphaCardProps}
+                />
+              </LazyLoad>
+            </AppGrid>
+          ))
+        )
+      )}
       {chooseBuyAlpha && (
         <ModalBuyAlpha
           open={visibleModalBuyAlpha}
@@ -92,3 +92,11 @@ export const CardAlphaGridShare = ({
     </AppGrid>
   );
 };
+
+const areEqual = (prevProps, nextProps) => {
+  return (
+    prevProps.alphas === nextProps.alphas &&
+    prevProps.alphasChecked === nextProps.alphasChecked
+  );
+};
+export const CardAlphaGridShare = React.memo(CardAlphaGridShareLazy, areEqual);

@@ -35,8 +35,8 @@ export function ModalReviewSelectAlpha({
 
   const onSelect = (alpha: AlphaPerformanceDto, isChecked) => {
     isChecked
-      ? setAlphasChecked([...alphasChecked, alpha])
-      : setAlphasChecked(
+      ? setAlphasChecked((alphasChecked) => [...alphasChecked, alpha])
+      : setAlphasChecked((alphasChecked) =>
           alphasChecked.filter((a) => a.alpha?.id !== alpha.alpha?.id)
         );
   };

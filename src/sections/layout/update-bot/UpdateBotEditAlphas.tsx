@@ -78,7 +78,7 @@ export function UpdateBotEditAlphasComponent({
   handleUpdateState: (state: UpdateBotState) => void;
   handleCancel: () => void;
   alphasChecked: AlphaPerformanceDto[];
-  setAlphasChecked: (alpha: AlphaPerformanceDto[]) => void;
+  setAlphasChecked: any;
   bot?: BotDto;
   setBot?: (bot: BotDto) => void;
 }) {
@@ -118,8 +118,8 @@ export function UpdateBotEditAlphasComponent({
 
   const onCheckAlpha = (alpha: AlphaPerformanceDto, isChecked) => {
     isChecked
-      ? setAlphasChecked([...alphasChecked, alpha])
-      : setAlphasChecked(
+      ? setAlphasChecked((alphasChecked) => [...alphasChecked, alpha])
+      : setAlphasChecked((alphasChecked) =>
           alphasChecked.filter((a) => a.alpha?.id !== alpha?.alpha?.id)
         );
   };
