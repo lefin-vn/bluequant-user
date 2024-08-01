@@ -115,9 +115,7 @@ export const ModalMintAlpha = ({ open, handleClose, alpha }) => {
                     <Typography sx={{ fontWeight: 'bold', mb: 1 }}>
                       {t('price')} (USDT)
                     </Typography>
-                    <Typography>
-                      {alpha?.alphaPerformance?.currentPrice}
-                    </Typography>
+                    <Typography>{alpha?.price}</Typography>
                   </Stack>
                 </Grid>
                 <Grid item xs={12} sm={4}>

@@ -50,7 +50,6 @@ export interface AlphaPerformanceDto extends AbstractTimeEntityDto {
   ddOneYear?: number;
   currentAum?: number;
   aumOneMonth?: number;
-  currentPrice?: number;
   alphaId?: number;
   alpha?: AlphaDto;
   creator?: UserDto;

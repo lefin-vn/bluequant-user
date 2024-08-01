@@ -1,13 +1,12 @@
 'use client';
 
+import { AppGrid } from '@/components/Grid';
+import { NavigationLink } from '@/components/NavigationLink';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { AlphaPnlChart } from '@/components/chart/AlphaPnlChart';
-import { AppCheckbox } from '@/components/input/Checkbox';
-import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
-import { NavigationLink } from '@/components/NavigationLink';
+import { AppCheckbox } from '@/components/input/Checkbox';
 import { HeartBorderSvg } from '@/components/svgs/HeartBorder';
-import { IThemeCustom } from '@/sections/theme/theme';
 import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import {
@@ -16,7 +15,10 @@ import {
 } from '@/redux/slices/layout-slice';
 import { useAppDispatch } from '@/redux/store';
 import { userRequest } from '@/request/user.request';
+import { IThemeCustom } from '@/sections/theme/theme';
+import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
+import { GenerateUtil } from '@/utils/generate';
 import {
   Avatar,
   Box,
@@ -28,8 +30,6 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
-import Constants from '@/utils/constant';
-import { GenerateUtil } from '@/utils/generate';
 
 const StyleAlphaCard = styled(CardWhiteShadow)(
   ({ theme }) => ({})
@@ -78,7 +78,6 @@ const AlphaInfo = ({ alpha }: { alpha: AlphaDto }) => {
       getCreator(alpha.creatorId);
     }
   }, [alpha.creatorId]);
-
 
   return (
     <Stack alignItems='center' spacing={1}>
@@ -132,7 +131,6 @@ export function BotTemporaryAlphaCard({
 
   const dispatch = useAppDispatch();
 
-  console.log('alphaPerformance: ', alphaPerformance);
   return (
     <StyleAlphaCard>
       <Stack justifyContent='space-between'>
@@ -185,11 +183,11 @@ export function BotTemporaryAlphaCard({
       <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
         <Typography variant={'body' as any} component='div'>
           <span>{t('price')}: </span>
-          {FormatUtil.formatCurrency(alphaPerformance.currentPrice)} USDT
+          {FormatUtil.formatCurrency(alphaPerformance?.alpha?.price)} USDT
         </Typography>
         {showBtnBuy && (
           <NavigationLink
-            href={`/alpha/${alphaPerformance.alpha?.slug}_${alphaPerformance?.id}`}
+            href={`/alpha/${alphaPerformance?.alpha?.slug}_${alphaPerformance?.id}`}
           >
             <Button sx={{ height: 30 }} className='custom' variant='contained'>
               {t('buy')}

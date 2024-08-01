@@ -30,3 +30,4 @@ jobs:
             sudo docker builder prune -f
             sudo docker ps -a
             df -h
+            free

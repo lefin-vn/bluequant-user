@@ -53,7 +53,7 @@ export const ModalUpdateAlphaInfo = ({
     initialValues: {
       name: alpha?.name,
       description: alpha?.description,
-      price: alpha?.alphaPerformance?.currentPrice,
+      price: alpha?.price,
       isSelling: alpha?.isSelling,
     },
     validationSchema: Yup.object({
@@ -90,7 +90,7 @@ export const ModalUpdateAlphaInfo = ({
       formik.setValues({
         name: alpha?.name,
         description: alpha?.description,
-        price: alpha?.alphaPerformance?.currentPrice,
+        price: alpha?.price,
         isSelling: alpha?.isSelling,
       });
     }
