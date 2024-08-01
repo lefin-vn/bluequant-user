@@ -1,3 +1,4 @@
+import { DialogChangeUserAvatar } from '@/components/avatar/ChangeUserAvatar';
 import {
   AppContainer,
   ChildPaddingContainer,
@@ -14,7 +15,9 @@ import { UserDto } from '@/dto/user-dto/user-dto';
 import { useVisible } from '@/hooks/use-visible';
 import { getMyProfileStart, getUserSlice } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { userAuthRequest } from '@/request/user.request';
 import { IThemeCustom } from '@/sections/theme/theme';
+import Constants from '@/utils/constant';
 import { GenerateUtil } from '@/utils/generate';
 import {
   Alert,
@@ -44,9 +47,6 @@ import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { UserAvatar } from './styles/user-component-style';
-import { userAuthRequest } from '@/request/user.request';
-import { DialogChangeUserAvatar } from '@/components/avatar/ChangeUserAvatar';
-import Constants from '@/utils/constant';
 
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,

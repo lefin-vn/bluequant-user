@@ -3,13 +3,14 @@
 import { FormSearchBots } from '@/components/form/FormSearchBot';
 import { AppGrid } from '@/components/Grid';
 import { AppPagination } from '@/components/Pagination';
+import { BotStatus, GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
+import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
+import { getBotSlice } from '@/redux/slices/bot-slice';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppSelector } from '@/redux/store';
 import { BotListByPStatistics } from '@/sections/bot-list/BotListByPerformanceStatistics';
 import { BotListMobileHeader } from '@/sections/bot-list/BotListMobileHeader';
 import { BotListTopWrap } from '@/sections/bot-list/BotListTopWrap';
-import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
-import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
-import { getBotSlice } from '@/redux/slices/bot-slice';
-import { useAppSelector } from '@/redux/store';
 import { Hidden, LinearProgress, Theme, useMediaQuery } from '@mui/material';
 import { Fragment } from 'react';
 
@@ -17,10 +18,16 @@ export const BotListShare = () => {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
+
+  const { myProfile } = useAppSelector(getUserSlice);
+
   const { botPStatsList, loadingGetBotPStatsList, paramsGetBotPStatsList } =
     useAppSelector(getBotSlice);
 
-  const { handleChangePage, handleChangeSort, formik } = useFetchBotList({});
+  const { handleChangePage, handleChangeSort, formik } = useFetchBotList({
+    status: BotStatus.REGULAR,
+    creatorId: myProfile?.id,
+  });
 
   return (
     <AppGrid container spacing={2.5}>
@@ -45,16 +52,16 @@ export const BotListShare = () => {
           />
         </Hidden>
         {loadingGetBotPStatsList && <LinearProgress sx={{ marginBottom: 2 }} />}
-        {!!botPStatsList?.meta?.itemCount && (
-          <Fragment>
-            <BotListByPStatistics data={botPStatsList} />
+        <Fragment>
+          <BotListByPStatistics data={botPStatsList} />
+          {!!botPStatsList?.meta?.itemCount && (
             <AppPagination
               callbackChangePage={handleChangePage}
               count={botPStatsList.meta.pageCount}
               page={botPStatsList.meta.page + 1}
             />
-          </Fragment>
-        )}
+          )}
+        </Fragment>
       </AppGrid>
     </AppGrid>
   );

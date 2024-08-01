@@ -14,6 +14,7 @@ import {
 import { useAppDispatch } from '@/redux/store';
 import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDirectionMonthLabel';
 import {
+  Avatar,
   Divider,
   Hidden,
   Theme,
@@ -23,6 +24,9 @@ import {
 import { Stack } from '@mui/system';
 import { useTranslations } from 'next-intl';
 import { Fragment, useState } from 'react';
+import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
+import Constants from '@/utils/constant';
+import { GenerateUtil } from '@/utils/generate';
 
 const BotDetailSvg = ({
   isRedHeart,
@@ -74,8 +78,12 @@ const BotCreatorInfo = ({ name }: { name: string }) => {
   );
 };
 
+type IBotDetailInfo = {
+  bot?: BotDto;
+};
+
 // #RESPONSIVE
-export const BotDetailInfo = () => {
+export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
   const t = useTranslations('index');
   const [isRedHeart, setIsRedHeart] = useState<boolean>(false);
 
@@ -98,10 +106,14 @@ export const BotDetailInfo = () => {
         {isSmDown ? (
           <AppGrid container rowGap={3}>
             <AppGrid xs={6}>
-              <img
-                src='/images/robot-avatar.png'
-                width={80}
-                height={80}
+              <Avatar
+                src={
+                  GenerateUtil.url(bot?.avatar) || Constants.defaultAlphaImage
+                }
+                sx={{
+                  width: 80,
+                  height: 80,
+                }}
                 alt='bot detail avatar'
               />
             </AppGrid>
@@ -113,18 +125,20 @@ export const BotDetailInfo = () => {
             </AppGrid>
             <AppGrid xs={12}>
               <Typography variant={'h4' as any}>
-                {botPStatsData?.bot?.name}
+                {bot?.name || 'Bot name'}
               </Typography>
               <Stack direction='row' alignItems='center' spacing={1}>
-                <BotCreatorInfo name={botPStatsData?.creator?.name} />
+                <BotCreatorInfo name={bot?.creator?.name || 'Creator name'} />
               </Stack>
             </AppGrid>
           </AppGrid>
         ) : (
-          <img
-            src='/images/robot-avatar.png'
-            width={80}
-            height={80}
+          <Avatar
+            src={GenerateUtil.url(bot?.avatar) || Constants.defaultAlphaImage}
+            sx={{
+              width: 80,
+              height: 80,
+            }}
             alt='bot detail avatar'
           />
         )}
@@ -133,10 +147,10 @@ export const BotDetailInfo = () => {
             <Hidden smDown>
               <AppGrid xs={4} sx={{ pl: 0 }}>
                 <Typography variant={'h4' as any}>
-                  {botPStatsData?.bot?.name}
+                  {bot?.name || 'Bot name'}
                 </Typography>
                 <Stack spacing={{ xs: 1 }} sx={{ mt: 1.5 }}>
-                  <BotCreatorInfo name={botPStatsData?.creator?.name} />
+                  <BotCreatorInfo name={bot?.creator?.name || 'Creator name'} />
                 </Stack>
               </AppGrid>
             </Hidden>
@@ -146,11 +160,11 @@ export const BotDetailInfo = () => {
                   {t('total_aum')}
                 </Typography>
                 <Typography variant={'title1Semi' as any}>
-                  {botPStatsData?.currentAum}
+                  {bot?.botPerformance?.currentAum}
                 </Typography>
                 {botPStatsData?.aumOneMonth && (
                   <ValueDirectionMonthLabelShare
-                    percentage={botPStatsData.aumOneMonth}
+                    percentage={Number(bot?.botPerformance?.aumOneMonth)}
                   />
                 )}
               </Stack>
@@ -162,10 +176,10 @@ export const BotDetailInfo = () => {
                 </Typography>
                 <Typography
                   variant={'title1Semi' as any}
-                >{`${botPStatsData?.rSinceDOB}%`}</Typography>
-                {botPStatsData?.rOneMonth && (
+                >{`${bot?.botPerformance?.rSinceDOB}%`}</Typography>
+                {bot?.botPerformance?.rOneMonth && (
                   <ValueDirectionMonthLabelShare
-                    percentage={botPStatsData.rOneMonth}
+                    percentage={bot?.botPerformance?.rOneMonth}
                   />
                 )}
               </Stack>
@@ -183,7 +197,7 @@ export const BotDetailInfo = () => {
             <CardDarkGrey sx={{ padding: 2, borderRadius: 1.5 }}>
               <Typography variant={'body2' as any}>{`DOB: TODO`}</Typography>
               <Typography variant={'body2' as any}>
-                {botPStatsData?.bot?.description}
+                {bot?.description}
               </Typography>
             </CardDarkGrey>
           </AppGrid>

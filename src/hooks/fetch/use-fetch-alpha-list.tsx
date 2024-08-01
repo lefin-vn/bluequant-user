@@ -11,7 +11,10 @@ import { useFormik } from 'formik';
 import { useEffect } from 'react';
 import * as Yup from 'yup';
 
-export function useFetchAlphaList(params: GetAlphaListDto) {
+export function useFetchAlphaList(
+  params: GetAlphaListDto,
+  isFirstGetData: boolean = true
+) {
   const dispatch = useAppDispatch();
 
   const { paramsGetAlphaMarketplace } = useAppSelector(getAlphaSlice);
@@ -25,7 +28,7 @@ export function useFetchAlphaList(params: GetAlphaListDto) {
   };
 
   useEffect(() => {
-    fetchAlphaList(paramsDefault);
+    isFirstGetData && fetchAlphaList(paramsDefault, true);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const fetchAlphaList = (params: GetAlphaListDto, filterReset = false) => {

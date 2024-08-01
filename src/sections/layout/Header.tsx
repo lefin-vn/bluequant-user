@@ -199,7 +199,7 @@ export function Header({ height }) {
                     <NavLinkTopTypography href='/alpha-marketplaces'>
                       {t('alpha')}
                     </NavLinkTopTypography>
-                    <NavLinkTopTypography href='/bot'>
+                    <NavLinkTopTypography href='/bot-marketplaces'>
                       {t('bot')}
                     </NavLinkTopTypography>
                   </Stack>

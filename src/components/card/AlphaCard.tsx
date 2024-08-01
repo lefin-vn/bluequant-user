@@ -3,6 +3,7 @@
 import { CardWhiteShadow } from '@/components/card/Card';
 import { NavigationLink } from '@/components/NavigationLink';
 import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
 import {
@@ -32,15 +33,15 @@ import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
 import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
-import { AppCheckbox } from '../input/Checkbox';
-import { AppGrid } from '../Grid';
+import React, { useState } from 'react';
 import { AlphaPnlChart } from '../chart/AlphaPnlChart';
+import { AppGrid } from '../Grid';
 import { AppSvgIcon } from '../icon/SvgIcon';
+import { AppCheckbox } from '../input/Checkbox';
 import { HeartBorderSvg } from '../svgs/HeartBorder';
-import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { HelperUtil } from '@/utils/helper';
+import { changeAlphasChecked, getBotSlice } from '@/redux/slices/bot-slice';
 
 const StyleAlphaCard = styled(CardWhiteShadow)(({ theme }) => ({
   background: '#ffffff',
@@ -149,7 +150,7 @@ const AlphaInfo = ({ alpha, myProfile }: { alpha?: AlphaDto; myProfile }) => {
             className='ellipsis'
             component='h2'
           >
-            {alpha?.name}
+            {alpha?.name || 'Alpha name'}
           </AlphaNameTypography>
         </NavigationLink>
         {alpha?.owner === null ? (
@@ -172,7 +173,7 @@ const AlphaInfo = ({ alpha, myProfile }: { alpha?: AlphaDto; myProfile }) => {
           </Stack>
         ) : (
           <CreatorNameTypography component='h3'>
-            {alpha?.owner?.name}
+            {alpha?.owner?.name || alpha?.creator?.name || ''}
           </CreatorNameTypography>
         )}
       </Box>
@@ -188,29 +189,32 @@ export interface IAlphaCardProps {
   haveOwned?: boolean;
   haveCreated?: boolean;
   isOnProfile?: boolean;
+  unCheckedRed?: boolean;
   openModalBuyAlpha?: () => void;
   handleBuyAlpha?: (alpha: AlphaPerformanceDto) => void;
+  onCheckSelect?: (alphas: AlphaPerformanceDto, checked: boolean) => void;
 }
 
-export function AlphaCard({
+function AlphaCardCompornent({
   alphaPerformance,
   enableCheckBox = false,
   enableFollowHeart = true,
   showBtnBuy = true,
-  isChecked,
+  isChecked = false,
   haveOwned = false,
   haveCreated = false,
   isOnProfile = false,
+  unCheckedRed = false,
   openModalBuyAlpha = () => {},
   handleBuyAlpha = (alpha: AlphaPerformanceDto) => {},
+  onCheckSelect = () => {},
 }: { alphaPerformance: AlphaPerformanceDto } & IAlphaCardProps) {
   const isRedMode = (alphaPerformance?.rOneYear as number) < 0;
   const t = useTranslations('index');
   const { checkLogin } = useVerifyLogin();
   const { myProfile } = useAppSelector(getUserSlice);
   const dispatch = useAppDispatch();
-
-  const handleBuyAlphaFC = () => {
+  const buyAlpha = () => {
     handleBuyAlpha(alphaPerformance);
     openModalBuyAlpha();
   };
@@ -232,11 +236,23 @@ export function AlphaCard({
         return 'success';
     }
   };
+
+  const handleCheck = (value: boolean) => {
+    onCheckSelect && onCheckSelect(alphaPerformance, value);
+  };
+
   return (
     <StyleAlphaCard className='alpha-card'>
       <Stack justifyContent='space-between'>
         <AlphaInfo alpha={alphaPerformance?.alpha} myProfile={myProfile} />
-        {enableCheckBox && <AppCheckbox noMarginRight isChecked={isChecked} />}
+        {enableCheckBox && (
+          <AppCheckbox
+            noMarginRight
+            isChecked={isChecked}
+            onChange={handleCheck}
+            unCheckedRed={unCheckedRed}
+          />
+        )}
         {enableFollowHeart && (
           <AppSvgIcon
             onClick={checkLogin(() => {
@@ -354,7 +370,7 @@ export function AlphaCard({
                 sx={{ height: 30 }}
                 className='custom'
                 variant='contained'
-                onClick={checkLogin(() => handleBuyAlphaFC())}
+                onClick={checkLogin(() => buyAlpha())}
               >
                 {t('buy')}
               </Button>
@@ -383,3 +399,13 @@ export function AlphaCard({
     </StyleAlphaCard>
   );
 }
+const areEqual = (prevProps, nextProps) => {
+  return (
+    prevProps.isChecked === nextProps.isChecked &&
+    prevProps.haveOwned === nextProps.haveOwned &&
+    prevProps.haveCreated === nextProps.haveCreated &&
+    prevProps.alphaPerformance === nextProps.alphaPerformance
+  );
+};
+
+export const AlphaCard = React.memo(AlphaCardCompornent, areEqual);

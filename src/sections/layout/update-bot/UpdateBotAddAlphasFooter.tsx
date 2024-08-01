@@ -20,9 +20,11 @@ const MainComponent = styled(Stack)(({ theme }) => ({
 export function UpdateBotAddAlphasFooter({
   onReview,
   handleUpdateState,
+  handleSaveChange,
 }: {
   onReview: any;
   handleUpdateState: any;
+  handleSaveChange: () => void;
 }) {
   return (
     <MainComponent>
@@ -44,9 +46,10 @@ export function UpdateBotAddAlphasFooter({
               <Button
                 className='custom'
                 variant='contained'
-                onClick={() =>
-                  handleUpdateState(UpdateBotState.UPDATE_LIST_ALPHAS)
-                }
+                onClick={() => {
+                  handleSaveChange();
+                  handleUpdateState(UpdateBotState.UPDATE_LIST_ALPHAS);
+                }}
               >
                 Save change
               </Button>

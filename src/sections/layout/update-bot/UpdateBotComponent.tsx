@@ -1,29 +1,40 @@
 'use client';
 
-import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
+import { ServerSideContext } from '@/context/ServerSideContext';
+import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import {
   UpdateBotState,
   changeUpdateBotState,
   getBotSlice,
 } from '@/redux/slices/bot-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { UpdateBotEditAlphasComponent } from './UpdateBotEditAlphas';
+import { useContext, useState } from 'react';
 import { UpdateBotAddMoreAlphaComponent } from './UpdateBotAddAlphas';
+import { UpdateBotEditAlphasComponent } from './UpdateBotEditAlphas';
 
 export function UpdateBotComponent({ onClose }: { onClose: any }) {
-  useFetchAlphaList({ take: 9 });
-
   const { updateBotState } = useAppSelector(getBotSlice);
+  const { bot, setBot } = useContext(ServerSideContext);
+
+  const [alphasChecked, setAlphasChecked] = useState<AlphaPerformanceDto[]>(
+    bot?.botAlphas || []
+  );
 
   const dispatch = useAppDispatch();
 
   const handleUpdateState = (state: UpdateBotState) => {
     dispatch(changeUpdateBotState(state));
+    updateBotState === UpdateBotState.ADD_MORE_ALPHA && handleSubmit();
   };
 
   const handleCancel = () => {
-    handleUpdateState(UpdateBotState.UPDATE_LIST_ALPHAS);
-    onClose();
+    updateBotState === UpdateBotState.UPDATE_LIST_ALPHAS
+      ? onClose()
+      : dispatch(changeUpdateBotState(UpdateBotState.UPDATE_LIST_ALPHAS));
+  };
+
+  const handleSubmit = () => {
+    // todo
   };
 
   const renderMainContent = () => {
@@ -33,6 +44,10 @@ export function UpdateBotComponent({ onClose }: { onClose: any }) {
           <UpdateBotEditAlphasComponent
             handleCancel={handleCancel}
             handleUpdateState={handleUpdateState}
+            alphasChecked={alphasChecked}
+            setAlphasChecked={setAlphasChecked}
+            bot={bot}
+            setBot={setBot}
           />
         );
       case UpdateBotState.ADD_MORE_ALPHA:
@@ -40,6 +55,8 @@ export function UpdateBotComponent({ onClose }: { onClose: any }) {
           <UpdateBotAddMoreAlphaComponent
             handleCancel={handleCancel}
             handleUpdateState={handleUpdateState}
+            alphasChecked={alphasChecked}
+            setAlphasChecked={setAlphasChecked}
           />
         );
       default:

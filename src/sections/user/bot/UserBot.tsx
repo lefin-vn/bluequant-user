@@ -1,14 +1,17 @@
 import { BotListShare } from '@/common/bot/BotList';
 import { AppToggle } from '@/components/toggle/AppToggle';
 import { IUserBotBtn, IUserCreatedBotBtn } from '@/dto/user-dto/user.enum';
+import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
+import { useAppDispatch } from '@/redux/store';
+import { Button, Stack } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { Fragment, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { Fragment } from 'react';
 import {
   MainUserContentTab,
   UserSubTabContainer,
 } from '../styles/user-component-style';
 import { UserBotTemporaryList } from './UserBotTemporaryList';
-import { useSearchParams } from 'next/navigation';
 
 export const UserBot = () => {
   const t = useTranslations('index');
@@ -23,9 +26,12 @@ export const UserBot = () => {
   const onChangeBotOwnerTab = (valueParam) => {
     window.location.href = `/my-profile?tab=BOT&botOwnerTab=${valueParam}`;
   };
+
   const onChangeBotStatusTab = (valueParam) => {
     window.location.href = `/my-profile?tab=BOT&botStatus=${valueParam}`;
   };
+  const dispatch = useAppDispatch();
+
   return (
     <Fragment>
       <UserSubTabContainer gap={2}>
@@ -41,26 +47,42 @@ export const UserBot = () => {
             ],
           }}
         />
-        {botOwnerTab === IUserBotBtn.CREATED_BOT && (
-          <AppToggle
-            width={300}
-            onChange={onChangeBotStatusTab}
-            defaultValue={botStatus}
-            data={{
-              ariaLabel: 'user bot created tab toggle',
-              options: [
-                {
-                  value: IUserCreatedBotBtn.REGULAR_BOT,
-                  label: t('regular_bot'),
-                },
-                {
-                  value: IUserCreatedBotBtn.TEMPORARY_BOT,
-                  label: t('temporary_bot'),
-                },
-              ],
-            }}
-          />
-        )}
+        <Stack direction='row' gap={2} width={'100%'} justifyContent='end'>
+          {botOwnerTab === IUserBotBtn.CREATED_BOT && (
+            <AppToggle
+              width={300}
+              onChange={onChangeBotStatusTab}
+              defaultValue={botStatus}
+              data={{
+                ariaLabel: 'user bot created tab toggle',
+                options: [
+                  {
+                    value: IUserCreatedBotBtn.REGULAR_BOT,
+                    label: t('regular_bot'),
+                  },
+                  {
+                    value: IUserCreatedBotBtn.TEMPORARY_BOT,
+                    label: t('temporary_bot'),
+                  },
+                ],
+              }}
+            />
+          )}
+          <Button
+            className='custom'
+            variant='outlined'
+            onClick={() =>
+              dispatch(
+                setModalFullLayout({
+                  visible: true,
+                  modalLayout: ModalLayout.CREATE_BOT,
+                })
+              )
+            }
+          >
+            {t('create_bot')}
+          </Button>
+        </Stack>
       </UserSubTabContainer>
       <MainUserContentTab>
         {botOwnerTab === IUserBotBtn.CREATED_BOT &&

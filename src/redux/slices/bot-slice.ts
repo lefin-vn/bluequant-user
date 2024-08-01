@@ -3,15 +3,18 @@ import { GetBotPStatisticsDto } from '@/dto/bot-dto/bot-dto';
 import { ErrorAction, PageDto } from '@/dto/common.dto';
 import { createSlice } from '@reduxjs/toolkit';
 import {
+  ChangeAlphasChecked,
   ChangUpdateBotState,
   GetBotPStatisticsStart,
   GetBotPStatisticsSuccess,
   UpdateCreateBotState,
 } from '../actions/bot-action';
 import { RootState } from '../store';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 
 export enum CreateBotState {
   SELECT_ALPHAS = 'SELECT_ALPHAS',
+  FORM_INPUT = 'FORM_INPUT',
 }
 
 export enum UpdateBotState {
@@ -25,6 +28,7 @@ export type IBotSlice = {
   loadingGetBotPStatsList: boolean;
   createBotState: CreateBotState;
   updateBotState: UpdateBotState;
+  alphasChecked: AlphaDto[];
 };
 
 const initialState: IBotSlice = {
@@ -33,6 +37,7 @@ const initialState: IBotSlice = {
   botPStatsList: {} as any,
   createBotState: CreateBotState.SELECT_ALPHAS,
   updateBotState: UpdateBotState.UPDATE_LIST_ALPHAS,
+  alphasChecked: [],
 };
 
 const sliceName = 'botSlice';
@@ -70,6 +75,12 @@ const botSlice = createSlice({
     ) => {
       state.updateBotState = payload;
     },
+    changeAlphasChecked: (
+      state: IBotSlice,
+      { payload }: ChangeAlphasChecked
+    ) => {
+      state.alphasChecked = payload;
+    },
   },
 });
 
@@ -81,6 +92,7 @@ export const {
   getBotPStatsError,
   updateCreateBotState,
   changeUpdateBotState,
+  changeAlphasChecked,
 } = botSlice.actions;
 
 export default botSlice.reducer;

@@ -14,7 +14,7 @@ import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { useVisible } from '@/hooks/use-visible';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { UpdateBotState } from '@/redux/slices/bot-slice';
-import { useAppSelector } from '@/redux/store';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import {
@@ -25,9 +25,17 @@ import {
   Typography,
   styled,
 } from '@mui/material';
-import { Fragment, useEffect } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { UpdateBotAddAlphasFooter } from './UpdateBotAddAlphasFooter';
 import { UpdateBotAddAlphasHeader } from './UpdateBotAddAlphasHeader';
+import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import {
+  getLayoutSlice,
+  ModalLayout,
+  setModalFullLayout,
+} from '@/redux/slices/layout-slice';
+import { botAuthRequest } from '@/request/bot.request';
+import { toast } from 'react-toastify';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',
@@ -46,16 +54,30 @@ const MainContainer = styled(AppContainer)(({ theme }) => ({
 export function UpdateBotAddMoreAlphaComponent({
   handleUpdateState,
   handleCancel,
+  alphasChecked,
+  setAlphasChecked,
 }: {
   handleUpdateState: (state: UpdateBotState) => void;
-  handleCancel: () => void;
+  handleCancel?: () => void;
+  alphasChecked?: AlphaPerformanceDto[];
+  setAlphasChecked?: (alphas: AlphaPerformanceDto[]) => void;
 }) {
-  const { alphaMarketplace, loadingGetAlphaPStatsList } =
-    useAppSelector(getAlphaSlice);
+  const {
+    alphaMarketplace,
+    loadingGetAlphaPStatsList,
+    paramsGetAlphaMarketplace,
+  } = useAppSelector(getAlphaSlice);
 
-  const { handleChangePage, handleChangeSort, formik } = useFetchAlphaList({});
+  const dispatch = useAppDispatch();
 
-  const { paramsGetAlphaMarketplace } = useAppSelector(getAlphaSlice);
+  const [alphasCheckedTemporary, setAlphasCheckedTemporary] = useState<
+    AlphaPerformanceDto[]
+  >([]);
+
+  const { handleChangePage, handleChangeSort, formik } = useFetchAlphaList({
+    ...paramsGetAlphaMarketplace,
+    take: 1000,
+  });
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -66,6 +88,30 @@ export function UpdateBotAddMoreAlphaComponent({
     handleOpen: openModalReviewSelectAlpha,
     handleClose: closeModalReviewSelectAlpha,
   } = useVisible();
+
+  const onCheckAlpha = (alpha: AlphaPerformanceDto, isChecked) => {
+    isChecked
+      ? setAlphasCheckedTemporary((prev) => [...prev, alpha])
+      : setAlphasCheckedTemporary((prev) =>
+          prev.filter((a) => a.id !== alpha.id)
+        );
+  };
+
+  const handleUpdateBot = async () => {
+    // try {
+    //   const postData = { ...botUpdate, botAlphas: alphasCheckedTemporary };
+    //   await botAuthRequest.update(botUpdate.id, postData);
+    //   dispatch(
+    //     setModalFullLayout({
+    //       visible: true,
+    //       modalLayout: ModalLayout.UPDATE_BOT,
+    //       botUpdate: { ...botUpdate, botAlphas: alphasCheckedTemporary },
+    //     })
+    //   );
+    // } catch (error: any) {
+    //   toast.error(error.data.message);
+    // }
+  };
 
   return (
     <MainComponent sx={{ position: 'relative' }}>
@@ -110,7 +156,9 @@ export function UpdateBotAddMoreAlphaComponent({
                 alphaCardProps={{
                   enableCheckBox: true,
                   enableFollowHeart: false,
+                  onCheckSelect: onCheckAlpha,
                 }}
+                alphasChecked={alphasCheckedTemporary}
               />
               {!!alphaMarketplace?.meta?.itemCount && (
                 <AppPagination
@@ -137,11 +185,13 @@ export function UpdateBotAddMoreAlphaComponent({
       <UpdateBotAddAlphasFooter
         handleUpdateState={handleUpdateState}
         onReview={openModalReviewSelectAlpha}
+        handleSaveChange={handleUpdateBot}
       />
       <ModalReviewSelectAlpha
         open={visibleModalReviewSelectAlpha}
         onClose={closeModalReviewSelectAlpha}
-        alphas={alphaMarketplace?.data}
+        alphas={alphasCheckedTemporary}
+        handleSaveChange={handleUpdateBot}
       />
     </MainComponent>
   );

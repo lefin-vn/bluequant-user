@@ -1,43 +1,46 @@
 'use client';
 
+import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
 import { AppGrid } from '@/components/Grid';
-import { DefaultLayout } from '@/sections/layout/DefaultLayout';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
+import { BotAction, BotStatus, BotTabName } from '@/dto/bot-dto/bot.enum';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
+import { DefaultLayout } from '@/sections/layout/DefaultLayout';
 import { Box, Hidden, Theme, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React, { Fragment, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { Fragment, useContext, useState } from 'react';
 import { BotDetailAction } from './BotDetailAction';
 import { BotDetailAumChart } from './BotDetailAumChart';
 import { BotDetailFeesChart } from './BotDetailFeesChart';
+import { BotDetailInfo } from './BotDetailInfo';
 import { BotDetailPnlChart } from './BotDetailPnlChart';
 import { BotDetailStats } from './BotDetailStats';
-import { BotDetailTab } from './BotDetailTab';
-import { BotDetailInfo } from './BotDetailInfo';
-import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { BotDetailStructure } from './BotDetailStructure';
+import { BotDetailTab } from './BotDetailTab';
 import { BotTemporaryDetailStructure } from './BotTemporaryDetailStructure';
-import { useSearchParams } from 'next/navigation';
-import { BotAction, BotTabName } from '@/dto/bot-dto/bot.enum';
+import { ServerSideContext } from '@/context/ServerSideContext';
 
 // #RESPONSIVE
 export const BotDetailComponent = () => {
-  useFetchAlphaList({ take: 8 });
-
   const t = useTranslations('index');
+  const { bot } = useContext(ServerSideContext);
 
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
 
   const search = useSearchParams();
-  const isBotTemporary = !!search?.get('bot_temporary');
+  // const isBotTemporary =
+  //   botdetail?.bot?.status === BotStatus.TEMPORARY ||
+  //   !!search?.get('bot_temporary');
+  const isBotTemporary = bot?.status === BotStatus.TEMPORARY;
   const tabSearch = search?.get('bot_tab');
   const tab = BotTabName[tabSearch || ''] || BotTabName.CHART;
-
   return (
     <DefaultLayout>
       <Box>
@@ -46,7 +49,7 @@ export const BotDetailComponent = () => {
         </Hidden>
         <AppContainer sx={{ pt: isSmDown ? 2 : 10, pb: 20 }} maxWidth='xl'>
           <ChildPaddingContainer>
-            <BotDetailInfo />
+            <BotDetailInfo bot={bot} />
             <AppGrid container sx={{ pt: 3 }} columnSpacing={1}>
               <Hidden smUp>
                 <AppGrid xs={12}>
@@ -67,10 +70,10 @@ export const BotDetailComponent = () => {
                     </Fragment>
                   )}
                   {tab === BotTabName.BOT_STRUCTURE && isBotTemporary && (
-                    <BotTemporaryDetailStructure />
+                    <BotTemporaryDetailStructure bot={bot} />
                   )}
                   {tab === BotTabName.BOT_STRUCTURE && !isBotTemporary && (
-                    <BotDetailStructure />
+                    <BotDetailStructure bot={bot} />
                   )}
                 </Box>
               </AppGrid>

@@ -4,12 +4,14 @@ import { CardWhiteShadow } from '@/components/card/Card';
 import { BotPnlChart } from '@/components/chart/BotPnlChart';
 import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
-import { userRequest } from '@/request/user.request';
-import { Box, Stack, Typography, styled } from '@mui/material';
-import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
-import { IThemeCustom } from '../../sections/theme/theme';
 import { useIntlRouter } from '@/navigation';
+import Constants from '@/utils/constant';
+import { GenerateUtil } from '@/utils/generate';
+import { Avatar, Box, Stack, Typography, styled } from '@mui/material';
+import { useTranslations } from 'next-intl';
+import { useState } from 'react';
+import { IThemeCustom } from '../../sections/theme/theme';
+import { NavigationLink } from '../NavigationLink';
 
 const StyleBotCard = styled(CardWhiteShadow)(({ theme }) => ({})) as typeof Box;
 
@@ -41,26 +43,32 @@ export const BotInfo = ({ bot }: { bot: BotDto }) => {
   //   // eslint-disable-next-line react-hooks/exhaustive-deps
   // }, [bot.ownerId]);
 
+  const linkToDetail = bot?.slug
+    ? `/bot/${bot?.slug}_${bot?.id}`
+    : `/bot/${bot?.id}`;
   return (
     <Stack alignItems='center' spacing={1}>
-      <img
-        src='/images/robot-avatar.png'
-        width={38}
-        height={38}
+      <Avatar
+        src={GenerateUtil.url(bot?.avatar) || Constants.defaultAlphaImage}
+        sx={{
+          width: 38,
+          height: 38,
+        }}
         alt='robot avatar'
       />
       <Box>
-        <BotNameTypography
-          title={bot?.name}
-          className='ellipsis'
-          component='h2'
-          sx={{ cursor: 'pointer' }}
-          onClick={() => router.push('/bot-detail?bot_temporary=example')}
-        >
-          {bot?.name || 'Bot Temporary'}
-        </BotNameTypography>
+        <NavigationLink href={linkToDetail} style={{ textDecoration: 'none' }}>
+          <BotNameTypography
+            title={bot?.name}
+            className='ellipsis'
+            component='h2'
+            sx={{ cursor: 'pointer' }}
+          >
+            {bot?.name || 'Bot Temporary'}
+          </BotNameTypography>
+        </NavigationLink>
         <OwnerNameTypography component='h3'>
-          {bot?.owner?.name || 'Owner name'}
+          {bot?.owner?.name || bot?.creator?.name || 'Owner name'}
         </OwnerNameTypography>
       </Box>
     </Stack>
@@ -73,7 +81,7 @@ export function TemporaryBotCard({
   botPStatistic: BotPStatisticDto;
 }) {
   const t = useTranslations('index');
-  const isRedMode = botPStatistic.rOneYear < 0;
+  const isRedMode = Number(botPStatistic?.rOneYear) < 0;
   return (
     <StyleBotCard>
       <BotInfo bot={botPStatistic?.bot} />
@@ -88,7 +96,9 @@ export function TemporaryBotCard({
         >
           {t('structure_val', { value: 50 })}
         </Typography>
-        <Typography variant={'body' as any}>{'12 Alphas'}</Typography>
+        <Typography
+          variant={'body' as any}
+        >{`${botPStatistic?.bot?.botAlphas?.length} ${t('alpha')}`}</Typography>
       </Stack>
       <BotPnlChart isRedMode={isRedMode} dataFilePath={''} />
     </StyleBotCard>

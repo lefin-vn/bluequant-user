@@ -1,21 +1,19 @@
 'use client';
 
-import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
 import { CardTopItem } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
-import { getAlphaSlice } from '@/redux/slices/alpha-slice';
-import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { Button, Hidden, Stack, Typography } from '@mui/material';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
+import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
+import { useAppDispatch } from '@/redux/store';
+import { Button, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React from 'react';
 import 'swiper/css';
 import { BotTemporaryAlphaCard } from './BotTemporaryAlphaCard';
-import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 
-export const BotTemporaryDetailStructure = () => {
+export const BotTemporaryDetailStructure = ({ bot }: { bot?: BotDto }) => {
   const t = useTranslations('index');
-  const { alphaMarketplace } = useAppSelector(getAlphaSlice);
   const dispatch = useAppDispatch();
 
   return (
@@ -31,7 +29,7 @@ export const BotTemporaryDetailStructure = () => {
     >
       <Stack justifyContent='space-between' alignItems='center'>
         <Typography variant={'body2' as any}>
-          {t('total_alphas_val', { totalAlpha: 8 })}
+          {t('total_alphas_val', { value: 8 })}
         </Typography>
         <Button
           startIcon={<BlackEditIconSvg />}
@@ -63,7 +61,7 @@ export const BotTemporaryDetailStructure = () => {
         spacing={1}
       >
         {React.Children.toArray(
-          alphaMarketplace?.data?.map((item, index) => (
+          bot?.botAlphas?.map((item, index) => (
             <AppGrid key={index} xs={12} sm={6}>
               <BotTemporaryAlphaCard alphaPerformance={item} />
             </AppGrid>

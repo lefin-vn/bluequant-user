@@ -7,7 +7,7 @@ import {
 import { AppGrid } from '@/components/Grid';
 import { AppPagination } from '@/components/Pagination';
 import { FormSearchBots } from '@/components/form/FormSearchBot';
-import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
+import { BotStatus, GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
 import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
 import { getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
@@ -46,7 +46,10 @@ export const BotListComponent = () => {
   const t = useTranslations('index');
   const { botPStatsList, loadingGetBotPStatsList, paramsGetBotPStatsList } =
     useAppSelector(getBotSlice);
-  const { handleChangePage, handleChangeSort, formik } = useFetchBotList({});
+  const { handleChangePage, handleChangeSort, formik } = useFetchBotList({
+    take: 12,
+    status: BotStatus.REGULAR,
+  });
 
   const searchParams = useSearchParams();
   const searchParamsSortBy = searchParams?.get('sortBy');

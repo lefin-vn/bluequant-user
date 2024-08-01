@@ -1,45 +1,57 @@
+import { AlphaPerformanceDto } from '../alpha-dto/alpha-dto';
 import { AbstractTimeEntityDto, QueryListDto } from '../common.dto';
 import { UserDto } from '../user-dto/user-dto';
+import { BotStatus } from './bot.enum';
 
 export interface BotDto {
-  name: string;
-  description: string;
-  algorithmId: number;
-  tokenWeightsUrl: string;
-  ownerId: number;
-  owner: UserDto;
+  name?: string;
+  description?: string;
+  algorithmId?: number;
+  tokenWeightsUrl?: string;
+  ownerId?: number;
+  owner?: UserDto;
+  status?: BotStatus;
+  price?: number;
+  botAlphas: AlphaPerformanceDto[];
+  slug?: string;
+  avatar?: string;
+  id?: number;
+  creator?: UserDto;
+  botPerformance?: BotPStatisticDto;
 }
 
 export interface BotPStatisticDto extends AbstractTimeEntityDto {
-  rSinceDOB: number;
-  rOneWeek: number;
-  rOneMonth: number;
-  rThreeMonths: number;
-  rOneYear: number;
-  sSinceDOB: number;
-  sOneWeek: number;
-  sOneMonth: number;
-  sThreeMonths: number;
-  sOneYear: number;
-  tSinceDOB: number;
-  tOneWeek: number;
-  tOneMonth: number;
-  tThreeMonths: number;
-  tOneYear: number;
-  ddSinceDOB: number;
-  ddOneWeek: number;
-  ddOneMonth: number;
-  ddThreeMonths: number;
-  ddOneYear: number;
-  currentAum: number;
-  currentPrice: number;
-  botId: number;
+  rSinceDOB?: number;
+  rOneWeek?: number;
+  rOneMonth?: number;
+  rThreeMonths?: number;
+  rOneYear?: number;
+  sSinceDOB?: number;
+  sOneWeek?: number;
+  sOneMonth?: number;
+  sThreeMonths?: number;
+  sOneYear?: number;
+  tSinceDOB?: number;
+  tOneWeek?: number;
+  tOneMonth?: number;
+  tThreeMonths?: number;
+  tOneYear?: number;
+  ddSinceDOB?: number;
+  ddOneWeek?: number;
+  ddOneMonth?: number;
+  ddThreeMonths?: number;
+  ddOneYear?: number;
+  currentAum?: number;
+  aumOneMonth?: number;
+  currentPrice?: number;
+  botId?: number;
   bot: BotDto;
 }
 
 export interface GetBotPStatisticsDto extends QueryListDto {
   botName?: string;
-
+  status?: BotStatus;
+  creatorId?: number;
   // AUM
   cAumFrom?: number;
   cAumTo?: number;
