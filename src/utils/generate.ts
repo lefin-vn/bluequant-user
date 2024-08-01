@@ -17,6 +17,7 @@ export class GenerateUtil {
   ) => t('create_successfully_common', { field: t(field) });
   static pleaseMsg = (t: any, field: NestedKeyOf<IntlMessages['index']>) =>
     t('please_common', { field: t(field) });
+
   static url = (path) => {
     if (!path || RegexUtils.testUrl(path || '')) return path;
     return `${process.env.NEXT_PUBLIC_STORAGE_URL}/${path}`;

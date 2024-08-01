@@ -1,5 +1,5 @@
 import { AppModal } from '@/components/modal/AppModal';
-import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { TransactionType } from '@/dto/transaction-dto/transaction.enum';
 import { useVisible } from '@/hooks/use-visible';
 
@@ -13,6 +13,7 @@ import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
 import {
   Box,
+  Button,
   Checkbox,
   CircularProgress,
   Divider,
@@ -20,7 +21,6 @@ import {
   Stack,
   Typography,
   styled,
-  Button,
 } from '@mui/material';
 import { MaxUint256, ethers, parseUnits } from 'ethers';
 import { useTranslations } from 'next-intl';
