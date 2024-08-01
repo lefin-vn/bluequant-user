@@ -10,7 +10,7 @@ import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import { GenerateUtil } from '@/utils/generate';
 import { Grid2Props } from '@mui/material';
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import LazyLoad from 'react-lazyload';
 
 const CardAlphaGridShareLazy = ({
@@ -86,7 +86,7 @@ const CardAlphaGridShareLazy = ({
         <ModalBuyAlpha
           open={visibleModalBuyAlpha}
           handleClose={closeModalBuyAlpha}
-          alphaPerformance={chooseBuyAlpha}
+          alpha={chooseBuyAlpha.alpha}
         />
       )}
     </AppGrid>

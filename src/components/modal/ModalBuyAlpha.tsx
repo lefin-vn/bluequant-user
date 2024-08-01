@@ -78,12 +78,10 @@ const usdtAddress = process.env.NEXT_PUBLIC_ERC20_TOKEN_ADDRESS || '';
 export function ModalBuyAlpha({
   open,
   handleClose,
-  alphaPerformance,
   alpha,
 }: {
   open: boolean;
   handleClose: () => void;
-  alphaPerformance?: AlphaPerformanceDto;
   alpha?: AlphaDto;
 }) {
   const { wallet, usdtBalance } = useAppSelector(getWalletSlice);
@@ -93,14 +91,6 @@ export function ModalBuyAlpha({
   const [statusProcess, setStatusProcess] = useState<String>(
     GenerateUtil.pleaseMsg(t, BuyAlphaStatus.WAIT_ACCEPT_TRANSACTION)
   );
-  const alphaDetail = alphaPerformance || {
-    alpha: {
-      creator: alpha?.creator,
-      name: alpha?.name,
-      id: alpha?.id,
-    },
-    currentPrice: alpha?.alphaPerformance?.currentPrice,
-  };
 
   const {
     open: visibleModalBuyAlphaSuccessfully,
@@ -133,13 +123,13 @@ export function ModalBuyAlpha({
       setLoadingBuyAlpha(true);
 
       const isOkAllowance = await verifyAllowance(
-        parseUnits(String(alphaDetail?.currentPrice as any), 18)
+        parseUnits(String(alpha?.price as any), 18)
       );
 
       if (!isOkAllowance) return;
 
       const response = await alphaAuthRequest.encodeBuyAlpha(
-        alphaDetail?.alpha?.id as number
+        alpha?.id as number
       );
 
       const bqMarketContract = new BQMarketContract(
@@ -197,13 +187,11 @@ export function ModalBuyAlpha({
             <TitleCreateApi>{t('buy_alpha')}</TitleCreateApi>
             <BodyName>
               <LabelAlphaName>
-                <b>{alphaDetail?.alpha?.name}</b>
+                <b>{alpha?.name}</b>
               </LabelAlphaName>
               <Stack alignItems='center' spacing={1}>
                 <img src='/images/background/avatar-default2.png' alt='' />
-                <LabelCreatorName>
-                  {alphaDetail?.alpha?.creator?.name}
-                </LabelCreatorName>
+                <LabelCreatorName>{alpha?.creator?.name}</LabelCreatorName>
               </Stack>
             </BodyName>
             <Box sx={{ width: '100%', marginTop: '35px' }}>
@@ -215,7 +203,7 @@ export function ModalBuyAlpha({
                   <b>{t('price')}</b>
                 </div>
                 <div style={{ marginTop: '12px' }}>
-                  <b>{`${alphaDetail?.currentPrice} USDT`}</b>
+                  <b>{`${alpha?.price} USDT`}</b>
                 </div>
               </Stack>
               <Stack
@@ -238,7 +226,7 @@ export function ModalBuyAlpha({
                   <b>{t('total')}</b>
                 </div>
                 <div>
-                  <b>{`${alphaDetail?.currentPrice} USDT`}</b>
+                  <b>{`${alpha?.price} USDT`}</b>
                 </div>
               </Stack>
             </Box>

@@ -363,7 +363,7 @@ function AlphaCardCompornent({
           <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
             <Typography variant={'body' as any} component='div'>
               <span>{t('price')}: </span>
-              {FormatUtil.formatCurrency(alphaPerformance.currentPrice)} USDT
+              {FormatUtil.formatCurrency(alphaPerformance?.alpha?.price)} USDT
             </Typography>
             {showBtnBuy && (
               <Button

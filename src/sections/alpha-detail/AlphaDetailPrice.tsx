@@ -36,7 +36,7 @@ export function AlphaDetailPrice() {
         {` (USDT)`}
       </Typography>
       <Typography variant={'h4' as any} sx={{ mt: 0.5 }}>
-        {`${alphaPerformance?.currentPrice} USDT`}
+        {`${alpha?.price} USDT`}
       </Typography>
       {showBtnBuy() && (
         <Button
