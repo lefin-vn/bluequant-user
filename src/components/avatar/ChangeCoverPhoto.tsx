@@ -131,7 +131,7 @@ export const DialogChangeCoverPhoto = ({
     setZoom(value);
   };
   const Width = Math.min(700, window.innerWidth);
-  const Height = (Width / 700) * 300;
+  const Height = (Width / 700) * 200;
   const { getRootProps, getInputProps } = useDropzone({
     accept: {
       'image/*': [],

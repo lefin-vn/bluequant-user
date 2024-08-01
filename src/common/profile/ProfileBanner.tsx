@@ -16,7 +16,9 @@ import { Fragment } from 'react';
 const CoverImage = styled('img')(({ theme }) => ({
   width: '100%',
   height: '100%',
-  marginTop: '40px',
+  // objectFit: 'cover',
+  borderBottomRightRadius: '8px',
+  borderBottomLeftRadius: '8px',
 }));
 
 export const ProfileBannerShare = ({ isUserPage }: { isUserPage: boolean }) => {
@@ -34,62 +36,75 @@ export const ProfileBannerShare = ({ isUserPage }: { isUserPage: boolean }) => {
     <Fragment>
       <Box
         sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
           textAlign: 'end',
-          height: '280px',
+          height: '300px',
+          marginTop: '40px',
+          width: '100%',
           ...(isSmDown && {
             height: '73px',
             background: '#FFFFFF',
           }),
         }}
       >
-        <CoverImage
-          src={
-            GenerateUtil.url(myProfile?.coverPhoto) ||
-            Constants.defaultCoverPhoto
-          }
-          alt='Cover photo'
-        />
-      </Box>
-      {isUserPage && (
-        <Box sx={{ textAlign: 'end' }}>
-          {isSmDown ? (
-            <Button
-              onClick={openChangeAvatar}
-              sx={{
-                color: '#336AEA',
-                right: 10,
-                bottom: 10,
-                width: 40,
-                minWidth: 40,
-                padding: 0,
-                background: '#FFFFFF',
-                zIndex: 1,
-              }}
-              variant='outlined'
-            >
-              <BlueEditIconSvg />
-            </Button>
-          ) : (
-            <Button
-              startIcon={<BlackEditIconSvg />}
-              sx={{
-                px: 2,
-                py: 1.5,
-                right: 16,
-                bottom: 16,
-                color: '#000',
-                background: '#FFFFFF',
-                zIndex: 1,
-              }}
-              color='inherit'
-              variant='contained'
-              onClick={openChangeAvatar}
-            >
-              {t('edit_cover_photo')}
-            </Button>
+        <Box
+          sx={{
+            height: '100%',
+            width: '78%',
+            position: 'relative',
+          }}
+        >
+          <CoverImage
+            src={
+              // GenerateUtil.url(myProfile?.coverPhoto) ||
+              Constants.defaultCoverPhoto
+            }
+            alt='Cover photo'
+          />
+          {isUserPage && (
+            <Box sx={{ textAlign: 'end' }}>
+              {isSmDown ? (
+                <Button
+                  onClick={openChangeAvatar}
+                  sx={{
+                    color: '#336AEA',
+                    position: 'absolute',
+                    right: 3,
+                    bottom: 3,
+                    width: 40,
+                    minWidth: 40,
+                    padding: 0,
+                    background: '#FFFFFF',
+                    zIndex: 1,
+                  }}
+                  variant='outlined'
+                >
+                  <BlueEditIconSvg />
+                </Button>
+              ) : (
+                <Button
+                  startIcon={<BlackEditIconSvg />}
+                  sx={{
+                    position: 'absolute',
+                    right: 10,
+                    bottom: 10,
+                    color: '#000',
+                    background: '#FFFFFF',
+                    zIndex: 1,
+                  }}
+                  color='inherit'
+                  variant='contained'
+                  onClick={openChangeAvatar}
+                >
+                  {t('edit_cover_photo')}
+                </Button>
+              )}
+            </Box>
           )}
         </Box>
-      )}
+      </Box>
       <DialogChangeCoverPhoto
         open={visibleChangeAvatar}
         onClose={closeChangeAvatar}
