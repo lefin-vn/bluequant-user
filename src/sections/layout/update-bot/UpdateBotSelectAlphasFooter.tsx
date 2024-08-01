@@ -46,7 +46,11 @@ export function UpdateBotSelectAlphasFooter({
               <Button variant='outlined' onClick={onReview}>
                 {t('review_val', { value: '' })}
               </Button>
-              <Button variant='outlined' onClick={() => onConfirm()} className='custom'>
+              <Button
+                variant='outlined'
+                onClick={() => onConfirm()}
+                className='custom'
+              >
                 {t('confirm')}
               </Button>
             </Stack>

@@ -58,7 +58,7 @@ export const ProfileBannerShare = ({ isUserPage }: { isUserPage: boolean }) => {
         >
           <CoverImage
             src={
-              // GenerateUtil.url(myProfile?.coverPhoto) ||
+              GenerateUtil.url(myProfile?.coverPhoto) ||
               Constants.defaultCoverPhoto
             }
             alt='Cover photo'
