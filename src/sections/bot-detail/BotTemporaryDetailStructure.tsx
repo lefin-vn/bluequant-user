@@ -1,7 +1,7 @@
 'use client';
 
-import { CardTopItem } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
+import { CardTopItem } from '@/components/card/Card';
 import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
@@ -11,7 +11,6 @@ import { useTranslations } from 'next-intl';
 import React from 'react';
 import 'swiper/css';
 import { BotTemporaryAlphaCard } from './BotTemporaryAlphaCard';
-import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 
 export const BotTemporaryDetailStructure = ({ bot }: { bot?: BotDto }) => {
   const t = useTranslations('index');
@@ -65,8 +64,8 @@ export const BotTemporaryDetailStructure = ({ bot }: { bot?: BotDto }) => {
           bot?.botAlphas?.map((item, index) => (
             <AppGrid key={index} xs={12} sm={6}>
               <BotTemporaryAlphaCard
-                alphaPerformance={item}
-                alpha={item?.alpha as AlphaDto}
+                alphaPerformance={item.alphaPerformance}
+                alpha={item}
               />
             </AppGrid>
           ))

@@ -1,6 +1,6 @@
 'use client';
 
-import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
@@ -21,9 +21,9 @@ import { CreateBotSelectAlphas } from './CreateBotSelectAlphas';
 export function CreateBotComponent({ onClose }: { onClose: any }) {
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [alphasChecked, setAlphasChecked] = useState<AlphaPerformanceDto[]>([]);
+  const [alphasChecked, setAlphasChecked] = useState<AlphaDto[]>([]);
   const t = useTranslations('index');
-  const [alphasOld, setAlphasOld] = useState<AlphaPerformanceDto[]>([]);
+  const [alphasOld, setAlphasOld] = useState<AlphaDto[]>([]);
   const { alphaMarketplace } = useAppSelector(getAlphaSlice);
   const {
     handleChangePage,
@@ -92,11 +92,11 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
     errorMessage && setErrorMessage('');
   }, [createBotState]);
 
-  const onCheckSelect = (alpha: AlphaPerformanceDto, isChecked) => {
+  const onCheckSelect = (alpha: AlphaDto, isChecked) => {
     isChecked
       ? setAlphasChecked((alphasChecked) => [...alphasChecked, alpha])
       : setAlphasChecked((alphasChecked) =>
-          alphasChecked.filter((a) => a.alpha?.id !== alpha.alpha?.id)
+          alphasChecked.filter((a) => a.id !== alpha.id)
         );
   };
 
@@ -106,8 +106,7 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
       setAlphasOld(alphasChecked);
       const combinedArray = [...alphaMarketplace.data, ...alphasChecked];
       const uniqueArray = combinedArray.filter(
-        (obj, index, self) =>
-          index === self.findIndex((t) => t.alpha?.id === obj.alpha?.id)
+        (obj, index, self) => index === self.findIndex((t) => t.id === obj.id)
       );
       setAlphasChecked(uniqueArray);
     } else {

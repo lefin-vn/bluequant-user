@@ -1,18 +1,21 @@
 'use client';
 
+import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDirectionMonthLabel';
 import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';
 import { BiggerRedHeartBorder } from '@/components/svgs/BiggerRedHeartBorder';
 import { botPStatsData } from '@/data/bot-detail-data';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { useIntlRouter } from '@/navigation';
 import {
   setSnackBarMessage,
   SnackBarMessage,
 } from '@/redux/slices/layout-slice';
 import { useAppDispatch } from '@/redux/store';
-import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDirectionMonthLabel';
+import Constants from '@/utils/constant';
+import { GenerateUtil } from '@/utils/generate';
 import {
   Avatar,
   Divider,
@@ -24,9 +27,6 @@ import {
 import { Stack } from '@mui/system';
 import { useTranslations } from 'next-intl';
 import { Fragment, useState } from 'react';
-import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
-import Constants from '@/utils/constant';
-import { GenerateUtil } from '@/utils/generate';
 
 const BotDetailSvg = ({
   isRedHeart,

@@ -1,5 +1,5 @@
 import { CardTopItem } from '@/components/card/Card';
-import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import {
   Alert,
@@ -27,7 +27,7 @@ interface ICreateBot {
   handleSubmit: (value) => void;
   errorMessage: string;
   formik: any;
-  alphasChecked: AlphaPerformanceDto[];
+  alphasChecked: AlphaDto[];
 }
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,

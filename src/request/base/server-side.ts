@@ -1,7 +1,4 @@
-import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
-import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
-import next from 'next';
-import { revalidatePath } from 'next/cache';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import queryString from 'query-string';
 
 // server side request (fetch)
@@ -30,7 +27,7 @@ export class SSRequest {
     }
   };
 
-  static getAlphaDetailById = async (id): Promise<AlphaPerformanceDto> => {
+  static getAlphaDetailById = async (id): Promise<AlphaDto> => {
     // console.log(process.env.NODE_ENV);
     return await this.get(
       `${this.alphaUrl}/${id}`,
@@ -41,9 +38,7 @@ export class SSRequest {
     );
   };
 
-  static getTopCorrelationToAlpha = async (): Promise<
-    AlphaPerformanceDto[]
-  > => {
+  static getTopCorrelationToAlpha = async (): Promise<AlphaDto[]> => {
     return await this.get(
       `${this.alphaUrl}/1/correlations`,
       {}

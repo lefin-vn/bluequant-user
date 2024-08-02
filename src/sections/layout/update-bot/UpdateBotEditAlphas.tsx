@@ -8,7 +8,9 @@ import {
 import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { AppGrid } from '@/components/Grid';
 import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlpha';
-import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { ModalUpdateInformationAlpha } from '@/components/modal/ModalUpdateInformationAlpha';
+import { BlueEditIconSvg } from '@/components/svgs/BlueEditIcon';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import {
   AlphaStatus,
   GetAlphaPStatisticsSort,
@@ -40,9 +42,6 @@ import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { UpdateBotSelectAlphasFooter } from './UpdateBotSelectAlphasFooter';
 import { UpdateBotSelectAlphasHeader } from './UpdateBotSelectAlphasHeader';
-import { ModalUpdateInformationAlpha } from '@/components/modal/ModalUpdateInformationAlpha';
-import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
-import { BlueEditIconSvg } from '@/components/svgs/BlueEditIcon';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',
@@ -77,7 +76,7 @@ export function UpdateBotEditAlphasComponent({
 }: {
   handleUpdateState: (state: UpdateBotState) => void;
   handleCancel: () => void;
-  alphasChecked: AlphaPerformanceDto[];
+  alphasChecked: AlphaDto[];
   setAlphasChecked: any;
   bot?: BotDto;
   setBot?: (bot: BotDto) => void;
@@ -88,7 +87,7 @@ export function UpdateBotEditAlphasComponent({
     paramsGetAlphaMarketplace,
   } = useAppSelector(getAlphaSlice);
 
-  const [alphasOld, setAlphasOld] = useState<AlphaPerformanceDto[]>([]);
+  const [alphasOld, setAlphasOld] = useState<AlphaDto[]>([]);
 
   const [isLoading, setIsLoading] = useState(false);
 
@@ -116,11 +115,11 @@ export function UpdateBotEditAlphasComponent({
     window.scrollTo(0, 0);
   }, []);
 
-  const onCheckAlpha = (alpha: AlphaPerformanceDto, isChecked) => {
+  const onCheckAlpha = (alpha: AlphaDto, isChecked) => {
     isChecked
       ? setAlphasChecked((alphasChecked) => [...alphasChecked, alpha])
       : setAlphasChecked((alphasChecked) =>
-          alphasChecked.filter((a) => a.alpha?.id !== alpha?.alpha?.id)
+          alphasChecked.filter((a) => a.id !== alpha.id)
         );
   };
   const handleUpdateBot = async () => {
@@ -155,8 +154,7 @@ export function UpdateBotEditAlphasComponent({
       setAlphasOld(alphasChecked);
       const combinedArray = [...alphaMarketplace.data, ...alphasChecked];
       const uniqueArray = combinedArray.filter(
-        (obj, index, self) =>
-          index === self.findIndex((t) => t.alpha?.id === obj.alpha?.id)
+        (obj, index, self) => index === self.findIndex((t) => t.id === obj.id)
       );
       setAlphasChecked(uniqueArray);
     } else {
@@ -166,9 +164,9 @@ export function UpdateBotEditAlphasComponent({
   // check alphas selected includes all alphas on select
   const isChecked = () => {
     if (!alphasChecked.length || !alphaMarketplace.data?.length) return false;
-    const setArray1 = new Set(alphasChecked.map((obj) => obj.alpha?.id));
+    const setArray1 = new Set(alphasChecked.map((obj) => obj.id));
     const isArray2InArray1 = alphaMarketplace.data.every((obj) =>
-      setArray1.has(obj.alpha?.id)
+      setArray1.has(obj.id)
     );
     return isArray2InArray1;
   };

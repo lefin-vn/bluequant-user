@@ -91,7 +91,6 @@ export function ModalBuyAlpha({
   const [statusProcess, setStatusProcess] = useState<String>(
     GenerateUtil.pleaseMsg(t, BuyAlphaStatus.WAIT_ACCEPT_TRANSACTION)
   );
-
   const {
     open: visibleModalBuyAlphaSuccessfully,
     handleOpen: openModalBuyAlphaSuccessfully,

@@ -10,7 +10,7 @@ import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { AppGrid } from '@/components/Grid';
 import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlpha';
 import { AppPagination } from '@/components/Pagination';
-import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { useVisible } from '@/hooks/use-visible';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
@@ -60,8 +60,8 @@ export function CreateBotSelectAlphas({
 }: {
   handleUpdateState: () => void;
   handleCancel: () => void;
-  alphasChecked: AlphaPerformanceDto[];
-  setAlphasChecked: (value: AlphaPerformanceDto[]) => void;
+  alphasChecked: AlphaDto[];
+  setAlphasChecked: (value: AlphaDto[]) => void;
   handleChangePage: (value: number) => void;
   handleChangeSort: (value: GetAlphaPStatisticsSort) => void;
   formik: any;
@@ -93,9 +93,9 @@ export function CreateBotSelectAlphas({
   // check alphas selected includes all alphas on search
   const isChecked = () => {
     if (!alphasChecked.length || !alphaMarketplace.data?.length) return false;
-    const setArray1 = new Set(alphasChecked.map((obj) => obj.alpha?.id));
+    const setArray1 = new Set(alphasChecked.map((obj) => obj.id));
     const isArray2InArray1 = alphaMarketplace.data.every((obj) =>
-      setArray1.has(obj.alpha?.id)
+      setArray1.has(obj.id)
     );
     return isArray2InArray1;
   };

@@ -1,29 +1,27 @@
+import { BuyAlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { TransactionType } from '@/dto/transaction-dto/transaction.enum';
+import { useVisible } from '@/hooks/use-visible';
 import { alphaAuthRequest } from '@/request/alpha.request';
-import { IThemeCustom } from '@/sections/theme/theme';
 import { BQMarketContract } from '@/utils/contract/bq-market.contract';
+import { GenerateUtil } from '@/utils/generate';
 import CheckIcon from '@mui/icons-material/Check';
 import CloseIcon from '@mui/icons-material/Close';
 import {
   Box,
   Button,
-  Dialog,
+  CircularProgress,
   DialogActions,
   DialogContent,
   DialogTitle,
   Grid,
   Stack,
   Typography,
-  CircularProgress,
 } from '@mui/material';
 import { ethers } from 'ethers';
 import { useTranslations } from 'next-intl';
-import { toast } from 'react-toastify';
 import { useState } from 'react';
-import { GenerateUtil } from '@/utils/generate';
-import { BuyAlphaStatus } from '@/dto/alpha-dto/alpha.enum';
+import { toast } from 'react-toastify';
 import { AppModal } from './AppModal';
-import { useVisible } from '@/hooks/use-visible';
 import { ModalAlphaSuccessfully } from './ModalAlphaSuccessfully';
 
 export const ModalMintAlpha = ({ open, handleClose, alpha }) => {

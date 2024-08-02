@@ -10,10 +10,10 @@ export enum BotTabName {
 
 export enum GetBotPStatisticsSort {
   all = 'all',
-  topReturns = 'cumulativeReturn',
-  topAum = 'currentAum',
-  topPrice = 'currentPrice',
-  topGeneratedFee = 'cumulativeGeneratedFee',
+  topReturns = 'botPerformance.cumulativeReturn',
+  topAum = 'botPerformance.currentAum',
+  topPrice = 'price',
+  topGeneratedFee = 'botPerformance.cumulativeGeneratedFee',
 }
 
 export enum ActiveState {

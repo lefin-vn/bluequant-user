@@ -1,6 +1,11 @@
 'use client';
 
 import { AppGrid } from '@/components/Grid';
+import { NavigationLink } from '@/components/NavigationLink';
+import { AlphaCard } from '@/components/card/AlphaCard';
+import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
+import { AuthorPageTabName, IUserPageTab } from '@/dto/user-dto/user.enum';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
 import {
@@ -13,12 +18,7 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
-import { AlphaCard } from '@/components/card/AlphaCard';
 import 'swiper/css';
-import { NavigationLink } from '@/components/NavigationLink';
-import { IUserPageTab } from '@/dto/user-dto/user.enum';
-import { AuthorPageTabName } from '@/dto/user-dto/user.enum';
 
 export const UserOverviewTopAlpha = ({ isAuthorPage }) => {
   const { alphaMarketplace } = useAppSelector(getAlphaSlice);
@@ -48,9 +48,9 @@ export const UserOverviewTopAlpha = ({ isAuthorPage }) => {
           {alphaMarketplace?.data?.map((item, index) => (
             <AppGrid key={index} xs={6}>
               <AlphaCard
-                alphaPerformance={item}
+                alphaPerformance={(item as AlphaDto)?.alphaPerformance}
                 haveOwned={index % 3 === 0}
-                alpha={item?.alpha}
+                alpha={item}
               />
             </AppGrid>
           ))}

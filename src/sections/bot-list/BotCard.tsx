@@ -7,15 +7,16 @@ import { NavigationLink } from '@/components/NavigationLink';
 import { HeartBorderSvg } from '@/components/svgs/HeartBorder';
 import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
-import { useVisible } from '@/hooks/use-visible';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
+import { useVisible } from '@/hooks/use-visible';
 import {
   SnackBarMessage,
   setSnackBarMessage,
 } from '@/redux/slices/layout-slice';
 import { useAppDispatch } from '@/redux/store';
-import { userRequest } from '@/request/user.request';
+import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
+import { GenerateUtil } from '@/utils/generate';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import {
   Avatar,
@@ -29,13 +30,10 @@ import {
   typographyClasses,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { BotPnlChart } from '../../components/chart/BotPnlChart';
 import { AppGrid } from '../../components/Grid';
 import { IThemeCustom } from '../theme/theme';
-import { GenerateUtil } from '@/utils/generate';
-import Constants from '@/utils/constant';
-
 const StyleBotCard = styled(CardWhiteShadow)(({ theme }) => ({
   height: '100%',
 })) as typeof Box;
@@ -130,13 +128,14 @@ export const BotInfo = ({ bot }: { bot?: BotDto }) => {
 };
 
 export function BotCard({
-  botPStatistic,
+  bot,
   haveOwned = false,
 }: {
-  botPStatistic: BotPStatisticDto;
+  bot: BotDto;
   haveOwned?: boolean;
 }) {
   const t = useTranslations('index');
+  const botPStatistic = bot?.botPerformance as BotPStatisticDto;
   const {
     open: visibleModalCopyBot,
     handleOpen: openModalCopyBot,
@@ -151,7 +150,7 @@ export function BotCard({
   return (
     <StyleBotCard>
       <Stack justifyContent='space-between'>
-        <BotInfo bot={botPStatistic?.bot} />
+        <BotInfo bot={bot} />
         <AppSvgIcon
           width={24}
           height={24}
@@ -173,7 +172,7 @@ export function BotCard({
             className={isRedMode ? 'red' : 'green'}
             component='div'
           >
-            {botPStatistic.rOneYear}%
+            {botPStatistic?.rOneYear}%
           </BotValueTypography>
           <BotValueDesTypography component='label'>
             {t('monthly_returns')}
@@ -181,7 +180,7 @@ export function BotCard({
         </AppGrid>
         <AppGrid xs={6}>
           <BotValueTypography component='div'>
-            {FormatUtil.formatCurrency(botPStatistic.currentAum)} USDT
+            {FormatUtil.formatCurrency(botPStatistic?.currentAum)} USDT
           </BotValueTypography>
           <BotValueDesTypography component='label'>
             {t('estimated_monthly_earnings')}
@@ -202,7 +201,7 @@ export function BotCard({
         <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
           <Typography variant={'body' as any} component='div'>
             <span>{t('price')}: </span>
-            {FormatUtil.formatCurrency(botPStatistic.currentPrice)} USDT
+            {FormatUtil.formatCurrency(bot?.price)} USDT
           </Typography>
 
           <Button

@@ -10,7 +10,7 @@ export const SwiperAlphaCardMobile = ({
   alphas,
   pt = 0,
 }: {
-  alphas: AlphaPerformanceDto[];
+  alphas: AlphaDto[];
   pt?: number;
 }) => {
   return (
@@ -32,9 +32,9 @@ export const SwiperAlphaCardMobile = ({
           alphas?.map((item, index) => (
             <SwiperSlide>
               <AlphaCard
-                alphaPerformance={item}
+                alphaPerformance={item?.alphaPerformance}
                 haveOwned={index % 3 === 0}
-                alpha={item?.alpha as AlphaDto}
+                alpha={item}
               />
             </SwiperSlide>
           ))

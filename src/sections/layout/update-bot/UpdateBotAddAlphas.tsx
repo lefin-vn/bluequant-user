@@ -1,5 +1,6 @@
 'use client';
 
+import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import {
   AppContainer,
   ChildPaddingContainer,
@@ -8,34 +9,26 @@ import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { AppGrid } from '@/components/Grid';
 import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlpha';
 import { AppPagination } from '@/components/Pagination';
-import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { useVisible } from '@/hooks/use-visible';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { UpdateBotState } from '@/redux/slices/bot-slice';
-import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
+import { useAppSelector } from '@/redux/store';
+import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import {
   Hidden,
   LinearProgress,
   Stack,
+  styled,
   SxProps,
   Typography,
-  styled,
 } from '@mui/material';
-import { Fragment, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { UpdateBotAddAlphasFooter } from './UpdateBotAddAlphasFooter';
 import { UpdateBotAddAlphasHeader } from './UpdateBotAddAlphasHeader';
-import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
-import {
-  getLayoutSlice,
-  ModalLayout,
-  setModalFullLayout,
-} from '@/redux/slices/layout-slice';
-import { botAuthRequest } from '@/request/bot.request';
-import { toast } from 'react-toastify';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',
@@ -59,8 +52,8 @@ export function UpdateBotAddMoreAlphaComponent({
 }: {
   handleUpdateState: (state: UpdateBotState) => void;
   handleCancel?: () => void;
-  alphasChecked?: AlphaPerformanceDto[];
-  setAlphasChecked?: (alphas: AlphaPerformanceDto[]) => void;
+  alphasChecked?: AlphaDto[];
+  setAlphasChecked?: (alphas: AlphaDto[]) => void;
 }) {
   const {
     alphaMarketplace,
@@ -68,10 +61,8 @@ export function UpdateBotAddMoreAlphaComponent({
     paramsGetAlphaMarketplace,
   } = useAppSelector(getAlphaSlice);
 
-  const dispatch = useAppDispatch();
-
   const [alphasCheckedTemporary, setAlphasCheckedTemporary] = useState<
-    AlphaPerformanceDto[]
+    AlphaDto[]
   >([]);
 
   const { handleChangePage, handleChangeSort, formik } = useFetchAlphaList({
@@ -89,7 +80,7 @@ export function UpdateBotAddMoreAlphaComponent({
     handleClose: closeModalReviewSelectAlpha,
   } = useVisible();
 
-  const onCheckAlpha = (alpha: AlphaPerformanceDto, isChecked) => {
+  const onCheckAlpha = (alpha: AlphaDto, isChecked) => {
     isChecked
       ? setAlphasCheckedTemporary((prev) => [...prev, alpha])
       : setAlphasCheckedTemporary((prev) =>

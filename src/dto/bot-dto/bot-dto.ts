@@ -1,4 +1,4 @@
-import { AlphaPerformanceDto } from '../alpha-dto/alpha-dto';
+import { AlphaDto } from '../alpha-dto/alpha-dto';
 import { AbstractTimeEntityDto, QueryListDto } from '../common.dto';
 import { UserDto } from '../user-dto/user-dto';
 import { BotStatus } from './bot.enum';
@@ -12,7 +12,7 @@ export interface BotDto {
   owner?: UserDto;
   status?: BotStatus;
   price?: number;
-  botAlphas: AlphaPerformanceDto[];
+  botAlphas: AlphaDto[];
   slug?: string;
   avatar?: string;
   id?: number;
@@ -43,9 +43,7 @@ export interface BotPStatisticDto extends AbstractTimeEntityDto {
   ddOneYear?: number;
   currentAum?: number;
   aumOneMonth?: number;
-  currentPrice?: number;
   botId?: number;
-  bot: BotDto;
 }
 
 export interface GetBotPStatisticsDto extends QueryListDto {

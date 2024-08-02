@@ -1,5 +1,5 @@
-import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
-import { BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { Stack } from '@mui/material';
 import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -17,7 +17,7 @@ export const SwiperManyRow = ({
   spaceBetween,
 }: {
   numberRow: number;
-  listData: AlphaPerformanceDto[] | BotPStatisticDto[] | undefined;
+  listData: AlphaDto[] | BotDto[] | undefined;
   spaceBetween: string;
   type: string;
 }) => {
