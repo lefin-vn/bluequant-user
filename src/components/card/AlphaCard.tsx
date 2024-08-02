@@ -1,7 +1,7 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/card/Card';
 import { NavigationLink } from '@/components/NavigationLink';
+import { CardWhiteShadow } from '@/components/card/Card';
 import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
@@ -10,11 +10,16 @@ import {
   SnackBarMessage,
   setSnackBarMessage,
 } from '@/redux/slices/layout-slice';
+import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { IThemeCustom } from '@/sections/theme/theme';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
+import { HelperUtil } from '@/utils/helper';
+import CheckIcon from '@mui/icons-material/Check';
+import CloseIcon from '@mui/icons-material/Close';
+import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
 import {
   Avatar,
   Box,
@@ -22,26 +27,17 @@ import {
   Chip,
   IconButton,
   Stack,
-  SxProps,
   Tooltip,
   Typography,
   styled,
-  svgIconClasses,
-  typographyClasses,
 } from '@mui/material';
-import CheckIcon from '@mui/icons-material/Check';
-import CloseIcon from '@mui/icons-material/Close';
-import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
-import { AlphaPnlChart } from '../chart/AlphaPnlChart';
 import { AppGrid } from '../Grid';
+import { AlphaPnlChart } from '../chart/AlphaPnlChart';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { AppCheckbox } from '../input/Checkbox';
 import { HeartBorderSvg } from '../svgs/HeartBorder';
-import { getUserSlice } from '@/redux/slices/user-slice';
-import { HelperUtil } from '@/utils/helper';
-import { changeAlphasChecked, getBotSlice } from '@/redux/slices/bot-slice';
 
 const StyleAlphaCard = styled(CardWhiteShadow)(({ theme }) => ({
   background: '#ffffff',
@@ -80,19 +76,6 @@ const AlphaValueDesTypography = styled(Typography)(({ theme }) => ({
   display: 'block',
 })) as typeof Typography;
 
-const HaveOwnerBox = styled(Stack)(({ theme }) => ({
-  flexDirection: 'column',
-  flex: '1',
-  alignItems: 'center',
-  [`& .${typographyClasses.root}`]: {
-    color: '#0F8A6F',
-  } as SxProps,
-
-  [`& .${svgIconClasses.root}`]: {
-    fontSize: 16,
-    color: '#0F8A6F',
-  } as SxProps,
-}));
 const CustomTooltip = ({ title, children }) => (
   <Tooltip
     title={title}
@@ -190,11 +173,11 @@ export interface IAlphaCardProps {
   haveCreated?: boolean;
   isOnProfile?: boolean;
   unCheckedRed?: boolean;
-  alphaPerformance: AlphaPerformanceDto;
+  alphaPerformance?: AlphaPerformanceDto;
   alpha: AlphaDto;
   openModalBuyAlpha?: () => void;
-  handleBuyAlpha?: (alpha: AlphaPerformanceDto) => void;
-  onCheckSelect?: (alphas: AlphaPerformanceDto, checked: boolean) => void;
+  handleBuyAlpha?: (alpha: AlphaDto) => void;
+  onCheckSelect?: (alphas: AlphaDto, checked: boolean) => void;
 }
 
 function AlphaCardComponent({
@@ -209,7 +192,7 @@ function AlphaCardComponent({
   isOnProfile = false,
   unCheckedRed = false,
   openModalBuyAlpha = () => {},
-  handleBuyAlpha = (alpha: AlphaPerformanceDto) => {},
+  handleBuyAlpha = (alpha: AlphaDto) => {},
   onCheckSelect = () => {},
 }: IAlphaCardProps) {
   const isRedMode = (alphaPerformance?.rOneYear as number) < 0;
@@ -218,7 +201,7 @@ function AlphaCardComponent({
   const { myProfile } = useAppSelector(getUserSlice);
   const dispatch = useAppDispatch();
   const buyAlpha = () => {
-    handleBuyAlpha(alphaPerformance);
+    handleBuyAlpha(alpha);
     openModalBuyAlpha();
   };
   const TitleStatusTooltip = (status) => {
@@ -241,7 +224,7 @@ function AlphaCardComponent({
   };
 
   const handleCheck = (value: boolean) => {
-    onCheckSelect && onCheckSelect(alphaPerformance, value);
+    onCheckSelect && onCheckSelect(alpha, value);
   };
 
   return (
@@ -279,7 +262,7 @@ function AlphaCardComponent({
             className={isRedMode ? 'red' : 'green'}
             component='div'
           >
-            {alphaPerformance.rOneYear}%
+            {alpha.alphaPerformance?.rOneYear}%
           </AlphaValueTypography>
           <AlphaValueDesTypography component='label'>
             {t('monthly_returns')}
@@ -287,7 +270,7 @@ function AlphaCardComponent({
         </AppGrid>
         <AppGrid xs={6}>
           <AlphaValueTypography component='div'>
-            {FormatUtil.formatCurrency(alphaPerformance.currentAum)} USDT
+            {FormatUtil.formatCurrency(alpha.alphaPerformance?.currentAum)} USDT
           </AlphaValueTypography>
           <AlphaValueDesTypography component='label'>
             {t('estimated_monthly_earnings')}
@@ -346,7 +329,6 @@ function AlphaCardComponent({
         </Stack>
       )}
       <AlphaPnlChart isRedMode={true} dataFilePath={alpha?.pnlUrl} />
-
       {alpha?.owner?.id === myProfile?.id && !isOnProfile && (
         <Chip
           label={t('have_owned')}
@@ -398,7 +380,7 @@ const areEqual = (prevProps, nextProps) => {
     prevProps.isChecked === nextProps.isChecked &&
     prevProps.haveOwned === nextProps.haveOwned &&
     prevProps.haveCreated === nextProps.haveCreated &&
-    prevProps.alphaPerformance === nextProps.alphaPerformance
+    prevProps.alpha === nextProps.alpha
   );
 };
 

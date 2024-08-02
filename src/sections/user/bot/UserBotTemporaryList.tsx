@@ -3,7 +3,6 @@ import { EmptyCard } from '@/components/card/EmptyCard';
 import { TemporaryBotCard } from '@/components/card/TemporaryBotCard';
 import { EmptyData } from '@/components/EmptyData';
 import { AppGrid } from '@/components/Grid';
-import { BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
 import { BotStatus } from '@/dto/bot-dto/bot.enum';
 import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
 import { getBotSlice } from '@/redux/slices/bot-slice';
@@ -17,13 +16,12 @@ import React from 'react';
 export function UserBotTemporaryList() {
   const { botPStatsList } = useAppSelector(getBotSlice);
   const { myProfile } = useAppSelector(getUserSlice);
-  const { handleChangePage, handleChangeSort, formik } = useFetchBotList({
+  useFetchBotList({
     status: BotStatus.TEMPORARY,
     creatorId: myProfile?.id,
   });
   const t = useTranslations('index');
   const dispatch = useAppDispatch();
-  console.log('render2', botPStatsList);
   return (
     <CardWhiteShadow
       sx={(theme) => ({
@@ -46,9 +44,7 @@ export function UserBotTemporaryList() {
           {React.Children.toArray(
             botPStatsList.data?.map((item: any) => (
               <AppGrid xs={12} sm={3}>
-                <TemporaryBotCard
-                  botPStatistic={{ bot: item } as BotPStatisticDto}
-                />
+                <TemporaryBotCard bot={item} />
               </AppGrid>
             ))
           )}

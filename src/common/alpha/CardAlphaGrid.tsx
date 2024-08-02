@@ -9,7 +9,7 @@ import { useVisible } from '@/hooks/use-visible';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import { GenerateUtil } from '@/utils/generate';
-import { alpha, Grid2Props } from '@mui/material';
+import { Grid2Props } from '@mui/material';
 import React, { useState } from 'react';
 import LazyLoad from 'react-lazyload';
 export interface AlphaCardProps {
@@ -37,18 +37,18 @@ const CardAlphaGridShareLazy = ({
   overflowLazyLoad = false,
   ...containerProps
 }: {
-  alphas: AlphaPerformanceDto[];
+  alphas: AlphaDto[];
   applyDefault?: boolean;
   overflowLazyLoad?: boolean;
   itemProps?: Grid2Props;
   alphaCardProps?: AlphaCardProps;
   isOnProfile?: boolean;
-  alphasChecked?: AlphaPerformanceDto[];
+  alphasChecked?: AlphaDto[];
 } & Grid2Props) => {
   const defaultXs = applyDefault ? 12 : undefined;
   const defaultSm = applyDefault ? 4 : undefined;
 
-  const [chooseBuyAlpha, setChooseBuyAlpha] = useState<AlphaPerformanceDto>();
+  const [chooseBuyAlpha, setChooseBuyAlpha] = useState<AlphaDto>();
   const { myProfile } = useAppSelector(getUserSlice);
 
   const {
@@ -74,21 +74,18 @@ const CardAlphaGridShareLazy = ({
                 overflow={overflowLazyLoad}
               >
                 <AlphaCard
-                  alphaPerformance={alpha}
-                  alpha={alpha.alpha as AlphaDto}
-                  haveOwned={GenerateUtil.isOwnerAlpha(
-                    myProfile?.id,
-                    alpha?.alpha
-                  )}
-                  haveCreated={myProfile?.id === alpha?.alpha?.creator?.id}
+                  alpha={alpha}
+                  alphaPerformance={
+                    alpha?.alphaPerformance as AlphaPerformanceDto
+                  }
+                  haveOwned={GenerateUtil.isOwnerAlpha(myProfile?.id, alpha)}
+                  haveCreated={myProfile?.id === alpha?.creator?.id}
                   openModalBuyAlpha={openModalBuyAlpha}
                   handleBuyAlpha={(alpha) => {
                     setChooseBuyAlpha(alpha);
                   }}
                   isOnProfile={isOnProfile}
-                  isChecked={alphasChecked?.some(
-                    (a) => a.alpha?.id === alpha.alpha?.id
-                  )}
+                  isChecked={alphasChecked?.some((a) => a.id === alpha.id)}
                   {...alphaCardProps}
                 />
               </LazyLoad>
@@ -100,7 +97,7 @@ const CardAlphaGridShareLazy = ({
         <ModalBuyAlpha
           open={visibleModalBuyAlpha}
           handleClose={closeModalBuyAlpha}
-          alpha={chooseBuyAlpha.alpha}
+          alpha={chooseBuyAlpha}
         />
       )}
     </AppGrid>

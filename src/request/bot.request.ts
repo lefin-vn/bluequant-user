@@ -1,4 +1,4 @@
-import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { GetBotPStatisticsDto } from '@/dto/bot-dto/bot-dto';
 import { PageDto } from '@/dto/common.dto';
 import { AxiosCSRequest } from './base/axios';
@@ -7,7 +7,7 @@ import { SSRequest } from './base/server-side';
 class BotRequest extends AxiosCSRequest {
   getPStatistics = async (
     params: GetBotPStatisticsDto
-  ): Promise<PageDto<BotPStatisticDto>> => {
+  ): Promise<PageDto<BotDto>> => {
     return await this.get('/marketplace', params);
   };
 
@@ -21,7 +21,7 @@ class BotRequest extends AxiosCSRequest {
 }
 
 class BotAuthRequest extends AxiosCSRequest {
-  create = async (data: Promise<BotPStatisticDto>) => {
+  create = async (data: Promise<BotDto>) => {
     return await this.post('', data);
   };
 

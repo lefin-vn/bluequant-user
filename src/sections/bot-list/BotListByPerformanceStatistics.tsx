@@ -1,24 +1,23 @@
 'use client';
 
+import { EmptyData } from '@/components/EmptyData';
 import { AppGrid } from '@/components/Grid';
-import { BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { PageDto } from '@/dto/common.dto';
 import { Box } from '@mui/material';
-import { memo, useContext } from 'react';
-import { BotCard } from './BotCard';
-import React from 'react';
-import { EmptyData } from '@/components/EmptyData';
 import { useSearchParams } from 'next/navigation';
+import React, { memo } from 'react';
 import LazyLoad from 'react-lazyload';
+import { BotCard } from './BotCard';
 
 const BotListByPStatisticsBase = ({
-  data: { data: botPStatistics },
+  data: { data: bots },
 }: {
-  data: PageDto<BotPStatisticDto>;
+  data: PageDto<BotDto>;
 }) => {
   const searchParams = useSearchParams();
 
-  if (!botPStatistics || botPStatistics?.length == 0) {
+  if (!bots || bots?.length == 0) {
     return <EmptyData />;
   }
 
@@ -26,12 +25,12 @@ const BotListByPStatisticsBase = ({
     <Box>
       <AppGrid container spacing={2}>
         {React.Children.toArray(
-          botPStatistics?.length > 0 &&
-            botPStatistics?.map((item: any, index) => (
+          bots?.length > 0 &&
+            bots?.map((item: any, index) => (
               <AppGrid xs={12} sm={4}>
                 <LazyLoad style={{ height: '100%' }} height={200} offset={50}>
                   <BotCard
-                    botPStatistic={{ bot: item } as BotPStatisticDto}
+                    bot={item}
                     haveOwned={
                       searchParams?.get('tab') == 'BOT' || index % 3 === 0
                     }

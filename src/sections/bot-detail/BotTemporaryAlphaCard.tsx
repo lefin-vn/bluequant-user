@@ -8,7 +8,7 @@ import { AlphaPnlChart } from '@/components/chart/AlphaPnlChart';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { AppCheckbox } from '@/components/input/Checkbox';
 import { HeartBorderSvg } from '@/components/svgs/HeartBorder';
-import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import {
   SnackBarMessage,
@@ -163,7 +163,7 @@ export function BotTemporaryAlphaCard({
             className={isRedMode ? 'red' : 'green'}
             component='div'
           >
-            {alphaPerformance.rOneYear}%
+            {alphaPerformance?.rOneYear}%
           </AlphaValueTypography>
           <AlphaValueDesTypography component='label'>
             {t('monthly_returns')}
@@ -171,7 +171,7 @@ export function BotTemporaryAlphaCard({
         </AppGrid>
         <AppGrid xs={6}>
           <AlphaValueTypography component='div'>
-            {FormatUtil.formatCurrency(alphaPerformance.currentAum)} USDT
+            {FormatUtil.formatCurrency(alphaPerformance?.currentAum)} USDT
           </AlphaValueTypography>
           <AlphaValueDesTypography component='label'>
             {t('estimated_monthly_earnings')}
@@ -185,9 +185,7 @@ export function BotTemporaryAlphaCard({
           {FormatUtil.formatCurrency(alpha?.price)} USDT
         </Typography>
         {showBtnBuy && (
-          <NavigationLink
-            href={`/alpha/${alpha?.slug}_${alphaPerformance?.id}`}
-          >
+          <NavigationLink href={`/alpha/${alpha?.slug}_${alpha?.id}`}>
             <Button sx={{ height: 30 }} className='custom' variant='contained'>
               {t('buy')}
             </Button>

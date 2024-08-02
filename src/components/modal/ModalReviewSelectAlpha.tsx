@@ -1,7 +1,7 @@
 import { AppModal } from '@/components/modal/AppModal';
 import { CloseSquareSvg } from '../svgs/CloseFilter';
 import { IThemeCustom } from '@/sections/theme/theme';
-import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import { Box, Button, Stack, SxProps, Typography, styled } from '@mui/material';
 import { AppSvgIcon } from '../icon/SvgIcon';
@@ -27,17 +27,17 @@ export function ModalReviewSelectAlpha({
 }: {
   open: boolean;
   onClose?: any;
-  alphas: AlphaPerformanceDto[];
-  handleSaveChange: (alphas: AlphaPerformanceDto[]) => void;
+  alphas: AlphaDto[];
+  handleSaveChange: (alphas: AlphaDto[]) => void;
 }) {
   const [alphasChecked, setAlphasChecked] = useState(alphas);
   const t = useTranslations('index');
 
-  const onSelect = (alpha: AlphaPerformanceDto, isChecked) => {
+  const onSelect = (alpha: AlphaDto, isChecked) => {
     isChecked
       ? setAlphasChecked((alphasChecked) => [...alphasChecked, alpha])
       : setAlphasChecked((alphasChecked) =>
-          alphasChecked.filter((a) => a.alpha?.id !== alpha.alpha?.id)
+          alphasChecked.filter((a) => a.id !== alpha.id)
         );
   };
 

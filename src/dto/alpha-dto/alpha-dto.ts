@@ -19,12 +19,13 @@ export interface AlphaDto extends AbstractTimeEntityDto {
   creator?: UserDto;
   status?: AlphaStatus;
   owner?: UserDto;
-  alphaPerformance?: AlphaPerformanceDto;
   isFileXml?: boolean;
   isSelling?: boolean;
   avatar?: string;
   slug?: string;
   tokenId?: number;
+  // relationship
+  alphaPerformance?: AlphaPerformanceDto;
 }
 
 export interface AlphaPerformanceDto extends AbstractTimeEntityDto {
@@ -51,7 +52,6 @@ export interface AlphaPerformanceDto extends AbstractTimeEntityDto {
   currentAum?: number;
   aumOneMonth?: number;
   alphaId?: number;
-  alpha?: AlphaDto;
   creator?: UserDto;
 }
 
@@ -78,7 +78,6 @@ export interface AlphaBotStructureDto extends AbstractTimeEntityDto {
   ddOneYear?: number;
   currentAum?: number;
   aumOneMonth?: number;
-  currentPrice?: number;
   alphaId?: number;
   alpha?: AlphaDto;
   creator?: UserDto;

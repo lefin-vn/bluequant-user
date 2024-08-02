@@ -1,13 +1,10 @@
-import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
-import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaDto, GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
 import { PageDto } from '@/dto/common.dto';
 import { AxiosCSRequest } from './base/axios';
 import { SSRequest } from './base/server-side';
 
 class AlphaRequest extends AxiosCSRequest {
-  marketplace = async (
-    params: GetAlphaListDto
-  ): Promise<PageDto<AlphaPerformanceDto>> => {
+  marketplace = async (params: GetAlphaListDto): Promise<PageDto<AlphaDto>> => {
     return await this.get('/marketplace', params);
   };
   alphaDetail = async (id): Promise<any> => {

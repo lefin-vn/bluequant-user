@@ -1,16 +1,17 @@
 'use client';
 
+import { AppGrid } from '@/components/Grid';
+import { NavigationLink } from '@/components/NavigationLink';
+import { AlphaCard } from '@/components/card/AlphaCard';
 import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
-import { AppGrid } from '@/components/Grid';
-import { NavigationLink } from '@/components/NavigationLink';
-import { AlphaCard } from '@/components/card/AlphaCard';
 import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
 import { AppToggle } from '@/components/toggle/AppToggle';
 import { BotAlphaToggleData } from '@/components/toggle/BotAlphaToggle';
 import { RangeTimeToggle } from '@/components/toggle/RangeTimeToggle';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
 import { Sort } from '@/dto/common.dto';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
@@ -76,9 +77,9 @@ export const HomeTopPerformance = () => {
               alphaMarketplace?.data?.map((item, index) => (
                 <AppGrid xs={3}>
                   <AlphaCard
-                    alphaPerformance={item}
+                    alphaPerformance={(item as AlphaDto)?.alphaPerformance}
                     haveOwned={index % 3 === 0}
-                    alpha={item?.alpha}
+                    alpha={item}
                   />
                 </AppGrid>
               ))

@@ -2,7 +2,7 @@
 
 import { CardWhiteShadow } from '@/components/card/Card';
 import { BotPnlChart } from '@/components/chart/BotPnlChart';
-import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useIntlRouter } from '@/navigation';
 import Constants from '@/utils/constant';
@@ -75,16 +75,13 @@ export const BotInfo = ({ bot }: { bot: BotDto }) => {
   );
 };
 
-export function TemporaryBotCard({
-  botPStatistic,
-}: {
-  botPStatistic: BotPStatisticDto;
-}) {
+export function TemporaryBotCard({ bot }: { bot: BotDto }) {
+  const botPStatistic = bot.botPerformance;
   const t = useTranslations('index');
   const isRedMode = Number(botPStatistic?.rOneYear) < 0;
   return (
     <StyleBotCard>
-      <BotInfo bot={botPStatistic?.bot} />
+      <BotInfo bot={bot} />
       <Stack direction='column' sx={{ mt: 3, mb: 1.5 }}>
         <Typography
           sx={{
@@ -98,7 +95,7 @@ export function TemporaryBotCard({
         </Typography>
         <Typography
           variant={'body' as any}
-        >{`${botPStatistic?.bot?.botAlphas?.length} ${t('alpha')}`}</Typography>
+        >{`${bot?.botAlphas?.length} ${t('alpha')}`}</Typography>
       </Stack>
       <BotPnlChart isRedMode={isRedMode} dataFilePath={''} />
     </StyleBotCard>

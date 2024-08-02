@@ -85,19 +85,16 @@ export const BotInfo = ({ bot }: { bot: BotDto }) => {
   );
 };
 
-export function UserRegularBotCard({
-  botPStatistic,
-}: {
-  botPStatistic: BotPStatisticDto;
-}) {
+export function UserRegularBotCard({ bot }: { bot: BotDto }) {
   const t = useTranslations('index');
+  const botPStatistic = bot.botPerformance as BotPStatisticDto;
   const isRedMode = Number(botPStatistic?.rOneYear) < 0;
   const dispatch = useAppDispatch();
 
   return (
     <StyleBotCard>
       <Stack justifyContent='space-between'>
-        <BotInfo bot={botPStatistic?.bot} />
+        <BotInfo bot={bot} />
         <AppSvgIcon
           width={24}
           height={24}

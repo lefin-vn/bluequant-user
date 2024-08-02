@@ -1,7 +1,7 @@
 'use client';
 
 import { ServerSideContext } from '@/context/ServerSideContext';
-import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import {
   UpdateBotState,
   changeUpdateBotState,
@@ -16,7 +16,7 @@ export function UpdateBotComponent({ onClose }: { onClose: any }) {
   const { updateBotState } = useAppSelector(getBotSlice);
   const { bot, setBot } = useContext(ServerSideContext);
 
-  const [alphasChecked, setAlphasChecked] = useState<AlphaPerformanceDto[]>(
+  const [alphasChecked, setAlphasChecked] = useState<AlphaDto[]>(
     bot?.botAlphas || []
   );
 

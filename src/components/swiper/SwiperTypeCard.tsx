@@ -1,5 +1,6 @@
 import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { AlphaCard } from '../card/AlphaCard';
 import { BotCard } from '@/sections/bot-list/BotCard';
 
@@ -14,24 +15,22 @@ export const TypeCardComponent = ({
   currentIndex,
 }: {
   type: string;
-  listData: AlphaPerformanceDto[] | BotPStatisticDto[];
+  listData: AlphaDto[] | BotDto[];
   currentIndex: number;
 }) => {
   const TypeCard = () => {
     switch (type) {
       case listDataProps.Alpha:
+        const alpha = listData[currentIndex] as AlphaDto;
+
         return (
           <AlphaCard
-            alphaPerformance={listData[currentIndex]}
-            alpha={
-              (listData[currentIndex] as AlphaPerformanceDto)?.alpha as AlphaDto
-            }
+            alphaPerformance={alpha?.alphaPerformance as AlphaPerformanceDto}
+            alpha={alpha}
           />
         );
       case listDataProps.Bot:
-        return (
-          <BotCard botPStatistic={listData[currentIndex] as BotPStatisticDto} />
-        );
+        return <BotCard bot={listData[currentIndex] as BotDto} />;
       default:
         return <></>;
     }
