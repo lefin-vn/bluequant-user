@@ -34,7 +34,7 @@ export const SwiperAlphaCardMobile = ({
               <AlphaCard
                 alphaPerformance={item}
                 haveOwned={index % 3 === 0}
-                alpha={item.alpha as AlphaDto}
+                alpha={item?.alpha as AlphaDto}
               />
             </SwiperSlide>
           ))

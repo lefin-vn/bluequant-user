@@ -50,7 +50,7 @@ export const UserOverviewTopAlpha = ({ isAuthorPage }) => {
               <AlphaCard
                 alphaPerformance={item}
                 haveOwned={index % 3 === 0}
-                alpha={item.alpha}
+                alpha={item?.alpha}
               />
             </AppGrid>
           ))}

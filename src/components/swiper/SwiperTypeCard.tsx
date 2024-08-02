@@ -24,7 +24,7 @@ export const TypeCardComponent = ({
           <AlphaCard
             alphaPerformance={listData[currentIndex]}
             alpha={
-              (listData[currentIndex] as AlphaPerformanceDto).alpha as AlphaDto
+              (listData[currentIndex] as AlphaPerformanceDto)?.alpha as AlphaDto
             }
           />
         );
