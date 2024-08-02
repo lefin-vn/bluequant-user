@@ -69,7 +69,6 @@ export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
       toast.success(GenerateUtil.CreateSuccessMsg(t, 'alpha'));
       if (url) router.push(url);
       handleClose();
-      setIsLoading(false);
     } catch (error: any) {
       setErrorMessage(error.data.message);
       setIsLoading(false);
@@ -136,9 +135,11 @@ export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
     formData.append('type', fieldType);
     uploadFile.mutate({ formData, fieldName: e.target.name });
   };
+  console.log('render');
 
   useEffect(() => {
     errorMessage && setErrorMessage('');
+    open && isLoading && setIsLoading(false);
   }, [open]);
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
@@ -338,34 +339,34 @@ export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
                   </Grid>
                 </DialogContentText>
               </DialogContent>
+              <DialogActions>
+                <Stack
+                  justifyContent='center'
+                  alignItems='center'
+                  spacing={2}
+                  width={'100%'}
+                >
+                  <Button
+                    variant='text'
+                    color='primary'
+                    className='custom'
+                    onClick={handleClose}
+                    sx={{ width: '30%' }}
+                  >
+                    {t('cancel')}
+                  </Button>
+                  <Button
+                    className='custom'
+                    sx={{ width: '30%' }}
+                    variant='contained'
+                    onClick={handleCreateAlpha}
+                  >
+                    {t('submit')}
+                  </Button>
+                </Stack>
+              </DialogActions>
             </>
           )}
-          <DialogActions>
-            <Stack
-              justifyContent='center'
-              alignItems='center'
-              spacing={2}
-              width={'100%'}
-            >
-              <Button
-                variant='text'
-                color='primary'
-                className='custom'
-                onClick={handleClose}
-                sx={{ width: '30%' }}
-              >
-                {t('cancel')}
-              </Button>
-              <Button
-                className='custom'
-                sx={{ width: '30%' }}
-                variant='contained'
-                onClick={handleCreateAlpha}
-              >
-                {t('submit')}
-              </Button>
-            </Stack>
-          </DialogActions>
         </Box>
       </Dialog>
     </>

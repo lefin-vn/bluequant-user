@@ -106,7 +106,6 @@ const PopoverUserAnchor = styled(Popover)(({ theme }) => ({
   [`& .${popoverClasses.paper}`]: {
     width: 312,
     top: `70px !important`,
-    left: 'calc(100vw - 440px) !important',
     boxShadow: 'rgba(0, 0, 0, 0.2) 0px 6px 32px',
     borderRadius: 12,
     [`${theme.breakpoints.down('sm')}`]: {
@@ -299,7 +298,11 @@ export function Header({ height }) {
                           disableScrollLock
                           anchorOrigin={{
                             vertical: 'bottom',
-                            horizontal: 'center',
+                            horizontal: 'right',
+                          }}
+                          transformOrigin={{
+                            vertical: 'top',
+                            horizontal: 'right',
                           }}
                         >
                           <Box p={2}>
