@@ -11,6 +11,7 @@ import { useTranslations } from 'next-intl';
 import React from 'react';
 import 'swiper/css';
 import { BotTemporaryAlphaCard } from './BotTemporaryAlphaCard';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 
 export const BotTemporaryDetailStructure = ({ bot }: { bot?: BotDto }) => {
   const t = useTranslations('index');
@@ -63,7 +64,10 @@ export const BotTemporaryDetailStructure = ({ bot }: { bot?: BotDto }) => {
         {React.Children.toArray(
           bot?.botAlphas?.map((item, index) => (
             <AppGrid key={index} xs={12} sm={6}>
-              <BotTemporaryAlphaCard alphaPerformance={item} />
+              <BotTemporaryAlphaCard
+                alphaPerformance={item}
+                alpha={item.alpha as AlphaDto}
+              />
             </AppGrid>
           ))
         )}

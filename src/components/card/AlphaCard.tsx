@@ -190,13 +190,16 @@ export interface IAlphaCardProps {
   haveCreated?: boolean;
   isOnProfile?: boolean;
   unCheckedRed?: boolean;
+  alphaPerformance: AlphaPerformanceDto;
+  alpha: AlphaDto;
   openModalBuyAlpha?: () => void;
   handleBuyAlpha?: (alpha: AlphaPerformanceDto) => void;
   onCheckSelect?: (alphas: AlphaPerformanceDto, checked: boolean) => void;
 }
 
-function AlphaCardCompornent({
+function AlphaCardComponent({
   alphaPerformance,
+  alpha,
   enableCheckBox = false,
   enableFollowHeart = true,
   showBtnBuy = true,
@@ -208,7 +211,7 @@ function AlphaCardCompornent({
   openModalBuyAlpha = () => {},
   handleBuyAlpha = (alpha: AlphaPerformanceDto) => {},
   onCheckSelect = () => {},
-}: { alphaPerformance: AlphaPerformanceDto } & IAlphaCardProps) {
+}: IAlphaCardProps) {
   const isRedMode = (alphaPerformance?.rOneYear as number) < 0;
   const t = useTranslations('index');
   const { checkLogin } = useVerifyLogin();
@@ -244,7 +247,7 @@ function AlphaCardCompornent({
   return (
     <StyleAlphaCard className='alpha-card'>
       <Stack justifyContent='space-between'>
-        <AlphaInfo alpha={alphaPerformance?.alpha} myProfile={myProfile} />
+        <AlphaInfo alpha={alpha} myProfile={myProfile} />
         {enableCheckBox && (
           <AppCheckbox
             noMarginRight
@@ -297,12 +300,10 @@ function AlphaCardCompornent({
             <Typography sx={{ fontWeight: 400, fontSize: '12px' }}>
               {t('status')}
             </Typography>
-            <CustomTooltip
-              title={TitleStatusTooltip(alphaPerformance?.alpha?.status)}
-            >
+            <CustomTooltip title={TitleStatusTooltip(alpha?.status)}>
               <Chip
-                label={alphaPerformance?.alpha?.status}
-                color={colorStatus(alphaPerformance?.alpha?.status as string)}
+                label={alpha?.status}
+                color={colorStatus(alpha?.status as string)}
                 variant='outlined'
                 sx={{
                   cursor: 'pointer',
@@ -324,7 +325,7 @@ function AlphaCardCompornent({
             >
               {FormatUtil.capitalizeFirstLetter(t('is_selling'))}
             </Typography>
-            {alphaPerformance?.alpha?.isSelling ? (
+            {alpha?.isSelling ? (
               <CheckIcon sx={{ color: '#66aee3', fontSize: '15px' }} />
             ) : (
               <CloseIcon sx={{ color: '#ff00009e', fontSize: '15px' }} />
@@ -336,7 +337,7 @@ function AlphaCardCompornent({
             >
               {FormatUtil.capitalizeFirstLetter(t('is_minted'))}
             </Typography>
-            {alphaPerformance?.alpha?.tokenId ? (
+            {alpha?.tokenId ? (
               <CheckIcon sx={{ color: '#66aee3', fontSize: '15px' }} />
             ) : (
               <CloseIcon sx={{ color: '#ff00009e', fontSize: '15px' }} />
@@ -344,12 +345,9 @@ function AlphaCardCompornent({
           </Stack>
         </Stack>
       )}
-      <AlphaPnlChart
-        isRedMode={true}
-        dataFilePath={alphaPerformance?.alpha?.pnlUrl}
-      />
+      <AlphaPnlChart isRedMode={true} dataFilePath={alpha?.pnlUrl} />
 
-      {alphaPerformance.alpha?.owner?.id === myProfile?.id && !isOnProfile && (
+      {alpha?.owner?.id === myProfile?.id && !isOnProfile && (
         <Chip
           label={t('have_owned')}
           color='warning'
@@ -357,45 +355,41 @@ function AlphaCardCompornent({
           sx={{ marginTop: 1.8, width: '100%', borderRadius: 1 }}
         />
       )}
-      {!haveCreated &&
-        !haveOwned &&
-        alphaPerformance?.alpha?.status === AlphaStatus.APPROVE && (
-          <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
-            <Typography variant={'body' as any} component='div'>
-              <span>{t('price')}: </span>
-              {FormatUtil.formatCurrency(alphaPerformance?.alpha?.price)} USDT
-            </Typography>
-            {showBtnBuy && (
-              <Button
-                sx={{ height: 30 }}
-                className='custom'
-                variant='contained'
-                onClick={checkLogin(() => buyAlpha())}
-              >
-                {t('buy')}
-              </Button>
-            )}
-          </Stack>
-        )}
+      {!haveCreated && !haveOwned && alpha?.status === AlphaStatus.APPROVE && (
+        <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
+          <Typography variant={'body' as any} component='div'>
+            <span>{t('price')}: </span>
+            {FormatUtil.formatCurrency(alpha?.price)} USDT
+          </Typography>
+          {showBtnBuy && (
+            <Button
+              sx={{ height: 30 }}
+              className='custom'
+              variant='contained'
+              onClick={checkLogin(() => buyAlpha())}
+            >
+              {t('buy')}
+            </Button>
+          )}
+        </Stack>
+      )}
 
-      {alphaPerformance?.alpha?.status === AlphaStatus.PENDING &&
-        !isOnProfile && (
-          <Chip
-            label={t('alpha_is_awaiting_approval')}
-            color='warning'
-            variant='outlined'
-            sx={{ marginTop: 1.5, width: '100%', borderRadius: 1 }}
-          />
-        )}
-      {alphaPerformance?.alpha?.status === AlphaStatus.REJECT &&
-        !isOnProfile && (
-          <Chip
-            label={t('alpha_is_rejected')}
-            color='warning'
-            variant='outlined'
-            sx={{ marginTop: 1.5, width: '100%', borderRadius: 1 }}
-          />
-        )}
+      {alpha?.status === AlphaStatus.PENDING && !isOnProfile && (
+        <Chip
+          label={t('alpha_is_awaiting_approval')}
+          color='warning'
+          variant='outlined'
+          sx={{ marginTop: 1.5, width: '100%', borderRadius: 1 }}
+        />
+      )}
+      {alpha?.status === AlphaStatus.REJECT && !isOnProfile && (
+        <Chip
+          label={t('alpha_is_rejected')}
+          color='warning'
+          variant='outlined'
+          sx={{ marginTop: 1.5, width: '100%', borderRadius: 1 }}
+        />
+      )}
     </StyleAlphaCard>
   );
 }
@@ -408,4 +402,4 @@ const areEqual = (prevProps, nextProps) => {
   );
 };
 
-export const AlphaCard = React.memo(AlphaCardCompornent, areEqual);
+export const AlphaCard = React.memo(AlphaCardComponent, areEqual);
