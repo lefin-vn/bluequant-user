@@ -47,7 +47,11 @@ export const UserOverviewTopAlpha = ({ isAuthorPage }) => {
         <AppGrid container spacing={2} minWidth={600}>
           {alphaMarketplace?.data?.map((item, index) => (
             <AppGrid key={index} xs={6}>
-              <AlphaCard alphaPerformance={item} haveOwned={index % 3 === 0} />
+              <AlphaCard
+                alphaPerformance={item}
+                haveOwned={index % 3 === 0}
+                alpha={item?.alpha}
+              />
             </AppGrid>
           ))}
         </AppGrid>

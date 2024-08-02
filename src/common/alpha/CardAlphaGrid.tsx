@@ -1,17 +1,30 @@
 'use client';
 
-import { AlphaCard, IAlphaCardProps } from '@/components/card/AlphaCard';
+import { AlphaCard } from '@/components/card/AlphaCard';
 import { EmptyData } from '@/components/EmptyData';
 import { AppGrid } from '@/components/Grid';
 import { ModalBuyAlpha } from '@/components/modal/ModalBuyAlpha';
-import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { useVisible } from '@/hooks/use-visible';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import { GenerateUtil } from '@/utils/generate';
-import { Grid2Props } from '@mui/material';
+import { alpha, Grid2Props } from '@mui/material';
 import React, { useState } from 'react';
 import LazyLoad from 'react-lazyload';
+export interface AlphaCardProps {
+  enableCheckBox?: boolean;
+  enableFollowHeart?: boolean;
+  isChecked?: boolean;
+  showBtnBuy?: boolean;
+  haveOwned?: boolean;
+  haveCreated?: boolean;
+  isOnProfile?: boolean;
+  unCheckedRed?: boolean;
+  openModalBuyAlpha?: () => void;
+  handleBuyAlpha?: (alpha: AlphaPerformanceDto) => void;
+  onCheckSelect?: (alphas: AlphaPerformanceDto, checked: boolean) => void;
+}
 
 const CardAlphaGridShareLazy = ({
   alphas,
@@ -28,7 +41,7 @@ const CardAlphaGridShareLazy = ({
   applyDefault?: boolean;
   overflowLazyLoad?: boolean;
   itemProps?: Grid2Props;
-  alphaCardProps?: IAlphaCardProps;
+  alphaCardProps?: AlphaCardProps;
   isOnProfile?: boolean;
   alphasChecked?: AlphaPerformanceDto[];
 } & Grid2Props) => {
@@ -62,6 +75,7 @@ const CardAlphaGridShareLazy = ({
               >
                 <AlphaCard
                   alphaPerformance={alpha}
+                  alpha={alpha.alpha as AlphaDto}
                   haveOwned={GenerateUtil.isOwnerAlpha(
                     myProfile?.id,
                     alpha?.alpha

@@ -388,7 +388,7 @@ export function AlphaDetailInfo() {
             <CardDarkGrey sx={{ padding: 2, borderRadius: 1.5 }}>
               <Typography variant={'body2' as any}>{`DOB: TODO`}</Typography>
               <Typography variant={'body2' as any}>
-                {alphaPerformance?.alpha?.description}
+                {alpha?.description}
               </Typography>
             </CardDarkGrey>
           </AppGrid>

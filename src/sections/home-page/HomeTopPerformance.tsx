@@ -78,6 +78,7 @@ export const HomeTopPerformance = () => {
                   <AlphaCard
                     alphaPerformance={item}
                     haveOwned={index % 3 === 0}
+                    alpha={item?.alpha}
                   />
                 </AppGrid>
               ))

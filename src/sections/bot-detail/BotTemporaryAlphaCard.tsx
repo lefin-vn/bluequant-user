@@ -2,6 +2,7 @@
 
 import { AppGrid } from '@/components/Grid';
 import { NavigationLink } from '@/components/NavigationLink';
+import { IAlphaCardProps } from '@/components/card/AlphaCard';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { AlphaPnlChart } from '@/components/chart/AlphaPnlChart';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
@@ -112,20 +113,23 @@ const AlphaInfo = ({ alpha }: { alpha: AlphaDto }) => {
   );
 };
 
-export interface IAlphaCardProps {
-  enableCheckBox?: boolean;
-  enableFollowHeart?: boolean;
-  isChecked?: boolean;
-  showBtnBuy?: boolean;
-}
+// export interface IAlphaCardProps {
+//   enableCheckBox?: boolean;
+//   enableFollowHeart?: boolean;
+//   isChecked?: boolean;
+//   showBtnBuy?: boolean;
+//   alphaPerformance: AlphaPerformanceDto;
+//   alpha: AlphaDto;
+// }
 
 export function BotTemporaryAlphaCard({
   alphaPerformance,
+  alpha,
   enableCheckBox = false,
   enableFollowHeart = true,
   showBtnBuy = true,
   isChecked,
-}: { alphaPerformance: AlphaPerformanceDto } & IAlphaCardProps) {
+}: IAlphaCardProps) {
   const isRedMode = (alphaPerformance?.rOneYear as number) < 0;
   const t = useTranslations('index');
 
@@ -134,9 +138,7 @@ export function BotTemporaryAlphaCard({
   return (
     <StyleAlphaCard>
       <Stack justifyContent='space-between'>
-        {alphaPerformance?.alpha && (
-          <AlphaInfo alpha={alphaPerformance.alpha} />
-        )}
+        {alpha && <AlphaInfo alpha={alpha} />}
         {enableCheckBox && <AppCheckbox noMarginRight isChecked={isChecked} />}
         {enableFollowHeart && (
           <AppSvgIcon
@@ -176,18 +178,15 @@ export function BotTemporaryAlphaCard({
           </AlphaValueDesTypography>
         </AppGrid>
       </AppGrid>
-      <AlphaPnlChart
-        isRedMode={true}
-        dataFilePath={alphaPerformance?.alpha?.pnlUrl}
-      />
+      <AlphaPnlChart isRedMode={true} dataFilePath={alpha?.pnlUrl} />
       <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
         <Typography variant={'body' as any} component='div'>
           <span>{t('price')}: </span>
-          {FormatUtil.formatCurrency(alphaPerformance?.alpha?.price)} USDT
+          {FormatUtil.formatCurrency(alpha?.price)} USDT
         </Typography>
         {showBtnBuy && (
           <NavigationLink
-            href={`/alpha/${alphaPerformance?.alpha?.slug}_${alphaPerformance?.id}`}
+            href={`/alpha/${alpha?.slug}_${alphaPerformance?.id}`}
           >
             <Button sx={{ height: 30 }} className='custom' variant='contained'>
               {t('buy')}

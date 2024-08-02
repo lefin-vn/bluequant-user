@@ -1,6 +1,6 @@
 'use client';
 
-import { AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { AlphaCard } from '../card/AlphaCard';
@@ -31,7 +31,11 @@ export const SwiperAlphaCardMobile = ({
         {React.Children.toArray(
           alphas?.map((item, index) => (
             <SwiperSlide>
-              <AlphaCard alphaPerformance={item} haveOwned={index % 3 === 0} />
+              <AlphaCard
+                alphaPerformance={item}
+                haveOwned={index % 3 === 0}
+                alpha={item?.alpha as AlphaDto}
+              />
             </SwiperSlide>
           ))
         )}
