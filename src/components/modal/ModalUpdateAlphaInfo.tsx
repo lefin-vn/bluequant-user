@@ -1,19 +1,16 @@
 import { FormikInputField } from '@/components/formik/FormikInputField';
-
 import { alphaAuthRequest, alphaRequest } from '@/request/alpha.request';
 import { IThemeCustom } from '@/sections/theme/theme';
 import { GenerateUtil } from '@/utils/generate';
 import {
   Box,
   Button,
-  Checkbox,
+  CircularProgress,
   Dialog,
   DialogActions,
   DialogContent,
   DialogContentText,
   DialogTitle,
-  CircularProgress,
-  FormControlLabel,
   FormHelperText,
   Grid,
   InputBase,
@@ -47,23 +44,16 @@ export const ModalUpdateAlphaInfo = ({
   const formik = useFormik<{
     name: string;
     description: string;
-    price: number;
-    isSelling: boolean;
   }>({
     initialValues: {
       name: alpha?.name,
       description: alpha?.description,
-      price: alpha?.price,
-      isSelling: alpha?.isSelling,
     },
     validationSchema: Yup.object({
       name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
       description: Yup.string().required(
         GenerateUtil.requireMsg(t, 'description')
       ),
-      price: Yup.number()
-        .min(1, GenerateUtil.requireMsg(t, 'price_positive'))
-        .required(GenerateUtil.requireMsg(t, 'price')),
     }),
     onSubmit: async (values) => {
       try {
@@ -71,8 +61,6 @@ export const ModalUpdateAlphaInfo = ({
         await alphaAuthRequest.changeAlpha(alpha.id, {
           description: values.description,
           name: values.name,
-          price: values.price,
-          isSelling: values.isSelling,
         });
         const res = await alphaRequest.alphaDetail(alpha.id);
         setAlpha(res);
@@ -90,8 +78,6 @@ export const ModalUpdateAlphaInfo = ({
       formik.setValues({
         name: alpha?.name,
         description: alpha?.description,
-        price: alpha?.price,
-        isSelling: alpha?.isSelling,
       });
     }
   }, [open]);
@@ -107,7 +93,7 @@ export const ModalUpdateAlphaInfo = ({
           p: 0.5,
           py: 0.5,
           width: { xs: '100%', sm: 510 },
-          minHeight: { xs: 100, sm: 350 },
+          minHeight: { xs: 100, sm: 300 },
         }}
       >
         {loading ? (
@@ -178,52 +164,6 @@ export const ModalUpdateAlphaInfo = ({
                         )}
                     </Box>
                   </Grid>
-                  <Grid item xs={12}>
-                    <Box>
-                      <FilterLabel component='label'>
-                        {t('price')}
-                        {` (USDT)`}
-                      </FilterLabel>
-                      <Stack spacing={1}>
-                        <FormikInputField
-                          name='price'
-                          type='number'
-                          placeholder={GenerateUtil.placeholder(t, 'price')}
-                          formik={formik}
-                          inputField={InputBase}
-                        />
-                      </Stack>
-                      {formik.touched.price && formik.errors.price && (
-                        <FormHelperText error id='helper-text-price'>
-                          {String(formik.errors.price)}
-                        </FormHelperText>
-                      )}
-                    </Box>
-                  </Grid>
-                  {/* {alpha.status === AlphaStatus.APPROVE && ( */}
-                  <Grid item xs={12}>
-                    <Box mt={2}>
-                      <FormControlLabel
-                        control={
-                          <Checkbox
-                            checked={formik.values.isSelling}
-                            onChange={formik.handleChange}
-                            name='isSelling'
-                          />
-                        }
-                        label={
-                          <Typography
-                            variant='body1'
-                            fontWeight='bold'
-                            color='textPrimary'
-                          >
-                            {t('push_for_sale')}
-                          </Typography>
-                        }
-                      />
-                    </Box>
-                  </Grid>
-                  {/* )} */}
                 </Grid>
               </DialogContentText>
             </DialogContent>

@@ -43,6 +43,7 @@ import { HelperUtil } from '@/utils/helper';
 import { ChipAlphaMarket } from '@/components/chip/AppChip';
 import { DialogChangeAlphaAvatar } from '@/components/avatar/ChangeAlphaAvatar';
 import { ModalMintAlpha } from '@/components/modal/ModalMintAlpha';
+import { ModalUpdateOnchain } from '@/components/modal/ModalUpdateOnchain';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit() ? (
@@ -125,6 +126,11 @@ export function AlphaDetailInfo() {
     open: visibleModalMintAlpha,
     handleClose: closeModalMintAlpha,
     handleOpen: openModalMintAlpha,
+  } = useVisible();
+  const {
+    open: visibleModalUpdateOnchain,
+    handleClose: closeModalUpdateOnchain,
+    handleOpen: openModalUpdateOnchain,
   } = useVisible();
   const { myProfile } = useAppSelector(getUserSlice);
   const { alpha, setAlpha } = useContext(ServerSideContext);
@@ -402,18 +408,38 @@ export function AlphaDetailInfo() {
               >
                 {t('edit')}
               </Button>
-              <Button
-                variant='contained'
-                className='custom'
-                sx={{ width: '120px', marginLeft: '10px' }}
-                onClick={openModalMintAlpha}
-              >
-                {t('mint_alpha')}
-              </Button>
+              {!alpha?.tokenId && (
+                <Button
+                  variant='contained'
+                  className='custom'
+                  sx={{ width: '120px', marginLeft: '10px' }}
+                  onClick={openModalMintAlpha}
+                >
+                  {t('mint_alpha')}
+                </Button>
+              )}
+              {alpha?.tokenId && (
+                <Button
+                  variant='contained'
+                  className='custom'
+                  sx={{ width: '160px', marginLeft: '10px' }}
+                  onClick={openModalUpdateOnchain}
+                >
+                  {t('update_on-chain')}
+                </Button>
+              )}
+
+              <ModalUpdateOnchain
+                open={visibleModalUpdateOnchain}
+                handleClose={closeModalUpdateOnchain}
+                alpha={alpha}
+                setAlpha={setAlpha}
+              />
               <ModalMintAlpha
                 open={visibleModalMintAlpha}
                 handleClose={closeModalMintAlpha}
                 alpha={alpha}
+                setAlpha={setAlpha}
               />
               <ModalUpdateAlphaInfo
                 open={visibleModalAlphaInfo}
