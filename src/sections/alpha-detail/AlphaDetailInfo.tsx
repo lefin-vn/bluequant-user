@@ -43,6 +43,8 @@ import { HelperUtil } from '@/utils/helper';
 import { ChipAlphaMarket } from '@/components/chip/AppChip';
 import { DialogChangeAlphaAvatar } from '@/components/avatar/ChangeAlphaAvatar';
 import { ModalMintAlpha } from '@/components/modal/ModalMintAlpha';
+import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
+import { AppTooltip } from '@/components/tooltip/AppTooltip';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit() ? (
@@ -402,14 +404,33 @@ export function AlphaDetailInfo() {
               >
                 {t('edit')}
               </Button>
-              <Button
-                variant='contained'
-                className='custom'
-                sx={{ width: '120px', marginLeft: '10px' }}
-                onClick={openModalMintAlpha}
-              >
-                {t('mint_alpha')}
-              </Button>
+              {alpha?.status === AlphaStatus.APPROVE ? (
+                <Button
+                  variant='contained'
+                  className='custom'
+                  sx={{ width: '120px', marginLeft: '10px' }}
+                  onClick={openModalMintAlpha}
+                >
+                  {t('mint_alpha')}
+                </Button>
+              ) : (
+                <AppTooltip
+                  className='primary'
+                  title='Must wait for admin approval to be enabled'
+                  arrow
+                >
+                  <Box style={{ display: 'inline-block' }}>
+                    <Button
+                      variant='contained'
+                      sx={{ width: '120px', marginLeft: '10px' }}
+                      disabled
+                    >
+                      {t('mint_alpha')}
+                    </Button>
+                  </Box>
+                </AppTooltip>
+              )}
+
               <ModalMintAlpha
                 open={visibleModalMintAlpha}
                 handleClose={closeModalMintAlpha}

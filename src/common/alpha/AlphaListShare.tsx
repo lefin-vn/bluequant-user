@@ -3,6 +3,7 @@
 import { AppGrid } from '@/components/Grid';
 import { AppPagination } from '@/components/Pagination';
 import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
+import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
 import {
   AlphaStatus,
   GetAlphaPStatisticsSort,
@@ -17,8 +18,6 @@ import {
 } from '@/sections/alpha-list/AlphaListTopWrap';
 import { Hidden, LinearProgress } from '@mui/material';
 import { CardAlphaGridShare } from './CardAlphaGrid';
-import { useEffect } from 'react';
-import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
 
 export const AlphaListShare = ({
   params = {},
