@@ -44,15 +44,20 @@ export const ProfileBannerShare = ({ isUserPage }: { isUserPage: boolean }) => {
           marginTop: '40px',
           width: '100%',
           ...(isSmDown && {
-            height: '73px',
+            height: '110px',
+            maxWidth: '500px',
+            padding: '0 25px',
             background: '#FFFFFF',
           }),
         }}
       >
         <Box
           sx={{
+            maxWidth: '1250px',
+            width: '100%',
             height: '100%',
-            width: '78%',
+            margin: 'auto',
+            padding: { xs: '0', sm: '0 32px' },
             position: 'relative',
           }}
         >
@@ -88,7 +93,7 @@ export const ProfileBannerShare = ({ isUserPage }: { isUserPage: boolean }) => {
                   startIcon={<BlackEditIconSvg />}
                   sx={{
                     position: 'absolute',
-                    right: 10,
+                    right: 40,
                     bottom: 10,
                     color: '#000',
                     background: '#FFFFFF',
