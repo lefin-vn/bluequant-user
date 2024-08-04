@@ -1,7 +1,7 @@
 import { BuyAlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { TransactionType } from '@/dto/transaction-dto/transaction.enum';
 import { useVisible } from '@/hooks/use-visible';
-import { alphaAuthRequest } from '@/request/alpha.request';
+import { alphaAuthRequest, alphaRequest } from '@/request/alpha.request';
 import { BQMarketContract } from '@/utils/contract/bq-market.contract';
 import { GenerateUtil } from '@/utils/generate';
 import CheckIcon from '@mui/icons-material/Check';
@@ -24,7 +24,7 @@ import { toast } from 'react-toastify';
 import { AppModal } from './AppModal';
 import { ModalAlphaSuccessfully } from './ModalAlphaSuccessfully';
 
-export const ModalMintAlpha = ({ open, handleClose, alpha }) => {
+export const ModalMintAlpha = ({ open, handleClose, alpha, setAlpha }) => {
   const [loadingMintAlpha, setLoadingMintAlpha] = useState(false);
   const {
     open: visibleModalMintAlphaSuccessfully,
@@ -49,6 +49,9 @@ export const ModalMintAlpha = ({ open, handleClose, alpha }) => {
         buyNFTAddress,
         TransactionType.MINT_ALPHA
       );
+      await new Promise((resolve) => setTimeout(resolve, 4000));
+      const res = await alphaRequest.alphaDetail(alpha?.id);
+      setAlpha(res);
       handleClose();
       receipt && openModalMintAlphaSuccessfully();
     } catch (e: any) {
