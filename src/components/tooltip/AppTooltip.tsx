@@ -1,14 +1,26 @@
-import * as React from 'react';
-import { styled } from '@mui/material/styles';
 import Tooltip, { TooltipProps, tooltipClasses } from '@mui/material/Tooltip';
+import { styled } from '@mui/material/styles';
 
-export const AppTooltip = styled(
-  ({ className, children, ...props }: TooltipProps) => (
+export type AppTooltipProps = TooltipProps & {
+  disabled?: boolean;
+};
+
+export const AppToolTipsComponent = ({
+  className,
+  children,
+  disabled,
+  ...props
+}: AppTooltipProps) => {
+  return disabled ? (
+    children
+  ) : (
     <Tooltip {...props} classes={{ popper: className }}>
       {children}
     </Tooltip>
-  )
-)(({ theme }) => ({
+  );
+};
+
+export const AppTooltip = styled(AppToolTipsComponent)(({ theme }) => ({
   [`&.white-color .${tooltipClasses.tooltip}`]: {
     backgroundColor: '#5a5b5b',
     color: 'white',
@@ -26,4 +38,4 @@ export const AppTooltip = styled(
   [`&.primary .${tooltipClasses.arrow}`]: {
     color: theme.palette.primary.main,
   },
-})) as typeof Tooltip;
+})) as typeof AppToolTipsComponent;

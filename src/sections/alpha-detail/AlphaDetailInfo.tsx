@@ -3,48 +3,49 @@
 import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 
+import { DialogChangeAlphaAvatar } from '@/components/avatar/ChangeAlphaAvatar';
+import { ChipAlphaMarket } from '@/components/chip/AppChip';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { ModalMintAlpha } from '@/components/modal/ModalMintAlpha';
+import { ModalUpdateAlphaInfo } from '@/components/modal/ModalUpdateAlphaInfo';
+import { BadgeCameraSvg } from '@/components/svgs/BadgeCamera';
 import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';
 import { BiggerRedHeartBorder } from '@/components/svgs/BiggerRedHeartBorder';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { useVisible } from '@/hooks/use-visible';
 import { useIntlRouter } from '@/navigation';
 import {
-  SnackBarMessage,
   setSnackBarMessage,
+  SnackBarMessage,
 } from '@/redux/slices/layout-slice';
-import { useContext, useEffect, useState } from 'react';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { alphaRequest } from '@/request/alpha.request';
-import { GenerateUtil } from '@/utils/generate';
 import Constants from '@/utils/constant';
+import { GenerateUtil } from '@/utils/generate';
+import { HelperUtil } from '@/utils/helper';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
-import { BadgeCameraSvg } from '@/components/svgs/BadgeCamera';
 import {
   Avatar,
+  avatarClasses,
   Badge,
+  boxClasses,
   Button,
   Divider,
   Hidden,
   LinearProgress,
   Theme,
   Typography,
-  avatarClasses,
-  boxClasses,
   useMediaQuery,
 } from '@mui/material';
-import { Box, Stack } from '@mui/system';
 import { useTheme } from '@mui/material/styles';
+import { Box, Stack } from '@mui/system';
 import { useTranslations } from 'next-intl';
-import { ModalUpdateAlphaInfo } from '@/components/modal/ModalUpdateAlphaInfo';
-import { HelperUtil } from '@/utils/helper';
-import { ChipAlphaMarket } from '@/components/chip/AppChip';
-import { DialogChangeAlphaAvatar } from '@/components/avatar/ChangeAlphaAvatar';
-import { ModalMintAlpha } from '@/components/modal/ModalMintAlpha';
-import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
+import { useContext, useEffect, useState } from 'react';
 import { AppTooltip } from '@/components/tooltip/AppTooltip';
+import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
+import { ModalUpdateOnchain } from '@/components/modal/ModalUpdateOnchain';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit() ? (
@@ -128,12 +129,16 @@ export function AlphaDetailInfo() {
     handleClose: closeModalMintAlpha,
     handleOpen: openModalMintAlpha,
   } = useVisible();
+  const {
+    open: visibleModalUpdateOnchain,
+    handleClose: closeModalUpdateOnchain,
+    handleOpen: openModalUpdateOnchain,
+  } = useVisible();
   const { myProfile } = useAppSelector(getUserSlice);
   const { alpha, setAlpha } = useContext(ServerSideContext);
   const alphaPerformance = alpha?.alphaPerformance;
   const dispatch = useAppDispatch();
   const router = useIntlRouter();
-  const theme = useTheme();
   const canEdit = () => {
     return HelperUtil.isOwnerAlpha(myProfile?.id, alpha as any);
   };
@@ -404,26 +409,20 @@ export function AlphaDetailInfo() {
               >
                 {t('edit')}
               </Button>
-              {alpha?.status === AlphaStatus.APPROVE ? (
-                <Button
-                  variant='contained'
-                  className='custom'
-                  sx={{ width: '120px', marginLeft: '10px' }}
-                  onClick={openModalMintAlpha}
-                >
-                  {t('mint_alpha')}
-                </Button>
-              ) : (
+              {!alpha?.tokenId && (
                 <AppTooltip
+                  disabled={alpha?.status == AlphaStatus.APPROVE}
                   className='primary'
                   title='Must wait for admin approval to be enabled'
                   arrow
                 >
-                  <Box style={{ display: 'inline-block' }}>
+                  <Box>
                     <Button
                       variant='contained'
+                      className='custom'
                       sx={{ width: '120px', marginLeft: '10px' }}
-                      disabled
+                      disabled={alpha?.status !== AlphaStatus.APPROVE}
+                      onClick={openModalMintAlpha}
                     >
                       {t('mint_alpha')}
                     </Button>
@@ -431,10 +430,29 @@ export function AlphaDetailInfo() {
                 </AppTooltip>
               )}
 
+              {alpha?.tokenId && (
+                <Button
+                  variant='contained'
+                  className='custom'
+                  sx={{ width: '160px', marginLeft: '10px' }}
+                  onClick={openModalUpdateOnchain}
+                >
+                  {t('update_on-chain')}
+                </Button>
+              )}
+
+              <ModalUpdateOnchain
+                open={visibleModalUpdateOnchain}
+                handleClose={closeModalUpdateOnchain}
+                alpha={alpha}
+                setAlpha={setAlpha}
+              />
+
               <ModalMintAlpha
                 open={visibleModalMintAlpha}
                 handleClose={closeModalMintAlpha}
                 alpha={alpha}
+                setAlpha={setAlpha}
               />
               <ModalUpdateAlphaInfo
                 open={visibleModalAlphaInfo}

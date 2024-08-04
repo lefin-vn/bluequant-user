@@ -24,12 +24,10 @@ export class ERC20Contract extends ContractService {
   approve = async ({
     spender,
     amount,
-    callback = null,
     successMsg = '',
   }: {
     spender: string;
     amount: any;
-    callback?: any;
     successMsg?: any;
   }) => {
     try {
@@ -59,7 +57,6 @@ export class ERC20Contract extends ContractService {
         type: TransactionType.ERC20_APPROVE,
         error: error?.toString(),
       });
-      // callback && callback(null);
       toast.warning(error?.toString());
     }
   };
