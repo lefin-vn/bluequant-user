@@ -6,6 +6,7 @@ import layoutSlice from './slices/layout-slice';
 import userSlice from './slices/user-slice';
 import walletSlice from './slices/wallet-slice';
 import transactionSlice from './slices/transaction-slice';
+import alphaFavoriteSlice from './slices/alpha-favorite-slice';
 
 export const rootReducer = combineReducers({
   walletSlice,
@@ -15,4 +16,5 @@ export const rootReducer = combineReducers({
   layoutSlice,
   authSlice,
   transactionSlice,
+  alphaFavoriteSlice,
 });

@@ -4,25 +4,23 @@ import { NavigationLink } from '@/components/NavigationLink';
 import { CardWhiteShadow } from '@/components/card/Card';
 import {
   AlphaDto,
-  AlphaPerformanceDto,
-  GetAlphaListDto,
+  AlphaPerformanceDto
 } from '@/dto/alpha-dto/alpha-dto';
 import {
-  AlphaStatus,
-  GetAlphaPStatisticsSort,
+  AlphaStatus
 } from '@/dto/alpha-dto/alpha.enum';
-import { Sort } from '@/dto/common.dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
+import {
+  getAlphaFavoriteSlice,
+  getAlphaFavoriteSuccess,
+} from '@/redux/slices/alpha-favorite-slice';
 import { getAllAlphaStart, getAlphaSlice } from '@/redux/slices/alpha-slice';
 import {
-  ModalLayout,
   SnackBarMessage,
-  setModalFullLayout,
   setSnackBarMessage,
 } from '@/redux/slices/layout-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
-import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { alphaAuthRequest } from '@/request/alpha.request';
 import { IThemeCustom } from '@/sections/theme/theme';
@@ -194,13 +192,6 @@ export interface IAlphaCardProps {
   onCheckSelect?: (alphas: AlphaDto, checked: boolean) => void;
 }
 
-const paramsDefault: GetAlphaListDto = {
-  page: 0,
-  take: 12,
-  orderBy: GetAlphaPStatisticsSort.topReturns as any,
-  sortBy: Sort.DESC,
-};
-
 function AlphaCardComponent({
   alphaPerformance,
   alpha,
@@ -220,8 +211,8 @@ function AlphaCardComponent({
   const t = useTranslations('index');
   const { checkLogin } = useVerifyLogin();
   const { myProfile } = useAppSelector(getUserSlice);
-  const { wallet } = useAppSelector(getWalletSlice);
   const { paramsGetAlphaMarketplace } = useAppSelector(getAlphaSlice);
+  const { alphaFavorite } = useAppSelector(getAlphaFavoriteSlice);
   const dispatch = useAppDispatch();
   const buyAlpha = () => {
     handleBuyAlpha(alpha);
@@ -251,30 +242,22 @@ function AlphaCardComponent({
   };
 
   const handleFavorite = useCallback(async () => {
-    if (!wallet) {
-      dispatch(
-        setModalFullLayout({
-          visible: true,
-          modalLayout: ModalLayout.SUGGEST_LOGIN,
-          isHideMainContent: false,
-        })
-      );
-      return;
-    }
-    const result = await alphaAuthRequest.favoriteAlpha(
-      alpha.id!,
-      alpha.favorite
+    if (!alpha.id) return;
+    const newAlphaIds = await alphaAuthRequest.changeFavoriteAlpha(
+      alpha.id,
+      alphaFavorite.includes(alpha.id)
     );
+    dispatch(getAlphaFavoriteSuccess(newAlphaIds));
     dispatch(
       setSnackBarMessage({
         visible: true,
-        snackbarMessage: result
+        snackbarMessage: !alphaFavorite.includes(alpha.id)
           ? SnackBarMessage.ADD_TO_FAVORITE_SUCCESS
           : SnackBarMessage.REMOVE_FAVORITE_SUCCESS,
       })
     );
     dispatch(getAllAlphaStart(paramsGetAlphaMarketplace));
-  }, [alpha.favorite, alpha.id, dispatch, paramsGetAlphaMarketplace, wallet]);
+  }, [alpha.id, alphaFavorite, dispatch, paramsGetAlphaMarketplace]);
 
   return (
     <StyleAlphaCard className='alpha-card'>
@@ -292,8 +275,14 @@ function AlphaCardComponent({
           <AppSvgIcon
             height={24}
             width={24}
-            icon={alpha.favorite ? <HeartFillSvg /> : <HeartBorderSvg />}
-            onClick={handleFavorite}
+            icon={
+              alphaFavorite.includes(alpha.id!) ? (
+                <HeartFillSvg />
+              ) : (
+                <HeartBorderSvg />
+              )
+            }
+            onClick={checkLogin(() => handleFavorite())}
           />
         )}
       </Stack>

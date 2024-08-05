@@ -10,8 +10,6 @@ import {
 } from '@/dto/alpha-dto/alpha.enum';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
-import { getUserSlice } from '@/redux/slices/user-slice';
-import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppSelector } from '@/redux/store';
 import { AlphaListMobileHeader } from '@/sections/alpha-list/AlphaListMobileHeader';
 import {
@@ -35,19 +33,9 @@ export const AlphaListShare = ({
     loadingGetAlphaPStatsList,
     paramsGetAlphaMarketplace,
   } = useAppSelector(getAlphaSlice);
-  const { myProfile } = useAppSelector(getUserSlice);
-  const { wallet } = useAppSelector(getWalletSlice);
 
   const { handleChangePage, handleChangeSort, formik, handleChangeStatus } =
-    useFetchAlphaList(
-      wallet
-        ? {
-            ...params,
-            requesterId:
-              myProfile?.id || Number(localStorage.getItem('userId')),
-          }
-        : params
-    );
+    useFetchAlphaList(params);
 
   const alphaListHeaderProps: IAlphaListTopWarp = {
     sortValue: paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort,

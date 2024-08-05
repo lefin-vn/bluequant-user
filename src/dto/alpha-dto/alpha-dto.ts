@@ -91,7 +91,6 @@ export interface GetAlphaListDto extends QueryListDto {
   status?: AlphaStatus;
   creatorId?: number;
   ownerId?: number;
-  requesterId?: number;
 
   isSelling?: boolean;
   isMinted?: boolean;

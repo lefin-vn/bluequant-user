@@ -29,11 +29,15 @@ class AlphaAuth extends AxiosCSRequest {
     return await this.put(`/${id}`, body);
   };
 
-  favoriteAlpha = async (
+  favoriteAlpha = async (): Promise<number[]> => {
+    return await this.get(`/alpha-favorite`);
+  };
+
+  changeFavoriteAlpha = async (
     alphaId: number,
-    favoriteStatus?: boolean
-  ): Promise<boolean> => {
-    return await this.post(`/favorite`, { alphaId, favoriteStatus });
+    status: boolean
+  ): Promise<number[]> => {
+    return await this.post(`/${alphaId}/favorite/${status}`);
   };
 }
 
