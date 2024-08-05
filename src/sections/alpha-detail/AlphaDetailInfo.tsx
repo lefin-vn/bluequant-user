@@ -48,7 +48,7 @@ import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { ModalUpdateOnchain } from '@/components/modal/ModalUpdateOnchain';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
-  return canEdit() ? (
+  return canEdit ? (
     <Box
       sx={{
         position: 'relative',
@@ -136,28 +136,28 @@ export function AlphaDetailInfo() {
   } = useVisible();
   const { myProfile } = useAppSelector(getUserSlice);
   const { alpha, setAlpha } = useContext(ServerSideContext);
+  console.log(alpha);
   const alphaPerformance = alpha?.alphaPerformance;
   const dispatch = useAppDispatch();
   const router = useIntlRouter();
-  const canEdit = () => {
-    return HelperUtil.isOwnerAlpha(myProfile?.id, alpha as any);
-  };
-  useEffect(() => {
-    const getAlphaDetailData = async () => {
-      try {
-        const res = await alphaRequest.alphaDetail(alpha?.id);
-        setAlpha(res);
-      } catch (error) {
-        console.error('Error fetching alpha detail:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    getAlphaDetailData();
-  }, []);
-  if (loading) {
-    return <LinearProgress sx={{ marginBottom: 2 }} />;
-  }
+  const canEdit = HelperUtil.isOwnerAlpha(myProfile?.id, alpha as any);
+
+  // useEffect(() => {
+  //   const getAlphaDetailData = async () => {
+  //     try {
+  //       const res = await alphaRequest.alphaDetail(alpha?.id);
+  //       setAlpha(res);
+  //     } catch (error) {
+  //       console.error('Error fetching alpha detail:', error);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
+  //   getAlphaDetailData();
+  // }, []);
+  // if (loading) {
+  //   return <LinearProgress sx={{ marginBottom: 2 }} />;
+  // }
   return (
     <CardWhiteShadow sx={{ padding: 3 }}>
       <Stack
@@ -173,7 +173,7 @@ export function AlphaDetailInfo() {
         {isSmDown ? (
           <AppGrid container rowGap={3}>
             <AppGrid xs={6}>
-              {canEdit() ? (
+              {canEdit ? (
                 <Badge
                   overlap='circular'
                   anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
@@ -399,7 +399,7 @@ export function AlphaDetailInfo() {
               </Typography>
             </CardDarkGrey>
           </AppGrid>
-          {canEdit() && (
+          {canEdit && (
             <>
               <Button
                 variant='contained'

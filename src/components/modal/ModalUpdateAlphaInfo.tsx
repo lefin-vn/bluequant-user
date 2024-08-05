@@ -5,12 +5,14 @@ import { GenerateUtil } from '@/utils/generate';
 import {
   Box,
   Button,
-  CircularProgress,
+  Checkbox,
   Dialog,
   DialogActions,
   DialogContent,
   DialogContentText,
   DialogTitle,
+  CircularProgress,
+  FormControlLabel,
   FormHelperText,
   Grid,
   InputBase,
@@ -40,20 +42,27 @@ export const ModalUpdateAlphaInfo = ({
 }) => {
   const [loading, setLoading] = useState<boolean>(false);
   const t = useTranslations('index');
-
+  console.log(alpha);
   const formik = useFormik<{
     name: string;
     description: string;
+    price: number;
+    isSelling: boolean;
   }>({
     initialValues: {
       name: alpha?.name,
       description: alpha?.description,
+      price: alpha?.price,
+      isSelling: alpha?.isSelling,
     },
     validationSchema: Yup.object({
       name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
       description: Yup.string().required(
         GenerateUtil.requireMsg(t, 'description')
       ),
+      price: Yup.number()
+        .min(1, GenerateUtil.requireMsg(t, 'price_positive'))
+        .required(GenerateUtil.requireMsg(t, 'price')),
     }),
     onSubmit: async (values) => {
       try {
@@ -61,9 +70,14 @@ export const ModalUpdateAlphaInfo = ({
         await alphaAuthRequest.changeAlpha(alpha.id, {
           description: values.description,
           name: values.name,
+          ...(!alpha.tokenId && {
+            price: values.price,
+            isSelling: values.isSelling,
+          }),
         });
         const res = await alphaRequest.alphaDetail(alpha.id);
         setAlpha(res);
+        setLoading(false);
         handleClose();
       } catch (e: any) {
         setLoading(false);
@@ -78,6 +92,8 @@ export const ModalUpdateAlphaInfo = ({
       formik.setValues({
         name: alpha?.name,
         description: alpha?.description,
+        price: alpha?.price,
+        isSelling: alpha?.isSelling,
       });
     }
   }, [open]);
@@ -163,6 +179,58 @@ export const ModalUpdateAlphaInfo = ({
                           </FormHelperText>
                         )}
                     </Box>
+                    {!alpha.tokenId && (
+                      <>
+                        <Grid item xs={12}>
+                          <Box>
+                            <FilterLabel component='label'>
+                              {t('price')}
+                              {` (USDT)`}
+                            </FilterLabel>
+                            <Stack spacing={1}>
+                              <FormikInputField
+                                name='price'
+                                type='number'
+                                placeholder={GenerateUtil.placeholder(
+                                  t,
+                                  'price'
+                                )}
+                                formik={formik}
+                                inputField={InputBase}
+                              />
+                            </Stack>
+                            {formik.touched.price && formik.errors.price && (
+                              <FormHelperText error id='helper-text-price'>
+                                {String(formik.errors.price)}
+                              </FormHelperText>
+                            )}
+                          </Box>
+                        </Grid>
+
+                        <Grid item xs={12}>
+                          <Box mt={2}>
+                            <FormControlLabel
+                              control={
+                                <Checkbox
+                                  checked={formik.values.isSelling}
+                                  onChange={formik.handleChange}
+                                  name='isSelling'
+                                />
+                              }
+                              label={
+                                <Typography
+                                  variant='body1'
+                                  fontWeight='bold'
+                                  color='textPrimary'
+                                >
+                                  {t('push_for_sale')}
+                                </Typography>
+                              }
+                            />
+                          </Box>
+                        </Grid>
+                      </>
+                    )}
                   </Grid>
                 </Grid>
               </DialogContentText>
