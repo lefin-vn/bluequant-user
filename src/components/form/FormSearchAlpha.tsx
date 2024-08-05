@@ -14,7 +14,10 @@ import { IThemeCustom } from '@/sections/theme/theme';
 import {
   Box,
   Button,
+  Checkbox,
   Divider,
+  FormControl,
+  FormControlLabel,
   Hidden,
   InputBase,
   Stack,
@@ -78,9 +81,11 @@ const ScrollSearchAlpha = styled(AppScroll)(({ theme }) => ({
 export const FormSearchAlphas = ({
   formik,
   toggleBtnFilter,
+  isOnProfile,
 }: {
   formik: FormikProps<any>;
   toggleBtnFilter?: any;
+  isOnProfile?: boolean;
 }) => {
   const t = useTranslations('index');
 
@@ -563,6 +568,33 @@ export const FormSearchAlphas = ({
               </Stack>
             </Box>
           </Box>
+          {isOnProfile && (
+            <>
+              <DividerFilter />
+              <Stack alignItems='center' justifyContent='space-between'>
+                <FilterLabel
+                  component='label'
+                  sx={{ minWidth: '80px', margin: 0 }}
+                >
+                  {t('alpha_is_minted')}
+                </FilterLabel>
+                <FormControl>
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        checked={formik.values.isMinted}
+                        onChange={(e) =>
+                          formik.setFieldValue('isMinted', e.target.checked)
+                        }
+                        aria-label='Is Minted'
+                      />
+                    }
+                    label=''
+                  />
+                </FormControl>
+              </Stack>
+            </>
+          )}
         </ScrollSearchAlpha>
         <DividerFilter />
         <Stack spacing={2}>
