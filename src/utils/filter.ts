@@ -7,7 +7,8 @@ export class FilterUtils {
         obj[propName] === null ||
         obj[propName] === undefined ||
         obj[propName] === '' ||
-        obj[propName] === 'ALL'
+        obj[propName] === 'ALL' ||
+        obj[propName] === false
       ) {
         delete obj[propName];
       }

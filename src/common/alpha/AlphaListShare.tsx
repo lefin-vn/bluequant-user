@@ -53,7 +53,7 @@ export const AlphaListShare = ({
       </Hidden>
       <Hidden smDown>
         <AppGrid sm={3}>
-          <FormSearchAlphas formik={formik} />
+          <FormSearchAlphas formik={formik} isOnProfile={isOnProfile} />
         </AppGrid>
       </Hidden>
       <AppGrid xs={12} sm={9}>

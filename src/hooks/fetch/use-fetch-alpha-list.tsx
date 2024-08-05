@@ -118,6 +118,7 @@ export function useFetchAlphaList(
       // DRAWDOWN
       ddSinceDOBFrom: '' as any,
       ddSinceDOBTo: '' as any,
+      isMinted: '' as any,
     },
     validationSchema: Yup.object({}),
     onSubmit: handleFilter,

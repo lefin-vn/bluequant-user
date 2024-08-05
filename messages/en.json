@@ -321,6 +321,7 @@
     "is_selling": "Is selling",
     "mint_alpha_successfully": "Mint alpha successfully",
     "is_minted": "Is minted",
+    "alpha_is_minted": "Alpha is minted",
     "facebook": "Facebook",
     "linkedin": "Linkedin",
     "x": "X",
@@ -330,6 +331,7 @@
     "change_val": "Change {value}",
     "update_on-chain": "Update on-chain",
     "update_alpha_on-chain": "Update alpha on-chain",
-    "save_change": "Save change"
+    "save_change": "Save change",
+    "composition": "Composition"
   }
 }
