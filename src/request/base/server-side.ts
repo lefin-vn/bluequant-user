@@ -31,7 +31,8 @@ export class SSRequest {
     // console.log(process.env.NODE_ENV);
     return await this.get(
       `${this.alphaUrl}/${id}`,
-      {}
+      {},
+      { cache: 'no-cache' }
       // {
       //   next: { revalidate: this.reRenderExample },
       // }

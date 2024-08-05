@@ -49,7 +49,6 @@ export const ModalMintAlpha = ({ open, handleClose, alpha, setAlpha }) => {
         buyNFTAddress,
         TransactionType.MINT_ALPHA
       );
-      await new Promise((resolve) => setTimeout(resolve, 4000));
       const res = await alphaRequest.alphaDetail(alpha?.id);
       setAlpha(res);
       handleClose();
