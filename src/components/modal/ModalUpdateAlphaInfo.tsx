@@ -42,7 +42,6 @@ export const ModalUpdateAlphaInfo = ({
 }) => {
   const [loading, setLoading] = useState<boolean>(false);
   const t = useTranslations('index');
-  console.log(alpha);
   const formik = useFormik<{
     name: string;
     description: string;

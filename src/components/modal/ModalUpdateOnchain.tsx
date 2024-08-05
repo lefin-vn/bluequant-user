@@ -1,5 +1,6 @@
 import { FormikInputField } from '@/components/formik/FormikInputField';
 import { BuyAlphaStatus } from '@/dto/alpha-dto/alpha.enum';
+import { alphaRequest } from '@/request/alpha.request';
 import { IThemeCustom } from '@/sections/theme/theme';
 import { BQMarketContract } from '@/utils/contract/bq-market.contract';
 import { GenerateUtil } from '@/utils/generate';
@@ -95,6 +96,8 @@ export const ModalUpdateOnchain = ({ open, handleClose, alpha, setAlpha }) => {
       );
       const priceInWei = ethers.parseUnits(price.toString(), 18);
       await bqMarketContract.updateAlphaMarket(tokenId, isSelling, priceInWei);
+      const res = await alphaRequest.alphaDetail(alpha?.id);
+      setAlpha(res);
     } catch (e: any) {
       toast.error(e?.data?.message || 'An error occurred');
     }

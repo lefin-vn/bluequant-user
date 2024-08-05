@@ -136,28 +136,11 @@ export function AlphaDetailInfo() {
   } = useVisible();
   const { myProfile } = useAppSelector(getUserSlice);
   const { alpha, setAlpha } = useContext(ServerSideContext);
-  console.log(alpha);
   const alphaPerformance = alpha?.alphaPerformance;
   const dispatch = useAppDispatch();
   const router = useIntlRouter();
   const canEdit = HelperUtil.isOwnerAlpha(myProfile?.id, alpha as any);
 
-  // useEffect(() => {
-  //   const getAlphaDetailData = async () => {
-  //     try {
-  //       const res = await alphaRequest.alphaDetail(alpha?.id);
-  //       setAlpha(res);
-  //     } catch (error) {
-  //       console.error('Error fetching alpha detail:', error);
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   };
-  //   getAlphaDetailData();
-  // }, []);
-  // if (loading) {
-  //   return <LinearProgress sx={{ marginBottom: 2 }} />;
-  // }
   return (
     <CardWhiteShadow sx={{ padding: 3 }}>
       <Stack
