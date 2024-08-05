@@ -2,12 +2,10 @@ import { alphaAuthRequest, alphaRequest } from '@/request/alpha.request';
 import { put, takeLatest } from 'redux-saga/effects';
 import { GetAlphaPStatisticsStart } from '../actions/alpha-action';
 import {
+  getAllAlphaStart,
   getAlphaFavoriteError,
   getAlphaFavoriteStart,
   getAlphaFavoriteSuccess,
-} from '../slices/alpha-favorite-slice';
-import {
-  getAllAlphaStart,
   getAlphaPStatsError,
   getAlphaPStatsSuccess,
 } from '../slices/alpha-slice';

@@ -2,32 +2,26 @@
 
 import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
-
 import { DialogChangeAlphaAvatar } from '@/components/avatar/ChangeAlphaAvatar';
 import { ChipAlphaMarket } from '@/components/chip/AppChip';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { ModalMintAlpha } from '@/components/modal/ModalMintAlpha';
 import { ModalUpdateAlphaInfo } from '@/components/modal/ModalUpdateAlphaInfo';
+import { ModalUpdateOnchain } from '@/components/modal/ModalUpdateOnchain';
 import { BadgeCameraSvg } from '@/components/svgs/BadgeCamera';
 import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';
 import { BiggerRedHeartBorder } from '@/components/svgs/BiggerRedHeartBorder';
 import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
+import { useFavoriteAlpha } from '@/hooks/use-favorite-alpha';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
 import { useVisible } from '@/hooks/use-visible';
 import { useIntlRouter } from '@/navigation';
-import {
-  getAlphaFavoriteSlice,
-  getAlphaFavoriteSuccess,
-} from '@/redux/slices/alpha-favorite-slice';
-import {
-  setSnackBarMessage,
-  SnackBarMessage,
-} from '@/redux/slices/layout-slice';
+import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
-import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { alphaAuthRequest, alphaRequest } from '@/request/alpha.request';
+import { useAppSelector } from '@/redux/store';
+import { alphaRequest } from '@/request/alpha.request';
 import Constants from '@/utils/constant';
 import { GenerateUtil } from '@/utils/generate';
 import { HelperUtil } from '@/utils/helper';
@@ -48,8 +42,7 @@ import {
 } from '@mui/material';
 import { Box, Stack } from '@mui/system';
 import { useTranslations } from 'next-intl';
-import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { ModalUpdateOnchain } from '@/components/modal/ModalUpdateOnchain';
+import { useContext, useEffect, useMemo, useState } from 'react';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit ? (
@@ -113,7 +106,6 @@ const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
 
 export function AlphaDetailInfo() {
   const t = useTranslations('index');
-  const [loading, setLoading] = useState<boolean>(true);
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
@@ -140,51 +132,14 @@ export function AlphaDetailInfo() {
   const { myProfile } = useAppSelector(getUserSlice);
   const { alpha, setAlpha } = useContext(ServerSideContext);
   const alphaPerformance = alpha?.alphaPerformance;
-  const dispatch = useAppDispatch();
   const router = useIntlRouter();
-  const canEdit = HelperUtil.isOwnerAlpha(myProfile?.id, alpha as any);
-  const { alphaFavorite } = useAppSelector(getAlphaFavoriteSlice);
+  const { alphaFavorite } = useAppSelector(getAlphaSlice);
   const { checkLogin } = useVerifyLogin();
-  useEffect(() => {
-    const getAlphaDetailData = async () => {
-      try {
-        const res = await alphaRequest.alphaDetail(alpha?.id);
-        setAlpha(res);
-      } catch (error) {
-        console.error('Error fetching alpha detail:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    getAlphaDetailData();
-  }, []);
-
-  const handleFavorite = useCallback(async () => {
-    if (!alpha?.id) return;
-    const newAlphaIds = await alphaAuthRequest.changeFavoriteAlpha(
-      alpha.id,
-      alphaFavorite.includes(alpha.id)
-    );
-    dispatch(getAlphaFavoriteSuccess(newAlphaIds));
-    dispatch(
-      setSnackBarMessage({
-        visible: true,
-        snackbarMessage: !alphaFavorite.includes(alpha.id)
-          ? SnackBarMessage.ADD_TO_FAVORITE_SUCCESS
-          : SnackBarMessage.REMOVE_FAVORITE_SUCCESS,
-      })
-    );
-  }, [alpha?.id, alphaFavorite, dispatch]);
-
+  const { handleFavoriteAlpha } = useFavoriteAlpha();
+  const canEdit = HelperUtil.isOwnerAlpha(myProfile?.id, alpha as any);
   const isFavorite = useMemo(() => {
-    console.log(alpha?.id);
-    console.log(!alpha?.id ? false : alphaFavorite.includes(alpha?.id));
     return !alpha?.id ? false : alphaFavorite.includes(alpha?.id);
   }, [alpha?.id, alphaFavorite]);
-
-  if (loading) {
-    return <LinearProgress sx={{ marginBottom: 2 }} />;
-  }
 
   return (
     <CardWhiteShadow sx={{ padding: 3 }}>
@@ -238,7 +193,9 @@ export function AlphaDetailInfo() {
               <AppSvgIcon
                 height={40}
                 width={40}
-                onClick={checkLogin(() => handleFavorite())}
+                onClick={checkLogin(() =>
+                  handleFavoriteAlpha(alphaFavorite, alpha?.id)
+                )}
                 icon={
                   isFavorite ? (
                     <BiggerRedHeartBorder />
@@ -392,7 +349,9 @@ export function AlphaDetailInfo() {
               <AppSvgIcon
                 height={40}
                 width={40}
-                onClick={checkLogin(() => handleFavorite())}
+                onClick={checkLogin(() =>
+                  handleFavoriteAlpha(alphaFavorite, alpha?.id)
+                )}
                 icon={
                   isFavorite ? (
                     <BiggerRedHeartBorder />

@@ -1,4 +1,4 @@
-import { getAlphaFavoriteStart } from '@/redux/slices/alpha-favorite-slice';
+import { getAlphaFavoriteStart } from '@/redux/slices/alpha-slice';
 import { getAuthSlice } from '@/redux/slices/auth-slice';
 import { getMyProfileStart } from '@/redux/slices/user-slice';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
