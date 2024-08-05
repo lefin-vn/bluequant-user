@@ -124,6 +124,24 @@ export const FormSearchAlphas = ({
         </InputSearch>
         <DividerFilter />
         <ScrollSearchAlpha>
+          {isOnProfile && (
+            <Stack alignItems='center'>
+              <FormControl>
+                <Checkbox
+                  checked={formik.values.isMinted}
+                  onChange={(e) =>
+                    formik.setFieldValue('isMinted', e.target.checked)
+                  }
+                  aria-label='Is Minted'
+                />
+              </FormControl>
+              <FilterLabel component='label' sx={{ margin: 0 }}>
+                {t('alpha_is_minted')}
+              </FilterLabel>
+            </Stack>
+          )}
+          <DividerFilter />
+
           <Box>
             <TypeFilterLabel component='label'>
               {t('returns')} (%)
@@ -568,33 +586,6 @@ export const FormSearchAlphas = ({
               </Stack>
             </Box>
           </Box>
-          {isOnProfile && (
-            <>
-              <DividerFilter />
-              <Stack alignItems='center' justifyContent='space-between'>
-                <FilterLabel
-                  component='label'
-                  sx={{ minWidth: '80px', margin: 0 }}
-                >
-                  {t('alpha_is_minted')}
-                </FilterLabel>
-                <FormControl>
-                  <FormControlLabel
-                    control={
-                      <Checkbox
-                        checked={formik.values.isMinted}
-                        onChange={(e) =>
-                          formik.setFieldValue('isMinted', e.target.checked)
-                        }
-                        aria-label='Is Minted'
-                      />
-                    }
-                    label=''
-                  />
-                </FormControl>
-              </Stack>
-            </>
-          )}
         </ScrollSearchAlpha>
         <DividerFilter />
         <Stack spacing={2}>
