@@ -1,6 +1,8 @@
 import { Alert, Snackbar } from '@mui/material';
+import { useTranslations } from 'next-intl';
 
 export const AddToFavoriteSuccessSnackbar = ({ handleClose, open }) => {
+  const t = useTranslations('index');
   return (
     <Snackbar
       anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
@@ -9,7 +11,7 @@ export const AddToFavoriteSuccessSnackbar = ({ handleClose, open }) => {
       onClose={handleClose}
     >
       <Alert severity='success' onClose={handleClose}>
-        Add to favorites successfully
+        {t('add_favorites_successfully')}
       </Alert>
     </Snackbar>
   );
