@@ -11,7 +11,7 @@ export const RemoveFavoriteSuccessSnackbar = ({ handleClose, open }) => {
       onClose={handleClose}
     >
       <Alert severity='success' onClose={handleClose}>
-        {t('add_favorites_successfully')}
+        {t('remove_favorites_successfully')}
       </Alert>
     </Snackbar>
   );
