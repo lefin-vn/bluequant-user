@@ -3,6 +3,7 @@ import { UserDto } from '../user-dto/user-dto';
 import { AlphaStatus } from './alpha.enum';
 
 export interface AlphaDto extends AbstractTimeEntityDto {
+  favorite?: boolean;
   name?: string;
   description?: string;
   configPath?: File;
@@ -90,6 +91,7 @@ export interface GetAlphaListDto extends QueryListDto {
   status?: AlphaStatus;
   creatorId?: number;
   ownerId?: number;
+  requesterId?: number;
 
   isSelling?: boolean;
   isMinted?: boolean;

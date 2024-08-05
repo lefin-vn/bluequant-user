@@ -28,6 +28,13 @@ class AlphaAuth extends AxiosCSRequest {
   changeAlpha = async (id, body): Promise<any> => {
     return await this.put(`/${id}`, body);
   };
+
+  favoriteAlpha = async (
+    alphaId: number,
+    favoriteStatus?: boolean
+  ): Promise<boolean> => {
+    return await this.post(`/favorite`, { alphaId, favoriteStatus });
+  };
 }
 
 export const alphaRequest = new AlphaRequest(SSRequest.alphaUrl);

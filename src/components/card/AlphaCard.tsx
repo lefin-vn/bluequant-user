@@ -2,16 +2,29 @@
 
 import { NavigationLink } from '@/components/NavigationLink';
 import { CardWhiteShadow } from '@/components/card/Card';
-import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
-import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
+import {
+  AlphaDto,
+  AlphaPerformanceDto,
+  GetAlphaListDto,
+} from '@/dto/alpha-dto/alpha-dto';
+import {
+  AlphaStatus,
+  GetAlphaPStatisticsSort,
+} from '@/dto/alpha-dto/alpha.enum';
+import { Sort } from '@/dto/common.dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
+import { getAllAlphaStart, getAlphaSlice } from '@/redux/slices/alpha-slice';
 import {
+  ModalLayout,
   SnackBarMessage,
+  setModalFullLayout,
   setSnackBarMessage,
 } from '@/redux/slices/layout-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
+import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { alphaAuthRequest } from '@/request/alpha.request';
 import { IThemeCustom } from '@/sections/theme/theme';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
@@ -32,12 +45,13 @@ import {
   styled,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { AppGrid } from '../Grid';
 import { AlphaPnlChart } from '../chart/AlphaPnlChart';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { AppCheckbox } from '../input/Checkbox';
 import { HeartBorderSvg } from '../svgs/HeartBorder';
+import { HeartFillSvg } from '../svgs/HeartFill';
 
 const StyleAlphaCard = styled(CardWhiteShadow)(({ theme }) => ({
   background: '#ffffff',
@@ -180,6 +194,13 @@ export interface IAlphaCardProps {
   onCheckSelect?: (alphas: AlphaDto, checked: boolean) => void;
 }
 
+const paramsDefault: GetAlphaListDto = {
+  page: 0,
+  take: 12,
+  orderBy: GetAlphaPStatisticsSort.topReturns as any,
+  sortBy: Sort.DESC,
+};
+
 function AlphaCardComponent({
   alphaPerformance,
   alpha,
@@ -199,6 +220,8 @@ function AlphaCardComponent({
   const t = useTranslations('index');
   const { checkLogin } = useVerifyLogin();
   const { myProfile } = useAppSelector(getUserSlice);
+  const { wallet } = useAppSelector(getWalletSlice);
+  const { paramsGetAlphaMarketplace } = useAppSelector(getAlphaSlice);
   const dispatch = useAppDispatch();
   const buyAlpha = () => {
     handleBuyAlpha(alpha);
@@ -227,6 +250,32 @@ function AlphaCardComponent({
     onCheckSelect && onCheckSelect(alpha, value);
   };
 
+  const handleFavorite = useCallback(async () => {
+    if (!wallet) {
+      dispatch(
+        setModalFullLayout({
+          visible: true,
+          modalLayout: ModalLayout.SUGGEST_LOGIN,
+          isHideMainContent: false,
+        })
+      );
+      return;
+    }
+    const result = await alphaAuthRequest.favoriteAlpha(
+      alpha.id!,
+      alpha.favorite
+    );
+    dispatch(
+      setSnackBarMessage({
+        visible: true,
+        snackbarMessage: result
+          ? SnackBarMessage.ADD_TO_FAVORITE_SUCCESS
+          : SnackBarMessage.REMOVE_FAVORITE_SUCCESS,
+      })
+    );
+    dispatch(getAllAlphaStart(paramsGetAlphaMarketplace));
+  }, [alpha.favorite, alpha.id, dispatch, paramsGetAlphaMarketplace, wallet]);
+
   return (
     <StyleAlphaCard className='alpha-card'>
       <Stack justifyContent='space-between'>
@@ -241,20 +290,12 @@ function AlphaCardComponent({
         )}
         {enableFollowHeart && (
           <AppSvgIcon
-            onClick={checkLogin(() => {
-              dispatch(
-                setSnackBarMessage({
-                  visible: true,
-                  snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
-                })
-              );
-            })}
             height={24}
             width={24}
-            icon={<HeartBorderSvg />}
+            icon={alpha.favorite ? <HeartFillSvg /> : <HeartBorderSvg />}
+            onClick={handleFavorite}
           />
         )}
-        {/* <AppSvgIcon height={24} width={24} icon={<HeartFillSvg />} /> */}
       </Stack>
       <AppGrid mt={2} mb={1} container>
         <AppGrid xs={6}>
