@@ -107,7 +107,11 @@ export const DialogChangeUserAvatar = ({
     setZoom(value);
   };
 
-  const { getRootProps, getInputProps } = useDropzone({
+  const {
+    getRootProps,
+    getInputProps,
+    open: openDropzone,
+  } = useDropzone({
     accept: {
       'image/*': [],
     },
@@ -158,7 +162,8 @@ export const DialogChangeUserAvatar = ({
           <UploadPlaceholder />
         </DropzoneBeforeUpload>
       ) : (
-        <DropzoneAfterUpload {...getRootProps()} className='hover'>
+        <DropzoneAfterUpload onClick={openDropzone} className='hover'>
+          <input {...getInputProps()} />
           <CloudUploadIcon sx={{ marginRight: '10px' }} />
           {t('reupload')}
         </DropzoneAfterUpload>
