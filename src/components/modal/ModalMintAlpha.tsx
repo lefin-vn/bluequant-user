@@ -51,12 +51,13 @@ export const ModalMintAlpha = ({ open, handleClose, alpha, setAlpha }) => {
       );
       const res = await alphaRequest.alphaDetail(alpha?.id);
       setAlpha(res);
-      handleClose();
       receipt && openModalMintAlphaSuccessfully();
     } catch (e: any) {
       toast.error(e?.data?.message);
+    } finally {
+      handleClose();
+      setLoadingMintAlpha(false);
     }
-    setLoadingMintAlpha(false);
   };
 
   return (
