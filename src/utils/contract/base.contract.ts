@@ -106,6 +106,7 @@ export class ContractService {
       } else {
         toast.error('Please try again or contact admin');
       }
+      throw error;
     }
   };
 }

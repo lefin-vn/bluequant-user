@@ -150,8 +150,10 @@ export function ModalBuyAlpha({
       receipt && openModalBuyAlphaSuccessfully();
     } catch (e: any) {
       console.log('e: ', e);
+    } finally {
+      handleClose();
+      setLoadingBuyAlpha(false);
     }
-    setLoadingBuyAlpha(false);
   };
 
   return (

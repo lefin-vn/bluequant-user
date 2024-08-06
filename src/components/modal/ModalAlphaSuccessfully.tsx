@@ -11,15 +11,17 @@ export function ModalAlphaSuccessfully({
   open,
   handleClose,
   title,
+  width = 410,
 }: {
   open: boolean;
   handleClose: () => void;
   title: string;
+  width?: number;
 }) {
   const t = useTranslations('index');
   return (
     <div>
-      <AppModal open={open} width={395} onClose={handleClose}>
+      <AppModal open={open} width={width} onClose={handleClose}>
         <Stack
           direction={'column'}
           justifyContent={'center'}
