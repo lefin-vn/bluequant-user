@@ -2,24 +2,25 @@
 
 import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
-
 import { DialogChangeAlphaAvatar } from '@/components/avatar/ChangeAlphaAvatar';
 import { ChipAlphaMarket } from '@/components/chip/AppChip';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { ModalMintAlpha } from '@/components/modal/ModalMintAlpha';
 import { ModalUpdateAlphaInfo } from '@/components/modal/ModalUpdateAlphaInfo';
+import { ModalUpdateOnchain } from '@/components/modal/ModalUpdateOnchain';
 import { BadgeCameraSvg } from '@/components/svgs/BadgeCamera';
 import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';
 import { BiggerRedHeartBorder } from '@/components/svgs/BiggerRedHeartBorder';
+import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import { ServerSideContext } from '@/context/ServerSideContext';
+import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
+import { useFavoriteAlpha } from '@/hooks/use-favorite-alpha';
+import { useVerifyLogin } from '@/hooks/use-verify-login';
 import { useVisible } from '@/hooks/use-visible';
 import { useIntlRouter } from '@/navigation';
-import {
-  setSnackBarMessage,
-  SnackBarMessage,
-} from '@/redux/slices/layout-slice';
+import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
-import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { useAppSelector } from '@/redux/store';
 import { alphaRequest } from '@/request/alpha.request';
 import Constants from '@/utils/constant';
 import { GenerateUtil } from '@/utils/generate';
@@ -39,13 +40,9 @@ import {
   Typography,
   useMediaQuery,
 } from '@mui/material';
-import { useTheme } from '@mui/material/styles';
 import { Box, Stack } from '@mui/system';
 import { useTranslations } from 'next-intl';
-import { useContext, useEffect, useState } from 'react';
-import { AppTooltip } from '@/components/tooltip/AppTooltip';
-import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
-import { ModalUpdateOnchain } from '@/components/modal/ModalUpdateOnchain';
+import { useContext, useEffect, useMemo, useState } from 'react';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit ? (
@@ -109,8 +106,6 @@ const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
 
 export function AlphaDetailInfo() {
   const t = useTranslations('index');
-  const [loading, setLoading] = useState<boolean>(true);
-  const [isRedHeart, setIsRedHeart] = useState<boolean>(false);
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
@@ -137,9 +132,14 @@ export function AlphaDetailInfo() {
   const { myProfile } = useAppSelector(getUserSlice);
   const { alpha, setAlpha } = useContext(ServerSideContext);
   const alphaPerformance = alpha?.alphaPerformance;
-  const dispatch = useAppDispatch();
   const router = useIntlRouter();
+  const { alphaFavorite } = useAppSelector(getAlphaSlice);
+  const { checkLogin } = useVerifyLogin();
+  const { handleFavoriteAlpha } = useFavoriteAlpha();
   const canEdit = HelperUtil.isOwnerAlpha(myProfile?.id, alpha as any);
+  const isFavorite = useMemo(() => {
+    return !alpha?.id ? false : alphaFavorite.includes(alpha?.id);
+  }, [alpha?.id, alphaFavorite]);
 
   return (
     <CardWhiteShadow sx={{ padding: 3 }}>
@@ -193,17 +193,11 @@ export function AlphaDetailInfo() {
               <AppSvgIcon
                 height={40}
                 width={40}
-                onClick={() => {
-                  setIsRedHeart(!isRedHeart);
-                  dispatch(
-                    setSnackBarMessage({
-                      visible: true,
-                      snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
-                    })
-                  );
-                }}
+                onClick={checkLogin(() =>
+                  handleFavoriteAlpha(alphaFavorite, alpha?.id)
+                )}
                 icon={
-                  isRedHeart ? (
+                  isFavorite ? (
                     <BiggerRedHeartBorder />
                   ) : (
                     <BiggerHeartBorderSvg />
@@ -355,17 +349,11 @@ export function AlphaDetailInfo() {
               <AppSvgIcon
                 height={40}
                 width={40}
-                onClick={() => {
-                  setIsRedHeart(!isRedHeart);
-                  dispatch(
-                    setSnackBarMessage({
-                      visible: true,
-                      snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
-                    })
-                  );
-                }}
+                onClick={checkLogin(() =>
+                  handleFavoriteAlpha(alphaFavorite, alpha?.id)
+                )}
                 icon={
-                  isRedHeart ? (
+                  isFavorite ? (
                     <BiggerRedHeartBorder />
                   ) : (
                     <BiggerHeartBorderSvg />

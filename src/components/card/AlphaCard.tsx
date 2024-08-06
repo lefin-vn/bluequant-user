@@ -5,13 +5,11 @@ import { CardWhiteShadow } from '@/components/card/Card';
 import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
+import { useFavoriteAlpha } from '@/hooks/use-favorite-alpha';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
-import {
-  SnackBarMessage,
-  setSnackBarMessage,
-} from '@/redux/slices/layout-slice';
+import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
-import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { useAppSelector } from '@/redux/store';
 import { IThemeCustom } from '@/sections/theme/theme';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
@@ -38,6 +36,7 @@ import { AlphaPnlChart } from '../chart/AlphaPnlChart';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { AppCheckbox } from '../input/Checkbox';
 import { HeartBorderSvg } from '../svgs/HeartBorder';
+import { HeartFillSvg } from '../svgs/HeartFill';
 
 const StyleAlphaCard = styled(CardWhiteShadow)(({ theme }) => ({
   background: '#ffffff',
@@ -198,8 +197,9 @@ function AlphaCardComponent({
   const isRedMode = (alphaPerformance?.rOneYear as number) < 0;
   const t = useTranslations('index');
   const { checkLogin } = useVerifyLogin();
+  const { handleFavoriteAlpha } = useFavoriteAlpha();
   const { myProfile } = useAppSelector(getUserSlice);
-  const dispatch = useAppDispatch();
+  const { alphaFavorite } = useAppSelector(getAlphaSlice);
   const buyAlpha = () => {
     handleBuyAlpha(alpha);
     openModalBuyAlpha();
@@ -241,20 +241,20 @@ function AlphaCardComponent({
         )}
         {enableFollowHeart && (
           <AppSvgIcon
-            onClick={checkLogin(() => {
-              dispatch(
-                setSnackBarMessage({
-                  visible: true,
-                  snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
-                })
-              );
-            })}
             height={24}
             width={24}
-            icon={<HeartBorderSvg />}
+            icon={
+              alphaFavorite.includes(alpha.id!) ? (
+                <HeartFillSvg />
+              ) : (
+                <HeartBorderSvg />
+              )
+            }
+            onClick={checkLogin(() =>
+              handleFavoriteAlpha(alphaFavorite, alpha.id)
+            )}
           />
         )}
-        {/* <AppSvgIcon height={24} width={24} icon={<HeartFillSvg />} /> */}
       </Stack>
       <AppGrid mt={2} mb={1} container>
         <AppGrid xs={6}>

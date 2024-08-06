@@ -4,6 +4,7 @@
 import { useAppSnackbar } from '@/hooks/use-app-snackbar';
 import { SnackBarMessage } from '@/redux/slices/layout-slice';
 import { AddToFavoriteSuccessSnackbar } from './AddToFavoriteSuccessSnackbar';
+import { RemoveFavoriteSuccessSnackbar } from './RemoveFavoriteSuccessSnackbar';
 
 export function AppSnackbar() {
   const { snackbarMessage, visibleSnackBarMess, handleClose } =
@@ -15,6 +16,13 @@ export function AppSnackbar() {
         <AddToFavoriteSuccessSnackbar
           open={visibleSnackBarMess}
           handleClose={handleClose(SnackBarMessage.ADD_TO_FAVORITE_SUCCESS)}
+        />
+      );
+    case SnackBarMessage.REMOVE_FAVORITE_SUCCESS:
+      return (
+        <RemoveFavoriteSuccessSnackbar
+          open={visibleSnackBarMess}
+          handleClose={handleClose(SnackBarMessage.REMOVE_FAVORITE_SUCCESS)}
         />
       );
 

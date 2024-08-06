@@ -15,6 +15,7 @@ export enum ModalLayout {
 
 export enum SnackBarMessage {
   ADD_TO_FAVORITE_SUCCESS = 'ADD_TO_FAVORITE_SUCCESS',
+  REMOVE_FAVORITE_SUCCESS = 'REMOVE_FAVORITE_SUCCESS',
 }
 
 export type ILayoutSlice = {

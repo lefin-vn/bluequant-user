@@ -12,6 +12,8 @@ export type IAlphaSlice = {
   paramsGetAlphaMarketplace: GetAlphaListDto;
   alphaMarketplace: PageDto<AlphaDto> | any;
   loadingGetAlphaPStatsList: boolean;
+  alphaFavorite: number[];
+  loadingGetAlphaFavorite: boolean;
   errorMessage?: string;
   updateSuccess?: boolean;
 };
@@ -20,6 +22,8 @@ const initialState: IAlphaSlice = {
   paramsGetAlphaMarketplace: {},
   loadingGetAlphaPStatsList: false,
   alphaMarketplace: {} as any,
+  alphaFavorite: [],
+  loadingGetAlphaFavorite: false,
 };
 
 const sliceName = 'alphaSlice';
@@ -54,6 +58,19 @@ const alphaSlice = createSlice({
     ) => {
       state.loadingGetAlphaPStatsList = false;
     },
+    getAlphaFavoriteStart: (state: IAlphaSlice) => {
+      state.loadingGetAlphaFavorite = true;
+    },
+    getAlphaFavoriteSuccess: (
+      state: IAlphaSlice,
+      { payload }: { payload: number[] }
+    ) => {
+      state.alphaFavorite = payload;
+      state.loadingGetAlphaFavorite = false;
+    },
+    getAlphaFavoriteError: (state: IAlphaSlice, { payload }: ErrorAction) => {
+      state.loadingGetAlphaFavorite = false;
+    },
   },
 });
 
@@ -66,6 +83,9 @@ export const {
   getAlphaPStatsError,
   createAlpha,
   createAlphaSuccess,
+  getAlphaFavoriteStart,
+  getAlphaFavoriteSuccess,
+  getAlphaFavoriteError,
 } = alphaSlice.actions;
 
 export default alphaSlice.reducer;

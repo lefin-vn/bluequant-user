@@ -332,6 +332,8 @@
     "update_on-chain": "Update on-chain",
     "update_alpha_on-chain": "Update alpha on-chain",
     "save_change": "Save change",
-    "composition": "Composition"
+    "composition": "Composition",
+    "add_favorites_successfully": "Add to favorites successfully",
+    "remove_favorites_successfully": "Remove favorites successfully"
   }
 }

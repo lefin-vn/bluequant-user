@@ -1,8 +1,11 @@
-import { alphaRequest } from '@/request/alpha.request';
+import { alphaAuthRequest, alphaRequest } from '@/request/alpha.request';
 import { put, takeLatest } from 'redux-saga/effects';
 import { GetAlphaPStatisticsStart } from '../actions/alpha-action';
 import {
   getAllAlphaStart,
+  getAlphaFavoriteError,
+  getAlphaFavoriteStart,
+  getAlphaFavoriteSuccess,
   getAlphaPStatsError,
   getAlphaPStatsSuccess,
 } from '../slices/alpha-slice';
@@ -16,6 +19,16 @@ function* watchGetAlphaPStats({ payload }: GetAlphaPStatisticsStart) {
   }
 }
 
+function* watchGetFavoriteAlpha() {
+  try {
+    const response = yield alphaAuthRequest.favoriteAlpha();
+    yield put(getAlphaFavoriteSuccess(response));
+  } catch (error: any) {
+    yield put(getAlphaFavoriteError(error));
+  }
+}
+
 export default function* alphaSaga() {
   yield takeLatest(getAllAlphaStart, watchGetAlphaPStats);
+  yield takeLatest(getAlphaFavoriteStart, watchGetFavoriteAlpha);
 }
