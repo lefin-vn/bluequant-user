@@ -12,6 +12,7 @@ import { pnlAlphaDetailData } from '@/data/alpha-detail-data';
 import { LineChart } from '@/components/chart/LineChart';
 import { ITime } from '@/dto/storage-dto/storage.enum';
 import { BtnTime } from '@/components/button/BtnTime';
+import { PnlChartTrading } from '@/components/chart/PnlChartTrading';
 
 export function AlphaDetailPnlChart() {
   const t = useTranslations('index');
@@ -63,11 +64,13 @@ export function AlphaDetailPnlChart() {
           '& .apexcharts-toolbar': { display: 'none !important' },
         }}
       >
-        <LineChart
+        <PnlChartTrading
           xAxisData={xData}
           yAxisData={yData}
           lineColor={ChartUtils.pnlChartLineColor(false)}
           isShowNoData
+          stokeWidth={4}
+          DOB={new Date('2023-12-18')}
         />
       </Box>
     </CardWhiteShadow>

@@ -1,0 +1,188 @@
+'use client';
+
+import Constants from '@/utils/constant';
+import { FormatUtil } from '@/utils/format';
+import dynamic from 'next/dynamic';
+import { Props as ApexChartProps } from 'react-apexcharts';
+import { renderToString } from 'react-dom/server';
+import { EmptyData } from '../EmptyData';
+import { LineChartIcon } from '../svgs/LineChartIcon';
+import dayjs from 'dayjs';
+const ApexChart = dynamic(() => import('react-apexcharts'), { ssr: false });
+
+export function PnlChartTrading({
+  xAxisData,
+  yAxisData,
+  enableToolbar = true,
+  enableYAxis = true,
+  enableXAxis = true,
+  stokeWidth = 4,
+  enableGrid = true,
+  enableSparkline = false,
+  background = 'transparent',
+  lineColor = '#0F8A6F',
+  type = 'line',
+  isShowNoData = false,
+  DOB,
+  colorBefore = '#D2311B',
+  colorAfter = '#0F8A6F',
+}: {
+  xAxisData: string[];
+  yAxisData: string[];
+  enableToolbar?: boolean;
+  enableYAxis?: boolean;
+  enableXAxis?: boolean;
+  enableGrid?: boolean;
+  stokeWidth?: number;
+  enableSparkline?: boolean;
+  background?: string;
+  lineColor?: string;
+  type?: ApexChartProps['type'];
+  isShowNoData?: boolean;
+  DOB?: Date;
+  colorBefore?: string;
+  colorAfter?: string;
+}) {
+  if (isShowNoData && (xAxisData?.length == 0 || yAxisData?.length == 0)) {
+    return <EmptyData />;
+  }
+
+  const indexDOB = xAxisData.findIndex((item) => {
+    return dayjs(DOB).isSame(dayjs(item));
+  });
+
+  return (
+    <ApexChart
+      type={type}
+      height='100%'
+      options={{
+        chart: {
+          sparkline: {
+            enabled: enableSparkline,
+          },
+          toolbar: { show: enableToolbar },
+          background,
+        },
+        annotations: {
+          yaxis: [
+            {
+              y: 0,
+              borderColor: '#f19d54',
+              strokeDashArray: 0,
+            },
+          ],
+        },
+        grid: {
+          show: enableGrid,
+          padding: {
+            top: 0,
+            right: 0,
+            bottom: 0,
+            left: 0,
+          },
+        },
+        xaxis: {
+          categories: xAxisData,
+          tickAmount: 10,
+          stepSize: 3,
+          tooltip: {
+            enabled: false,
+          },
+          labels: {
+            show: enableXAxis,
+            formatter: function (value) {
+              return FormatUtil.formatDate(value, Constants.formatMmmDd);
+            },
+          },
+        },
+        yaxis: {
+          show: enableYAxis,
+        },
+        dataLabels: {
+          enabled: false,
+        },
+        stroke: {
+          width: stokeWidth,
+          curve: 'smooth',
+        },
+        fill: {
+          type: 'gradient',
+          gradient: {
+            shadeIntensity: 1,
+            inverseColors: false,
+            opacityFrom: 0.5,
+            opacityTo: 0.5,
+            stops: [0, 90, 100, 100],
+            colorStops: [
+              {
+                offset: 0,
+                color: colorBefore,
+                opacity: 1,
+              },
+              {
+                offset: (indexDOB * 100) / xAxisData.length,
+                color: colorBefore,
+                opacity: 1,
+              },
+              {
+                offset: (indexDOB * 100) / xAxisData.length,
+                color: colorAfter,
+                opacity: 1,
+              },
+              {
+                offset: 100,
+                color: colorAfter,
+                opacity: 1,
+              },
+            ],
+          },
+        },
+        tooltip: {
+          custom: function (chartData) {
+            const { series, seriesIndex, dataPointIndex, w } = chartData;
+
+            const xAxisIndex = w.globals.labels[dataPointIndex];
+            const yAxisData = series[seriesIndex][dataPointIndex];
+
+            return renderToString(
+              <div style={{ padding: 16, fontSize: 12, width: 176 }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                  }}
+                >
+                  <div>
+                    {FormatUtil.formatDate(
+                      xAxisData[xAxisIndex - 1],
+                      Constants.formatDdMmmYyy
+                    )}
+                  </div>
+                  <div>
+                    {FormatUtil.formatDate(
+                      xAxisData[xAxisIndex - 1],
+                      Constants.formatOnlyTime
+                    )}
+                  </div>
+                </div>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 4,
+                  }}
+                >
+                  <LineChartIcon
+                    color={yAxisData > 0 ? colorAfter : colorBefore}
+                  />
+                  <div>{yAxisData}</div>
+                </div>
+              </div>
+            );
+          },
+        },
+      }}
+      series={[{ data: yAxisData.map((item) => Number(item)) }]}
+    />
+  );
+}
