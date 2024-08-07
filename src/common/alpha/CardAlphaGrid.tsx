@@ -72,6 +72,7 @@ const CardAlphaGridShareLazy = ({
                 style={{ height: '100%' }}
                 height={200}
                 overflow={overflowLazyLoad}
+                offset={200}
               >
                 <AlphaCard
                   alpha={alpha}

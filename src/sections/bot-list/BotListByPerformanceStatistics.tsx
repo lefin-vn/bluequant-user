@@ -28,7 +28,7 @@ const BotListByPStatisticsBase = ({
           bots?.length > 0 &&
             bots?.map((item: any, index) => (
               <AppGrid xs={12} sm={4}>
-                <LazyLoad style={{ height: '100%' }} height={200} offset={50}>
+                <LazyLoad style={{ height: '100%' }} height={200} offset={200}>
                   <BotCard
                     bot={item}
                     haveOwned={
