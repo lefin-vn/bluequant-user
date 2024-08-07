@@ -1,4 +1,4 @@
-import { AlphaDto } from '../alpha-dto/alpha-dto';
+import { AlphaDto, AlphaPerformanceDto } from '../alpha-dto/alpha-dto';
 import { AbstractTimeEntityDto, QueryListDto } from '../common.dto';
 import { UserDto } from '../user-dto/user-dto';
 import { BotStatus } from './bot.enum';
@@ -12,12 +12,20 @@ export interface BotDto {
   owner?: UserDto;
   status?: BotStatus;
   price?: number;
-  botAlphas: AlphaDto[];
+  alphaIds?: number[];
   slug?: string;
   avatar?: string;
   id?: number;
   creator?: UserDto;
   botPerformance?: BotPStatisticDto;
+  botCompositions?: BotCompositions[];
+}
+
+export interface BotCompositions extends AbstractTimeEntityDto {
+  botId: number;
+  alphaId: number;
+  alpha?: AlphaDto;
+  alphaPerformance?: AlphaPerformanceDto;
 }
 
 export interface BotPStatisticDto extends AbstractTimeEntityDto {

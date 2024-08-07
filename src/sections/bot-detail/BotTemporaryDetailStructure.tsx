@@ -61,7 +61,7 @@ export const BotTemporaryDetailStructure = ({ bot }: { bot?: BotDto }) => {
         spacing={1}
       >
         {React.Children.toArray(
-          bot?.botAlphas?.map((item, index) => (
+          bot?.botCompositions?.map((item, index) => (
             <AppGrid key={index} xs={12} sm={6}>
               <BotTemporaryAlphaCard
                 alphaPerformance={item.alphaPerformance}

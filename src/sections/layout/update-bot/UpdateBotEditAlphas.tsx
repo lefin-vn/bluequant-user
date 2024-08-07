@@ -127,10 +127,10 @@ export function UpdateBotEditAlphasComponent({
       setIsLoading(true);
       const postData = {
         name: bot?.name,
-        botAlphas: alphasChecked,
+        alphaIds: alphasChecked.map((i) => i.id),
       };
-      const response = await botAuthRequest.update(bot?.id, postData);
-      setBot && setBot(response);
+      await botAuthRequest.update(bot?.id, postData);
+      // setBot && setBot(response);
       toast.success(GenerateUtil.UpdateSuccessMsg(t, 'temporary_bot'));
       dispatch(
         setModalFullLayout({
