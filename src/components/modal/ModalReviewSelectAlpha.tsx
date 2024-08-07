@@ -19,6 +19,14 @@ const CloseBtn = styled(Button)(({ theme }) => ({
   } as SxProps,
 }));
 
+const BoxNav = styled(Stack)(({ theme }) => ({
+  position: 'sticky',
+  backgroundColor: '#ffffff',
+  padding: '0px 24px',
+  alignItems: 'center',
+  zIndex: 1,
+}));
+
 export function ModalReviewSelectAlpha({
   open,
   onClose,
@@ -46,53 +54,65 @@ export function ModalReviewSelectAlpha({
   }, [alphas, open]);
 
   return (
-    <AppModal width={857} open={open} onClose={onClose}>
-      <Stack justifyContent='space-between' alignItems='center'>
-        <Typography>Total {alphas.length} alphas selected</Typography>
-        <CloseBtn onClick={onClose}>
-          <AppSvgIcon width={24} height={24} icon={<CloseSquareSvg />} />
-          {t('close')}
-        </CloseBtn>
-      </Stack>
-      <Box mt={3}>
-        <CardAlphaGridShare
-          itemProps={{ xs: 12, sm: 4 }}
-          alphas={alphas}
-          alphaCardProps={{
-            enableCheckBox: true,
-            enableFollowHeart: false,
-            showBtnBuy: false,
-            onCheckSelect: onSelect,
-            unCheckedRed: true,
-          }}
-          alphasChecked={alphasChecked}
-          overflowLazyLoad
-        />
+    <AppModal
+      width={857}
+      open={open}
+      onClose={onClose}
+      sx={{ padding: 0, overflow: 'auto' }}
+    >
+      <Box>
+        <BoxNav
+          paddingTop='8px !important'
+          justifyContent={'space-between'}
+          top={0}
+        >
+          <Typography>Total {alphas.length} alphas selected</Typography>
+          <CloseBtn onClick={onClose}>
+            <AppSvgIcon width={24} height={24} icon={<CloseSquareSvg />} />
+            {t('close')}
+          </CloseBtn>
+        </BoxNav>
+        <Box pt={1} paddingX={3}>
+          <CardAlphaGridShare
+            itemProps={{ xs: 12, sm: 4 }}
+            alphas={alphas}
+            alphaCardProps={{
+              enableCheckBox: true,
+              enableFollowHeart: false,
+              showBtnBuy: false,
+              onCheckSelect: onSelect,
+              unCheckedRed: true,
+            }}
+            alphasChecked={alphasChecked}
+            overflowLazyLoad
+          />
+        </Box>
+
+        <BoxNav spacing={2} height={64} bottom={0} justifyContent='end'>
+          <Button
+            variant='outlined'
+            onClick={onClose}
+            sx={{
+              width: '15%',
+            }}
+          >
+            {t('cancel')}
+          </Button>
+          <Button
+            className='custom'
+            variant='contained'
+            sx={{
+              width: '15%',
+            }}
+            onClick={() => {
+              handleSaveChange(alphasChecked);
+              onClose();
+            }}
+          >
+            {t('save')}
+          </Button>
+        </BoxNav>
       </Box>
-      <Stack spacing={2} mt={3} justifyContent='end'>
-        <Button
-          variant='outlined'
-          onClick={onClose}
-          sx={{
-            width: '15%',
-          }}
-        >
-          {t('cancel')}
-        </Button>
-        <Button
-          className='custom'
-          variant='contained'
-          sx={{
-            width: '15%',
-          }}
-          onClick={() => {
-            handleSaveChange(alphasChecked);
-            onClose();
-          }}
-        >
-          {t('save')}
-        </Button>
-      </Stack>
     </AppModal>
   );
 }

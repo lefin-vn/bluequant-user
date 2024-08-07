@@ -13,6 +13,7 @@ import { botPStatsData, pnlBotDetailData } from '@/data/bot-detail-data';
 import { BtnTime } from '@/components/button/BtnTime';
 import { ITime } from '@/dto/storage-dto/storage.enum';
 import { ValueDirectionChartShare } from '@/common/value-direction/ValueDirectionChart';
+import { PnlChartTrading } from '@/components/chart/PnlChartTrading';
 
 export const BotDetailPnlChart = () => {
   const t = useTranslations('index');
@@ -67,11 +68,13 @@ export const BotDetailPnlChart = () => {
           '& .apexcharts-toolbar': { display: 'none !important' },
         }}
       >
-        <LineChart
+        <PnlChartTrading
           xAxisData={xData}
           yAxisData={yData}
           lineColor={ChartUtils.pnlChartLineColor(false)}
           isShowNoData
+          stokeWidth={4}
+          DOB={new Date('2023-11-30')}
         />
       </Box>
     </CardWhiteShadow>
