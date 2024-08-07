@@ -2,9 +2,8 @@
 
 import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import { CardTopItem } from '@/components/card/Card';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
-import { getAlphaSlice } from '@/redux/slices/alpha-slice';
-import { useAppSelector } from '@/redux/store';
 import { Box, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import 'swiper/css';
@@ -32,7 +31,7 @@ export const BotDetailStructure = ({ bot }: IBotDetailStructure) => {
         sx={(theme) => ({ [theme.breakpoints.down('sm')]: { mt: 2 } })}
       >
         <Typography variant={'body2' as any}>
-          {t('total_alphas_val', { value: bot?.botAlphas?.length })}
+          {t('total_alphas_val', { value: bot?.botCompositions?.length })}
         </Typography>
       </Stack>
       <Box
@@ -40,7 +39,9 @@ export const BotDetailStructure = ({ bot }: IBotDetailStructure) => {
       >
         <CardAlphaGridShare
           itemProps={{ xs: 12, sm: 6 }}
-          alphas={bot?.botAlphas || []}
+          alphas={
+            (bot?.botCompositions?.map((i) => i?.alpha) || []) as AlphaDto[]
+          }
           spacing={2}
         />
       </Box>

@@ -90,13 +90,13 @@ export function UpdateBotAddMoreAlphaComponent({
 
   const handleUpdateBot = async () => {
     // try {
-    //   const postData = { ...botUpdate, botAlphas: alphasCheckedTemporary };
+    //   const postData = { ...botUpdate, botCompositions: alphasCheckedTemporary };
     //   await botAuthRequest.update(botUpdate.id, postData);
     //   dispatch(
     //     setModalFullLayout({
     //       visible: true,
     //       modalLayout: ModalLayout.UPDATE_BOT,
-    //       botUpdate: { ...botUpdate, botAlphas: alphasCheckedTemporary },
+    //       botUpdate: { ...botUpdate, botCompositions: alphasCheckedTemporary },
     //     })
     //   );
     // } catch (error: any) {

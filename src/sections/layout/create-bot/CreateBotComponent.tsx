@@ -44,7 +44,7 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
       name: '',
       description: '',
       price: 0,
-      botAlphas: [],
+      alphaIds: [],
     },
     validationSchema: Yup.object({
       name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
@@ -82,7 +82,7 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
     if (createBotState === CreateBotState.FORM_INPUT) {
       const dataPost = {
         ...value,
-        botAlphas: alphasChecked,
+        alphaIds: alphasChecked.map((i) => i.id),
       };
       handleCreateBot(dataPost);
     }

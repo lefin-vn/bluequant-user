@@ -8,7 +8,7 @@ import {
   getBotSlice,
 } from '@/redux/slices/bot-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { UpdateBotAddMoreAlphaComponent } from './UpdateBotAddAlphas';
 import { UpdateBotEditAlphasComponent } from './UpdateBotEditAlphas';
 
@@ -16,9 +16,15 @@ export function UpdateBotComponent({ onClose }: { onClose: any }) {
   const { updateBotState } = useAppSelector(getBotSlice);
   const { bot, setBot } = useContext(ServerSideContext);
 
-  const [alphasChecked, setAlphasChecked] = useState<AlphaDto[]>(
-    bot?.botAlphas || []
-  );
+  const [alphasChecked, setAlphasChecked] = useState<AlphaDto[]>([]);
+
+  useEffect(() => {
+    if (bot) {
+      const alphas = (bot?.botCompositions?.map((i) => i?.alpha) ||
+        []) as AlphaDto[];
+      setAlphasChecked(alphas);
+    }
+  }, [bot]);
 
   const dispatch = useAppDispatch();
 
