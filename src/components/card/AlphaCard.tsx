@@ -329,14 +329,16 @@ function AlphaCardComponent({
         </Stack>
       )}
       <AlphaPnlChart isRedMode={true} dataFilePath={alpha?.pnlUrl} />
-      {alpha?.owner?.id === myProfile?.id && !isOnProfile && (
-        <Chip
-          label={t('have_owned')}
-          color='warning'
-          variant='outlined'
-          sx={{ marginTop: 1.8, width: '100%', borderRadius: 1 }}
-        />
-      )}
+      {alpha?.owner?.id &&
+        alpha?.owner?.id === myProfile?.id &&
+        !isOnProfile && (
+          <Chip
+            label={t('have_owned')}
+            color='warning'
+            variant='outlined'
+            sx={{ marginTop: 1.8, width: '100%', borderRadius: 1 }}
+          />
+        )}
       {!haveCreated && !haveOwned && alpha?.status === AlphaStatus.APPROVE && (
         <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
           <Typography variant={'body' as any} component='div'>
