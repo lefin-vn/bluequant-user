@@ -1,6 +1,7 @@
 import { alphaAuthRequest, alphaRequest } from '@/request/alpha.request';
 import { put, takeLatest } from 'redux-saga/effects';
-import { GetAlphaPStatisticsStart } from '../actions/alpha-action';
+import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
+import { ALPHA_LIST_TYPE } from '@/dto/alpha-dto/alpha.enum';
 import {
   getAllAlphaStart,
   getAlphaFavoriteError,
@@ -10,9 +11,18 @@ import {
   getAlphaPStatsSuccess,
 } from '../slices/alpha-slice';
 
-function* watchGetAlphaPStats({ payload }: GetAlphaPStatisticsStart) {
+function* watchGetAlphaPStats({
+  payload,
+}: {
+  payload: { params: GetAlphaListDto; apiType: ALPHA_LIST_TYPE };
+}) {
   try {
-    const response = yield alphaRequest.marketplace(payload);
+    let response;
+    if (payload.apiType === ALPHA_LIST_TYPE.FAVORITE) {
+      response = yield alphaAuthRequest.getFavoriteAlphaList(payload.params);
+    } else {
+      response = yield alphaRequest.marketplace(payload.params);
+    }
     yield put(getAlphaPStatsSuccess(response));
   } catch (error: any) {
     yield put(getAlphaPStatsError(error));
