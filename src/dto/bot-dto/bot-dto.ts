@@ -59,12 +59,12 @@ export interface GetBotPStatisticsDto extends QueryListDto {
   status?: BotStatus;
   creatorId?: number;
   // AUM
-  cAumFrom?: number;
-  cAumTo?: number;
+  fromAum?: number;
+  toAum?: number;
 
   // PRICE
-  cPriceFrom?: number;
-  cPriceTo?: number;
+  fromPrice?: number;
+  toPrice?: number;
 
   // SINCE_DOB
   sinceDOBFrom?: Date;
