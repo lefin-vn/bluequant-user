@@ -96,12 +96,12 @@ export interface GetAlphaListDto extends QueryListDto {
   isMinted?: boolean;
 
   // AUM
-  cAumFrom?: number;
-  cAumTo?: number;
+  fromAum?: number;
+  toAum?: number;
 
   // PRICE
-  cPriceFrom?: number;
-  cPriceTo?: number;
+  fromPrice?: number;
+  toPrice?: number;
 
   // SINCE_DOB
   sinceDOBFrom?: Date;

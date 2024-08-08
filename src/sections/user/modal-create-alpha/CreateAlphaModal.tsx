@@ -35,6 +35,7 @@ import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { IThemeCustom } from '../../theme/theme';
 import { useIntlRouter } from '@/navigation';
+import { ALPHA_LIST_TYPE } from '@/dto/alpha-dto/alpha.enum';
 
 interface ICreateAlpha {
   open: boolean;
@@ -59,13 +60,19 @@ export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
   const handleCreateAlpha = () => {
     formik.handleSubmit();
   };
+  console.log(paramsGetAlphaMarketplace);
   const handleUpdateProfile = async (data: AlphaDto) => {
     const postData = { ...data };
     delete postData.isFileXml;
     try {
       setIsLoading(true);
       await alphaAuthRequest.create(postData);
-      await dispatch(getAllAlphaStart(paramsGetAlphaMarketplace));
+      await dispatch(
+        getAllAlphaStart({
+          params: paramsGetAlphaMarketplace,
+          apiType: ALPHA_LIST_TYPE.SEARCH,
+        })
+      );
       toast.success(GenerateUtil.CreateSuccessMsg(t, 'alpha'));
       if (url) router.push(url);
       handleClose();

@@ -1,5 +1,6 @@
 import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
 import {
+  ALPHA_LIST_TYPE,
   AlphaStatus,
   GetAlphaPStatisticsSort,
 } from '@/dto/alpha-dto/alpha.enum';
@@ -13,10 +14,10 @@ import * as Yup from 'yup';
 
 export function useFetchAlphaList(
   params: GetAlphaListDto,
+  apiType: ALPHA_LIST_TYPE = ALPHA_LIST_TYPE.SEARCH,
   isFirstGetData: boolean = true
 ) {
   const dispatch = useAppDispatch();
-
   const { paramsGetAlphaMarketplace } = useAppSelector(getAlphaSlice);
 
   const paramsDefault: GetAlphaListDto = {
@@ -28,23 +29,30 @@ export function useFetchAlphaList(
   };
 
   useEffect(() => {
-    isFirstGetData && fetchAlphaList(paramsDefault, true);
+    isFirstGetData && fetchAlphaList(paramsDefault, apiType, true);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const fetchAlphaList = (params: GetAlphaListDto, filterReset = false) => {
+  const fetchAlphaList = (
+    params: GetAlphaListDto,
+    apiType = ALPHA_LIST_TYPE.SEARCH,
+    filterReset = false
+  ) => {
     let requestParams: GetAlphaListDto = {
       ...(!filterReset && { ...paramsGetAlphaMarketplace }),
       ...params,
     };
     requestParams = FilterUtils.cleanObject(requestParams);
-    dispatch(getAllAlphaStart(requestParams));
+    dispatch(getAllAlphaStart({ params: requestParams, apiType }));
   };
 
   const handleFilter = (data: GetAlphaListDto) => {
-    fetchAlphaList({
-      ...data,
-      page: 0,
-    });
+    fetchAlphaList(
+      {
+        ...data,
+        page: 0,
+      },
+      apiType
+    );
   };
 
   const handleResetFilter = () => {
@@ -53,6 +61,7 @@ export function useFetchAlphaList(
         ...paramsDefault,
         orderBy: paramsGetAlphaMarketplace?.orderBy,
       },
+      apiType,
       true
     );
   };
@@ -82,11 +91,11 @@ export function useFetchAlphaList(
   const formik = useFormik({
     initialValues: {
       alphaName: '',
-      cAumFrom: '' as any,
-      cAumTo: '' as any,
+      fromAum: '' as any,
+      toAum: '' as any,
       // PRICE
-      cPriceFrom: '' as any,
-      cPriceTo: '' as any,
+      fromPrice: '' as any,
+      toPrice: '' as any,
       // SINCE_DOB
       sinceDOBFrom: '' as any,
       sinceDOBTo: '' as any,

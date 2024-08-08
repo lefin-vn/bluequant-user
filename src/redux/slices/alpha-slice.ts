@@ -1,6 +1,7 @@
 import { AlphaDto, GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
 import { ErrorAction, PageDto } from '@/dto/common.dto';
 import { createSlice } from '@reduxjs/toolkit';
+import { ALPHA_LIST_TYPE } from '@/dto/alpha-dto/alpha.enum';
 import {
   CreateAlphaAction,
   GetAlphaPStatisticsStart,
@@ -34,9 +35,11 @@ const alphaSlice = createSlice({
   reducers: {
     getAllAlphaStart: (
       state: IAlphaSlice,
-      { payload }: GetAlphaPStatisticsStart
+      {
+        payload,
+      }: { payload: { params: GetAlphaListDto; apiType: ALPHA_LIST_TYPE } }
     ) => {
-      state.paramsGetAlphaMarketplace = payload;
+      state.paramsGetAlphaMarketplace = payload.params;
       state.loadingGetAlphaPStatsList = true;
     },
     getAlphaPStatsSuccess: (

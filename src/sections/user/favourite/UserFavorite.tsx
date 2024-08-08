@@ -8,32 +8,47 @@ import {
   UserSubTabContainer,
 } from '../styles/user-component-style';
 import { UserAuthorFavorite } from './UserAuthorFavorite';
+import { useSearchParams } from 'next/navigation';
+import { IUserFavoriteBtn } from '@/dto/user-dto/user.enum';
+import { ALPHA_LIST_TYPE } from '@/dto/alpha-dto/alpha.enum';
 
 export const UserFavorite = () => {
   const t = useTranslations('index');
-  const [tab, setTab] = useState<string>('author');
+  const searchParams = useSearchParams();
 
+  const favoriteOwnerTabParams = searchParams?.get('favoriteOwnerTab');
+
+  const favoriteOwnertab =
+    favoriteOwnerTabParams || IUserFavoriteBtn.AUTHOR_FAVORITE;
+
+  const onChangeFavoriteOwnerTab = (valueParam) => {
+    window.location.href = `/my-profile?tab=FAVORITE&favoriteOwnerTab=${valueParam}`;
+  };
   return (
     <Fragment>
       <UserSubTabContainer>
         <AppToggle
           width={530}
-          onChange={setTab}
-          defaultValue={'author'}
+          onChange={onChangeFavoriteOwnerTab}
+          defaultValue={favoriteOwnertab}
           data={{
             ariaLabel: 'user favorite tab toggle',
             options: [
-              { value: 'author', label: t('author') },
-              { value: 'bot', label: t('bot') },
-              { value: 'alpha', label: t('alpha') },
+              { value: IUserFavoriteBtn.AUTHOR_FAVORITE, label: t('author') },
+              { value: IUserFavoriteBtn.BOT_FAVORITE, label: t('bot') },
+              { value: IUserFavoriteBtn.ALPHA_FAVORITE, label: t('alpha') },
             ],
           }}
         />
       </UserSubTabContainer>
       <MainUserContentTab>
-        {tab === 'author' && <UserAuthorFavorite />}
-        {tab === 'bot' && <BotListShare />}
-        {tab === 'alpha' && <AlphaListShare />}
+        {favoriteOwnertab === IUserFavoriteBtn.AUTHOR_FAVORITE && (
+          <UserAuthorFavorite />
+        )}
+        {favoriteOwnertab === IUserFavoriteBtn.BOT_FAVORITE && <BotListShare />}
+        {favoriteOwnertab === IUserFavoriteBtn.ALPHA_FAVORITE && (
+          <AlphaListShare apiType={ALPHA_LIST_TYPE.FAVORITE} />
+        )}
       </MainUserContentTab>
     </Fragment>
   );

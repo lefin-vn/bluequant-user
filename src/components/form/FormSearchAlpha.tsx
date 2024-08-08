@@ -545,14 +545,14 @@ export const FormSearchAlphas = ({
               <FilterLabel component='label'>{t('current_aum')}</FilterLabel>
               <Stack spacing={1}>
                 <FormikInputField
-                  name='cAumFrom'
+                  name='fromAum'
                   placeholder={t('from')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
                 />
                 <FormikInputField
-                  name='cAumTo'
+                  name='toAum'
                   placeholder={t('to')}
                   type='number'
                   formik={formik}
@@ -570,14 +570,14 @@ export const FormSearchAlphas = ({
               <FilterLabel component='label'>{t('current_price')}</FilterLabel>
               <Stack spacing={1}>
                 <FormikInputField
-                  name='cPriceFrom'
+                  name='fromPrice'
                   placeholder={t('from')}
                   type='number'
                   formik={formik}
                   inputField={InputBase}
                 />
                 <FormikInputField
-                  name='cPriceTo'
+                  name='toPrice'
                   placeholder={t('to')}
                   type='number'
                   formik={formik}

@@ -72,11 +72,11 @@ export function useFetchBotList(
   const formik = useFormik({
     initialValues: {
       botName: '',
-      cAumFrom: '' as any,
-      cAumTo: '' as any,
+      fromAum: '' as any,
+      toAum: '' as any,
       // PRICE
-      cPriceFrom: '' as any,
-      cPriceTo: '' as any,
+      fromPrice: '' as any,
+      toPrice: '' as any,
       // SINCE_DOB
       sinceDOBFrom: '' as any,
       sinceDOBTo: '' as any,

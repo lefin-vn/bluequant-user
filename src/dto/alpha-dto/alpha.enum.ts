@@ -19,3 +19,8 @@ export enum BuyAlphaStatus {
   CONFIRM_ACCEPT_TRANSACTION = 'confirm_accept_transaction',
   UPDATE_ALPHA = 'wait_update_alpha',
 }
+
+export enum ALPHA_LIST_TYPE {
+  SEARCH,
+  FAVORITE,
+}
