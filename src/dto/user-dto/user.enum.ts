@@ -9,6 +9,12 @@ export enum IUserAlphaBtn {
   OWNED_ALPHA = 'owned_alpha',
 }
 
+export enum IUserFavoriteBtn {
+  AUTHOR_FAVORITE = 'author_favorite',
+  BOT_FAVORITE = 'bot_favorite',
+  ALPHA_FAVORITE = 'alpha_favorite',
+}
+
 export enum UserBotBtnInterface {
   REGULAR_BOT,
   TEMPORARY_BOT,
@@ -22,12 +28,6 @@ export enum IUserCreatedBotBtn {
 export enum IUserBotBtn {
   CREATED_BOT = 'created_bot',
   COPIED_BOT = 'copied_bot',
-}
-
-export enum IUserFavoriteBtn {
-  AUTHOR = 'author',
-  BOT = 'bot',
-  ALPHA = 'alpha',
 }
 
 export enum IUserPageTab {
