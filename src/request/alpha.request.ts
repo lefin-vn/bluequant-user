@@ -5,7 +5,7 @@ import { SSRequest } from './base/server-side';
 
 class AlphaRequest extends AxiosCSRequest {
   marketplace = async (params: GetAlphaListDto): Promise<PageDto<AlphaDto>> => {
-    return await this.get('/marketplace', params);
+    return await this.get('/search', params);
   };
   alphaDetail = async (id): Promise<any> => {
     return await this.get(`/${id}`);
@@ -30,7 +30,7 @@ class AlphaAuth extends AxiosCSRequest {
   };
 
   favoriteAlpha = async (): Promise<number[]> => {
-    return await this.get(`/my-favorites`);
+    return await this.get(`/favorites-ids`);
   };
 
   changeFavoriteAlpha = async (
