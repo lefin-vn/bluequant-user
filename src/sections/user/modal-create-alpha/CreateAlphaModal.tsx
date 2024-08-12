@@ -119,19 +119,8 @@ export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
           'checkCodePath ',
           t('invalid_file_type_val', { value: 'py' }),
           () => {
-            let valid = true;
             const files = fileRefCodeAlpha?.current?.files;
-            if (files) {
-              const fileArr = Array.from(files);
-              fileArr.forEach((file: any) => {
-                const type = file.name.split('.').pop();
-                const validTypes = ['py'];
-                if (!validTypes.includes(type)) {
-                  valid = false;
-                }
-              });
-            }
-            return valid;
+            return validateTypeFile(files, ['py']);
           }
         ),
       configPath: Yup.string()
@@ -140,19 +129,8 @@ export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
           'checkConfigPath',
           t('invalid_file_type_val', { value: 'xml' }),
           () => {
-            let valid = true;
             const files = fileRefConfigAlpha?.current?.files;
-            if (files) {
-              const fileArr = Array.from(files);
-              fileArr.forEach((file: any) => {
-                const type = file.name.split('.').pop();
-                const validTypes = ['xml'];
-                if (!validTypes.includes(type)) {
-                  valid = false;
-                }
-              });
-            }
-            return valid;
+            return validateTypeFile(files, ['xml']);
           }
         ),
     }),
@@ -169,6 +147,20 @@ export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
     }
     formData.append('type', fieldType);
     uploadFile.mutate({ formData, fieldName: e.target.name });
+  };
+
+  const validateTypeFile = (files, allowedTypes: string[]) => {
+    let valid = true;
+    if (files) {
+      const fileArr = Array.from(files);
+      fileArr.forEach((file: any) => {
+        const type = file.name.split('.').pop();
+        if (!allowedTypes.includes(type)) {
+          valid = false;
+        }
+      });
+    }
+    return valid;
   };
 
   useEffect(() => {
