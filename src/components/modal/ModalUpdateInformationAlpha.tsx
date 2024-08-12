@@ -52,7 +52,11 @@ export function ModalUpdateInformationAlpha({
   const handleSubmit = async (value) => {
     try {
       setIsLoading(true);
-      const postData = { ...bot, ...value };
+      const postData = {
+        ...bot,
+        ...value,
+        alphaIds: bot?.botCompositions?.map((i) => i.alphaId),
+      };
       const response = await botAuthRequest.update(bot?.id, postData);
       setBot && setBot(response);
       toast.success(GenerateUtil.UpdateSuccessMsg(t, 'temporary_bot'));
@@ -110,12 +114,6 @@ export function ModalUpdateInformationAlpha({
                         {
                           name: 'description',
                           label: t('description'),
-                          gridItemProps: { xs: 12 },
-                        },
-                        {
-                          name: 'price',
-                          label: t('price'),
-                          type: 'number',
                           gridItemProps: { xs: 12 },
                         },
                       ]}

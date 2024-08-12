@@ -22,6 +22,7 @@ export enum StatisticRange {
   ONE_MONTH,
   THREE_MONTHS,
   ONE_YEAR,
+  SINCE_DOB,
 }
 
 export interface StatisticsDto {
@@ -52,7 +53,7 @@ export function BotDetailStats() {
           rowSpacing={1}
           sx={{ textAlign: 'center', cursor: 'pointer' }}
         >
-          <AppGrid xs={3} sx={{ pl: 0.5 }}>
+          <AppGrid xs={2.4} sx={{ pl: 0.5 }}>
             <Box
               sx={getSxShowStats(StatisticRange.ONE_WEEK)}
               onClick={() => setRangeStats(StatisticRange.ONE_WEEK)}
@@ -60,7 +61,7 @@ export function BotDetailStats() {
               <Typography variant={'body2Semi' as any}>{t('1w')}</Typography>
             </Box>
           </AppGrid>
-          <AppGrid xs={3}>
+          <AppGrid xs={2.4}>
             <Box
               sx={getSxShowStats(StatisticRange.ONE_MONTH)}
               onClick={() => setRangeStats(StatisticRange.ONE_MONTH)}
@@ -73,7 +74,7 @@ export function BotDetailStats() {
               </Typography>
             </Box>
           </AppGrid>
-          <AppGrid xs={3}>
+          <AppGrid xs={2.4}>
             <Box
               sx={getSxShowStats(StatisticRange.THREE_MONTHS)}
               onClick={() => setRangeStats(StatisticRange.THREE_MONTHS)}
@@ -86,7 +87,7 @@ export function BotDetailStats() {
               </Typography>
             </Box>
           </AppGrid>
-          <AppGrid xs={3} sx={{ pr: 0.5 }}>
+          <AppGrid xs={2.4} sx={{ pr: 0.5 }}>
             <Box
               sx={getSxShowStats(StatisticRange.ONE_YEAR)}
               onClick={() => {
@@ -98,6 +99,21 @@ export function BotDetailStats() {
                 sx={{ color: '#494E5B' }}
               >
                 {t('1y')}
+              </Typography>
+            </Box>
+          </AppGrid>
+          <AppGrid xs={2.4} sx={{ pr: 0.5 }}>
+            <Box
+              sx={getSxShowStats(StatisticRange.SINCE_DOB)}
+              onClick={() => {
+                setRangeStats(StatisticRange.SINCE_DOB);
+              }}
+            >
+              <Typography
+                variant={'body2Semi' as any}
+                sx={{ color: '#494E5B' }}
+              >
+                DOB
               </Typography>
             </Box>
           </AppGrid>
@@ -143,16 +159,6 @@ export function BotDetailStats() {
           <Typography
             sx={{ textAlign: 'end' }}
           >{`${botPStatsByRangeData[rangeStats].dd}%`}</Typography>
-        </AppGrid>
-        <AppGrid xs={6}>
-          <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
-            {t('since_dob')}
-          </Typography>
-        </AppGrid>
-        <AppGrid xs={6}>
-          <Typography
-            sx={{ textAlign: 'end' }}
-          >{`${botPStatsByRangeData[rangeStats].sinceDOB}%`}</Typography>
         </AppGrid>
       </AppGrid>
     </CardWhiteShadow>

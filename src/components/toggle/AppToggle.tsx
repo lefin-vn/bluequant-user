@@ -11,6 +11,7 @@ export type AppToggleData = {
   options: {
     value: any;
     label: string;
+    disabled?: boolean;
   }[];
 };
 
@@ -38,6 +39,8 @@ export const AppToggle = ({
     !!onChange && onChange(newAlignment || state);
   };
 
+  const countItem =
+    data?.options?.filter((item) => !item.disabled).length || 12;
   return (
     <Box
       sx={{
@@ -57,7 +60,8 @@ export const AppToggle = ({
       >
         <AppGrid container>
           {data.options.map((item, index) => (
-            <AppGrid key={index} xs={12 / (data?.options?.length || 12)}>
+            item.disabled ? null :
+            <AppGrid key={index} xs={12 / (countItem || 12)}>
               <ToggleButton value={item.value} aria-label={item.value}>
                 {item.label}
               </ToggleButton>

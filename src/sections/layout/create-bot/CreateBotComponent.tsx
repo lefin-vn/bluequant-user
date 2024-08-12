@@ -119,16 +119,17 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
     }
   };
 
-  const handleRunBacktest = async () => {
+  const handleRunBacktest = () => {
     setIsLoading(true);
-    await setTimeout(() => {
-      console.log('run backtest');
+    setTimeout(() => {
       setIsLoading(false);
       setIsShowChart(true);
-      window.scrollTo({
-        top: document.body.scrollHeight,
-        behavior: 'smooth',
-      });
+      setTimeout(() => {
+        window.scrollTo({
+          top: document.body.scrollHeight,
+          behavior: 'smooth',
+        });
+      }, 200);
     }, 2000);
   };
 

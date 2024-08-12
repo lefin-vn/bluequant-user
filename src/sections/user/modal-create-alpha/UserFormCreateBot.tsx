@@ -28,6 +28,7 @@ import { getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
 import { BotDetailPnlChart } from '@/sections/bot-detail/BotDetailPnlChart';
 import React from 'react';
+import { BotDetailStats } from '@/sections/bot-detail/BotDetailStats';
 
 interface ICreateBot {
   handleBack: () => void;
@@ -130,17 +131,21 @@ export const UserFormCreateBot = ({
                 }}
               />
             </Box>
-            {errorMessage && (
-              <Alert variant='filled' severity='error' sx={{ mt: 2 }}>
-                {errorMessage}
-              </Alert>
-            )}
 
             {isShowChart && (
               <Box mt={3} sx={{ width: '100%' }}>
                 <FilterLabel>Backtest</FilterLabel>
-                <BotDetailPnlChart />
+                <BotDetailPnlChart isHiddeninceDOB />
+                <Box marginY={3}>
+                  <BotDetailStats />
+                </Box>
               </Box>
+            )}
+
+            {errorMessage && (
+              <Alert variant='filled' severity='error' sx={{ mt: 2 }}>
+                {errorMessage}
+              </Alert>
             )}
 
             <Stack

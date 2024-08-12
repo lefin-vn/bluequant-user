@@ -15,7 +15,12 @@ import { ITime } from '@/dto/storage-dto/storage.enum';
 import { ValueDirectionChartShare } from '@/common/value-direction/ValueDirectionChart';
 import { PnlChartTrading } from '@/components/chart/PnlChartTrading';
 
-export const BotDetailPnlChart = () => {
+type PnlChartProps = {
+  isHiddeninceDOB?: boolean;
+};
+export const BotDetailPnlChart = ({
+  isHiddeninceDOB = false,
+}: PnlChartProps) => {
   const t = useTranslations('index');
 
   const originalChartData = StorageUtils.CSVContentToJSON(
@@ -54,7 +59,10 @@ export const BotDetailPnlChart = () => {
           <Typography variant={'title1Semi' as any}>{t('PNL')}</Typography>
         </AppGrid>
         <AppGrid xs={12} sm={4.5}>
-          <BtnTime updateTime={(cTime) => updateChartData(cTime)} />
+          <BtnTime
+            updateTime={(cTime) => updateChartData(cTime)}
+            isHiddeninceDOB={isHiddeninceDOB}
+          />
         </AppGrid>
       </AppGrid>
       <Box sx={{ mt: isSmDown ? 3 : 4 }}>

@@ -27,6 +27,7 @@ import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
 import { GenerateUtil } from '@/utils/generate';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import {
+  Backdrop,
   Button,
   buttonBaseClasses,
   CircularProgress,
@@ -172,36 +173,31 @@ export function UpdateBotEditAlphasComponent({
   };
   return (
     <MainComponent sx={{ position: 'relative' }}>
-      {isLoading ? (
-        <Stack
-          justifyContent='center'
-          alignItems='center'
-          height='100%'
-          minHeight={'100vh'}
-        >
+      <Backdrop sx={{ color: '#fff', zIndex: 9999 }} open={isLoading}>
+        <Stack justifyContent='center' alignItems='center' height='100vh'>
           <CircularProgress />
         </Stack>
-      ) : (
-        <MainContainer maxWidth='xl'>
-          <ChildPaddingContainer>
-            <Hidden smDown>
-              <Stack alignItems='center' justifyContent='space-between'>
-                <Stack alignItems='center'>
-                  <ArrowBackIcon className='hv' onClick={handleCancel} />
-                  <Typography component='h3' variant='h3' ml={3}>
-                    Edit bot
-                  </Typography>
-                </Stack>
-                <ButtonAdd
-                  onClick={openModalUpdateInformationAlpha}
-                  variant='outlined'
-                  size='small'
-                  className='custom'
-                  startIcon={<BlueEditIconSvg />}
-                >
-                  {t('change_val', { value: 'Information' })}
-                </ButtonAdd>
-                {/* <ButtonAdd
+      </Backdrop>
+      <MainContainer maxWidth='xl'>
+        <ChildPaddingContainer>
+          <Hidden smDown>
+            <Stack alignItems='center' justifyContent='space-between'>
+              <Stack alignItems='center'>
+                <ArrowBackIcon className='hv' onClick={handleCancel} />
+                <Typography component='h3' variant='h3' ml={3}>
+                  Edit bot
+                </Typography>
+              </Stack>
+              <ButtonAdd
+                onClick={openModalUpdateInformationAlpha}
+                variant='outlined'
+                size='small'
+                className='custom'
+                startIcon={<BlueEditIconSvg />}
+              >
+                {t('change_val', { value: 'Information' })}
+              </ButtonAdd>
+              {/* <ButtonAdd
                 onClick={() => handleUpdateState(UpdateBotState.ADD_MORE_ALPHA)}
                 variant='outlined'
                 size='small'
@@ -209,53 +205,52 @@ export function UpdateBotEditAlphasComponent({
               >
                 + Add new alpha
               </ButtonAdd> */}
-              </Stack>
+            </Stack>
+          </Hidden>
+          <AppGrid container spacing={2.5} mt={3}>
+            <Hidden smDown>
+              <AppGrid sm={3}>
+                <FormSearchAlphas formik={formik} />
+              </AppGrid>
             </Hidden>
-            <AppGrid container spacing={2.5} mt={3}>
+            <AppGrid xs={12} sm={9}>
               <Hidden smDown>
-                <AppGrid sm={3}>
-                  <FormSearchAlphas formik={formik} />
-                </AppGrid>
-              </Hidden>
-              <AppGrid xs={12} sm={9}>
-                <Hidden smDown>
-                  <AlphaListTopWrap
-                    sortValue={
-                      paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
-                    }
-                    totalAlpha={alphaMarketplace.meta?.itemCount || 0}
-                    callBackSortSelect={handleChangeSort}
-                    enableCheckSelectAlpha
-                    callBackSelect={handleSelectAll}
-                    isChecked={isChecked()}
-                  />
-                </Hidden>
-                {loadingGetAlphaPStatsList && (
-                  <LinearProgress sx={{ marginBottom: 2 }} />
-                )}
-                <CardAlphaGridShare
-                  applyDefault
-                  alphas={alphaMarketplace.data}
-                  alphaCardProps={{
-                    enableCheckBox: true,
-                    enableFollowHeart: false,
-                    onCheckSelect: onCheckAlpha,
-                    showBtnBuy: false,
-                  }}
-                  alphasChecked={alphasChecked}
+                <AlphaListTopWrap
+                  sortValue={
+                    paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
+                  }
+                  totalAlpha={alphaMarketplace.meta?.itemCount || 0}
+                  callBackSortSelect={handleChangeSort}
+                  enableCheckSelectAlpha
+                  callBackSelect={handleSelectAll}
+                  isChecked={isChecked()}
                 />
-                {/* {!!alphaMarketplace?.meta?.itemCount && (
+              </Hidden>
+              {loadingGetAlphaPStatsList && (
+                <LinearProgress sx={{ marginBottom: 2 }} />
+              )}
+              <CardAlphaGridShare
+                applyDefault
+                alphas={alphaMarketplace.data}
+                alphaCardProps={{
+                  enableCheckBox: true,
+                  enableFollowHeart: false,
+                  onCheckSelect: onCheckAlpha,
+                  showBtnBuy: false,
+                }}
+                alphasChecked={alphasChecked}
+              />
+              {/* {!!alphaMarketplace?.meta?.itemCount && (
                 <AppPagination
                   callbackChangePage={handleChangePage}
                   count={alphaMarketplace.meta.pageCount}
                   page={alphaMarketplace.meta.page + 1}
                 />
               )} */}
-              </AppGrid>
             </AppGrid>
-          </ChildPaddingContainer>
-        </MainContainer>
-      )}
+          </AppGrid>
+        </ChildPaddingContainer>
+      </MainContainer>
       <Hidden smUp>
         <UpdateBotSelectAlphasHeader
           handleUpdateState={handleUpdateState}
@@ -280,6 +275,8 @@ export function UpdateBotEditAlphasComponent({
         onClose={closeModalReviewSelectAlpha}
         alphas={alphasChecked}
         handleSaveChange={setAlphasChecked}
+        setIsLoading={setIsLoading}
+        isRunBacktest
       />
 
       <ModalUpdateInformationAlpha
