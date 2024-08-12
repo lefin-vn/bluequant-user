@@ -5,7 +5,10 @@ import {
   Alert,
   Box,
   Button,
+  FormControl,
   Grid,
+  MenuItem,
+  Select,
   Stack,
   Theme,
   Typography,
@@ -21,6 +24,10 @@ import {
   ChildPaddingContainer,
 } from '@/components/card/Container';
 import { FormGroup } from '@/components/form/FormGroup';
+import { getBotSlice } from '@/redux/slices/bot-slice';
+import { useAppSelector } from '@/redux/store';
+import { BotDetailPnlChart } from '@/sections/bot-detail/BotDetailPnlChart';
+import React from 'react';
 
 interface ICreateBot {
   handleBack: () => void;
@@ -28,6 +35,8 @@ interface ICreateBot {
   errorMessage: string;
   formik: any;
   alphasChecked: AlphaDto[];
+  handleRunBacktest: () => void;
+  isShowChart: boolean;
 }
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -43,8 +52,11 @@ export const UserFormCreateBot = ({
   errorMessage,
   formik,
   alphasChecked,
+  handleRunBacktest,
+  isShowChart,
 }: ICreateBot) => {
   const t = useTranslations('index');
+  const { algorithms } = useAppSelector(getBotSlice);
   const handleCreateAlpha = () => {
     handleSubmit(formik.values);
   };
@@ -52,6 +64,7 @@ export const UserFormCreateBot = ({
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
+
   return (
     <AppContainer sx={{ pt: isSmDown ? 3 : 10, pb: 20 }} maxWidth='xl'>
       <ChildPaddingContainer>
@@ -83,14 +96,26 @@ export const UserFormCreateBot = ({
                     label: t('description'),
                     gridItemProps: { xs: 12, sm: 6 },
                   },
-                  {
-                    name: 'price',
-                    label: t('price'),
-                    type: 'number',
-                    gridItemProps: { xs: 12, sm: 6 },
-                  },
                 ]}
               />
+              <Grid item xs={6}>
+                <FilterLabel component='label'>Algorithm</FilterLabel>
+                <FormControl fullWidth>
+                  <Select
+                    value={formik.values.algorithmId}
+                    defaultValue={1}
+                    onChange={(e) =>
+                      formik.setFieldValue('algorithm', e.target.value?.id)
+                    }
+                  >
+                    {React.Children.toArray(
+                      algorithms.map((item) => (
+                        <MenuItem value={item.id}>{item.name}</MenuItem>
+                      ))
+                    )}
+                  </Select>
+                </FormControl>
+              </Grid>
             </Grid>
             <Box mt={3}>
               <FilterLabel>{t('alpha')}</FilterLabel>
@@ -111,8 +136,15 @@ export const UserFormCreateBot = ({
               </Alert>
             )}
 
+            {isShowChart && (
+              <Box mt={3} sx={{ width: '100%' }}>
+                <FilterLabel>Backtest</FilterLabel>
+                <BotDetailPnlChart />
+              </Box>
+            )}
+
             <Stack
-              justifyContent='center'
+              justifyContent='space-around'
               alignItems='center'
               spacing={2}
               sx={{
@@ -124,23 +156,38 @@ export const UserFormCreateBot = ({
                 height: 60,
               }}
             >
-              <Button
-                variant='text'
-                color='primary'
-                className='custom'
-                sx={{ width: '20%' }}
-                onClick={handleBack}
-              >
-                {t('back')}
-              </Button>
-              <Button
-                className='custom'
-                sx={{ width: '20%' }}
-                variant='contained'
-                onClick={handleCreateAlpha}
-              >
-                {t('submit')}
-              </Button>
+              <Stack>
+                <Button
+                  variant='contained'
+                  color='secondary'
+                  onClick={handleRunBacktest}
+                >
+                  Run backtest
+                </Button>
+              </Stack>
+              <Stack spacing={2}>
+                <Button
+                  variant='text'
+                  color='primary'
+                  className='custom'
+                  sx={{
+                    width: '150px',
+                  }}
+                  onClick={handleBack}
+                >
+                  {t('back')}
+                </Button>
+                <Button
+                  className='custom'
+                  variant='contained'
+                  sx={{
+                    width: '150px',
+                  }}
+                  onClick={handleCreateAlpha}
+                >
+                  {t('submit')}
+                </Button>
+              </Stack>
             </Stack>
           </Box>
         </CardTopItem>

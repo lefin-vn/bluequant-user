@@ -36,6 +36,7 @@ import * as Yup from 'yup';
 import { IThemeCustom } from '../../theme/theme';
 import { useIntlRouter } from '@/navigation';
 import { ALPHA_LIST_TYPE } from '@/dto/alpha-dto/alpha.enum';
+import React from 'react';
 
 interface ICreateAlpha {
   open: boolean;
@@ -63,7 +64,6 @@ export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
   console.log(paramsGetAlphaMarketplace);
   const handleUpdateProfile = async (data: AlphaDto) => {
     const postData = { ...data };
-    delete postData.isFileXml;
     try {
       setIsLoading(true);
       await alphaAuthRequest.create(postData);
@@ -96,6 +96,8 @@ export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
       }
     },
   });
+  const fileRefConfigAlpha = React.useRef<any>(null);
+  const fileRefCodeAlpha = React.useRef<any>(null);
 
   const formik = useFormik<AlphaDto>({
     initialValues: {
@@ -111,38 +113,55 @@ export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
         GenerateUtil.requireMsg(t, 'description')
       ),
       price: Yup.string().required(GenerateUtil.requireMsg(t, 'price')),
-      codePath: Yup.string().required(GenerateUtil.requireMsg(t, 'alpha_code')),
+      codePath: Yup.string()
+        .required(GenerateUtil.requireMsg(t, 'alpha_code'))
+        .test(
+          'checkCodePath ',
+          t('invalid_file_type_val', { value: 'py' }),
+          () => {
+            const files = fileRefCodeAlpha?.current?.files;
+            return validateTypeFile(files, ['py']);
+          }
+        ),
       configPath: Yup.string()
         .required(GenerateUtil.requireMsg(t, 'alpha_config'))
-        .test('isFileXml', t('invalid_file_type_xml'), (value) => {
-          return formik.values.isFileXml;
-        }),
+        .test(
+          'checkConfigPath',
+          t('invalid_file_type_val', { value: 'xml' }),
+          () => {
+            const files = fileRefConfigAlpha?.current?.files;
+            return validateTypeFile(files, ['xml']);
+          }
+        ),
     }),
     onSubmit: handleUpdateProfile,
     validateOnBlur: false,
   });
-  const handleUploadFile = (
-    e: any,
-    fieldType: UploadAlphaType,
-    checkFileXml?: boolean
-  ) => {
+  const handleUploadFile = (e: any, fieldType: UploadAlphaType) => {
     const files = e.target.files;
     const formData = new FormData();
     formik.handleChange(e);
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
-      if (file.type !== 'text/xml' && checkFileXml) {
-        formik.setFieldValue('isFileXml', false);
-        return;
-      } else {
-      }
-      formik.setFieldValue('isFileXml', true);
       formData.append('uploadFiles', file);
     }
     formData.append('type', fieldType);
     uploadFile.mutate({ formData, fieldName: e.target.name });
   };
-  console.log('render');
+
+  const validateTypeFile = (files, allowedTypes: string[]) => {
+    let valid = true;
+    if (files) {
+      const fileArr = Array.from(files);
+      fileArr.forEach((file: any) => {
+        const type = file.name.split('.').pop();
+        if (!allowedTypes.includes(type)) {
+          valid = false;
+        }
+      });
+    }
+    return valid;
+  };
 
   useEffect(() => {
     errorMessage && setErrorMessage('');
@@ -261,6 +280,7 @@ export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
                         </FilterLabel>
                         <Stack spacing={1}>
                           <TextField
+                            inputRef={fileRefConfigAlpha}
                             name='configPath'
                             type='file'
                             inputProps={{ multiple: true, accept: '.xml' }}
@@ -269,11 +289,7 @@ export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
                               'post_alpha_config'
                             )}
                             onChange={(e) => {
-                              handleUploadFile(
-                                e,
-                                UploadAlphaType.alphaConfig,
-                                true
-                              );
+                              handleUploadFile(e, UploadAlphaType.alphaConfig);
                             }}
                             fullWidth
                             error={
@@ -306,9 +322,10 @@ export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
                         </FilterLabel>
                         <Stack spacing={1}>
                           <TextField
+                            inputRef={fileRefCodeAlpha}
                             name='codePath'
                             type='file'
-                            inputProps={{ multiple: true }}
+                            inputProps={{ multiple: true, accept: '.py' }}
                             placeholder={GenerateUtil.placeholder(
                               t,
                               'post_alpha_code'

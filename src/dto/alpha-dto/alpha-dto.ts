@@ -20,7 +20,6 @@ export interface AlphaDto extends AbstractTimeEntityDto {
   creator?: UserDto;
   status?: AlphaStatus;
   owner?: UserDto;
-  isFileXml?: boolean;
   isSelling?: boolean;
   avatar?: string;
   slug?: string;

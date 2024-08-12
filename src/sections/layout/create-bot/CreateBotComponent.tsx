@@ -3,6 +3,7 @@
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
+import { useFetchAlgorithm } from '@/hooks/fetch/use-fetch-algorithm';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { CreateBotState } from '@/redux/slices/bot-slice';
@@ -11,6 +12,7 @@ import { botAuthRequest } from '@/request/bot.request';
 import { UserFormCreateBot } from '@/sections/user/modal-create-alpha/UserFormCreateBot';
 import { GenerateUtil } from '@/utils/generate';
 import { CircularProgress, Stack } from '@mui/material';
+import Backdrop from '@mui/material/Backdrop';
 import { useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
@@ -19,8 +21,11 @@ import * as Yup from 'yup';
 import { CreateBotSelectAlphas } from './CreateBotSelectAlphas';
 
 export function CreateBotComponent({ onClose }: { onClose: any }) {
+  useFetchAlgorithm();
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isShowChart, setIsShowChart] = useState(false);
+
   const [alphasChecked, setAlphasChecked] = useState<AlphaDto[]>([]);
   const t = useTranslations('index');
   const [alphasOld, setAlphasOld] = useState<AlphaDto[]>([]);
@@ -114,6 +119,19 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
     }
   };
 
+  const handleRunBacktest = async () => {
+    setIsLoading(true);
+    await setTimeout(() => {
+      console.log('run backtest');
+      setIsLoading(false);
+      setIsShowChart(true);
+      window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: 'smooth',
+      });
+    }, 2000);
+  };
+
   const renderMainContent = () => {
     switch (createBotState) {
       case CreateBotState.SELECT_ALPHAS:
@@ -138,6 +156,8 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
             errorMessage={errorMessage}
             formik={formik}
             alphasChecked={alphasChecked}
+            handleRunBacktest={handleRunBacktest}
+            isShowChart={isShowChart}
           />
         );
       default:
@@ -147,13 +167,15 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
 
   return (
     <>
-      {isLoading ? (
+      <Backdrop
+        sx={{ color: '#fff', zIndex: (theme) => theme.zIndex.drawer + 1 }}
+        open={isLoading}
+      >
         <Stack justifyContent='center' alignItems='center' height='100vh'>
           <CircularProgress />
         </Stack>
-      ) : (
-        renderMainContent()
-      )}
+      </Backdrop>
+      {renderMainContent()}
     </>
   );
 }

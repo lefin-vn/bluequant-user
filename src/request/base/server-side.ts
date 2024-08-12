@@ -13,6 +13,7 @@ export class SSRequest {
   static uploadAuthAPIUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/upload-auth`;
   static transactionAuthAPIUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/transaction-auth`;
   static botAuthUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/bot-auth`;
+  static algorithmUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/algorithm`;
   // revalidate
   static reRenderExample = Number(process.env.REVALIDATE_ALPHA_LIST);
   // static reRenderBotList = Number(process.env.REVALIDATE_BOT_LIST);

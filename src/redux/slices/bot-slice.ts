@@ -3,11 +3,14 @@ import { ErrorAction, PageDto } from '@/dto/common.dto';
 import { createSlice } from '@reduxjs/toolkit';
 import {
   ChangUpdateBotState,
+  GetAlgorithm,
   GetBotPStatisticsStart,
   GetBotPStatisticsSuccess,
   UpdateCreateBotState,
 } from '../actions/bot-action';
 import { RootState } from '../store';
+import { get } from 'http';
+import { BotAlgorithm } from '@/dto/algorithm';
 
 export enum CreateBotState {
   SELECT_ALPHAS = 'SELECT_ALPHAS',
@@ -25,6 +28,7 @@ export type IBotSlice = {
   loadingGetBotPStatsList: boolean;
   createBotState: CreateBotState;
   updateBotState: UpdateBotState;
+  algorithms: BotAlgorithm[];
 };
 
 const initialState: IBotSlice = {
@@ -33,6 +37,7 @@ const initialState: IBotSlice = {
   botPStatsList: {} as any,
   createBotState: CreateBotState.SELECT_ALPHAS,
   updateBotState: UpdateBotState.UPDATE_LIST_ALPHAS,
+  algorithms: [],
 };
 
 const sliceName = 'botSlice';
@@ -70,6 +75,9 @@ const botSlice = createSlice({
     ) => {
       state.updateBotState = payload;
     },
+    getAlgorithms: (state: IBotSlice, { payload }: GetAlgorithm) => {
+      state.algorithms = payload;
+    },
   },
 });
 
@@ -81,6 +89,7 @@ export const {
   getBotPStatsError,
   updateCreateBotState,
   changeUpdateBotState,
+  getAlgorithms,
 } = botSlice.actions;
 
 export default botSlice.reducer;
