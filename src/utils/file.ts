@@ -11,4 +11,17 @@ export class fileUtil {
     const blob = new Blob([uint8Array], { type: mimetype }); //or 'application/octet-stream'
     return new File([blob], filename, { type: blob.type });
   };
+  static validateTypeFile = (files, allowedTypes: string[]) => {
+    let valid = true;
+    if (files) {
+      const fileArr = Array.from(files);
+      fileArr.forEach((file: any) => {
+        const type = file.name.split('.').pop();
+        if (!allowedTypes.includes(type)) {
+          valid = false;
+        }
+      });
+    }
+    return valid;
+  };
 }

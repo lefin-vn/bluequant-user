@@ -25,6 +25,7 @@ export enum TransactionTableType {
   BUY_ALPHA = 'BUY_ALPHA',
   SELL_ALPHA = 'SELL_ALPHA',
   MINT_ALPHA = 'MINT_ALPHA',
+  UPDATE_ALPHA = 'UPDATE_ALPHA',
 }
 
 export enum ITransactionBtn {
