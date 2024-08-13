@@ -4,7 +4,6 @@ import { NavigationLink } from '@/components/NavigationLink';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
-import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFavoriteAlpha } from '@/hooks/use-favorite-alpha';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
@@ -30,7 +29,7 @@ import {
   styled,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React, { useState } from 'react';
+import React from 'react';
 import { AppGrid } from '../Grid';
 import { AlphaPnlChart } from '../chart/AlphaPnlChart';
 import { AppSvgIcon } from '../icon/SvgIcon';
@@ -98,19 +97,11 @@ const CustomTooltip = ({ title, children }) => (
 );
 
 const AlphaInfo = ({ alpha, myProfile }: { alpha?: AlphaDto; myProfile }) => {
-  const [creator, setCreator] = useState<UserDto>();
-
-  // const getCreator = async (creatorId: number) => {
-  //   const user = await userRequest.getInfoById(creatorId);
-  //   setCreator(user);
-  // };
-
-  // useEffect(() => {
-  //   console.log('alpha?.creatorId: ', alpha?.creatorId);
-  //   if (alpha?.creatorId) {
-  //     getCreator(alpha.creatorId);
-  //   }
-  // }, [alpha?.creatorId]);
+  const ownerAlpha = HelperUtil.generateOwnerAlpha(
+    myProfile?.id,
+    alpha?.creator,
+    alpha?.owner
+  );
 
   return (
     <Stack alignItems='center' spacing={1}>
@@ -135,29 +126,23 @@ const AlphaInfo = ({ alpha, myProfile }: { alpha?: AlphaDto; myProfile }) => {
             {alpha?.name || 'Alpha name'}
           </AlphaNameTypography>
         </NavigationLink>
-        {alpha?.owner === null ? (
-          <Stack>
-            <CreatorNameTypography component='h3' sx={{ marginRight: '6px' }}>
-              {creator?.name || alpha?.creator?.name || ''}
-            </CreatorNameTypography>
-            {HelperUtil.isCreatorByYou(myProfile?.id, alpha?.creator?.id) && (
-              <CustomTooltip title='Created by you'>
-                <IconButton sx={{ padding: 0 }}>
-                  <ManageAccountsIcon
-                    sx={{
-                      color: '#66aee3',
-                      fontSize: '15px',
-                    }}
-                  />
-                </IconButton>
-              </CustomTooltip>
-            )}
-          </Stack>
-        ) : (
+        <Stack>
           <CreatorNameTypography component='h3'>
-            {alpha?.owner?.name || alpha?.creator?.name || ''}
+            {ownerAlpha?.name || ''}
           </CreatorNameTypography>
-        )}
+          {HelperUtil.isCreatorByYou(myProfile?.id, alpha?.creator?.id) && (
+            <CustomTooltip title='Created by you'>
+              <IconButton sx={{ padding: 0, marginLeft: 0.6 }}>
+                <ManageAccountsIcon
+                  sx={{
+                    color: '#66aee3',
+                    fontSize: '15px',
+                  }}
+                />
+              </IconButton>
+            </CustomTooltip>
+          )}
+        </Stack>
       </Box>
     </Stack>
   );
@@ -204,7 +189,7 @@ function AlphaCardComponent({
     handleBuyAlpha(alpha);
     openModalBuyAlpha();
   };
-  const TitleStatusTooltip = (status) => {
+  const titleStatusTooltip = (status) => {
     switch (status) {
       case AlphaStatus.PENDING:
         return t('alpha_is_awaiting_approval');
@@ -283,7 +268,7 @@ function AlphaCardComponent({
             <Typography sx={{ fontWeight: 400, fontSize: '12px' }}>
               {t('status')}
             </Typography>
-            <CustomTooltip title={TitleStatusTooltip(alpha?.status)}>
+            <CustomTooltip title={titleStatusTooltip(alpha?.status)}>
               <Chip
                 label={alpha?.status}
                 color={colorStatus(alpha?.status as string)}

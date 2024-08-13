@@ -27,4 +27,14 @@ export class HelperUtil {
   ): UserDto => {
     return senderId === userId ? receiver : sender;
   };
+
+  static generateOwnerAlpha = (
+    userId: number,
+    creator?: UserDto,
+    owner?: UserDto
+  ): UserDto | undefined => {
+    if (!owner && userId === creator?.id) return undefined;
+    if (owner) return owner;
+    return creator;
+  };
 }
