@@ -118,6 +118,24 @@ export const UserFormCreateBot = ({
                 </FormControl>
               </Grid>
             </Grid>
+            {errorMessage && (
+              <Alert variant='filled' severity='error' sx={{ mt: 2 }}>
+                {errorMessage}
+              </Alert>
+            )}
+            {isShowChart && (
+              <Box>
+                <FilterLabel>Backtest</FilterLabel>
+                <Grid container spacing={2}>
+                  <Grid item xs={12} sm={8}>
+                    <BotDetailPnlChart isHiddenSinceDOB />
+                  </Grid>
+                  <Grid item xs={12} sm={4}>
+                    <BotDetailStats />
+                  </Grid>
+                </Grid>
+              </Box>
+            )}
             <Box mt={3}>
               <FilterLabel>{t('alpha')}</FilterLabel>
               <CardAlphaGridShare
@@ -131,22 +149,6 @@ export const UserFormCreateBot = ({
                 }}
               />
             </Box>
-
-            {isShowChart && (
-              <Box mt={3} sx={{ width: '100%' }}>
-                <FilterLabel>Backtest</FilterLabel>
-                <BotDetailPnlChart isHiddeninceDOB />
-                <Box marginY={3}>
-                  <BotDetailStats />
-                </Box>
-              </Box>
-            )}
-
-            {errorMessage && (
-              <Alert variant='filled' severity='error' sx={{ mt: 2 }}>
-                {errorMessage}
-              </Alert>
-            )}
 
             <Stack
               justifyContent='space-around'

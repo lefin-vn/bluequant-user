@@ -129,7 +129,8 @@ export function BotTemporaryAlphaCard({
   enableFollowHeart = true,
   showBtnBuy = true,
   isChecked,
-}: IAlphaCardProps) {
+  structureVal,
+}: IAlphaCardProps & { structureVal?: number }) {
   const isRedMode = (alphaPerformance?.rOneYear as number) < 0;
   const t = useTranslations('index');
 
@@ -198,7 +199,7 @@ export function BotTemporaryAlphaCard({
           sx={{ width: '6px', borderRadius: '2px', background: '#B1BCFF' }}
         />
         <Typography variant={'body' as any} sx={{ pl: 1 }}>
-          {t('structure_val', { value: 12 })}
+          {t('structure_val', { value: structureVal })}
         </Typography>
       </Stack>
     </StyleAlphaCard>

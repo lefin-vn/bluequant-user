@@ -9,10 +9,10 @@ import { AppToggle } from '../toggle/AppToggle';
 
 export const BtnTime = ({
   updateTime,
-  isHiddeninceDOB,
+  isHiddenSinceDOB,
 }: {
   updateTime: (time: ITime) => void;
-  isHiddeninceDOB?: boolean;
+  isHiddenSinceDOB?: boolean;
 }) => {
   const [time, setTime] = useState<ITime>(ITime.LAST_MONTH);
   const t = useTranslations('index');
@@ -29,7 +29,7 @@ export const BtnTime = ({
   return (
     <Box justifyContent='flex-end' display={'flex'}>
       <AppToggle
-        width={isHiddeninceDOB ? 150 : 300}
+        width={isHiddenSinceDOB ? 150 : 300}
         onChange={handleTime}
         defaultValue={ITime.LAST_MONTH}
         data={{
@@ -39,7 +39,7 @@ export const BtnTime = ({
             {
               value: ITime.SINCE_DOB,
               label: t(ITime.SINCE_DOB),
-              disabled: isHiddeninceDOB,
+              disabled: isHiddenSinceDOB,
             },
           ],
         }}

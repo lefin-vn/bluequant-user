@@ -24,7 +24,8 @@ export interface BotDto {
 export interface BotCompositions extends AbstractTimeEntityDto {
   botId: number;
   alphaId: number;
-  alpha?: AlphaDto;
+  value?: number;
+  alpha: AlphaDto;
   alphaPerformance?: AlphaPerformanceDto;
 }
 

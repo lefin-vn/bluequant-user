@@ -16,10 +16,10 @@ import { ValueDirectionChartShare } from '@/common/value-direction/ValueDirectio
 import { PnlChartTrading } from '@/components/chart/PnlChartTrading';
 
 type PnlChartProps = {
-  isHiddeninceDOB?: boolean;
+  isHiddenSinceDOB?: boolean;
 };
 export const BotDetailPnlChart = ({
-  isHiddeninceDOB = false,
+  isHiddenSinceDOB = false,
 }: PnlChartProps) => {
   const t = useTranslations('index');
 
@@ -61,7 +61,7 @@ export const BotDetailPnlChart = ({
         <AppGrid xs={12} sm={4.5}>
           <BtnTime
             updateTime={(cTime) => updateChartData(cTime)}
-            isHiddeninceDOB={isHiddeninceDOB}
+            isHiddenSinceDOB={isHiddenSinceDOB}
           />
         </AppGrid>
       </AppGrid>

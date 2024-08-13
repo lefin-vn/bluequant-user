@@ -4,11 +4,24 @@ import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { BotDetailPnlChart } from '@/sections/bot-detail/BotDetailPnlChart';
 import { BotDetailStats } from '@/sections/bot-detail/BotDetailStats';
 import { IThemeCustom } from '@/sections/theme/theme';
-import { Box, Button, Stack, SxProps, Typography, styled } from '@mui/material';
+import {
+  Box,
+  Button,
+  FormControl,
+  Grid,
+  MenuItem,
+  Select,
+  Stack,
+  SxProps,
+  Typography,
+  styled,
+} from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React, { useEffect, useState } from 'react';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { CloseSquareSvg } from '../svgs/CloseFilter';
+import { useAppSelector } from '@/redux/store';
+import { getBotSlice } from '@/redux/slices/bot-slice';
 
 const CloseBtn = styled(Button)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -35,6 +48,7 @@ export function ModalReviewSelectAlpha({
   handleSaveChange,
   isRunBacktest,
   setIsLoading,
+  isShowAlgorithmSelect,
 }: {
   open: boolean;
   onClose?: any;
@@ -42,8 +56,11 @@ export function ModalReviewSelectAlpha({
   handleSaveChange: (alphas: AlphaDto[]) => void;
   isRunBacktest?: boolean;
   setIsLoading?: (value: boolean) => void;
+  isShowAlgorithmSelect?: boolean;
 }) {
   const [alphasChecked, setAlphasChecked] = useState(alphas);
+  const [algorithm, setAlgorithm] = useState<number>(1);
+  const { algorithms } = useAppSelector(getBotSlice);
   const t = useTranslations('index');
   const bottomRef = React.useRef<any>();
   const [isShowChart, setIsShowChart] = useState(false);
@@ -67,7 +84,7 @@ export function ModalReviewSelectAlpha({
       setTimeout(() => {
         if (bottomRef.current) {
           bottomRef.current?.scrollTo({
-            top: 2500,
+            top: 0,
             behavior: 'smooth',
           });
         }
@@ -95,36 +112,78 @@ export function ModalReviewSelectAlpha({
             {t('close')}
           </CloseBtn>
         </BoxNav>
-        <Box paddingY={2} paddingX={3}>
-          <CardAlphaGridShare
-            itemProps={{ xs: 12, sm: 4 }}
-            alphas={alphas}
-            alphaCardProps={{
-              enableCheckBox: true,
-              enableFollowHeart: false,
-              showBtnBuy: false,
-              onCheckSelect: onSelect,
-              unCheckedRed: true,
-            }}
-            alphasChecked={alphasChecked}
-            overflowLazyLoad
-          />
-
-          {isShowChart && (
-            <Box mt={3} sx={{ width: '100%' }}>
+        <Box paddingBottom={2} paddingX={3}>
+          {isShowAlgorithmSelect && (
+            <Grid item xs={6}>
               <Typography
                 variant={'body2Semi' as any}
                 sx={{ mb: 1 }}
                 component={'p'}
               >
+                Algorithm
+              </Typography>
+              <FormControl fullWidth>
+                <Select
+                  value={algorithm}
+                  sx={{
+                    '& .MuiPopover-root': {
+                      zIndex: 1,
+                    },
+                  }}
+                  onChange={(e) => setAlgorithm(e.target.value as number)}
+                >
+                  {React.Children.toArray(
+                    algorithms.map((item) => (
+                      <MenuItem value={item.id}>{item.name}</MenuItem>
+                    ))
+                  )}
+                </Select>
+              </FormControl>
+            </Grid>
+          )}
+
+          {isShowChart && (
+            <>
+              <Typography
+                variant={'body2Semi' as any}
+                sx={{ marginY: 1 }}
+                component={'p'}
+              >
                 Backtest
               </Typography>
-              <BotDetailPnlChart isHiddeninceDOB />
-              <Box marginY={3}>
-                <BotDetailStats />
-              </Box>
-            </Box>
+              <Grid container spacing={2}>
+                <Grid item xs={12} sm={8}>
+                  <BotDetailPnlChart isHiddenSinceDOB />
+                </Grid>
+                <Grid item xs={12} sm={4}>
+                  <BotDetailStats />
+                </Grid>
+              </Grid>
+            </>
           )}
+
+          <Box>
+            <Typography
+              variant={'body2Semi' as any}
+              sx={{ marginY: 1 }}
+              component={'p'}
+            >
+              {t('alpha')}
+            </Typography>
+            <CardAlphaGridShare
+              itemProps={{ xs: 12, sm: 4 }}
+              alphas={alphas}
+              alphaCardProps={{
+                enableCheckBox: true,
+                enableFollowHeart: false,
+                showBtnBuy: false,
+                onCheckSelect: onSelect,
+                unCheckedRed: true,
+              }}
+              alphasChecked={alphasChecked}
+              overflowLazyLoad
+            />
+          </Box>
         </Box>
 
         <BoxNav height={64} bottom={0} justifyContent='space-between'>

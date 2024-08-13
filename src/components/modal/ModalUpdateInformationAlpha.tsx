@@ -1,6 +1,6 @@
 import { AppModal } from '@/components/modal/AppModal';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
-import { botAuthRequest } from '@/request/bot.request';
+import { botAuthRequest, botRequest } from '@/request/bot.request';
 import { IThemeCustom } from '@/sections/theme/theme';
 import { GenerateUtil } from '@/utils/generate';
 import {
@@ -57,9 +57,10 @@ export function ModalUpdateInformationAlpha({
         ...value,
         alphaIds: bot?.botCompositions?.map((i) => i.alphaId),
       };
-      const response = await botAuthRequest.update(bot?.id, postData);
-      setBot && setBot(response);
+      await botAuthRequest.update(bot?.id, postData);
       toast.success(GenerateUtil.UpdateSuccessMsg(t, 'temporary_bot'));
+      const response = await botRequest.getDetail(bot?.id as number);
+      setBot && setBot(response);
       setIsLoading(false);
       onClose();
     } catch (error: any) {

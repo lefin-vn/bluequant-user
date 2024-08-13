@@ -22,7 +22,7 @@ import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { UpdateBotState } from '@/redux/slices/bot-slice';
 import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { botAuthRequest } from '@/request/bot.request';
+import { botAuthRequest, botRequest } from '@/request/bot.request';
 import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
 import { GenerateUtil } from '@/utils/generate';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
@@ -131,7 +131,6 @@ export function UpdateBotEditAlphasComponent({
         alphaIds: alphasChecked.map((i) => i.id),
       };
       await botAuthRequest.update(bot?.id, postData);
-      // setBot && setBot(response);
       toast.success(GenerateUtil.UpdateSuccessMsg(t, 'temporary_bot'));
       dispatch(
         setModalFullLayout({
@@ -139,6 +138,8 @@ export function UpdateBotEditAlphasComponent({
           modalLayout: ModalLayout.UPDATE_BOT,
         })
       );
+      const response = await botRequest.getDetail(bot?.id as number);
+      setBot && setBot(response);
       setIsLoading(false);
     } catch (error: any) {
       setIsLoading(false);
@@ -277,6 +278,7 @@ export function UpdateBotEditAlphasComponent({
         handleSaveChange={setAlphasChecked}
         setIsLoading={setIsLoading}
         isRunBacktest
+        isShowAlgorithmSelect
       />
 
       <ModalUpdateInformationAlpha

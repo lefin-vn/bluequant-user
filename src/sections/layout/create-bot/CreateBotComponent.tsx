@@ -126,7 +126,7 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
       setIsShowChart(true);
       setTimeout(() => {
         window.scrollTo({
-          top: document.body.scrollHeight,
+          top: 0,
           behavior: 'smooth',
         });
       }, 200);
