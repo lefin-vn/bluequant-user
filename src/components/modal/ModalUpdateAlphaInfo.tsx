@@ -112,6 +112,7 @@ export const ModalUpdateAlphaInfo = ({
         setAlpha(res);
         setLoading(false);
         handleClose();
+        toast.success('Edited successfully');
       } catch (e: any) {
         setLoading(false);
         toast.error(e?.data?.message);
