@@ -286,6 +286,7 @@ export function ModalBuyAlpha({
         handleClose={closeModalBuyAlphaSuccessfully}
         open={visibleModalBuyAlphaSuccessfully}
         title={t('buy_alpha_successfully')}
+        alpha={alpha}
       />
     </Box>
   );
