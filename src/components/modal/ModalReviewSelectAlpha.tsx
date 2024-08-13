@@ -48,7 +48,8 @@ export function ModalReviewSelectAlpha({
   handleSaveChange,
   isRunBacktest,
   setIsLoading,
-  isShowAlgorithmSelect,
+  algorithm,
+  setAlgorithm,
 }: {
   open: boolean;
   onClose?: any;
@@ -56,10 +57,10 @@ export function ModalReviewSelectAlpha({
   handleSaveChange: (alphas: AlphaDto[]) => void;
   isRunBacktest?: boolean;
   setIsLoading?: (value: boolean) => void;
-  isShowAlgorithmSelect?: boolean;
+  setAlgorithm?: (value: number) => void;
+  algorithm?: number;
 }) {
   const [alphasChecked, setAlphasChecked] = useState(alphas);
-  const [algorithm, setAlgorithm] = useState<number>(1);
   const { algorithms } = useAppSelector(getBotSlice);
   const t = useTranslations('index');
   const bottomRef = React.useRef<any>();
@@ -92,6 +93,10 @@ export function ModalReviewSelectAlpha({
     }, 2000);
   };
 
+  useEffect(() => {
+    isShowChart && setIsShowChart(false);
+  }, [open]);
+
   return (
     <AppModal
       width={857}
@@ -113,7 +118,7 @@ export function ModalReviewSelectAlpha({
           </CloseBtn>
         </BoxNav>
         <Box paddingBottom={2} paddingX={3}>
-          {isShowAlgorithmSelect && (
+          {setAlgorithm && (
             <Grid item xs={6}>
               <Typography
                 variant={'body2Semi' as any}
@@ -125,10 +130,8 @@ export function ModalReviewSelectAlpha({
               <FormControl fullWidth>
                 <Select
                   value={algorithm}
-                  sx={{
-                    '& .MuiPopover-root': {
-                      zIndex: 1,
-                    },
+                  MenuProps={{
+                    className: 'over-header app-select',
                   }}
                   onChange={(e) => setAlgorithm(e.target.value as number)}
                 >

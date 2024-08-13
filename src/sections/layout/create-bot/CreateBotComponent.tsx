@@ -50,6 +50,7 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
       description: '',
       price: 0,
       alphaIds: [],
+      algorithmId: 1,
     },
     validationSchema: Yup.object({
       name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),

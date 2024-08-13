@@ -1,5 +1,5 @@
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
-import { ActiveState } from '@/dto/bot-dto/bot.enum';
+import { ActiveState, BotStatus } from '@/dto/bot-dto/bot.enum';
 import {
   NetworkTxStatus,
   TransactionTableType,
@@ -57,7 +57,14 @@ const alphaStatusColors = {
   [AlphaStatus.REJECT]: '#D2311B',
 };
 
+const botStatusColors = {
+  [BotStatus.TEMPORARY]: '#E45F35',
+  [BotStatus.REGULAR]: '#0F8A6F',
+};
+
 export const ChipAlphaMarket = createStatusChip(AlphaStatus, alphaStatusColors);
+
+export const ChipBotStatus = createStatusChip(BotStatus, botStatusColors);
 
 export const ChipAlphaStatus = createStatusChip(
   NetworkTxStatus,

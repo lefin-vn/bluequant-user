@@ -89,7 +89,9 @@ export function UpdateBotEditAlphasComponent({
   } = useAppSelector(getAlphaSlice);
 
   const [alphasOld, setAlphasOld] = useState<AlphaDto[]>([]);
-
+  const [algorithm, setAlgorithm] = useState<number | undefined>(
+    bot?.algorithmId
+  );
   const [isLoading, setIsLoading] = useState(false);
 
   const dispatch = useAppDispatch();
@@ -127,7 +129,8 @@ export function UpdateBotEditAlphasComponent({
     try {
       setIsLoading(true);
       const postData = {
-        name: bot?.name,
+        ...bot,
+        algorithmId: algorithm,
         alphaIds: alphasChecked.map((i) => i.id),
       };
       await botAuthRequest.update(bot?.id, postData);
@@ -278,7 +281,8 @@ export function UpdateBotEditAlphasComponent({
         handleSaveChange={setAlphasChecked}
         setIsLoading={setIsLoading}
         isRunBacktest
-        isShowAlgorithmSelect
+        algorithm={algorithm}
+        setAlgorithm={setAlgorithm}
       />
 
       <ModalUpdateInformationAlpha

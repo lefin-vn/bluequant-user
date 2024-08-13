@@ -64,7 +64,7 @@ export const BotTemporaryDetailStructure = ({ bot }: { bot?: BotDto }) => {
           bot?.botCompositions?.map((item, index) => (
             <AppGrid key={index} xs={12} sm={6}>
               <BotTemporaryAlphaCard
-                alphaPerformance={item.alphaPerformance}
+                alphaPerformance={item.alpha.alphaPerformance}
                 alpha={item.alpha}
                 structureVal={item.value}
               />

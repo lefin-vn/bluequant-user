@@ -10,7 +10,15 @@ import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { BotAction, BotStatus, BotTabName } from '@/dto/bot-dto/bot.enum';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
-import { Box, Hidden, Theme, useMediaQuery } from '@mui/material';
+import {
+  Backdrop,
+  Box,
+  CircularProgress,
+  Hidden,
+  Stack,
+  Theme,
+  useMediaQuery,
+} from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { Fragment, useContext, useState } from 'react';
@@ -24,12 +32,15 @@ import { BotDetailStructure } from './BotDetailStructure';
 import { BotDetailTab } from './BotDetailTab';
 import { BotTemporaryDetailStructure } from './BotTemporaryDetailStructure';
 import { ServerSideContext } from '@/context/ServerSideContext';
+import { botAuthRequest, botRequest } from '@/request/bot.request';
+import { toast } from 'react-toastify';
+import { GenerateUtil } from '@/utils/generate';
 
 // #RESPONSIVE
 export const BotDetailComponent = () => {
   const t = useTranslations('index');
-  const { bot } = useContext(ServerSideContext);
-
+  const { bot, setBot } = useContext(ServerSideContext);
+  const [isLoading, setIsLoading] = useState(false);
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
@@ -41,15 +52,36 @@ export const BotDetailComponent = () => {
   const isBotTemporary = bot?.status === BotStatus.TEMPORARY;
   const tabSearch = search?.get('bot_tab');
   const tab = BotTabName[tabSearch || ''] || BotTabName.CHART;
+  const handleEditBot = async (bot) => {
+    try {
+      setIsLoading(true);
+      await botAuthRequest.update(bot?.id, bot);
+      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'temporary_bot'));
+      const response = await botRequest.getDetail(bot?.id as number);
+      setBot && setBot(response);
+      setIsLoading(false);
+    } catch (error: any) {
+      setIsLoading(false);
+      toast.error(error.data.message);
+    }
+  };
   return (
     <DefaultLayout>
+      <Backdrop
+        sx={{ color: '#fff', zIndex: (theme) => theme.zIndex.drawer + 1 }}
+        open={isLoading}
+      >
+        <Stack justifyContent='center' alignItems='center' height='100vh'>
+          <CircularProgress />
+        </Stack>
+      </Backdrop>
       <Box>
         <Hidden smDown>
           <BreadCrumbsNav />
         </Hidden>
         <AppContainer sx={{ pt: isSmDown ? 2 : 10, pb: 20 }} maxWidth='xl'>
           <ChildPaddingContainer>
-            <BotDetailInfo bot={bot} />
+            <BotDetailInfo bot={bot} handleEditBot={handleEditBot} />
             <AppGrid container sx={{ pt: 3 }} columnSpacing={1}>
               <Hidden smUp>
                 <AppGrid xs={12}>

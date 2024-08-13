@@ -104,9 +104,8 @@ export const UserFormCreateBot = ({
                 <FormControl fullWidth>
                   <Select
                     value={formik.values.algorithmId}
-                    defaultValue={1}
                     onChange={(e) =>
-                      formik.setFieldValue('algorithm', e.target.value?.id)
+                      formik.setFieldValue('algorithmId', e.target.value)
                     }
                   >
                     {React.Children.toArray(
