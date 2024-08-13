@@ -1,24 +1,30 @@
 import { AppModal } from '@/components/modal/AppModal';
-import { Stack, styled } from '@mui/material';
+import { Button, Stack, styled } from '@mui/material';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import Typography from '@mui/material/Typography';
 import { useTranslations } from 'next-intl';
+import { useIntlRouter } from '@/navigation';
 
-const Images1 = styled('img')(({ theme }) => ({
-  marginLeft: 133.5,
+const ButtonBack = styled(Button)(({ theme }) => ({
+  width: 150,
+  border: '1px solid rgba(127, 133, 150, 0.3)',
+  color: '#22252D',
 }));
 export function ModalAlphaSuccessfully({
   open,
   handleClose,
   title,
   width = 410,
+  alpha,
 }: {
   open: boolean;
   handleClose: () => void;
   title: string;
   width?: number;
+  alpha?: any;
 }) {
   const t = useTranslations('index');
+  const router = useIntlRouter();
   return (
     <div>
       <AppModal open={open} width={width} onClose={handleClose}>
@@ -29,10 +35,7 @@ export function ModalAlphaSuccessfully({
           alignItems={'center'}
         >
           <CheckCircleIcon sx={{ fontSize: '65px', color: 'green' }} />
-          {/* <Images1
-            src='images/background/login-back-ground6.png'
-            alt=''
-          ></Images1> */}
+
           <Typography
             id='title'
             variant='h5'
@@ -41,6 +44,15 @@ export function ModalAlphaSuccessfully({
           >
             {title}
           </Typography>
+          <ButtonBack
+            onClick={() =>
+              alpha
+                ? router.push(`/alpha/${alpha.name}_${alpha.id}`)
+                : handleClose()
+            }
+          >
+            {t('back_alpha_detail')}
+          </ButtonBack>
         </Stack>
       </AppModal>
     </div>
