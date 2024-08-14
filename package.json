@@ -30,6 +30,7 @@
     "currency-formatter": "^1.5.9",
     "dayjs": "^1.11.10",
     "ethers": "^6.13.1",
+    "file-saver": "^2.0.5",
     "formik": "^2.4.5",
     "husky": "^8.0.3",
     "lodash.debounce": "^4.0.8",

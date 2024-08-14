@@ -232,7 +232,12 @@ export function AlphaDetailInfo() {
           />
         )}
 
-        <AppGrid container columnSpacing={{ xs: 0, sm: 5 }} rowGap={3}>
+        <AppGrid
+          container
+          columnSpacing={{ xs: 0, sm: 5 }}
+          rowGap={3}
+          width='100%'
+        >
           <Hidden smDown>
             <AppGrid xs={4} sx={{ pl: 0 }}>
               <Typography variant={'h4' as any}>{alpha?.name}</Typography>

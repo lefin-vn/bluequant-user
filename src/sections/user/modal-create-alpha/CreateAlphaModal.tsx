@@ -37,6 +37,7 @@ import { IThemeCustom } from '../../theme/theme';
 import { useIntlRouter } from '@/navigation';
 import { ALPHA_LIST_TYPE } from '@/dto/alpha-dto/alpha.enum';
 import React from 'react';
+import { fileUtil } from '@/utils/file';
 
 interface ICreateAlpha {
   open: boolean;
@@ -120,7 +121,7 @@ export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
           t('invalid_file_type_val', { value: 'py' }),
           () => {
             const files = fileRefCodeAlpha?.current?.files;
-            return validateTypeFile(files, ['py']);
+            return fileUtil.validateTypeFile(files, ['py']);
           }
         ),
       configPath: Yup.string()
@@ -130,7 +131,7 @@ export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
           t('invalid_file_type_val', { value: 'xml' }),
           () => {
             const files = fileRefConfigAlpha?.current?.files;
-            return validateTypeFile(files, ['xml']);
+            return fileUtil.validateTypeFile(files, ['xml']);
           }
         ),
     }),
@@ -147,20 +148,6 @@ export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
     }
     formData.append('type', fieldType);
     uploadFile.mutate({ formData, fieldName: e.target.name });
-  };
-
-  const validateTypeFile = (files, allowedTypes: string[]) => {
-    let valid = true;
-    if (files) {
-      const fileArr = Array.from(files);
-      fileArr.forEach((file: any) => {
-        const type = file.name.split('.').pop();
-        if (!allowedTypes.includes(type)) {
-          valid = false;
-        }
-      });
-    }
-    return valid;
   };
 
   useEffect(() => {

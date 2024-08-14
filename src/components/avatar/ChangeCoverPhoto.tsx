@@ -197,6 +197,7 @@ export const DialogChangeCoverPhoto = ({
         </DropzoneBeforeUpload>
       ) : (
         <DropzoneAfterUpload {...getRootProps()} className='hover'>
+          <input {...getInputProps()} />
           <CloudUploadIcon sx={{ marginRight: '10px' }} />
           {t('reupload')}
         </DropzoneAfterUpload>

@@ -152,6 +152,7 @@ export const DialogChangeAlphaAvatar = ({
         </DropzoneBeforeUpload>
       ) : (
         <DropzoneAfterUpload {...getRootProps()} className='hover'>
+          <input {...getInputProps()} />
           <CloudUploadIcon sx={{ marginRight: '10px' }} />
           {t('reupload')}
         </DropzoneAfterUpload>
