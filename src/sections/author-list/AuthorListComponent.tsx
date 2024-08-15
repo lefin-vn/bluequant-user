@@ -1,5 +1,6 @@
 'use client';
 
+import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { AuthorCard } from '@/components/card/AuthorCard';
 import {
   AppContainer,
@@ -8,12 +9,10 @@ import {
 import { EmptyData } from '@/components/EmptyData';
 import { FormSearchAuthor } from '@/components/form/FormSearchAuthor';
 import { AppGrid } from '@/components/Grid';
-import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { AppPagination } from '@/components/Pagination';
-import { AuthorData } from '@/data/author-data';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
-import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
-import { getAlphaSlice } from '@/redux/slices/alpha-slice';
+import { useFetchAuthorList } from '@/hooks/fetch/use-fetch-author-list';
+import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import {
   Box,
@@ -24,6 +23,7 @@ import {
   styled,
   useMediaQuery,
 } from '@mui/material';
+import { useTranslations } from 'next-intl';
 import React from 'react';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { AuthorListMobileHeader } from './AuthorListMobileHeader';
@@ -54,14 +54,9 @@ export const AuthorListComponent = () => {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
-
-  const {
-    alphaMarketplace,
-    loadingGetAlphaPStatsList,
-    paramsGetAlphaMarketplace,
-  } = useAppSelector(getAlphaSlice);
-
-  const { handleChangePage, handleChangeSort, formik } = useFetchAlphaList({});
+  const t = useTranslations('index');
+  const { authorList, paramsGetAuthorList } = useAppSelector(getUserSlice);
+  const { handleChangePage, handleChangeSort, formik } = useFetchAuthorList({});
 
   return (
     <DefaultLayout>
@@ -75,9 +70,9 @@ export const AuthorListComponent = () => {
             {isSmDown ? (
               <AuthorListMobileHeader
                 sortValue={
-                  paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
+                  paramsGetAuthorList.orderBy as GetAlphaPStatisticsSort
                 }
-                totalAlpha={alphaMarketplace?.meta?.itemCount || 0}
+                totalAlpha={authorList?.meta?.itemCount || 0}
                 callBackSortSelect={handleChangeSort}
                 formik={formik}
               />
@@ -90,9 +85,9 @@ export const AuthorListComponent = () => {
               <Hidden smDown>
                 <AuthorListTopWrap
                   sortValue={
-                    paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
+                    paramsGetAuthorList.orderBy as GetAlphaPStatisticsSort
                   }
-                  totalAlpha={alphaMarketplace?.meta?.itemCount || 0}
+                  totalAlpha={authorList?.meta?.itemCount || 0}
                   callBackSortSelect={handleChangeSort}
                   enableCheckSelectAlpha={false}
                 />
@@ -101,10 +96,10 @@ export const AuthorListComponent = () => {
               <BoxTwo>
                 <Box pt={2}>
                   <ChildPaddingContainer>
-                    {AuthorData && AuthorData?.length > 0 ? (
+                    {authorList && authorList.data?.length > 0 ? (
                       <Grid container columnSpacing='14px' rowSpacing='40px'>
                         {React.Children.toArray(
-                          AuthorData.map((item) => (
+                          authorList.data.map((item) => (
                             <Grid item xs={12} sm={4}>
                               <AuthorCard author={item} />
                             </Grid>
@@ -116,8 +111,12 @@ export const AuthorListComponent = () => {
                     )}
                     <AppPagination
                       style={{ marginBottom: '100px', margin: 'auto' }}
-                      count={10}
-                      callbackChangePage={() => {}}
+                      count={authorList?.meta?.pageCount || 1}
+                      callbackChangePage={handleChangePage}
+                      hidden={
+                        !authorList?.meta?.pageCount ||
+                        authorList?.meta?.pageCount < 2
+                      }
                     />
                   </ChildPaddingContainer>
                 </Box>

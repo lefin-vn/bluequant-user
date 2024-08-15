@@ -1,4 +1,4 @@
-import { AbstractTimeEntityDto } from '../common.dto';
+import { AbstractTimeEntityDto, QueryListDto } from '../common.dto';
 
 export interface UserDto extends AbstractTimeEntityDto {
   name: string;
@@ -15,4 +15,103 @@ export interface UserDto extends AbstractTimeEntityDto {
   avatar?: string;
   evmAddress: string;
   id?: number;
+  userFavorite?: UserFavoriteDto;
+  userStatistic?: UserStatisticDto;
+}
+
+export interface GetAuthorListDto extends QueryListDto {
+  name?: string;
+
+  // AUM
+  cAumFrom?: number;
+  cAumTo?: number;
+
+  // PRICE
+  cPriceFrom?: number;
+  cPriceTo?: number;
+
+  // SINCE_DOB
+  sinceDOBFrom?: Date;
+  sinceDOBTo?: Date;
+
+  // RETURN
+  rSinceDOBFrom?: number;
+  rSinceDOBTo?: number;
+
+  rOneWeekFrom?: number;
+  rOneWeekTo?: number;
+
+  rOneMonthFrom?: number;
+  rOneMonthTo?: number;
+
+  rThreeMonthsFrom?: number;
+  rThreeMonthsTo?: number;
+
+  rOneYearFrom?: number;
+  rOneYearTo?: number;
+
+  // SHARPE
+  sSinceDOBFrom?: number;
+  sSinceDOBTo?: number;
+
+  sOneWeekFrom?: number;
+  sOneWeekTo?: number;
+
+  sOneMonthFrom?: number;
+  sOneMonthTo?: number;
+
+  sThreeMonthsFrom?: number;
+  sThreeMonthsTo?: number;
+
+  sOneYearFrom?: number;
+  sOneYearTo?: number;
+
+  // TURN_OVER
+  tSinceDOBFrom?: number;
+  tSinceDOBTo?: number;
+
+  // DRAWDOWN
+  ddSinceDOBFrom?: number;
+  ddSinceDOBTo?: number;
+}
+
+export interface UserStatisticDto extends AbstractTimeEntityDto {
+  rSinceDOB?: number;
+  rOneWeek?: number;
+  rOneMonth?: number;
+  rThreeMonth?: number;
+  rOneYear?: number;
+  sSinceDOB?: number;
+  sOneWeek?: number;
+  sOneMonth?: number;
+  sThreeMonth?: number;
+  sOneYear?: number;
+  tSinceDOB?: number;
+  tOneWeek?: number;
+  tOneMonth?: number;
+  tThreeMonth?: number;
+  tOneYear?: number;
+  ddSinceDOB?: number;
+  ddOneWeek?: number;
+  ddOneMonth?: number;
+  ddThreeMonth?: number;
+  ddOneYear?: number;
+  currentAum?: number;
+  aumOneMonth?: number;
+  cumulativeReturn?: number;
+  cumulativeGeneratedFee?: number;
+  depositAmount?: number;
+  withdrawAmount?: number;
+  userId: number;
+  user?: UserDto;
+}
+
+export interface UserFavoriteDto extends AbstractTimeEntityDto {
+  userId?: number;
+
+  /**ids mà follow userId (bị động của user ID) */
+  followerIds?: number[];
+
+  /**ids mà userId follow (chủ động của user ID) */
+  userFollowerIds?: number[];
 }

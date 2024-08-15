@@ -1,5 +1,7 @@
-import { UpdateMyProfile } from '@/redux/actions/user-action';
 import {
+  getAuthorListError,
+  getAuthorListStart,
+  getAuthorListSuccess,
   getMyProfileError,
   getMyProfileStart,
   getMyProfileSuccess,
@@ -31,7 +33,17 @@ function* watchGetMyProfile() {
   }
 }
 
+function* watchGetAuthorList({ payload }: any) {
+  try {
+    const response = yield userRequest.getAuthorList(payload);
+    yield put(getAuthorListSuccess(response));
+  } catch (error: any) {
+    yield put(getAuthorListError(error));
+  }
+}
+
 export default function* userSaga() {
   yield takeLatest(loginByWallet, watchLoginByWallet);
   yield takeLatest(getMyProfileStart, watchGetMyProfile);
+  yield takeLatest(getAuthorListStart, watchGetAuthorList);
 }

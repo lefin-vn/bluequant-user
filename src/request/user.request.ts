@@ -2,6 +2,7 @@ import { LoginResponse } from '@/dto/common.dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { AxiosCSRequest } from './base/axios';
 import { SSRequest } from './base/server-side';
+import { GetAuthorListSuccess } from '@/redux/actions/user-action';
 
 class UserRequest extends AxiosCSRequest {
   getInfoById = async (id: number): Promise<UserDto> => {
@@ -10,6 +11,10 @@ class UserRequest extends AxiosCSRequest {
 
   loginByWallet = async (body): Promise<LoginResponse> => {
     return await this.post(`/login-by-wallet`, body);
+  };
+
+  getAuthorList = async (params: any): Promise<GetAuthorListSuccess> => {
+    return await this.get(`/search`, params);
   };
 }
 
@@ -20,6 +25,14 @@ class UserAuthRequest extends AxiosCSRequest {
 
   getMyProfile = async (): Promise<UserDto> => {
     return await this.get('/profile');
+  };
+
+  changeFavoriteAuthor = async (
+    authorId: number,
+    /**current favorite status of author */
+    status: boolean
+  ): Promise<number[]> => {
+    return await this.post(`/${authorId}/favorite/${status}`);
   };
 }
 
