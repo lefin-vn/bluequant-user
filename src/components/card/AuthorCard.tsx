@@ -1,10 +1,13 @@
 import { CardWhiteShadow } from '@/components/card/Card';
+import { UserDto } from '@/dto/user-dto/user-dto';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
 import {
   setSnackBarMessage,
   SnackBarMessage,
 } from '@/redux/slices/layout-slice';
+import { getUserSlice, updateAuthorList } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { userAuthRequest } from '@/request/user.request';
 import {
   Avatar,
   Box,
@@ -18,8 +21,8 @@ import {
   Typography,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { ModalVerifyLogin } from '../modal/ModalVerifyLogin';
-import { getWalletSlice } from '@/redux/slices/wallet-slice';
+import { useCallback } from 'react';
+import { HeartFillSvg } from '../svgs/HeartFill';
 
 const StyleAuthorCard = styled(CardWhiteShadow)(({ theme }) => ({
   padding: '0 0 16px',
@@ -102,19 +105,39 @@ const StyleCardActions = styled(CardActions)(({ theme }) => ({
   justifyContent: 'center',
 }));
 
-export const AuthorCard = ({
-  author,
-}: {
-  author: {
-    name: string;
-    favorite: string;
-    aum: number;
-    rSinceDOB: number;
-  };
-}) => {
+export const AuthorCard = ({ author }: { author: UserDto }) => {
   const { checkLogin } = useVerifyLogin();
   const t = useTranslations('index');
   const dispatch = useAppDispatch();
+  const { myProfile, authorList } = useAppSelector(getUserSlice);
+
+  const checkFavoriteAuthor =
+    !!myProfile?.id &&
+    !!author?.userFavorite?.followerIds?.includes(myProfile?.id);
+
+  const handleFavoriteAlpha = useCallback(async () => {
+    if (!author?.id || !myProfile?.id) return;
+    const newFavoriteUserIds = await userAuthRequest.changeFavoriteAuthor(
+      author.id,
+      checkFavoriteAuthor
+    );
+
+    dispatch(
+      updateAuthorList({
+        authorId: author.id,
+        newFollowerIds: newFavoriteUserIds,
+      })
+    );
+
+    dispatch(
+      setSnackBarMessage({
+        visible: true,
+        snackbarMessage: !checkFavoriteAuthor
+          ? SnackBarMessage.ADD_TO_FAVORITE_SUCCESS
+          : SnackBarMessage.REMOVE_FAVORITE_SUCCESS,
+      })
+    );
+  }, [author.id, checkFavoriteAuthor, dispatch, myProfile?.id]);
 
   return (
     <StyleAuthorCard>
@@ -134,37 +157,53 @@ export const AuthorCard = ({
         />
         <StyleCardContent>
           <StyleBoxContentHeader>
-            <Typography variant={'h5' as any}>{author.name}</Typography>
+            <Typography variant={'h5' as any}>
+              {author.name || 'UNKNOWN'}
+            </Typography>
             <Typography variant={'body2' as any}>
-              {t('favorites_val', { value: author.favorite })}
+              {t('favorites_val', {
+                value: author?.userFavorite?.followerIds?.length || 0,
+              })}
             </Typography>
           </StyleBoxContentHeader>
           <StyleBoxContent container spacing='16px'>
             <Grid item xs={6} sx={{ textAlign: 'center' }}>
-              <p className='token'>{`${author.aum} USDT`}</p>
+              <p className='token'>{`${author.userStatistic?.currentAum || 1000} USDT`}</p>
               {t('AUM')}
             </Grid>
             <Grid item xs={6} sx={{ textAlign: 'center' }}>
-              <p className='percent'>{`+${author.rSinceDOB}%`}</p>
+              <p className='percent'>{`+${author.userStatistic?.rSinceDOB || 12.68}%`}</p>
               {t('return_since_dob')}
             </Grid>
           </StyleBoxContent>
         </StyleCardContent>
         <StyleCardActions>
-          <Button
-            className='custom'
-            variant='contained'
-            onClick={checkLogin(() => {
-              dispatch(
-                setSnackBarMessage({
-                  visible: true,
-                  snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
-                })
-              );
-            })}
-          >
-            {t('add_to_favorite')}
-          </Button>
+          {checkFavoriteAuthor ? (
+            <Button
+              variant='contained'
+              onClick={checkLogin(handleFavoriteAlpha)}
+              startIcon={<HeartFillSvg />}
+              sx={{
+                backgroundColor: '#ff69b4',
+                color: 'white',
+                '&:hover': {
+                  backgroundColor: '#ff1493',
+                },
+                padding: '10px 20px',
+                borderRadius: '8px',
+              }}
+            >
+              {t('remove_favorite')}
+            </Button>
+          ) : (
+            <Button
+              className='custom'
+              variant='contained'
+              onClick={checkLogin(handleFavoriteAlpha)}
+            >
+              {t('add_to_favorite')}
+            </Button>
+          )}
         </StyleCardActions>
       </StyleCard>
     </StyleAuthorCard>

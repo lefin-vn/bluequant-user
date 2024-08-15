@@ -44,7 +44,7 @@ export const UserAuthorFavorite = () => {
           {React.Children.toArray(
             AuthorData.map((item) => (
               <Grid item xs={12} sm={3}>
-                <AuthorCard author={item} />
+                <AuthorCard author={item as any} />
               </Grid>
             ))
           )}

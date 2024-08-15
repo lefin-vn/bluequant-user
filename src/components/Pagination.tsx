@@ -29,6 +29,7 @@ export const AppPagination = (
         variant='outlined'
         shape='rounded'
         onChange={handleChange}
+        hidden={props.hidden || false}
         renderItem={(item) => (
           <PaginationItem
             slots={{
