@@ -19,12 +19,14 @@ import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { CreateBotSelectAlphas } from './CreateBotSelectAlphas';
+import { useIntlRouter } from '@/navigation';
 
 export function CreateBotComponent({ onClose }: { onClose: any }) {
   useFetchAlgorithm();
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isShowChart, setIsShowChart] = useState(false);
+  const router = useIntlRouter();
 
   const [alphasChecked, setAlphasChecked] = useState<AlphaDto[]>([]);
   const t = useTranslations('index');
@@ -73,6 +75,7 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
       await botAuthRequest.create(data);
       await toast.success(GenerateUtil.CreateSuccessMsg(t, 'temporary_bot'));
       setIsLoading(false);
+      await router.push('/my-profile?tab=BOT&botStatus=temporary_bot');
       onClose();
     } catch (error: any) {
       setErrorMessage(error.data.message);
