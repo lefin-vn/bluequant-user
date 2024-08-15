@@ -2,7 +2,9 @@ import { AppModal } from '@/components/modal/AppModal';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import {
+  Backdrop,
   Checkbox,
+  CircularProgress,
   FormControlLabel,
   InputBase,
   MenuItem,
@@ -17,6 +19,15 @@ import { AppSvgIcon } from '../icon/SvgIcon';
 import { IconArrowRightSvg } from '../svgs/IconArrowRight';
 
 import { NavigationLink } from '../NavigationLink';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { getWalletSlice } from '@/redux/slices/wallet-slice';
+import { FormatUtil } from '@/utils/format';
+import { useState } from 'react';
+import { botAuthRequest, botRequest } from '@/request/bot.request';
+import { toast } from 'react-toastify';
+import { GenerateUtil } from '@/utils/generate';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
+import { getBotPStatsStart, getBotSlice } from '@/redux/slices/bot-slice';
 const LabelRental = styled('div')(({ theme }) => ({
   fontSize: 14,
   marginTop: 26,
@@ -94,14 +105,42 @@ export function ModalCopyBot({
   totalAlpha = 0,
   open,
   handleClose,
+  bot,
 }: {
   totalAlpha: number;
   open: boolean;
   handleClose: () => void;
+  bot: BotDto;
 }) {
   const t = useTranslations('index');
+  const [isLoading, setIsLoading] = useState(false);
+  const [amount, setAmount] = useState<number>();
+  const { usdtBalance } = useAppSelector(getWalletSlice);
+  const { paramsGetBotPStatsList } = useAppSelector(getBotSlice);
+  const dispatch = useAppDispatch();
+  const handleRental = async () => {
+    try {
+      setIsLoading(true);
+      await botAuthRequest.deposit(bot?.id, { amount });
+      toast.success(t('deposit_successfully'));
+      setIsLoading(false);
+      dispatch(getBotPStatsStart(paramsGetBotPStatsList));
+      handleClose();
+    } catch (e: any) {
+      setIsLoading(false);
+      await toast.error(e.data.message);
+    }
+  };
   return (
     <AppModal open={open} onClose={handleClose}>
+      <Backdrop
+        sx={{ color: '#fff', zIndex: (theme) => theme.zIndex.drawer + 1 }}
+        open={isLoading}
+      >
+        <Stack justifyContent='center' alignItems='center' height='100vh'>
+          <CircularProgress />
+        </Stack>
+      </Backdrop>
       <Typography
         id='title'
         variant='h5'
@@ -166,12 +205,17 @@ export function ModalCopyBot({
         <LabelAmount>
           <b>{t('amount')}</b>
         </LabelAmount>
-        <LabelBalance>Balance: 1,000 USDT</LabelBalance>
+        <LabelBalance>{`Balance: ${FormatUtil.formatCurrency(usdtBalance)} USDT`}</LabelBalance>
       </Stack>
       <Box1>
         <Stack>
           <LabelUsdt>USDT</LabelUsdt>
-          <PlaceholderUsdt></PlaceholderUsdt>
+          <PlaceholderUsdt
+            value={amount}
+            onChange={(e) => setAmount(e.target.value as any)}
+            type='number'
+            placeholder='0.00'
+          ></PlaceholderUsdt>
         </Stack>
       </Box1>
       <BoxFour>
@@ -251,7 +295,7 @@ export function ModalCopyBot({
         <ButtonConfirm
           className='custom'
           variant='contained'
-          onClick={handleClose}
+          onClick={handleRental}
         >
           {t('confirm_&_copy')}
         </ButtonConfirm>

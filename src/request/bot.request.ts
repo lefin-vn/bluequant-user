@@ -1,4 +1,4 @@
-import { BotDto } from '@/dto/bot-dto/bot-dto';
+import { BotDto, GetBotTransactionDto } from '@/dto/bot-dto/bot-dto';
 import { GetBotPStatisticsDto } from '@/dto/bot-dto/bot-dto';
 import { PageDto } from '@/dto/common.dto';
 import { AxiosCSRequest } from './base/axios';
@@ -27,6 +27,22 @@ class BotAuthRequest extends AxiosCSRequest {
 
   update = async (id, data): Promise<any> => {
     return await this.put(`/${id}`, data);
+  };
+
+  deposit = async (id, data): Promise<any> => {
+    return await this.post(`/${id}/deposit`, data);
+  };
+
+  withdraw = async (id, data): Promise<any> => {
+    return await this.post(`/${id}/withdraw`, data);
+  };
+
+  getBotTransaction = async (params: GetBotTransactionDto): Promise<any> => {
+    return await this.get(`/bot-transaction/search`, params);
+  };
+
+  updateBotTransaction = async (id): Promise<any> => {
+    return await this.get(`/bot-transaction/${id}`);
   };
 }
 

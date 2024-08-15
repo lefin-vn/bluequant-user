@@ -129,10 +129,10 @@ export const BotInfo = ({ bot }: { bot?: BotDto }) => {
 
 export function BotCard({
   bot,
-  haveOwned = false,
+  haveCopied = false,
 }: {
   bot: BotDto;
-  haveOwned?: boolean;
+  haveCopied?: boolean;
 }) {
   const t = useTranslations('index');
   const botPStatistic = bot?.botPerformance as BotPStatisticDto;
@@ -188,7 +188,7 @@ export function BotCard({
         </AppGrid>
       </AppGrid>
       <BotPnlChart isRedMode={isRedMode} dataFilePath={''} />
-      {haveOwned ? (
+      {haveCopied ? (
         <HaveOwnerBox>
           <Stack alignItems='center' spacing={0.5}>
             <CheckCircleIcon />
@@ -198,11 +198,11 @@ export function BotCard({
           </Stack>
         </HaveOwnerBox>
       ) : (
-        <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
-          <Typography variant={'body' as any} component='div'>
+        <Stack justifyContent='end' sx={{ width: '100%', mt: 1.8 }}>
+          {/* <Typography variant={'body' as any} component='div'>
             <span>{t('price')}: </span>
             {FormatUtil.formatCurrency(bot?.price)} USDT
-          </Typography>
+          </Typography> */}
 
           <Button
             sx={{ height: 30 }}
@@ -218,6 +218,7 @@ export function BotCard({
         totalAlpha={0}
         open={visibleModalCopyBot}
         handleClose={closeModalCopyBot}
+        bot={bot}
       />
     </StyleBotCard>
   );

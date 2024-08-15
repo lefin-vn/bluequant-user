@@ -98,7 +98,7 @@ export const BotListComponent = () => {
               {loadingGetBotPStatsList && (
                 <LinearProgress sx={{ marginBottom: 2 }} />
               )}
-              <BotListByPStatistics data={botPStatsList} />
+              <BotListByPStatistics bots={botPStatsList.data} />
               {!!botPStatsList?.meta?.itemCount && (
                 <AppPagination
                   callbackChangePage={handleChangePage}

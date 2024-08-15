@@ -338,6 +338,8 @@
     "remove_favorites_successfully": "Remove favorites successfully",
     "update_on_chain_successfully": "Update on-chain successfully",
     "remove_favorite": "Remove favorite",
-    "push_on_market": "Push on market"
+    "push_on_market": "Push on market",
+    "user_favorite": "User favorite",
+    "deposit_successfully": "Deposit successfully"
   }
 }

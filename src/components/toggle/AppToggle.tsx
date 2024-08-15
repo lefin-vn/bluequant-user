@@ -59,14 +59,15 @@ export const AppToggle = ({
         aria-label={data.ariaLabel}
       >
         <AppGrid container>
-          {data.options.map((item, index) => (
-            item.disabled ? null :
-            <AppGrid key={index} xs={12 / (countItem || 12)}>
-              <ToggleButton value={item.value} aria-label={item.value}>
-                {item.label}
-              </ToggleButton>
-            </AppGrid>
-          ))}
+          {data.options.map((item, index) =>
+            item.disabled ? null : (
+              <AppGrid key={index} xs={12 / (countItem || 12)}>
+                <ToggleButton value={item.value} aria-label={item.value}>
+                  {item.label}
+                </ToggleButton>
+              </AppGrid>
+            )
+          )}
         </AppGrid>
       </ToggleButtonGroup>
     </Box>

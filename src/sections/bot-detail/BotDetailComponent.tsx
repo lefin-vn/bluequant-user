@@ -6,10 +6,12 @@ import {
   ChildPaddingContainer,
 } from '@/components/card/Container';
 import { AppGrid } from '@/components/Grid';
+import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { BotAction, BotStatus, BotTabName } from '@/dto/bot-dto/bot.enum';
-import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
+import { botAuthRequest, botRequest } from '@/request/bot.request';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
+import { GenerateUtil } from '@/utils/generate';
 import {
   Backdrop,
   Box,
@@ -22,6 +24,7 @@ import {
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { Fragment, useContext, useState } from 'react';
+import { toast } from 'react-toastify';
 import { BotDetailAction } from './BotDetailAction';
 import { BotDetailAumChart } from './BotDetailAumChart';
 import { BotDetailFeesChart } from './BotDetailFeesChart';
@@ -31,10 +34,6 @@ import { BotDetailStats } from './BotDetailStats';
 import { BotDetailStructure } from './BotDetailStructure';
 import { BotDetailTab } from './BotDetailTab';
 import { BotTemporaryDetailStructure } from './BotTemporaryDetailStructure';
-import { ServerSideContext } from '@/context/ServerSideContext';
-import { botAuthRequest, botRequest } from '@/request/bot.request';
-import { toast } from 'react-toastify';
-import { GenerateUtil } from '@/utils/generate';
 
 // #RESPONSIVE
 export const BotDetailComponent = () => {
@@ -45,6 +44,7 @@ export const BotDetailComponent = () => {
     theme.breakpoints.down('sm')
   );
 
+  console.log('botdetail', bot);
   const search = useSearchParams();
   // const isBotTemporary =
   //   botdetail?.bot?.status === BotStatus.TEMPORARY ||
@@ -88,7 +88,10 @@ export const BotDetailComponent = () => {
                   <BotDetailStats />
                 </AppGrid>
                 <AppGrid xs={12} sx={{ pt: 1 }}>
-                  <BotDetailAction action={BotAction.COPY_BOT} />
+                  <BotDetailAction
+                    action={BotAction.COPY_BOT}
+                    bot={bot as BotDto}
+                  />
                 </AppGrid>
               </Hidden>
               <AppGrid xs={12} sm={8} sx={{ ...(isSmDown && { pt: 3 }) }}>
@@ -113,7 +116,10 @@ export const BotDetailComponent = () => {
                 <AppGrid xs={4}>
                   <BotDetailStats />
                   <Box sx={{ mt: 1 }}>
-                    <BotDetailAction action={BotAction.COPY_BOT} />
+                    <BotDetailAction
+                      action={BotAction.COPY_BOT}
+                      bot={bot as BotDto}
+                    />
                   </Box>
                 </AppGrid>
               </Hidden>

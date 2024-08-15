@@ -1,7 +1,7 @@
 import { AlphaDto, AlphaPerformanceDto } from '../alpha-dto/alpha-dto';
 import { AbstractTimeEntityDto, QueryListDto } from '../common.dto';
 import { UserDto } from '../user-dto/user-dto';
-import { BotStatus } from './bot.enum';
+import { BotStatus, BotTransactionStatus } from './bot.enum';
 
 export interface BotDto {
   name?: string;
@@ -19,6 +19,7 @@ export interface BotDto {
   creator?: UserDto;
   botPerformance?: BotPStatisticDto;
   botCompositions?: BotCompositions[];
+  botUserStatistic?: BotUserStatistics[];
 }
 
 export interface BotCompositions extends AbstractTimeEntityDto {
@@ -110,4 +111,22 @@ export interface GetBotPStatisticsDto extends QueryListDto {
   // DRAWDOWN
   ddSinceDOBFrom?: number;
   ddSinceDOBTo?: number;
+}
+
+export interface BotUserStatistics extends AbstractTimeEntityDto {
+  botId: number;
+  alphaId: number;
+  userId: number;
+  status: BotTransactionStatus;
+  totalDeposit: number;
+  lastDateRun: Date;
+  lastDateStop: Date;
+  bot?: BotDto;
+  lastSevenDays?: number;
+}
+
+export interface GetBotTransactionDto extends QueryListDto {
+  botName?: string;
+  status?: BotTransactionStatus;
+  userId?: number;
 }

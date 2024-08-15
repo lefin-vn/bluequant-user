@@ -12,6 +12,11 @@ import React from 'react';
 import { IThemeCustom } from '../../theme/theme';
 import { UserInvestmentTable } from './UserInvestmentTable';
 import { MainUserContentTab } from '../styles/user-component-style';
+import { useFetchBotTransaction } from '@/hooks/fetch/use-fetch-bot-transaction';
+import { useAppSelector } from '@/redux/store';
+import { getBotSlice } from '@/redux/slices/bot-slice';
+import { BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
+import { FormatUtil } from '@/utils/format';
 
 const TitleTotal = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -28,13 +33,27 @@ const InvestmentCardWhiteShadow = styled(CardWhiteShadow)(() => ({
 })) as typeof CardWhiteShadow;
 
 export function UserInvestment() {
-  const [status, setStatus] = React.useState('All');
+  const [status, setStatus] = React.useState<BotTransactionStatus | 'all'>(
+    'all'
+  );
 
   const t = useTranslations('index');
+  const { botTransactions, paramsGetBotTransaction } =
+    useAppSelector(getBotSlice);
+  const { handleFilter } = useFetchBotTransaction(paramsGetBotTransaction);
 
   const handleChangeSelectStatus = (event: SelectChangeEvent) => {
-    setStatus(event.target.value as string);
+    setStatus(event.target.value as any);
+    handleFilter({
+      ...paramsGetBotTransaction,
+      status: event.target.value as any,
+    });
   };
+
+  const totalInvest = botTransactions.data?.reduce(
+    (total, item) => total + item.totalDeposit,
+    0
+  );
   return (
     <MainUserContentTab>
       <InvestmentCardWhiteShadow>
@@ -49,19 +68,25 @@ export function UserInvestment() {
               }}
               value={status}
               onChange={handleChangeSelectStatus}
-              defaultValue='All'
+              defaultValue='all'
             >
-              <MenuItem value='All'>{t('all_status')}</MenuItem>
-              <MenuItem value='Running'>{t('running')}</MenuItem>
-              <MenuItem value='Stoped'>{t('stoped')}</MenuItem>
+              <MenuItem value='all'>{t('all_status')}</MenuItem>
+              <MenuItem value={BotTransactionStatus.RUNNING}>
+                {t('running')}
+              </MenuItem>
+              <MenuItem value={BotTransactionStatus.STOPPED}>
+                {t('stoped')}
+              </MenuItem>
             </Select>
           </Stack>
           <Stack flexDirection='column' gap={0.5}>
             <TitleTotal component='span'>{t('total_invest')}</TitleTotal>
-            <LabelAmount>10,000 USDT</LabelAmount>
+            <LabelAmount>
+              {`${FormatUtil.formatCurrency(totalInvest)} USDT`}
+            </LabelAmount>
           </Stack>
         </Stack>
-        <UserInvestmentTable />
+        <UserInvestmentTable data={botTransactions.data} />
       </InvestmentCardWhiteShadow>
     </MainUserContentTab>
   );

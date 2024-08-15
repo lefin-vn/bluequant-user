@@ -25,3 +25,8 @@ export enum BotStatus {
   REGULAR = 'REGULAR',
   TEMPORARY = 'TEMPORARY',
 }
+
+export enum BotTransactionStatus {
+  RUNNING = 'RUNNING',
+  STOPPED = 'STOPPED',
+}

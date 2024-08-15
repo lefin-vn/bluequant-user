@@ -49,7 +49,7 @@ export function UserOverviewTopBot({ isAuthorPage }) {
         <AppGrid container spacing={2} minWidth={600}>
           {botPStatsList?.data?.map((item, index) => (
             <AppGrid key={index} xs={6}>
-              <BotCard bot={item} haveOwned={index % 3 === 0} />
+              <BotCard bot={item} haveCopied={index % 3 === 0} />
             </AppGrid>
           ))}
         </AppGrid>
@@ -64,7 +64,7 @@ export function UserOverviewTopBot({ isAuthorPage }) {
           >
             {botPStatsList?.data?.map((item, index) => (
               <SwiperSlide key={index}>
-                <BotCard bot={item} haveOwned={index % 3 === 0} />
+                <BotCard bot={item} haveCopied={index % 3 === 0} />
               </SwiperSlide>
             ))}
           </Swiper>

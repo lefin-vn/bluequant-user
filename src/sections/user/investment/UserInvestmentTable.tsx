@@ -29,8 +29,9 @@ import {
 } from '../styles/user-investment-table-style';
 import { RenderStatusContent } from './UserInvestmentStatusContent';
 import { EmptyData } from '@/components/EmptyData';
+import { BotUserStatistics } from '@/dto/bot-dto/bot-dto';
 
-export function UserInvestmentTable() {
+export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
   const [inputValueCapital, setInputValueCapital] = useState('');
 
   const {
@@ -44,11 +45,13 @@ export function UserInvestmentTable() {
     setInputValueCapital(event.target.value);
   };
 
+  console.log('datadata', data);
+
   return (
     <Box marginTop={3}>
       <TableContainer className='app-table' component={Paper}>
         <Table sx={{ minWidth: 900 }} aria-label='simple table'>
-          {ListInvestData && ListInvestData?.length > 0 ? (
+          {data && data?.length > 0 ? (
             <>
               <TableHead>
                 <TableRow>
@@ -71,11 +74,11 @@ export function UserInvestmentTable() {
               </TableHead>
               <TableBody>
                 {React.Children.toArray(
-                  ListInvestData.map((row, index) => (
+                  data.map((row, index) => (
                     <TableRow>
-                      <TableCell>{row.name}</TableCell>
-                      <TableCell align='right'>{row.investment}</TableCell>
-                      <TableCell>{row.lastRun}</TableCell>
+                      <TableCell>{row.bot?.name}</TableCell>
+                      <TableCell align='right'>{row.totalDeposit}</TableCell>
+                      <TableCell>{String(row.lastDateRun)}</TableCell>
                       <TableCell>
                         <ChipStatus label={row.status} className={row.status} />
                       </TableCell>
@@ -85,12 +88,14 @@ export function UserInvestmentTable() {
                             <Typography
                               variant={'body2Semi' as any}
                               color={
-                                row.lastSevenDays < 0 ? '#D2311B' : '#0F8A6F'
+                                Number(row?.lastSevenDays) < 0
+                                  ? '#D2311B'
+                                  : '#0F8A6F'
                               }
                             >
-                              {row.lastSevenDays < 0
-                                ? `-${Math.abs(row.lastSevenDays)}%`
-                                : `+${Math.abs(row.lastSevenDays)}%`}
+                              {Number(row?.lastSevenDays) < 0
+                                ? `-${Math.abs(Number(row?.lastSevenDays))}%`
+                                : `+${Math.abs(Number(row?.lastSevenDays))}%`}
                             </Typography>
                           </Box>
                           <Stack gap='10px' width='65%'>

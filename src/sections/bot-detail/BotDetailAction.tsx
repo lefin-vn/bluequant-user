@@ -7,6 +7,7 @@ import { ModalCopyBot } from '@/components/modal/ModalCopyBot';
 import { ModalSubmitBot } from '@/components/modal/ModalSubmitBot';
 import { BotDetailTemporaryMoreInfoPopover } from '@/components/popover/BotDetailTemporaryPopoverActionInfo';
 import { Info24Svg } from '@/components/svgs/Info24';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { BotAction } from '@/dto/bot-dto/bot.enum';
 import { useVisible } from '@/hooks/use-visible';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
@@ -40,7 +41,13 @@ const ButtonRunBacktest = styled(Button)(({ theme }) => ({
   color: '#22252D',
 }));
 
-export function BotDetailAction({ action }: { action: BotAction }) {
+export function BotDetailAction({
+  action,
+  bot,
+}: {
+  action: BotAction;
+  bot: BotDto;
+}) {
   const search = useSearchParams();
 
   const {
@@ -194,6 +201,7 @@ export function BotDetailAction({ action }: { action: BotAction }) {
         totalAlpha={0}
         open={visibleModalCopyBot}
         handleClose={closeModalCopyBot}
+        bot={bot}
       />
     </CardWhiteShadow>
   );

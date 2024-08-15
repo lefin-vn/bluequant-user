@@ -1,5 +1,9 @@
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
-import { ActiveState, BotStatus } from '@/dto/bot-dto/bot.enum';
+import {
+  ActiveState,
+  BotStatus,
+  BotTransactionStatus,
+} from '@/dto/bot-dto/bot.enum';
 import {
   NetworkTxStatus,
   TransactionTableType,
@@ -39,8 +43,8 @@ const networkTxColors = {
 };
 
 const contractDtoColors = {
-  [ActiveState.Running]: '#0F8A6F',
-  [ActiveState.Stoped]: '#D2311B',
+  [BotTransactionStatus.RUNNING]: '#0F8A6F',
+  [BotTransactionStatus.STOPPED]: '#D2311B',
 };
 
 const transactionTableTypeColors = {
@@ -72,7 +76,7 @@ export const ChipAlphaStatus = createStatusChip(
 );
 
 export const ChipInvestmentStatus = createStatusChip(
-  ActiveState,
+  BotTransactionStatus,
   contractDtoColors
 );
 
