@@ -340,6 +340,7 @@
     "remove_favorite": "Remove favorite",
     "push_on_market": "Push on market",
     "user_favorite": "User favorite",
-    "deposit_successfully": "Deposit successfully"
+    "deposit_successfully": "Deposit successfully",
+    "balance_val": "Balance: {value} USDT"
   }
 }

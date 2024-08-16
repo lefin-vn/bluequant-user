@@ -205,7 +205,11 @@ export function ModalCopyBot({
         <LabelAmount>
           <b>{t('amount')}</b>
         </LabelAmount>
-        <LabelBalance>{`Balance: ${FormatUtil.formatCurrency(usdtBalance)} USDT`}</LabelBalance>
+        <LabelBalance>
+          {t('balance_val', {
+            value: FormatUtil.formatCurrency(usdtBalance),
+          })}
+        </LabelBalance>
       </Stack>
       <Box1>
         <Stack>
