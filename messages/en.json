@@ -343,6 +343,11 @@
     "deposit_successfully": "Deposit successfully",
     "balance_val": "Balance: {value} USDT",
     "deposit_val": "Deposit {value}",
-    "withdraw_successfully": "Withdraw successfully"
+    "withdraw_successfully": "Withdraw successfully",
+    "actions": "Actions",
+    "successfully_val": "{value} successfully",
+    "stop_val": "Stop {value}",
+    "total_investment": "Total investment",
+    "adjust_investment": "Adjust Investment"
   }
 }

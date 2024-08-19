@@ -38,6 +38,7 @@ import {
 import { RenderStatusContent } from './UserInvestmentStatusContent';
 import { AppPagination } from '@/components/Pagination';
 import { AppBackdrop } from '@/components/AppBackdrop';
+import { BotTransactionAction } from '@/dto/bot-dto/bot.enum';
 
 const LabelLastSevenDay = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.title2Semi,
@@ -58,11 +59,6 @@ export function UserInvestmentMobile() {
 
   const { usdtBalance } = useAppSelector(getWalletSlice);
   const [bot, setBot] = useState<BotUserStatistics>();
-  const {
-    open: withdraw,
-    handleOpen: handleOpenWithdraw,
-    handleClose: handleCloseWithdraw,
-  } = useVisible();
 
   const {
     open: editCapital,
@@ -120,33 +116,11 @@ export function UserInvestmentMobile() {
     }
   };
 
-  const handleWithdraw = async () => {
-    try {
-      setIsLoading(true);
-      await botAuthRequest.withdraw(bot?.bot?.id, {
-        amount: Number(inputValueCapital),
-      });
-      toast.success(t('withdraw_successfully'));
-      setIsLoading(false);
-      handleCloseWithdraw();
-      dispatch(getBotTransactionStart(paramsGetBotTransaction));
-    } catch (error: any) {
-      toast.error(error.data.message);
-      setIsLoading(false);
-    } finally {
-      setInputValueCapital('');
-    }
-  };
-
-  const handleDepositOpen = (bot: BotUserStatistics) => {
+  const handleOpenAjustInvestment = (bot: BotUserStatistics) => {
     handleOpenEditCapital();
     setBot(bot);
   };
 
-  const handleWithdrawOpen = (bot: BotUserStatistics) => {
-    handleOpenWithdraw();
-    setBot(bot);
-  };
   return (
     <Box>
       <AppBackdrop isLoading={isLoading} />
@@ -210,12 +184,13 @@ export function UserInvestmentMobile() {
                 <Stack gap={1.2}>
                   <RenderStatusContent
                     status={item.status}
-                    handleOpenDeposit={() => handleDepositOpen(item)}
                     t={t}
                     handleUpdateStatus={(value) =>
                       handleUpdateStatus(item?.bot?.id, value)
                     }
-                    handleOpenWithdraw={() => handleWithdrawOpen(item)}
+                    handleOpenAjustInvestment={() =>
+                      handleOpenAjustInvestment(item)
+                    }
                   />
                 </Stack>
               </Box>
@@ -266,49 +241,6 @@ export function UserInvestmentMobile() {
                 variant='contained'
                 disabled={!inputValueCapital}
                 onClick={handleDeposit}
-              >
-                {t('save')}
-              </BtnModalSave>
-            </Stack>
-          </Stack>
-        </Box>
-      </AppModal>
-      <AppModal open={withdraw} onClose={handleCloseWithdraw}>
-        <Box px={2}>
-          <Stack flexDirection='column' gap={3}>
-            <Typography variant={'h5' as any} component='p' align='center'>
-              {t('withdraw')}
-            </Typography>
-            <Stack flexDirection='column' gap={3}>
-              <LabelNameBot>{bot?.bot?.name}</LabelNameBot>
-              <Stack flexDirection='column' gap={1.5}>
-                <Stack justifyContent='space-between'>
-                  <LabelMount>{t('amount')}</LabelMount>
-                  <LabelBalance>
-                    {t('balance_val', { value: bot?.totalDeposit })}
-                  </LabelBalance>
-                </Stack>
-                <Stack
-                  borderRadius={1.5}
-                  border='2px solid rgba(42, 133, 255, 0.25)'
-                >
-                  <LabelModalInput>USDT</LabelModalInput>
-                  <CapitalModalInput
-                    value={inputValueCapital}
-                    onChange={handleChangeCapital}
-                  ></CapitalModalInput>
-                </Stack>
-              </Stack>
-            </Stack>
-            <Stack gap={2} justifyContent='center'>
-              <BtnModalCancel variant='outlined' onClick={handleCloseWithdraw}>
-                {t('cancel')}
-              </BtnModalCancel>
-              <BtnModalSave
-                className='custom'
-                variant='contained'
-                disabled={!inputValueCapital}
-                onClick={handleWithdraw}
               >
                 {t('save')}
               </BtnModalSave>

@@ -24,9 +24,10 @@ const TitleTotal = styled(Typography)(({ theme }) => ({
   color: (theme as IThemeCustom).palette.neutral[600],
 })) as typeof Typography;
 const LabelAmount = styled(Typography)(() => ({
-  fontWeight: 500,
+  fontWeight: 700,
   fontSize: 32,
   lineHeight: '38px',
+  color: 'rgb(25, 118, 210)',
 }));
 const InvestmentCardWhiteShadow = styled(CardWhiteShadow)(() => ({
   padding: 24,
@@ -85,9 +86,10 @@ export function UserInvestment() {
             </Select>
           </Stack>
           <Stack flexDirection='column' gap={0.5}>
-            <TitleTotal component='span'>{t('total_invest')}</TitleTotal>
+            <TitleTotal component='span'>{t('total_investment')}</TitleTotal>
             <LabelAmount>
-              {`${FormatUtil.formatCurrency(totalInvest)} USDT`}
+              {`${FormatUtil.formatCurrency(totalInvest)} `}
+              <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
             </LabelAmount>
           </Stack>
         </Stack>

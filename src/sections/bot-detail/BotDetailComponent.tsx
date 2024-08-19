@@ -8,7 +8,12 @@ import {
 import { AppGrid } from '@/components/Grid';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
-import { BotAction, BotStatus, BotTabName } from '@/dto/bot-dto/bot.enum';
+import {
+  BotAction,
+  BotStatus,
+  BotTabName,
+  BotTransactionStatus,
+} from '@/dto/bot-dto/bot.enum';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
 import { GenerateUtil } from '@/utils/generate';
@@ -34,6 +39,8 @@ import { BotDetailStats } from './BotDetailStats';
 import { BotDetailStructure } from './BotDetailStructure';
 import { BotDetailTab } from './BotDetailTab';
 import { BotTemporaryDetailStructure } from './BotTemporaryDetailStructure';
+import { useAppSelector } from '@/redux/store';
+import { getUserSlice } from '@/redux/slices/user-slice';
 
 // #RESPONSIVE
 export const BotDetailComponent = () => {
@@ -43,8 +50,8 @@ export const BotDetailComponent = () => {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
+  const { myProfile } = useAppSelector(getUserSlice);
 
-  console.log('botdetail', bot);
   const search = useSearchParams();
   // const isBotTemporary =
   //   botdetail?.bot?.status === BotStatus.TEMPORARY ||
@@ -65,6 +72,18 @@ export const BotDetailComponent = () => {
       toast.error(error.data.message);
     }
   };
+
+  const myCopiedBot = bot?.botUserStatistic?.find(
+    (item) => item.userId === myProfile?.id
+  );
+
+  const botAction =
+    myCopiedBot && myCopiedBot.status === BotTransactionStatus.RUNNING
+      ? BotAction.STOP_BOT
+      : BotAction.RUN_BOT;
+
+  const isCreatedBot = bot?.creator?.id === myProfile?.id;
+
   return (
     <DefaultLayout>
       <Backdrop
@@ -81,7 +100,11 @@ export const BotDetailComponent = () => {
         </Hidden>
         <AppContainer sx={{ pt: isSmDown ? 2 : 10, pb: 20 }} maxWidth='xl'>
           <ChildPaddingContainer>
-            <BotDetailInfo bot={bot} handleEditBot={handleEditBot} />
+            <BotDetailInfo
+              bot={bot}
+              handleEditBot={handleEditBot}
+              isCreatedBot={isCreatedBot}
+            />
             <AppGrid container sx={{ pt: 3 }} columnSpacing={1}>
               <Hidden smUp>
                 <AppGrid xs={12}>
@@ -105,7 +128,10 @@ export const BotDetailComponent = () => {
                     </Fragment>
                   )}
                   {tab === BotTabName.BOT_STRUCTURE && isBotTemporary && (
-                    <BotTemporaryDetailStructure bot={bot} />
+                    <BotTemporaryDetailStructure
+                      bot={bot}
+                      isCreatedBot={isCreatedBot}
+                    />
                   )}
                   {tab === BotTabName.BOT_STRUCTURE && !isBotTemporary && (
                     <BotDetailStructure bot={bot} />
@@ -117,8 +143,13 @@ export const BotDetailComponent = () => {
                   <BotDetailStats />
                   <Box sx={{ mt: 1 }}>
                     <BotDetailAction
-                      action={BotAction.COPY_BOT}
+                      action={
+                        !!myCopiedBot || isCreatedBot
+                          ? botAction
+                          : BotAction.COPY_BOT
+                      }
                       bot={bot as BotDto}
+                      isCreatedBot={isCreatedBot}
                     />
                   </Box>
                 </AppGrid>

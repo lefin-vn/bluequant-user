@@ -1,6 +1,7 @@
 export enum BotAction {
   COPY_BOT,
   RUN_BOT,
+  STOP_BOT,
 }
 
 export enum BotTabName {
@@ -29,4 +30,9 @@ export enum BotStatus {
 export enum BotTransactionStatus {
   RUNNING = 'RUNNING',
   STOPPED = 'STOPPED',
+}
+
+export enum BotTransactionAction {
+  DEPOSIT = 'DEPOSIT',
+  WITHDRAW = 'WITHDRAW',
 }

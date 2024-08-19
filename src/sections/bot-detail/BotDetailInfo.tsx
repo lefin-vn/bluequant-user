@@ -84,10 +84,15 @@ const BotCreatorInfo = ({ name }: { name: string }) => {
 type IBotDetailInfo = {
   bot?: BotDto;
   handleEditBot?: (bot: BotDto) => void;
+  isCreatedBot?: boolean;
 };
 
 // #RESPONSIVE
-export const BotDetailInfo = ({ bot, handleEditBot }: IBotDetailInfo) => {
+export const BotDetailInfo = ({
+  bot,
+  handleEditBot,
+  isCreatedBot,
+}: IBotDetailInfo) => {
   const t = useTranslations('index');
   const [isRedHeart, setIsRedHeart] = useState<boolean>(false);
 
@@ -236,7 +241,7 @@ export const BotDetailInfo = ({ bot, handleEditBot }: IBotDetailInfo) => {
               </Typography>
             </CardDarkGrey>
           </AppGrid>
-          {bot?.status === BotStatus.TEMPORARY && (
+          {bot?.status === BotStatus.TEMPORARY && isCreatedBot && (
             <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
               <Button
                 variant='contained'

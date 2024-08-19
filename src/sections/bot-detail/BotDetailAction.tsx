@@ -4,11 +4,13 @@ import { CardWhiteShadow } from '@/components/card/Card';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { ModalBackTest } from '@/components/modal/ModalBackTest';
 import { ModalCopyBot } from '@/components/modal/ModalCopyBot';
+import { ModalRunBot } from '@/components/modal/ModalRunBot';
+import { ModalStopBot } from '@/components/modal/ModalStopBot';
 import { ModalSubmitBot } from '@/components/modal/ModalSubmitBot';
 import { BotDetailTemporaryMoreInfoPopover } from '@/components/popover/BotDetailTemporaryPopoverActionInfo';
 import { Info24Svg } from '@/components/svgs/Info24';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
-import { BotAction } from '@/dto/bot-dto/bot.enum';
+import { BotAction, BotStatus } from '@/dto/bot-dto/bot.enum';
 import { useVisible } from '@/hooks/use-visible';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import {
@@ -44,12 +46,12 @@ const ButtonRunBacktest = styled(Button)(({ theme }) => ({
 export function BotDetailAction({
   action,
   bot,
+  isCreatedBot,
 }: {
   action: BotAction;
   bot: BotDto;
+  isCreatedBot?: boolean;
 }) {
-  const search = useSearchParams();
-
   const {
     open: visibleModalBackTest,
     handleOpen: openModalBackTest,
@@ -68,9 +70,21 @@ export function BotDetailAction({
     handleClose: closeModalCopyBot,
   } = useVisible();
 
+  const {
+    open: visibleModalStopBot,
+    handleOpen: openModalStopBot,
+    handleClose: closeModalStopBot,
+  } = useVisible();
+
+  const {
+    open: visibleModalRunBot,
+    handleOpen: openModalRunBot,
+    handleClose: closeModalRunBot,
+  } = useVisible();
+
   const t = useTranslations('index');
 
-  const isBotTemporary = !!search?.get('bot_temporary');
+  const isBotTemporary = bot.status === BotStatus.TEMPORARY;
 
   const [openAccountMenu, setOpenDrawer] = useState<HTMLButtonElement | null>(
     null
@@ -87,8 +101,10 @@ export function BotDetailAction({
     setOpenDrawer(null);
   };
 
+  const isActionStop = action === BotAction.STOP_BOT;
+
   const renderBotAction = () => {
-    if (isBotTemporary) {
+    if (isBotTemporary && isCreatedBot && false) {
       return (
         <>
           <Stack justifyContent='space-between' spacing={3}>
@@ -111,17 +127,25 @@ export function BotDetailAction({
       return (
         <Stack justifyContent='space-between' alignItems='center'>
           <Button
-            className='custom'
+            className={!isActionStop ? 'custom' : ''}
             variant='contained'
-            sx={{ maxWidth: 269, width: '100%' }}
+            sx={{ maxWidth: 269, width: '100%', marginRight: 1.5 }}
+            color={isActionStop ? 'error' : 'inherit'}
             onClick={() => {
               if (action === BotAction.COPY_BOT) {
                 openModalCopyBot();
+              }
+              if (action === BotAction.RUN_BOT) {
+                openModalRunBot();
+              }
+              if (action === BotAction.STOP_BOT) {
+                openModalStopBot();
               }
             }}
           >
             {action === BotAction.COPY_BOT && t('copy_bot')}
             {action === BotAction.RUN_BOT && t('run_bot')}
+            {action === BotAction.STOP_BOT && t('stop')}
           </Button>
           <AppSvgIcon
             onClick={handleClick}
@@ -202,6 +226,18 @@ export function BotDetailAction({
         open={visibleModalCopyBot}
         handleClose={closeModalCopyBot}
         bot={bot}
+      />
+      <ModalStopBot
+        bot={bot}
+        open={visibleModalStopBot}
+        handleClose={closeModalStopBot}
+        isOnDetail
+      />
+      <ModalRunBot
+        open={visibleModalRunBot}
+        handleClose={closeModalRunBot}
+        bot={bot}
+        isOnDetail
       />
     </CardWhiteShadow>
   );
