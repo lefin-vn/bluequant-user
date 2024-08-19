@@ -7,7 +7,7 @@ import {
 } from '@/components/card/Container';
 import { AppGrid } from '@/components/Grid';
 import { ServerSideContext } from '@/context/ServerSideContext';
-import { BotDto } from '@/dto/bot-dto/bot-dto';
+import { BotDto, BotUserStatistics } from '@/dto/bot-dto/bot-dto';
 import {
   BotAction,
   BotStatus,
@@ -114,6 +114,7 @@ export const BotDetailComponent = () => {
                   <BotDetailAction
                     action={BotAction.COPY_BOT}
                     bot={bot as BotDto}
+                    myBotTransaction={myCopiedBot as BotUserStatistics}
                   />
                 </AppGrid>
               </Hidden>
@@ -150,6 +151,7 @@ export const BotDetailComponent = () => {
                       }
                       bot={bot as BotDto}
                       isCreatedBot={isCreatedBot}
+                      myBotTransaction={myCopiedBot as BotUserStatistics}
                     />
                   </Box>
                 </AppGrid>

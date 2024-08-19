@@ -20,7 +20,9 @@ export const TitleAmount = styled(TableCell)(({ theme }) => ({
 
 export const ChipStatus = styled(ChipInvestmentStatus)(() => ({
   borderRadius: '6px ',
-  padding: '1px 0px ',
+  // padding: '1px 0px ',
+  padding: '6px',
+  fontSize: '14px',
 }));
 
 export const LabelNameBot = styled(Typography)(({ theme }) => ({

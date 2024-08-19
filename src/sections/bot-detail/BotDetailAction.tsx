@@ -9,7 +9,7 @@ import { ModalStopBot } from '@/components/modal/ModalStopBot';
 import { ModalSubmitBot } from '@/components/modal/ModalSubmitBot';
 import { BotDetailTemporaryMoreInfoPopover } from '@/components/popover/BotDetailTemporaryPopoverActionInfo';
 import { Info24Svg } from '@/components/svgs/Info24';
-import { BotDto } from '@/dto/bot-dto/bot-dto';
+import { BotDto, BotUserStatistics } from '@/dto/bot-dto/bot-dto';
 import { BotAction, BotStatus } from '@/dto/bot-dto/bot.enum';
 import { useVisible } from '@/hooks/use-visible';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
@@ -47,10 +47,12 @@ export function BotDetailAction({
   action,
   bot,
   isCreatedBot,
+  myBotTransaction,
 }: {
   action: BotAction;
   bot: BotDto;
   isCreatedBot?: boolean;
+  myBotTransaction: BotUserStatistics;
 }) {
   const {
     open: visibleModalBackTest,
@@ -226,18 +228,21 @@ export function BotDetailAction({
         open={visibleModalCopyBot}
         handleClose={closeModalCopyBot}
         bot={bot}
+        isOnDetail
       />
       <ModalStopBot
         bot={bot}
         open={visibleModalStopBot}
         handleClose={closeModalStopBot}
         isOnDetail
+        totalInvest={myBotTransaction.totalDeposit}
       />
       <ModalRunBot
         open={visibleModalRunBot}
         handleClose={closeModalRunBot}
         bot={bot}
         isOnDetail
+        totalInvest={myBotTransaction.totalDeposit}
       />
     </CardWhiteShadow>
   );

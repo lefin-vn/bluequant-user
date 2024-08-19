@@ -1,5 +1,4 @@
 import { AppModal } from '@/components/modal/AppModal';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import {
   Backdrop,
@@ -7,8 +6,6 @@ import {
   CircularProgress,
   FormControlLabel,
   InputBase,
-  MenuItem,
-  Select,
   Stack,
   styled,
 } from '@mui/material';
@@ -18,16 +15,16 @@ import { useTranslations } from 'next-intl';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { IconArrowRightSvg } from '../svgs/IconArrowRight';
 
-import { NavigationLink } from '../NavigationLink';
-import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { getWalletSlice } from '@/redux/slices/wallet-slice';
-import { FormatUtil } from '@/utils/format';
-import { useState } from 'react';
-import { botAuthRequest, botRequest } from '@/request/bot.request';
-import { toast } from 'react-toastify';
-import { GenerateUtil } from '@/utils/generate';
+import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
-import { getBotPStatsStart, getBotSlice } from '@/redux/slices/bot-slice';
+import { getBotSlice, getBotTransactionStart } from '@/redux/slices/bot-slice';
+import { getWalletSlice } from '@/redux/slices/wallet-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { botAuthRequest, botRequest } from '@/request/bot.request';
+import { FormatUtil } from '@/utils/format';
+import { useContext, useState } from 'react';
+import { toast } from 'react-toastify';
+import { NavigationLink } from '../NavigationLink';
 const LabelRental = styled('div')(({ theme }) => ({
   fontSize: 14,
   marginTop: 26,
@@ -106,29 +103,41 @@ export function ModalCopyBot({
   open,
   handleClose,
   bot,
+  isOnDetail,
 }: {
   totalAlpha: number;
   open: boolean;
   handleClose: () => void;
   bot: BotDto;
+  isOnDetail?: boolean;
 }) {
   const t = useTranslations('index');
   const [isLoading, setIsLoading] = useState(false);
   const [amount, setAmount] = useState<number>();
   const { usdtBalance } = useAppSelector(getWalletSlice);
-  const { paramsGetBotPStatsList } = useAppSelector(getBotSlice);
+  const { paramsGetBotTransaction } = useAppSelector(getBotSlice);
+  const { setBot } = useContext(ServerSideContext);
+  const [checked, setChecked] = useState(false);
+
   const dispatch = useAppDispatch();
   const handleRental = async () => {
     try {
       setIsLoading(true);
       await botAuthRequest.deposit(bot?.id, { amount });
       toast.success(t('deposit_successfully'));
+      if (isOnDetail) {
+        const res = await botRequest.getDetail(bot?.id as number);
+        setBot && setBot(res);
+      } else {
+        dispatch(getBotTransactionStart(paramsGetBotTransaction));
+      }
       setIsLoading(false);
-      dispatch(getBotPStatsStart(paramsGetBotPStatsList));
       handleClose();
     } catch (e: any) {
       setIsLoading(false);
       await toast.error(e.data.message);
+    } finally {
+      setAmount(undefined);
     }
   };
   return (
@@ -271,7 +280,9 @@ export function ModalCopyBot({
         style={{
           marginTop: 24,
         }}
-        control={<Checkbox defaultChecked />}
+        control={
+          <Checkbox checked={checked} onClick={() => setChecked(!checked)} />
+        }
         label={
           <span>
             <span style={{ fontWeight: 'bold' }}>{t('i_agree_with')}</span>
@@ -300,6 +311,7 @@ export function ModalCopyBot({
           className='custom'
           variant='contained'
           onClick={handleRental}
+          disabled={Number(amount) <= 0 || !checked}
         >
           {t('confirm_&_copy')}
         </ButtonConfirm>

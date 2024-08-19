@@ -2,6 +2,7 @@ import { BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
 import { Fragment } from 'react';
 import {
   BtnEdit,
+  BtnRun,
   BtnStop,
 } from '../styles/user-investment-status-content-style';
 
@@ -30,6 +31,9 @@ export const RenderStatusContent = ({
             className='custom'
             variant='contained'
             onClick={handleOpenAjustInvestment}
+            sx={{
+              flex: 2,
+            }}
           >
             {t('adjust_investment')}
           </BtnEdit>
@@ -38,20 +42,19 @@ export const RenderStatusContent = ({
     case BotTransactionStatus.STOPPED:
       return (
         <Fragment>
-          <BtnStop
-            sx={{
-              backgroundColor: '#0F8A6F',
-              color: '#ffffff',
-            }}
+          <BtnRun
             variant='contained'
             onClick={() => handleUpdateStatus(BotTransactionStatus.RUNNING)}
           >
             {t('run_bot')}
-          </BtnStop>
+          </BtnRun>
           <BtnEdit
             className='custom'
             variant='contained'
             onClick={handleOpenAjustInvestment}
+            sx={{
+              flex: 2,
+            }}
           >
             {t('adjust_investment')}
           </BtnEdit>

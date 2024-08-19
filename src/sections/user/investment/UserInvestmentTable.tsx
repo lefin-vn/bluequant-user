@@ -1,12 +1,18 @@
 import { AppBackdrop } from '@/components/AppBackdrop';
 import { EmptyData } from '@/components/EmptyData';
+import { NavigationLink } from '@/components/NavigationLink';
 import { AppModal } from '@/components/modal/AppModal';
+import { ModalRunBot } from '@/components/modal/ModalRunBot';
+import { ModalStopBot } from '@/components/modal/ModalStopBot';
 import { BotUserStatistics } from '@/dto/bot-dto/bot-dto';
+import { BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
 import { useVisible } from '@/hooks/use-visible';
 import { getBotSlice, getBotTransactionStart } from '@/redux/slices/bot-slice';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { botAuthRequest } from '@/request/bot.request';
+import Constants from '@/utils/constant';
+import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
 import {
   Avatar,
@@ -37,9 +43,6 @@ import {
   TitleTableCell,
 } from '../styles/user-investment-table-style';
 import { RenderStatusContent } from './UserInvestmentStatusContent';
-import { FormatUtil } from '@/utils/format';
-import Constants from '@/utils/constant';
-import { NavigationLink } from '@/components/NavigationLink';
 
 export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
   const [inputValueCapital, setInputValueCapital] = useState('');
@@ -53,6 +56,18 @@ export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
     open: editCapital,
     handleOpen: handleOpenEditCapital,
     handleClose: handleCloseEditCapital,
+  } = useVisible();
+
+  const {
+    open: visibleModalRunBot,
+    handleOpen: handleOpenModalRunBot,
+    handleClose: closeModalRunBot,
+  } = useVisible();
+
+  const {
+    open: visibleModalStopBot,
+    handleOpen: openModalStopBot,
+    handleClose: closeModalStopBot,
   } = useVisible();
 
   const t = useTranslations('index');
@@ -79,18 +94,12 @@ export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
     }
   };
 
-  const handleUpdateStatus = async (botId, value) => {
-    try {
-      setIsLoading(true);
-      await botAuthRequest.updateBotTransaction(botId, {
-        status: value,
-      });
-      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'bot'));
-      setIsLoading(false);
-      dispatch(getBotTransactionStart(paramsGetBotTransaction));
-    } catch (error: any) {
-      toast.error(error.data.message);
-      setIsLoading(false);
+  const handleUpdateStatus = async (bot, value) => {
+    setBot(bot);
+    if (value === BotTransactionStatus.RUNNING) {
+      handleOpenModalRunBot();
+    } else {
+      openModalStopBot();
     }
   };
 
@@ -110,7 +119,7 @@ export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
                   <TitleTableCell sx={{ width: '15%' }}>
                     {t('bot_name')}
                   </TitleTableCell>
-                  <TitleTableCell sx={{ width: '15%' }} align='right'>
+                  <TitleTableCell sx={{ width: '15%' }} align='center'>
                     {t('investment')} (USDT)
                   </TitleTableCell>
                   <TitleTableCell sx={{ width: '15%' }}>
@@ -151,12 +160,12 @@ export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
                               }}
                               alt='robot avatar'
                             />
-                            <span>{row.bot?.name}</span>
+                            <b>{row.bot?.name}</b>
                           </Stack>
                         </NavigationLink>
                       </TableCell>
                       <TableCell
-                        align='right'
+                        align='center'
                         sx={{
                           color: '#1976d2 !important',
                           fontWeight: 'bold !important',
@@ -195,7 +204,7 @@ export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
                               handleOpenAjustInvestment(row)
                             }
                             handleUpdateStatus={(value) =>
-                              handleUpdateStatus(row?.bot?.id, value)
+                              handleUpdateStatus(row, value)
                             }
                             t={t}
                           />
@@ -257,6 +266,18 @@ export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
           </Stack>
         </Box>
       </AppModal>
+      <ModalRunBot
+        open={visibleModalRunBot}
+        handleClose={closeModalRunBot}
+        bot={bot?.bot as any}
+        totalInvest={bot?.totalDeposit}
+      />
+      <ModalStopBot
+        bot={bot?.bot as any}
+        open={visibleModalStopBot}
+        handleClose={closeModalStopBot}
+        totalInvest={bot?.totalDeposit}
+      />
     </Box>
   );
 }

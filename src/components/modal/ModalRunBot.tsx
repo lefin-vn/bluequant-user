@@ -14,7 +14,7 @@ import { useTranslations } from 'next-intl';
 
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
-import { getBotPStatsStart, getBotSlice } from '@/redux/slices/bot-slice';
+import { getBotSlice, getBotTransactionStart } from '@/redux/slices/bot-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
@@ -85,17 +85,19 @@ export function ModalRunBot({
   handleClose,
   bot,
   isOnDetail = false,
+  totalInvest = 0,
 }: {
   open: boolean;
   handleClose: () => void;
   bot: BotDto;
   isOnDetail?: boolean;
+  totalInvest?: number;
 }) {
   const t = useTranslations('index');
   const [amount, setAmount] = useState<number>();
   const [isLoading, setIsLoading] = useState(false);
   const { usdtBalance } = useAppSelector(getWalletSlice);
-  const { paramsGetBotPStatsList } = useAppSelector(getBotSlice);
+  const { paramsGetBotTransaction } = useAppSelector(getBotSlice);
   const { myProfile } = useAppSelector(getUserSlice);
   const { setBot } = useContext(ServerSideContext);
   const [checked, setChecked] = useState(false);
@@ -110,7 +112,7 @@ export function ModalRunBot({
         const res = await botRequest.getDetail(bot?.id as number);
         setBot && setBot(res);
       } else {
-        dispatch(getBotPStatsStart(paramsGetBotPStatsList));
+        dispatch(getBotTransactionStart(paramsGetBotTransaction));
       }
       setIsLoading(false);
       handleClose();
@@ -122,9 +124,6 @@ export function ModalRunBot({
     }
   };
 
-  const myBotTransaction = bot?.botUserStatistic?.find(
-    (item) => item.userId === myProfile?.id
-  );
   return (
     <AppModal open={open} onClose={handleClose}>
       <Backdrop
@@ -156,7 +155,7 @@ export function ModalRunBot({
             fontWeight={700}
             fontSize={14}
           >
-            {`${FormatUtil.formatCurrency(myBotTransaction?.totalDeposit) || 0} `}
+            {`${FormatUtil.formatCurrency(totalInvest) || 0} `}
             <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
           </Typography>
         </LabelAmount>

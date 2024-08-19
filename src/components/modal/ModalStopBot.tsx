@@ -1,27 +1,20 @@
 import { AppModal } from '@/components/modal/AppModal';
-import {
-  Backdrop,
-  CircularProgress,
-  InputBase,
-  Stack,
-  styled,
-} from '@mui/material';
+import { Backdrop, CircularProgress, Stack, styled } from '@mui/material';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useTranslations } from 'next-intl';
 
+import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
-import { getBotPStatsStart, getBotSlice } from '@/redux/slices/bot-slice';
+import { getBotSlice, getBotTransactionStart } from '@/redux/slices/bot-slice';
+import { getUserSlice } from '@/redux/slices/user-slice';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
 import { FormatUtil } from '@/utils/format';
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import { toast } from 'react-toastify';
-import { getUserSlice } from '@/redux/slices/user-slice';
-import { useContext } from 'react';
-import { ServerSideContext } from '@/context/ServerSideContext';
 
 const LabelAmount = styled('div')(({ theme }) => ({
   fontSize: 14,
@@ -47,16 +40,18 @@ export function ModalStopBot({
   handleClose,
   bot,
   isOnDetail = false,
+  totalInvest = 0,
 }: {
   open: boolean;
   handleClose: () => void;
   bot: BotDto;
   isOnDetail?: boolean;
+  totalInvest?: number;
 }) {
   const t = useTranslations('index');
   const [isLoading, setIsLoading] = useState(false);
   const { usdtBalance } = useAppSelector(getWalletSlice);
-  const { paramsGetBotPStatsList } = useAppSelector(getBotSlice);
+  const { paramsGetBotTransaction } = useAppSelector(getBotSlice);
   const { myProfile } = useAppSelector(getUserSlice);
   const { setBot } = useContext(ServerSideContext);
   const dispatch = useAppDispatch();
@@ -67,12 +62,11 @@ export function ModalStopBot({
         status: BotTransactionStatus.STOPPED,
       });
       toast.success(t('successfully_val', { value: 'stop' }));
-
       if (isOnDetail) {
         const res = await botRequest.getDetail(bot?.id as number);
         setBot && setBot(res);
       } else {
-        dispatch(getBotPStatsStart(paramsGetBotPStatsList));
+        dispatch(getBotTransactionStart(paramsGetBotTransaction));
       }
       setIsLoading(false);
       handleClose();
@@ -82,9 +76,6 @@ export function ModalStopBot({
     }
   };
 
-  const myBotTransaction = bot?.botUserStatistic?.find(
-    (item) => item.userId === myProfile?.id
-  );
   return (
     <AppModal open={open} onClose={handleClose}>
       <Backdrop
@@ -110,7 +101,7 @@ export function ModalStopBot({
         </LabelAmount>
         <LabelBalance>
           {t('balance_val', {
-            value: FormatUtil.formatCurrency(myBotTransaction?.totalDeposit),
+            value: FormatUtil.formatCurrency(totalInvest),
           })}
         </LabelBalance>
       </Stack>
