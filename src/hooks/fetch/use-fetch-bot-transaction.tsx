@@ -54,8 +54,16 @@ export const useFetchBotTransaction = (
     });
   };
 
+  const handleChangePage = (page: number) => {
+    fetchBotTransaction({
+      ...paramsGetBotTransaction,
+      page: page - 1,
+    });
+  };
+
   return {
     handleResetFilter,
     handleFilter,
+    handleChangePage,
   };
 };

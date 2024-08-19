@@ -1,3 +1,13 @@
+import { AppBackdrop } from '@/components/AppBackdrop';
+import { EmptyData } from '@/components/EmptyData';
+import { AppModal } from '@/components/modal/AppModal';
+import { BotUserStatistics } from '@/dto/bot-dto/bot-dto';
+import { useVisible } from '@/hooks/use-visible';
+import { getBotSlice, getBotTransactionStart } from '@/redux/slices/bot-slice';
+import { getWalletSlice } from '@/redux/slices/wallet-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { botAuthRequest } from '@/request/bot.request';
+import { GenerateUtil } from '@/utils/generate';
 import {
   Box,
   Paper,
@@ -12,9 +22,7 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
-import { AppModal } from '@/components/modal/AppModal';
-import { ListInvestData } from '@/data/my-page-wallet-data';
-import { useVisible } from '@/hooks/use-visible';
+import { toast } from 'react-toastify';
 import {
   BtnModalCancel,
   BtnModalSave,
@@ -28,16 +36,25 @@ import {
   TitleTableCell,
 } from '../styles/user-investment-table-style';
 import { RenderStatusContent } from './UserInvestmentStatusContent';
-import { EmptyData } from '@/components/EmptyData';
-import { BotUserStatistics } from '@/dto/bot-dto/bot-dto';
 
 export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
   const [inputValueCapital, setInputValueCapital] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const { usdtBalance } = useAppSelector(getWalletSlice);
+  const [bot, setBot] = useState<BotUserStatistics>();
+  const dispatch = useAppDispatch();
+  const { paramsGetBotTransaction } = useAppSelector(getBotSlice);
 
   const {
     open: editCapital,
     handleOpen: handleOpenEditCapital,
     handleClose: handleCloseEditCapital,
+  } = useVisible();
+
+  const {
+    open: withdraw,
+    handleOpen: handleOpenWithdraw,
+    handleClose: handleCloseWithdraw,
   } = useVisible();
   const t = useTranslations('index');
 
@@ -45,10 +62,69 @@ export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
     setInputValueCapital(event.target.value);
   };
 
-  console.log('datadata', data);
+  const handleDeposit = async () => {
+    try {
+      setIsLoading(true);
+      await botAuthRequest.deposit(bot?.bot?.id, {
+        amount: Number(inputValueCapital),
+      });
+      toast.success(t('deposit_successfully'));
+      setIsLoading(false);
+      handleCloseEditCapital();
+      dispatch(getBotTransactionStart(paramsGetBotTransaction));
+    } catch (error: any) {
+      toast.error(error.data.message);
+      setIsLoading(false);
+    } finally {
+      setInputValueCapital('');
+    }
+  };
 
+  const handleWithdraw = async () => {
+    try {
+      setIsLoading(true);
+      await botAuthRequest.withdraw(bot?.bot?.id, {
+        amount: Number(inputValueCapital),
+      });
+      toast.success(t('withdraw_successfully'));
+      setIsLoading(false);
+      handleCloseWithdraw();
+      dispatch(getBotTransactionStart(paramsGetBotTransaction));
+    } catch (error: any) {
+      toast.error(error.data.message);
+      setIsLoading(false);
+    } finally {
+      setInputValueCapital('');
+    }
+  };
+
+  const handleUpdateStatus = async (botId, value) => {
+    try {
+      setIsLoading(true);
+      await botAuthRequest.updateBotTransaction(botId, {
+        status: value,
+      });
+      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'bot'));
+      setIsLoading(false);
+      dispatch(getBotTransactionStart(paramsGetBotTransaction));
+    } catch (error: any) {
+      toast.error(error.data.message);
+      setIsLoading(false);
+    }
+  };
+
+  const handleDepositOpen = (bot: BotUserStatistics) => {
+    handleOpenEditCapital();
+    setBot(bot);
+  };
+
+  const handleWithdrawOpen = (bot: BotUserStatistics) => {
+    handleOpenWithdraw();
+    setBot(bot);
+  };
   return (
     <Box marginTop={3}>
+      <AppBackdrop isLoading={isLoading} />
       <TableContainer className='app-table' component={Paper}>
         <Table sx={{ minWidth: 900 }} aria-label='simple table'>
           {data && data?.length > 0 ? (
@@ -101,7 +177,11 @@ export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
                           <Stack gap='10px' width='65%'>
                             <RenderStatusContent
                               status={row.status}
-                              handleOpenEditCapital={handleOpenEditCapital}
+                              handleOpenDeposit={() => handleDepositOpen(row)}
+                              handleUpdateStatus={(value) =>
+                                handleUpdateStatus(row?.bot?.id, value)
+                              }
+                              handleOpenWithdraw={() => handleWithdrawOpen(row)}
                               t={t}
                             />
                           </Stack>
@@ -121,14 +201,16 @@ export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
         <Box px={2}>
           <Stack flexDirection='column' gap={3}>
             <Typography variant={'h5' as any} component='p' align='center'>
-              {t('edit_capital')}
+              {t('deposit_val', { value: '' })}
             </Typography>
             <Stack flexDirection='column' gap={3}>
-              <LabelNameBot>Bot Name</LabelNameBot>
+              <LabelNameBot>{bot?.bot?.name}</LabelNameBot>
               <Stack flexDirection='column' gap={1.5}>
                 <Stack justifyContent='space-between'>
                   <LabelMount>{t('amount')}</LabelMount>
-                  <LabelBalance> Balance: 1,000 USDT</LabelBalance>
+                  <LabelBalance>
+                    {t('balance_val', { value: usdtBalance })}
+                  </LabelBalance>
                 </Stack>
                 <Stack
                   borderRadius={1.5}
@@ -153,6 +235,50 @@ export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
                 className='custom'
                 variant='contained'
                 disabled={!inputValueCapital}
+                onClick={handleDeposit}
+              >
+                {t('save')}
+              </BtnModalSave>
+            </Stack>
+          </Stack>
+        </Box>
+      </AppModal>
+      <AppModal open={withdraw} onClose={handleCloseWithdraw}>
+        <Box px={2}>
+          <Stack flexDirection='column' gap={3}>
+            <Typography variant={'h5' as any} component='p' align='center'>
+              {t('withdraw')}
+            </Typography>
+            <Stack flexDirection='column' gap={3}>
+              <LabelNameBot>{bot?.bot?.name}</LabelNameBot>
+              <Stack flexDirection='column' gap={1.5}>
+                <Stack justifyContent='space-between'>
+                  <LabelMount>{t('amount')}</LabelMount>
+                  <LabelBalance>
+                    {t('balance_val', { value: bot?.totalDeposit })}
+                  </LabelBalance>
+                </Stack>
+                <Stack
+                  borderRadius={1.5}
+                  border='2px solid rgba(42, 133, 255, 0.25)'
+                >
+                  <LabelModalInput>USDT</LabelModalInput>
+                  <CapitalModalInput
+                    value={inputValueCapital}
+                    onChange={handleChangeCapital}
+                  ></CapitalModalInput>
+                </Stack>
+              </Stack>
+            </Stack>
+            <Stack gap={2} justifyContent='center'>
+              <BtnModalCancel variant='outlined' onClick={handleCloseWithdraw}>
+                {t('cancel')}
+              </BtnModalCancel>
+              <BtnModalSave
+                className='custom'
+                variant='contained'
+                disabled={!inputValueCapital}
+                onClick={handleWithdraw}
               >
                 {t('save')}
               </BtnModalSave>

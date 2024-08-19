@@ -17,6 +17,7 @@ import { useAppSelector } from '@/redux/store';
 import { getBotSlice } from '@/redux/slices/bot-slice';
 import { BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
 import { FormatUtil } from '@/utils/format';
+import { AppPagination } from '@/components/Pagination';
 
 const TitleTotal = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -40,18 +41,22 @@ export function UserInvestment() {
   const t = useTranslations('index');
   const { botTransactions, paramsGetBotTransaction } =
     useAppSelector(getBotSlice);
-  const { handleFilter } = useFetchBotTransaction(paramsGetBotTransaction);
+  const { handleFilter, handleChangePage } = useFetchBotTransaction(
+    paramsGetBotTransaction
+  );
 
   const handleChangeSelectStatus = (event: SelectChangeEvent) => {
     setStatus(event.target.value as any);
+    const status =
+      event.target.value === 'all' ? '' : (event.target.value as any);
     handleFilter({
       ...paramsGetBotTransaction,
-      status: event.target.value as any,
+      status,
     });
   };
 
   const totalInvest = botTransactions.data?.reduce(
-    (total, item) => total + item.totalDeposit,
+    (total, item) => total + Number(item.totalDeposit),
     0
   );
   return (
@@ -87,6 +92,13 @@ export function UserInvestment() {
           </Stack>
         </Stack>
         <UserInvestmentTable data={botTransactions.data} />
+        {!!botTransactions?.meta?.itemCount && (
+          <AppPagination
+            callbackChangePage={handleChangePage}
+            count={botTransactions.meta.pageCount}
+            page={botTransactions.meta.page + 1}
+          />
+        )}
       </InvestmentCardWhiteShadow>
     </MainUserContentTab>
   );

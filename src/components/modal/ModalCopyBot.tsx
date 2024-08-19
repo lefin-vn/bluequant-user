@@ -149,7 +149,7 @@ export function ModalCopyBot({
       >
         <b> {t('copy_bot')}</b>
       </Typography>
-      <LabelRental>
+      {/* <LabelRental>
         <b>{t('rental_period')}</b>
       </LabelRental>
       <Select
@@ -200,7 +200,7 @@ export function ModalCopyBot({
         <MenuItem value={GetAlphaPStatisticsSort.topAum}>CCCC</MenuItem>
         <MenuItem value={GetAlphaPStatisticsSort.topPrice}>DDD</MenuItem>
         <MenuItem value={GetAlphaPStatisticsSort.topGeneratedFee}>E</MenuItem>
-      </Select>
+      </Select> */}
       <Stack justifyContent='space-between'>
         <LabelAmount>
           <b>{t('amount')}</b>

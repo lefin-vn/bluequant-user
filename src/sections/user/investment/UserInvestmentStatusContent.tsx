@@ -6,35 +6,56 @@ import {
   BtnEdit,
   BtnStop,
 } from '../styles/user-investment-status-content-style';
+import { BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
 
 export const RenderStatusContent = ({
   status,
-  handleOpenEditCapital,
+  handleOpenDeposit,
   t,
+  handleUpdateStatus,
+  handleOpenWithdraw,
 }: {
   status: string;
-  handleOpenEditCapital: () => void;
+  handleOpenDeposit: () => void;
   t: any;
+  handleUpdateStatus: (value) => void;
+  handleOpenWithdraw: () => void;
 }) => {
   switch (status) {
-    case 'Running':
+    case BotTransactionStatus.RUNNING:
       return (
         <Fragment>
-          <BtnStop variant='contained'>{t('stop')}</BtnStop>
+          <BtnStop
+            variant='contained'
+            onClick={() => handleUpdateStatus(BotTransactionStatus.STOPPED)}
+          >
+            {t('stop')}
+          </BtnStop>
           <BtnEdit
             className='custom'
             variant='contained'
-            onClick={handleOpenEditCapital}
+            onClick={handleOpenDeposit}
           >
-            {t('edit_capital')}
+            {t('deposit_val', { value: '' })}
           </BtnEdit>
         </Fragment>
       );
-    case 'Stoped':
+    case BotTransactionStatus.STOPPED:
       return (
         <Fragment>
-          <BtnEdit className='custom' variant='contained'>
+          <BtnEdit
+            className='custom'
+            variant='contained'
+            onClick={() => handleUpdateStatus(BotTransactionStatus.RUNNING)}
+          >
             {t('run_bot')}
+          </BtnEdit>
+          <BtnEdit
+            variant='contained'
+            color='warning'
+            onClick={handleOpenWithdraw}
+          >
+            {t('withdraw')}
           </BtnEdit>
         </Fragment>
       );
