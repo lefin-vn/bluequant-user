@@ -33,6 +33,7 @@
     "file-saver": "^2.0.5",
     "formik": "^2.4.5",
     "husky": "^8.0.3",
+    "lodash": "^4.17.21",
     "lodash.debounce": "^4.0.8",
     "lodash.pick": "^4.4.0",
     "lodash.set": "^4.3.2",

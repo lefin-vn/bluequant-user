@@ -52,7 +52,7 @@ const transactionTableTypeColors = {
   [TransactionTableType.SELL_ALPHA]: '#D2311B',
   [TransactionTableType.ERC20_APPROVE]: '#E45F35',
   [TransactionTableType.MINT_ALPHA]: '#674ee594',
-  [TransactionTableType.UPDATE_ALPHA]: '#ffa500a8',
+  [TransactionTableType.UPDATE_ALPHA]: '#ff007691',
 };
 
 const alphaStatusColors = {

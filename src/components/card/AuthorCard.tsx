@@ -16,13 +16,21 @@ import {
   CardContent,
   CardHeader,
   CardMedia,
+  Divider,
   Grid,
+  Stack,
   styled,
   Typography,
 } from '@mui/material';
+import { ContentCopy } from '@mui/icons-material';
 import { useTranslations } from 'next-intl';
 import { useCallback } from 'react';
 import { HeartFillSvg } from '../svgs/HeartFill';
+import { GenerateUtil } from '@/utils/generate';
+import Constants from '@/utils/constant';
+import { AppTooltip } from '../tooltip/AppTooltip';
+import { FormatUtil } from '@/utils/format';
+import { NavigationLink } from '../NavigationLink';
 
 const StyleAuthorCard = styled(CardWhiteShadow)(({ theme }) => ({
   padding: '0 0 16px',
@@ -53,10 +61,7 @@ const StyleCardContent = styled(CardContent)(({ theme }) => ({
 
 const StyleBoxContentHeader = styled(Box)(({ theme }) => ({
   textAlign: 'center',
-  paddingBottom: 16,
-  marginBottom: 16,
-  borderBottom: '1px solid #EFEFEF',
-
+  // paddingBottom: 16,
   h5: {
     fontSize: 24,
     fontWeight: 600,
@@ -110,7 +115,7 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
   const t = useTranslations('index');
   const dispatch = useAppDispatch();
   const { myProfile, authorList } = useAppSelector(getUserSlice);
-
+  const checkMyAuthor = myProfile?.id === author?.id;
   const checkFavoriteAuthor =
     !!myProfile?.id &&
     !!author?.userFavorite?.followerIds?.includes(myProfile?.id);
@@ -144,28 +149,103 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
       <StyleCard>
         <CardMedia
           component='img'
-          src='/images/cover-image-default.png'
+          src={
+            GenerateUtil.url(author.coverPhoto) || Constants.defaultCoverPhoto
+          }
           height='70'
         />
         <StyleCardHeader
           avatar={
             <StyleCardAvatar
-              src='/images/avatar_default.png'
+              src={
+                GenerateUtil.url(author.avatar) || Constants.defaultUserImage
+              }
               sx={{ width: 90, height: 90 }}
             />
           }
         />
         <StyleCardContent>
           <StyleBoxContentHeader>
-            <Typography variant={'h5' as any}>
-              {author.name || 'UNKNOWN'}
-            </Typography>
+            {author.name ? (
+              <NavigationLink
+                href={
+                  checkMyAuthor
+                    ? `/my-profile`
+                    : `/author/${author.name}_${author.id}`
+                }
+                style={{ textDecoration: 'none' }}
+              >
+                <Typography
+                  variant={'h5' as any}
+                  sx={{ minHeight: '40px', color: 'black' }}
+                  className='ellipsis'
+                >
+                  {author.name}
+                </Typography>
+              </NavigationLink>
+            ) : (
+              <Typography
+                variant={'h5' as any}
+                sx={{ height: '40px', color: 'black' }}
+                className='ellipsis'
+              >
+                {author.name || ''}
+              </Typography>
+            )}
+          </StyleBoxContentHeader>
+          <Stack
+            flexDirection='column'
+            justifyContent='center'
+            alignItems='center'
+          >
             <Typography variant={'body2' as any}>
               {t('favorites_val', {
                 value: author?.userFavorite?.followerIds?.length || 0,
               })}
             </Typography>
-          </StyleBoxContentHeader>
+            <Stack justifyContent='center' alignItems='center' mt={1}>
+              <Typography
+                variant={'body2Semi' as any}
+                color='text.primary'
+                sx={{ fontSize: '13px' }}
+              >
+                <AppTooltip
+                  className='primary'
+                  title={author.evmAddress}
+                  arrow
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    e.preventDefault();
+                  }}
+                >
+                  <Box
+                    onClick={() =>
+                      window.open(
+                        `${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/tx/${author.evmAddress}`,
+                        '_blank',
+                        'noopener,noreferrer'
+                      )
+                    }
+                    className='hover'
+                  >
+                    {FormatUtil.ellipsisAddress(author.evmAddress as any)}
+                  </Box>
+                </AppTooltip>
+              </Typography>
+
+              <AppTooltip title={'Copy'} className='primary' arrow>
+                <ContentCopy
+                  fontSize='small'
+                  sx={{ marginLeft: '6px', fontSize: '13px' }}
+                  className='hover'
+                  onClick={() => {
+                    navigator.clipboard.writeText(author?.evmAddress);
+                  }}
+                />
+              </AppTooltip>
+            </Stack>
+          </Stack>
+          <Divider sx={{ margin: '12px 0' }} />
           <StyleBoxContent container spacing='16px'>
             <Grid item xs={6} sx={{ textAlign: 'center' }}>
               <p className='token'>{`${author.userStatistic?.currentAum || 1000} USDT`}</p>
@@ -180,15 +260,11 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
         <StyleCardActions>
           {checkFavoriteAuthor ? (
             <Button
-              variant='contained'
+              variant='outlined'
               onClick={checkLogin(handleFavoriteAlpha)}
               startIcon={<HeartFillSvg />}
+              className='custom'
               sx={{
-                backgroundColor: '#ff69b4',
-                color: 'white',
-                '&:hover': {
-                  backgroundColor: '#ff1493',
-                },
                 padding: '10px 20px',
                 borderRadius: '8px',
               }}
@@ -197,8 +273,9 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
             </Button>
           ) : (
             <Button
+              disabled={checkMyAuthor}
               className='custom'
-              variant='contained'
+              variant='outlined'
               onClick={checkLogin(handleFavoriteAlpha)}
             >
               {t('add_to_favorite')}
