@@ -1,40 +1,56 @@
-import { Button, Stack, styled } from '@mui/material';
-import { IThemeCustom } from '../../theme/theme';
-
+import { BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
 import { Fragment } from 'react';
 import {
   BtnEdit,
+  BtnRun,
   BtnStop,
 } from '../styles/user-investment-status-content-style';
 
 export const RenderStatusContent = ({
   status,
-  handleOpenEditCapital,
+  handleOpenAjustInvestment,
   t,
+  handleUpdateStatus,
 }: {
   status: string;
-  handleOpenEditCapital: () => void;
+  handleOpenAjustInvestment: (value) => void;
   t: any;
+  handleUpdateStatus: (value) => void;
 }) => {
   switch (status) {
-    case 'Running':
+    case BotTransactionStatus.RUNNING:
       return (
         <Fragment>
-          <BtnStop variant='contained'>{t('stop')}</BtnStop>
+          <BtnStop
+            variant='contained'
+            onClick={() => handleUpdateStatus(BotTransactionStatus.STOPPED)}
+          >
+            {t('stop')}
+          </BtnStop>
           <BtnEdit
             className='custom'
             variant='contained'
-            onClick={handleOpenEditCapital}
+            onClick={handleOpenAjustInvestment}
           >
-            {t('edit_capital')}
+            {t('invest_more')}
           </BtnEdit>
         </Fragment>
       );
-    case 'Stoped':
+    case BotTransactionStatus.STOPPED:
       return (
         <Fragment>
-          <BtnEdit className='custom' variant='contained'>
+          <BtnRun
+            variant='contained'
+            onClick={() => handleUpdateStatus(BotTransactionStatus.RUNNING)}
+          >
             {t('run_bot')}
+          </BtnRun>
+          <BtnEdit
+            className='custom'
+            variant='contained'
+            onClick={handleOpenAjustInvestment}
+          >
+            {t('invest_more')}
           </BtnEdit>
         </Fragment>
       );

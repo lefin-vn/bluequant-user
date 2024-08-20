@@ -110,7 +110,7 @@ export function CreateBotSelectAlphasFooter({
                   Review
                 </Button>
                 <Button className='custom' variant='contained' onClick={onSave}>
-                  Save change
+                  Next
                 </Button>
               </StackBtnGroup>
             </Stack>

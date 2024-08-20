@@ -18,28 +18,30 @@ export const botPStatsByRangeData: Record<StatisticRange, StatisticsDto> = {
     sharpe: 17.56,
     turnover: -12.34,
     dd: 14.58,
-    sinceDOB: 12,
   },
   [StatisticRange.ONE_MONTH]: {
     return: 25.45,
     sharpe: 30.45,
     turnover: 35.23,
     dd: -13.45,
-    sinceDOB: 12,
   },
   [StatisticRange.THREE_MONTHS]: {
     return: 45.67,
     sharpe: 23.56,
     turnover: 24.78,
     dd: 31.25,
-    sinceDOB: 12,
   },
   [StatisticRange.ONE_YEAR]: {
     return: 10.56,
     sharpe: -12.34,
     turnover: 21.58,
     dd: 41.58,
-    sinceDOB: 12,
+  },
+  [StatisticRange.SINCE_DOB]: {
+    return: 35.56,
+    sharpe: -18.34,
+    turnover: 43.58,
+    dd: 25.58,
   },
 };
 

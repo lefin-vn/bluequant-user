@@ -21,9 +21,11 @@ import { IUserPageTab } from '@/dto/user-dto/user.enum';
 import 'swiper/css';
 import { AuthorPageTabName } from '@/dto/user-dto/user.enum';
 import { BoxSwiperHorizontal } from '@/components/swiper/BoxSwiper';
+import { getUserSlice } from '@/redux/slices/user-slice';
 
 export function UserOverviewTopBot({ isAuthorPage }) {
   const { botPStatsList } = useAppSelector(getBotSlice);
+  const { myProfile } = useAppSelector(getUserSlice);
 
   const t = useTranslations('index');
   const isSmDown = useMediaQuery((theme: Theme) =>
@@ -48,8 +50,16 @@ export function UserOverviewTopBot({ isAuthorPage }) {
       <Hidden smDown>
         <AppGrid container spacing={2} minWidth={600}>
           {botPStatsList?.data?.map((item, index) => (
-            <AppGrid key={index} xs={6}>
-              <BotCard bot={item} haveOwned={index % 3 === 0} />
+            <AppGrid key={index} xs={6} className='common-hover'>
+              <BotCard
+                bot={item}
+                haveCopied={
+                  !isAuthorPage &&
+                  item?.botUserStatistic?.some(
+                    (value) => value.userId === myProfile?.id
+                  )
+                }
+              />
             </AppGrid>
           ))}
         </AppGrid>
@@ -64,7 +74,15 @@ export function UserOverviewTopBot({ isAuthorPage }) {
           >
             {botPStatsList?.data?.map((item, index) => (
               <SwiperSlide key={index}>
-                <BotCard bot={item} haveOwned={index % 3 === 0} />
+                <BotCard
+                  bot={item}
+                  haveCopied={
+                    !isAuthorPage &&
+                    item?.botUserStatistic?.some(
+                      (value) => value.userId === myProfile?.id
+                    )
+                  }
+                />
               </SwiperSlide>
             ))}
           </Swiper>

@@ -12,7 +12,12 @@ import React from 'react';
 import 'swiper/css';
 import { BotTemporaryAlphaCard } from './BotTemporaryAlphaCard';
 
-export const BotTemporaryDetailStructure = ({ bot }: { bot?: BotDto }) => {
+type Props = {
+  bot?: BotDto;
+  isCreatedBot?: boolean;
+};
+
+export const BotTemporaryDetailStructure = ({ bot, isCreatedBot }: Props) => {
   const t = useTranslations('index');
   const dispatch = useAppDispatch();
 
@@ -29,31 +34,33 @@ export const BotTemporaryDetailStructure = ({ bot }: { bot?: BotDto }) => {
     >
       <Stack justifyContent='space-between' alignItems='center'>
         <Typography variant={'body2' as any}>
-          {t('total_alphas_val', { value: 8 })}
+          {t('total_alphas_val', { value: bot?.botCompositions?.length })}
         </Typography>
-        <Button
-          startIcon={<BlackEditIconSvg />}
-          variant='outlined'
-          sx={{
-            px: 2,
-            py: 1.5,
-            color: '#000000 ',
-            background: '#FFFFFF',
-            '&:hover': {
+        {isCreatedBot && (
+          <Button
+            startIcon={<BlackEditIconSvg />}
+            variant='outlined'
+            sx={{
+              px: 2,
+              py: 1.5,
+              color: '#000000 ',
               background: '#FFFFFF',
-            },
-          }}
-          onClick={() =>
-            dispatch(
-              setModalFullLayout({
-                visible: true,
-                modalLayout: ModalLayout.UPDATE_BOT,
-              })
-            )
-          }
-        >
-          {t('edit')}
-        </Button>
+              '&:hover': {
+                background: '#FFFFFF',
+              },
+            }}
+            onClick={() =>
+              dispatch(
+                setModalFullLayout({
+                  visible: true,
+                  modalLayout: ModalLayout.UPDATE_BOT,
+                })
+              )
+            }
+          >
+            {t('edit')}
+          </Button>
+        )}
       </Stack>
       <AppGrid
         container
@@ -64,8 +71,9 @@ export const BotTemporaryDetailStructure = ({ bot }: { bot?: BotDto }) => {
           bot?.botCompositions?.map((item, index) => (
             <AppGrid key={index} xs={12} sm={6}>
               <BotTemporaryAlphaCard
-                alphaPerformance={item.alphaPerformance}
-                alpha={item}
+                alphaPerformance={item.alpha.alphaPerformance}
+                alpha={item.alpha}
+                structureVal={item.value}
               />
             </AppGrid>
           ))

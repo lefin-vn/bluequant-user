@@ -2,12 +2,14 @@
 
 import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDirectionMonthLabel';
 import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
+import { ChipBotStatus } from '@/components/chip/AppChip';
 import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';
 import { BiggerRedHeartBorder } from '@/components/svgs/BiggerRedHeartBorder';
 import { botPStatsData } from '@/data/bot-detail-data';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
+import { BotStatus } from '@/dto/bot-dto/bot.enum';
 import { useIntlRouter } from '@/navigation';
 import {
   setSnackBarMessage,
@@ -18,6 +20,7 @@ import Constants from '@/utils/constant';
 import { GenerateUtil } from '@/utils/generate';
 import {
   Avatar,
+  Button,
   Divider,
   Hidden,
   Theme,
@@ -80,10 +83,16 @@ const BotCreatorInfo = ({ name }: { name: string }) => {
 
 type IBotDetailInfo = {
   bot?: BotDto;
+  handleEditBot?: (bot: BotDto) => void;
+  isCreatedBot?: boolean;
 };
 
 // #RESPONSIVE
-export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
+export const BotDetailInfo = ({
+  bot,
+  handleEditBot,
+  isCreatedBot,
+}: IBotDetailInfo) => {
   const t = useTranslations('index');
   const [isRedHeart, setIsRedHeart] = useState<boolean>(false);
 
@@ -130,6 +139,19 @@ export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
               <Stack direction='row' alignItems='center' spacing={1}>
                 <BotCreatorInfo name={bot?.creator?.name || 'Creator name'} />
               </Stack>
+              <Stack
+                flexDirection={'row'}
+                gap={1}
+                alignItems={'center'}
+                mt={2}
+                flex={1}
+              >
+                <ChipBotStatus
+                  sx={{ padding: 1, width: '100%' }}
+                  label={bot?.status}
+                  className={bot?.status}
+                />
+              </Stack>
             </AppGrid>
           </AppGrid>
         ) : (
@@ -142,7 +164,12 @@ export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
             alt='bot detail avatar'
           />
         )}
-        <AppGrid container rowGap={3}>
+        <AppGrid
+          container
+          width={'100%'}
+          columnSpacing={{ xs: 0, sm: 5 }}
+          rowGap={3}
+        >
           <Fragment>
             <Hidden smDown>
               <AppGrid xs={4} sx={{ pl: 0 }}>
@@ -151,6 +178,19 @@ export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
                 </Typography>
                 <Stack spacing={{ xs: 1 }} sx={{ mt: 1.5 }}>
                   <BotCreatorInfo name={bot?.creator?.name || 'Creator name'} />
+                </Stack>
+                <Stack
+                  flexDirection={'row'}
+                  gap={1}
+                  alignItems={'center'}
+                  mt={2}
+                  flex={1}
+                >
+                  <ChipBotStatus
+                    sx={{ padding: 1, width: '100%' }}
+                    label={bot?.status}
+                    className={bot?.status}
+                  />
                 </Stack>
               </AppGrid>
             </Hidden>
@@ -201,6 +241,23 @@ export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
               </Typography>
             </CardDarkGrey>
           </AppGrid>
+          {bot?.status === BotStatus.TEMPORARY && isCreatedBot && (
+            <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
+              <Button
+                variant='contained'
+                className='custom'
+                onClick={() => {
+                  handleEditBot &&
+                    handleEditBot({
+                      ...bot,
+                      status: BotStatus.REGULAR,
+                    });
+                }}
+              >
+                {t('push_on_market')}
+              </Button>
+            </AppGrid>
+          )}
         </AppGrid>
       </Stack>
     </CardWhiteShadow>

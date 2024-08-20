@@ -11,11 +11,12 @@ import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { useContext, useEffect, useState } from 'react';
 import { UpdateBotAddMoreAlphaComponent } from './UpdateBotAddAlphas';
 import { UpdateBotEditAlphasComponent } from './UpdateBotEditAlphas';
+import { useFetchAlgorithm } from '@/hooks/fetch/use-fetch-algorithm';
 
 export function UpdateBotComponent({ onClose }: { onClose: any }) {
   const { updateBotState } = useAppSelector(getBotSlice);
   const { bot, setBot } = useContext(ServerSideContext);
-
+  useFetchAlgorithm();
   const [alphasChecked, setAlphasChecked] = useState<AlphaDto[]>([]);
 
   useEffect(() => {

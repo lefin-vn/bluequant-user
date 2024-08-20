@@ -5,11 +5,14 @@ import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 import { AppGrid } from '../Grid';
 import { ITime } from '@/dto/storage-dto/storage.enum';
+import { AppToggle } from '../toggle/AppToggle';
 
 export const BtnTime = ({
   updateTime,
+  isHiddenSinceDOB,
 }: {
   updateTime: (time: ITime) => void;
+  isHiddenSinceDOB?: boolean;
 }) => {
   const [time, setTime] = useState<ITime>(ITime.LAST_MONTH);
   const t = useTranslations('index');
@@ -24,39 +27,23 @@ export const BtnTime = ({
   };
 
   return (
-    <Box justifyContent='flex-end'>
-      <AppGrid
-        container
-        sx={{
-          textAlign: 'center',
-          cursor: 'pointer',
-          width: '100%',
-          maxWidth: isSmDown ? '100%' : 300,
-          ...(isSmDown && { mt: 2 }),
+    <Box justifyContent='flex-end' display={'flex'}>
+      <AppToggle
+        width={isHiddenSinceDOB ? 150 : 300}
+        onChange={handleTime}
+        defaultValue={ITime.LAST_MONTH}
+        data={{
+          ariaLabel: 'PNL chart time toggle',
+          options: [
+            { value: ITime.LAST_MONTH, label: t(ITime.LAST_MONTH) },
+            {
+              value: ITime.SINCE_DOB,
+              label: t(ITime.SINCE_DOB),
+              disabled: isHiddenSinceDOB,
+            },
+          ],
         }}
-      >
-        {React.Children.toArray(
-          Object.values(ITime).map((cTime, index) => (
-            <AppGrid key={index} xs={6}>
-              <Box
-                sx={
-                  time === cTime
-                    ? { background: '#EFEFEF', borderRadius: 2, py: 0.5 }
-                    : { py: 0.5 }
-                }
-                onClick={() => handleTime(cTime)}
-              >
-                <Typography
-                  variant={'body2Semi' as any}
-                  sx={{ color: '#494E5B' }}
-                >
-                  {t(cTime)}
-                </Typography>
-              </Box>
-            </AppGrid>
-          ))
-        )}
-      </AppGrid>
+      />
     </Box>
   );
 };

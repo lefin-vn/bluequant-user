@@ -28,6 +28,7 @@ import { getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
 import { BotDetailPnlChart } from '@/sections/bot-detail/BotDetailPnlChart';
 import React from 'react';
+import { BotDetailStats } from '@/sections/bot-detail/BotDetailStats';
 
 interface ICreateBot {
   handleBack: () => void;
@@ -103,9 +104,8 @@ export const UserFormCreateBot = ({
                 <FormControl fullWidth>
                   <Select
                     value={formik.values.algorithmId}
-                    defaultValue={1}
                     onChange={(e) =>
-                      formik.setFieldValue('algorithm', e.target.value?.id)
+                      formik.setFieldValue('algorithmId', e.target.value)
                     }
                   >
                     {React.Children.toArray(
@@ -117,6 +117,24 @@ export const UserFormCreateBot = ({
                 </FormControl>
               </Grid>
             </Grid>
+            {errorMessage && (
+              <Alert variant='filled' severity='error' sx={{ mt: 2 }}>
+                {errorMessage}
+              </Alert>
+            )}
+            {isShowChart && (
+              <Box>
+                <FilterLabel>Backtest</FilterLabel>
+                <Grid container spacing={2}>
+                  <Grid item xs={12} sm={8}>
+                    <BotDetailPnlChart isHiddenSinceDOB />
+                  </Grid>
+                  <Grid item xs={12} sm={4}>
+                    <BotDetailStats />
+                  </Grid>
+                </Grid>
+              </Box>
+            )}
             <Box mt={3}>
               <FilterLabel>{t('alpha')}</FilterLabel>
               <CardAlphaGridShare
@@ -130,18 +148,6 @@ export const UserFormCreateBot = ({
                 }}
               />
             </Box>
-            {errorMessage && (
-              <Alert variant='filled' severity='error' sx={{ mt: 2 }}>
-                {errorMessage}
-              </Alert>
-            )}
-
-            {isShowChart && (
-              <Box mt={3} sx={{ width: '100%' }}>
-                <FilterLabel>Backtest</FilterLabel>
-                <BotDetailPnlChart />
-              </Box>
-            )}
 
             <Stack
               justifyContent='space-around'

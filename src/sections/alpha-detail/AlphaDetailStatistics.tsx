@@ -30,6 +30,7 @@ export enum StatisticRange {
   ONE_MONTH,
   THREE_MONTHS,
   ONE_YEAR,
+  SINCE_DOB,
 }
 
 export interface StatisticsDto {
@@ -56,28 +57,30 @@ export function AlphaDetailStatistics() {
       sharpe: alphaPerformance?.sOneWeek,
       turnover: alphaPerformance?.tOneWeek,
       dd: alphaPerformance?.ddOneWeek,
-      sinceDOB: 12,
     },
     [StatisticRange.ONE_MONTH]: {
       return: alphaPerformance?.rOneMonth,
       sharpe: alphaPerformance?.sOneMonth,
       turnover: alphaPerformance?.tOneMonth,
       dd: alphaPerformance?.ddOneMonth,
-      sinceDOB: 12,
     },
     [StatisticRange.THREE_MONTHS]: {
       return: alphaPerformance?.rThreeMonths,
       sharpe: alphaPerformance?.sThreeMonths,
       turnover: alphaPerformance?.tThreeMonths,
       dd: alphaPerformance?.ddThreeMonths,
-      sinceDOB: 12,
     },
     [StatisticRange.ONE_YEAR]: {
       return: alphaPerformance?.rOneYear,
       sharpe: alphaPerformance?.sOneYear,
       turnover: alphaPerformance?.tOneYear,
       dd: alphaPerformance?.ddOneYear,
-      sinceDOB: 12,
+    },
+    [StatisticRange.SINCE_DOB]: {
+      return: alphaPerformance?.rSinceDOB,
+      sharpe: alphaPerformance?.sSinceDOB,
+      turnover: alphaPerformance?.tSinceDOB,
+      dd: alphaPerformance?.ddSinceDOB,
     },
   };
 
@@ -94,7 +97,7 @@ export function AlphaDetailStatistics() {
           rowSpacing={1}
           sx={{ textAlign: 'center', cursor: 'pointer' }}
         >
-          <AppGrid xs={3} sx={{ pl: 0.5 }}>
+          <AppGrid xs={2.4} sx={{ pl: 0.5 }}>
             <Box
               sx={getSxShowStats(StatisticRange.ONE_WEEK)}
               onClick={() => setRangeStats(StatisticRange.ONE_WEEK)}
@@ -102,7 +105,7 @@ export function AlphaDetailStatistics() {
               <Typography variant={'body2Semi' as any}>{t('1w')}</Typography>
             </Box>
           </AppGrid>
-          <AppGrid xs={3}>
+          <AppGrid xs={2.4}>
             <Box
               sx={getSxShowStats(StatisticRange.ONE_MONTH)}
               onClick={() => setRangeStats(StatisticRange.ONE_MONTH)}
@@ -115,7 +118,7 @@ export function AlphaDetailStatistics() {
               </Typography>
             </Box>
           </AppGrid>
-          <AppGrid xs={3}>
+          <AppGrid xs={2.4}>
             <Box
               sx={getSxShowStats(StatisticRange.THREE_MONTHS)}
               onClick={() => setRangeStats(StatisticRange.THREE_MONTHS)}
@@ -128,7 +131,7 @@ export function AlphaDetailStatistics() {
               </Typography>
             </Box>
           </AppGrid>
-          <AppGrid xs={3} sx={{ pr: 0.5 }}>
+          <AppGrid xs={2.4} sx={{ pr: 0.5 }}>
             <Box
               sx={getSxShowStats(StatisticRange.ONE_YEAR)}
               onClick={() => {
@@ -140,6 +143,21 @@ export function AlphaDetailStatistics() {
                 sx={{ color: '#494E5B' }}
               >
                 {t('1y')}
+              </Typography>
+            </Box>
+          </AppGrid>
+          <AppGrid xs={2.4} sx={{ pr: 0.5 }}>
+            <Box
+              sx={getSxShowStats(StatisticRange.SINCE_DOB)}
+              onClick={() => {
+                setRangeStats(StatisticRange.SINCE_DOB);
+              }}
+            >
+              <Typography
+                variant={'body2Semi' as any}
+                sx={{ color: '#494E5B' }}
+              >
+                DOB
               </Typography>
             </Box>
           </AppGrid>
@@ -185,16 +203,6 @@ export function AlphaDetailStatistics() {
           <Typography
             sx={{ textAlign: 'end' }}
           >{`${alphaPerformanceByRange[rangeStats].dd}%`}</Typography>
-        </AppGrid>
-        <AppGrid xs={6}>
-          <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
-            {t('since_dob')}
-          </Typography>
-        </AppGrid>
-        <AppGrid xs={6}>
-          <Typography
-            sx={{ textAlign: 'end' }}
-          >{`${alphaPerformanceByRange[rangeStats].sinceDOB}%`}</Typography>
         </AppGrid>
       </AppGrid>
     </CardWhiteShadow>

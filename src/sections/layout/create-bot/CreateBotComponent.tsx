@@ -19,12 +19,14 @@ import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { CreateBotSelectAlphas } from './CreateBotSelectAlphas';
+import { useIntlRouter } from '@/navigation';
 
 export function CreateBotComponent({ onClose }: { onClose: any }) {
   useFetchAlgorithm();
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isShowChart, setIsShowChart] = useState(false);
+  const router = useIntlRouter();
 
   const [alphasChecked, setAlphasChecked] = useState<AlphaDto[]>([]);
   const t = useTranslations('index');
@@ -50,6 +52,7 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
       description: '',
       price: 0,
       alphaIds: [],
+      algorithmId: 1,
     },
     validationSchema: Yup.object({
       name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
@@ -72,6 +75,7 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
       await botAuthRequest.create(data);
       await toast.success(GenerateUtil.CreateSuccessMsg(t, 'temporary_bot'));
       setIsLoading(false);
+      await router.push('/my-profile?tab=BOT&botStatus=temporary_bot');
       onClose();
     } catch (error: any) {
       setErrorMessage(error.data.message);
@@ -119,16 +123,17 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
     }
   };
 
-  const handleRunBacktest = async () => {
+  const handleRunBacktest = () => {
     setIsLoading(true);
-    await setTimeout(() => {
-      console.log('run backtest');
+    setTimeout(() => {
       setIsLoading(false);
       setIsShowChart(true);
-      window.scrollTo({
-        top: document.body.scrollHeight,
-        behavior: 'smooth',
-      });
+      setTimeout(() => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth',
+        });
+      }, 200);
     }, 2000);
   };
 

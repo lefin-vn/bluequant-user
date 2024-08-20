@@ -44,7 +44,7 @@ export function UpdateBotSelectAlphasFooter({
             </Stack>
             <Stack spacing={2} alignItems='center'>
               <Button variant='outlined' onClick={onReview}>
-                {t('review_val', { value: '' })}
+                {`${t('review_val', { value: '' })} & ${t('run_backtest')}`}
               </Button>
               <Button
                 variant='outlined'

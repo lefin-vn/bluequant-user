@@ -1,4 +1,9 @@
-import { BotDto, GetBotPStatisticsDto } from '@/dto/bot-dto/bot-dto';
+import { BotAlgorithm } from '@/dto/algorithm';
+import {
+  BotDto,
+  GetBotPStatisticsDto,
+  GetBotTransactionDto,
+} from '@/dto/bot-dto/bot-dto';
 import { ErrorAction, PageDto } from '@/dto/common.dto';
 import { createSlice } from '@reduxjs/toolkit';
 import {
@@ -6,11 +11,12 @@ import {
   GetAlgorithm,
   GetBotPStatisticsStart,
   GetBotPStatisticsSuccess,
+  GetBotTransactionStart,
+  GetBotTransactionSuccess,
   UpdateCreateBotState,
 } from '../actions/bot-action';
 import { RootState } from '../store';
-import { get } from 'http';
-import { BotAlgorithm } from '@/dto/algorithm';
+import { BotUserStatistics } from './../../dto/bot-dto/bot-dto';
 
 export enum CreateBotState {
   SELECT_ALPHAS = 'SELECT_ALPHAS',
@@ -29,6 +35,8 @@ export type IBotSlice = {
   createBotState: CreateBotState;
   updateBotState: UpdateBotState;
   algorithms: BotAlgorithm[];
+  botTransactions: PageDto<BotUserStatistics>;
+  paramsGetBotTransaction: GetBotTransactionDto;
 };
 
 const initialState: IBotSlice = {
@@ -38,6 +46,8 @@ const initialState: IBotSlice = {
   createBotState: CreateBotState.SELECT_ALPHAS,
   updateBotState: UpdateBotState.UPDATE_LIST_ALPHAS,
   algorithms: [],
+  botTransactions: {} as any,
+  paramsGetBotTransaction: {},
 };
 
 const sliceName = 'botSlice';
@@ -78,6 +88,20 @@ const botSlice = createSlice({
     getAlgorithms: (state: IBotSlice, { payload }: GetAlgorithm) => {
       state.algorithms = payload;
     },
+    getBotTransactionStart: (
+      state: IBotSlice,
+      { payload }: GetBotTransactionStart
+    ) => {
+      state.loadingGetBotPStatsList = true;
+      state.paramsGetBotTransaction = payload;
+    },
+    getBotTransactionSuccess: (
+      state: IBotSlice,
+      { payload }: GetBotTransactionSuccess
+    ) => {
+      state.loadingGetBotPStatsList = false;
+      state.botTransactions = payload;
+    },
   },
 });
 
@@ -90,6 +114,8 @@ export const {
   updateCreateBotState,
   changeUpdateBotState,
   getAlgorithms,
+  getBotTransactionStart,
+  getBotTransactionSuccess,
 } = botSlice.actions;
 
 export default botSlice.reducer;

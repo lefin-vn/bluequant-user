@@ -6,14 +6,30 @@ import {
   ChildPaddingContainer,
 } from '@/components/card/Container';
 import { AppGrid } from '@/components/Grid';
-import { BotDto } from '@/dto/bot-dto/bot-dto';
-import { BotAction, BotStatus, BotTabName } from '@/dto/bot-dto/bot.enum';
-import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
+import { ServerSideContext } from '@/context/ServerSideContext';
+import { BotDto, BotUserStatistics } from '@/dto/bot-dto/bot-dto';
+import {
+  BotAction,
+  BotStatus,
+  BotTabName,
+  BotTransactionStatus,
+} from '@/dto/bot-dto/bot.enum';
+import { botAuthRequest, botRequest } from '@/request/bot.request';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
-import { Box, Hidden, Theme, useMediaQuery } from '@mui/material';
+import { GenerateUtil } from '@/utils/generate';
+import {
+  Backdrop,
+  Box,
+  CircularProgress,
+  Hidden,
+  Stack,
+  Theme,
+  useMediaQuery,
+} from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { Fragment, useContext, useState } from 'react';
+import { toast } from 'react-toastify';
 import { BotDetailAction } from './BotDetailAction';
 import { BotDetailAumChart } from './BotDetailAumChart';
 import { BotDetailFeesChart } from './BotDetailFeesChart';
@@ -23,16 +39,18 @@ import { BotDetailStats } from './BotDetailStats';
 import { BotDetailStructure } from './BotDetailStructure';
 import { BotDetailTab } from './BotDetailTab';
 import { BotTemporaryDetailStructure } from './BotTemporaryDetailStructure';
-import { ServerSideContext } from '@/context/ServerSideContext';
+import { useAppSelector } from '@/redux/store';
+import { getUserSlice } from '@/redux/slices/user-slice';
 
 // #RESPONSIVE
 export const BotDetailComponent = () => {
   const t = useTranslations('index');
-  const { bot } = useContext(ServerSideContext);
-
+  const { bot, setBot } = useContext(ServerSideContext);
+  const [isLoading, setIsLoading] = useState(false);
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
+  const { myProfile } = useAppSelector(getUserSlice);
 
   const search = useSearchParams();
   // const isBotTemporary =
@@ -41,22 +59,63 @@ export const BotDetailComponent = () => {
   const isBotTemporary = bot?.status === BotStatus.TEMPORARY;
   const tabSearch = search?.get('bot_tab');
   const tab = BotTabName[tabSearch || ''] || BotTabName.CHART;
+  const handleEditBot = async (bot) => {
+    try {
+      setIsLoading(true);
+      await botAuthRequest.update(bot?.id, bot);
+      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'temporary_bot'));
+      const response = await botRequest.getDetail(bot?.id as number);
+      setBot && setBot(response);
+      setIsLoading(false);
+    } catch (error: any) {
+      setIsLoading(false);
+      toast.error(error.data.message);
+    }
+  };
+
+  const myCopiedBot = bot?.botUserStatistic?.find(
+    (item) => item.userId === myProfile?.id
+  );
+
+  const botAction =
+    myCopiedBot && myCopiedBot.status === BotTransactionStatus.RUNNING
+      ? BotAction.STOP_BOT
+      : BotAction.RUN_BOT;
+
+  const isCreatedBot = bot?.creator?.id === myProfile?.id;
+
   return (
     <DefaultLayout>
+      <Backdrop
+        sx={{ color: '#fff', zIndex: (theme) => theme.zIndex.drawer + 1 }}
+        open={isLoading}
+      >
+        <Stack justifyContent='center' alignItems='center' height='100vh'>
+          <CircularProgress />
+        </Stack>
+      </Backdrop>
       <Box>
         <Hidden smDown>
           <BreadCrumbsNav />
         </Hidden>
         <AppContainer sx={{ pt: isSmDown ? 2 : 10, pb: 20 }} maxWidth='xl'>
           <ChildPaddingContainer>
-            <BotDetailInfo bot={bot} />
+            <BotDetailInfo
+              bot={bot}
+              handleEditBot={handleEditBot}
+              isCreatedBot={isCreatedBot}
+            />
             <AppGrid container sx={{ pt: 3 }} columnSpacing={1}>
               <Hidden smUp>
                 <AppGrid xs={12}>
                   <BotDetailStats />
                 </AppGrid>
                 <AppGrid xs={12} sx={{ pt: 1 }}>
-                  <BotDetailAction action={BotAction.COPY_BOT} />
+                  <BotDetailAction
+                    action={BotAction.COPY_BOT}
+                    bot={bot as BotDto}
+                    myBotTransaction={myCopiedBot as BotUserStatistics}
+                  />
                 </AppGrid>
               </Hidden>
               <AppGrid xs={12} sm={8} sx={{ ...(isSmDown && { pt: 3 }) }}>
@@ -70,7 +129,10 @@ export const BotDetailComponent = () => {
                     </Fragment>
                   )}
                   {tab === BotTabName.BOT_STRUCTURE && isBotTemporary && (
-                    <BotTemporaryDetailStructure bot={bot} />
+                    <BotTemporaryDetailStructure
+                      bot={bot}
+                      isCreatedBot={isCreatedBot}
+                    />
                   )}
                   {tab === BotTabName.BOT_STRUCTURE && !isBotTemporary && (
                     <BotDetailStructure bot={bot} />
@@ -81,7 +143,16 @@ export const BotDetailComponent = () => {
                 <AppGrid xs={4}>
                   <BotDetailStats />
                   <Box sx={{ mt: 1 }}>
-                    <BotDetailAction action={BotAction.COPY_BOT} />
+                    <BotDetailAction
+                      action={
+                        !!myCopiedBot || isCreatedBot
+                          ? botAction
+                          : BotAction.COPY_BOT
+                      }
+                      bot={bot as BotDto}
+                      isCreatedBot={isCreatedBot}
+                      myBotTransaction={myCopiedBot as BotUserStatistics}
+                    />
                   </Box>
                 </AppGrid>
               </Hidden>

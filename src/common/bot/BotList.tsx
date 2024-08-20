@@ -53,7 +53,7 @@ export const BotListShare = () => {
         </Hidden>
         {loadingGetBotPStatsList && <LinearProgress sx={{ marginBottom: 2 }} />}
         <Fragment>
-          <BotListByPStatistics data={botPStatsList} />
+          <BotListByPStatistics bots={botPStatsList.data} />
           {!!botPStatsList?.meta?.itemCount && (
             <AppPagination
               callbackChangePage={handleChangePage}

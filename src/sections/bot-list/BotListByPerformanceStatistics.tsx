@@ -9,13 +9,17 @@ import { useSearchParams } from 'next/navigation';
 import React, { memo } from 'react';
 import LazyLoad from 'react-lazyload';
 import { BotCard } from './BotCard';
+import { useAppSelector } from '@/redux/store';
+import { getUserSlice } from '@/redux/slices/user-slice';
 
 const BotListByPStatisticsBase = ({
-  data: { data: bots },
+  bots,
+  isOnProfile,
 }: {
-  data: PageDto<BotDto>;
+  bots: BotDto[];
+  isOnProfile?: boolean;
 }) => {
-  const searchParams = useSearchParams();
+  const { myProfile } = useAppSelector(getUserSlice);
 
   if (!bots || bots?.length == 0) {
     return <EmptyData />;
@@ -26,13 +30,16 @@ const BotListByPStatisticsBase = ({
       <AppGrid container spacing={2}>
         {React.Children.toArray(
           bots?.length > 0 &&
-            bots?.map((item: any, index) => (
+            bots?.map((item: BotDto, index) => (
               <AppGrid xs={12} sm={4}>
                 <LazyLoad style={{ height: '100%' }} height={200} offset={200}>
                   <BotCard
                     bot={item}
-                    haveOwned={
-                      searchParams?.get('tab') == 'BOT' || index % 3 === 0
+                    haveCopied={
+                      !isOnProfile &&
+                      item?.botUserStatistic?.some(
+                        (value) => value.userId === myProfile?.id
+                      )
                     }
                   />
                 </LazyLoad>

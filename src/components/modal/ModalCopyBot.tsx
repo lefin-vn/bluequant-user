@@ -1,12 +1,11 @@
 import { AppModal } from '@/components/modal/AppModal';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import {
+  Backdrop,
   Checkbox,
+  CircularProgress,
   FormControlLabel,
   InputBase,
-  MenuItem,
-  Select,
   Stack,
   styled,
 } from '@mui/material';
@@ -16,6 +15,15 @@ import { useTranslations } from 'next-intl';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { IconArrowRightSvg } from '../svgs/IconArrowRight';
 
+import { ServerSideContext } from '@/context/ServerSideContext';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
+import { getBotSlice, getBotTransactionStart } from '@/redux/slices/bot-slice';
+import { getWalletSlice } from '@/redux/slices/wallet-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { botAuthRequest, botRequest } from '@/request/bot.request';
+import { FormatUtil } from '@/utils/format';
+import { useContext, useState } from 'react';
+import { toast } from 'react-toastify';
 import { NavigationLink } from '../NavigationLink';
 const LabelRental = styled('div')(({ theme }) => ({
   fontSize: 14,
@@ -94,14 +102,54 @@ export function ModalCopyBot({
   totalAlpha = 0,
   open,
   handleClose,
+  bot,
+  isOnDetail,
 }: {
   totalAlpha: number;
   open: boolean;
   handleClose: () => void;
+  bot: BotDto;
+  isOnDetail?: boolean;
 }) {
   const t = useTranslations('index');
+  const [isLoading, setIsLoading] = useState(false);
+  const [amount, setAmount] = useState<number>();
+  const { usdtBalance } = useAppSelector(getWalletSlice);
+  const { paramsGetBotTransaction } = useAppSelector(getBotSlice);
+  const { setBot } = useContext(ServerSideContext);
+  const [checked, setChecked] = useState(false);
+
+  const dispatch = useAppDispatch();
+  const handleRental = async () => {
+    try {
+      setIsLoading(true);
+      await botAuthRequest.deposit(bot?.id, { amount });
+      toast.success(t('deposit_successfully'));
+      if (isOnDetail) {
+        const res = await botRequest.getDetail(bot?.id as number);
+        setBot && setBot(res);
+      } else {
+        dispatch(getBotTransactionStart(paramsGetBotTransaction));
+      }
+      setIsLoading(false);
+      handleClose();
+    } catch (e: any) {
+      setIsLoading(false);
+      await toast.error(e.data.message);
+    } finally {
+      setAmount(undefined);
+    }
+  };
   return (
     <AppModal open={open} onClose={handleClose}>
+      <Backdrop
+        sx={{ color: '#fff', zIndex: (theme) => theme.zIndex.drawer + 1 }}
+        open={isLoading}
+      >
+        <Stack justifyContent='center' alignItems='center' height='100vh'>
+          <CircularProgress />
+        </Stack>
+      </Backdrop>
       <Typography
         id='title'
         variant='h5'
@@ -110,7 +158,7 @@ export function ModalCopyBot({
       >
         <b> {t('copy_bot')}</b>
       </Typography>
-      <LabelRental>
+      {/* <LabelRental>
         <b>{t('rental_period')}</b>
       </LabelRental>
       <Select
@@ -161,17 +209,26 @@ export function ModalCopyBot({
         <MenuItem value={GetAlphaPStatisticsSort.topAum}>CCCC</MenuItem>
         <MenuItem value={GetAlphaPStatisticsSort.topPrice}>DDD</MenuItem>
         <MenuItem value={GetAlphaPStatisticsSort.topGeneratedFee}>E</MenuItem>
-      </Select>
+      </Select> */}
       <Stack justifyContent='space-between'>
         <LabelAmount>
           <b>{t('amount')}</b>
         </LabelAmount>
-        <LabelBalance>Balance: 1,000 USDT</LabelBalance>
+        <LabelBalance>
+          {t('balance_val', {
+            value: FormatUtil.formatCurrency(usdtBalance),
+          })}
+        </LabelBalance>
       </Stack>
       <Box1>
         <Stack>
           <LabelUsdt>USDT</LabelUsdt>
-          <PlaceholderUsdt></PlaceholderUsdt>
+          <PlaceholderUsdt
+            value={amount}
+            onChange={(e) => setAmount(e.target.value as any)}
+            type='number'
+            placeholder='0.00'
+          ></PlaceholderUsdt>
         </Stack>
       </Box1>
       <BoxFour>
@@ -223,7 +280,9 @@ export function ModalCopyBot({
         style={{
           marginTop: 24,
         }}
-        control={<Checkbox defaultChecked />}
+        control={
+          <Checkbox checked={checked} onClick={() => setChecked(!checked)} />
+        }
         label={
           <span>
             <span style={{ fontWeight: 'bold' }}>{t('i_agree_with')}</span>
@@ -251,7 +310,8 @@ export function ModalCopyBot({
         <ButtonConfirm
           className='custom'
           variant='contained'
-          onClick={handleClose}
+          onClick={handleRental}
+          disabled={Number(amount) <= 0 || !checked}
         >
           {t('confirm_&_copy')}
         </ButtonConfirm>

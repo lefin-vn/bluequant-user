@@ -337,6 +337,18 @@
     "add_favorites_successfully": "Add to favorites successfully",
     "remove_favorites_successfully": "Remove favorites successfully",
     "update_on_chain_successfully": "Update on-chain successfully",
-    "remove_favorite": "Remove favorite"
+    "remove_favorite": "Remove favorite",
+    "push_on_market": "Push on market",
+    "user_favorite": "User favorite",
+    "deposit_successfully": "Deposit successfully",
+    "balance_val": "Balance: {value} USDT",
+    "deposit_val": "Deposit {value}",
+    "withdraw_successfully": "Withdraw successfully",
+    "actions": "Actions",
+    "successfully_val": "{value} successfully",
+    "stop_val": "Stop {value}",
+    "total_investment": "Total investment",
+    "adjust_investment": "Adjust Investment",
+    "invest_more": "Invest More"
   }
 }
