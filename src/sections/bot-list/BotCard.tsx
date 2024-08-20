@@ -148,7 +148,7 @@ export function BotCard({
   const dispatch = useAppDispatch();
 
   return (
-    <StyleBotCard>
+    <StyleBotCard className='cm-hv-card'>
       <Stack justifyContent='space-between'>
         <BotInfo bot={bot} />
         <AppSvgIcon

@@ -140,7 +140,7 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
   }, [author.id, checkFavoriteAuthor, dispatch, myProfile?.id]);
 
   return (
-    <StyleAuthorCard>
+    <StyleAuthorCard className='cm-hv-card'>
       <StyleCard>
         <CardMedia
           component='img'

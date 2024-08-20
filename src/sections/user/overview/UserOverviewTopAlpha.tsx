@@ -46,7 +46,7 @@ export const UserOverviewTopAlpha = ({ isAuthorPage }) => {
       <Hidden smDown>
         <AppGrid container spacing={2} minWidth={600}>
           {alphaMarketplace?.data?.map((item, index) => (
-            <AppGrid key={index} xs={6} className='common-hover'>
+            <AppGrid key={index} xs={6}>
               <AlphaCard
                 alphaPerformance={(item as AlphaDto)?.alphaPerformance}
                 haveOwned={index % 3 === 0}

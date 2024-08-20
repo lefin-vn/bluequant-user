@@ -213,7 +213,7 @@ function AlphaCardComponent({
   };
 
   return (
-    <StyleAlphaCard className='alpha-card'>
+    <StyleAlphaCard className='alpha-card cm-hv-card'>
       <Stack justifyContent='space-between'>
         <AlphaInfo alpha={alpha} myProfile={myProfile} />
         {enableCheckBox && (
