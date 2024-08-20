@@ -8,6 +8,7 @@ import { userRequest } from '@/request/user.request';
 const useUserFavorite = (id: number) => {
   const [data, setData] = useState<UserDto[]>([]);
   const [itemCount, setItemCount] = useState<Number>();
+  const [loading, setLoading] = useState(true);
   const { handleClose, open, handleOpen } = useVisible();
   const paramsDefault = {
     page: 0,
@@ -15,17 +16,13 @@ const useUserFavorite = (id: number) => {
     orderBy: 'createdAt',
     sortBy: Sort.DESC,
   };
-
-  useEffect(() => {
-    const fetchData = async () => {
-      const response = await userRequest.getUserFavorite(id, {
-        ...paramsDefault,
-      });
-      setData(response.data as UserDto[]);
-      setItemCount(response.meta.itemCount);
-    };
-    fetchData();
-  }, [id]);
+  const fetchData = async () => {
+    const response = await userRequest.getUserFavorite(id, {
+      ...paramsDefault,
+    });
+    setData(response.data as UserDto[]);
+    setItemCount(response.meta.itemCount);
+  };
 
   const onLoadMore = async (page) => {
     const response = await userRequest.getUserFavorite(id, {
@@ -43,6 +40,9 @@ const useUserFavorite = (id: number) => {
     data,
     itemCount,
     setData,
+    fetchData,
+    setLoading,
+    loading,
   };
 };
 

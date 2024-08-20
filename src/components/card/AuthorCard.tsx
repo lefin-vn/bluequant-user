@@ -31,7 +31,9 @@ import Constants from '@/utils/constant';
 import { AppTooltip } from '../tooltip/AppTooltip';
 import { FormatUtil } from '@/utils/format';
 import { NavigationLink } from '../NavigationLink';
-
+import { DeleteIconSvg } from '../svgs/DeleteIcon';
+import classNames from 'classnames';
+import FavoriteButton from '../button/FavoriteButton';
 const StyleAuthorCard = styled(CardWhiteShadow)(({ theme }) => ({
   padding: '0 0 16px',
   boxShadow: '0px 6px 30px 0px #7676761A',
@@ -119,7 +121,10 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
   const checkFavoriteAuthor =
     !!myProfile?.id &&
     !!author?.userFavorite?.followerIds?.includes(myProfile?.id);
-
+  const caculateAum =
+    author.userStatistic?.depositAmount && author.userStatistic?.withdrawAmount
+      ? `${FormatUtil.formatCurrency(author.userStatistic?.depositAmount - author.userStatistic?.withdrawAmount)}`
+      : '0';
   const handleFavoriteAlpha = useCallback(async () => {
     if (!author?.id || !myProfile?.id) return;
     const newFavoriteUserIds = await userAuthRequest.changeFavoriteAuthor(
@@ -166,32 +171,22 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
         />
         <StyleCardContent>
           <StyleBoxContentHeader>
-            {author.name ? (
-              <NavigationLink
-                href={
-                  checkMyAuthor
-                    ? `/my-profile`
-                    : `/author/${author.name}_${author.id}`
-                }
-                style={{ textDecoration: 'none' }}
-              >
-                <Typography
-                  variant={'h5' as any}
-                  sx={{ minHeight: '40px', color: 'black' }}
-                  className='ellipsis'
-                >
-                  {author.name}
-                </Typography>
-              </NavigationLink>
-            ) : (
+            <NavigationLink
+              href={
+                checkMyAuthor
+                  ? `/my-profile`
+                  : `/author/${author.name}_${author.id}`
+              }
+              style={{ textDecoration: 'none' }}
+            >
               <Typography
                 variant={'h5' as any}
-                sx={{ height: '40px', color: 'black' }}
+                sx={{ minHeight: '40px', color: 'black' }}
                 className='ellipsis'
               >
-                {author.name || ''}
+                {author.name ? author.name : 'View detail'}
               </Typography>
-            )}
+            </NavigationLink>
           </StyleBoxContentHeader>
           <Stack
             flexDirection='column'
@@ -221,7 +216,7 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
                   <Box
                     onClick={() =>
                       window.open(
-                        `${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/tx/${author.evmAddress}`,
+                        `${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${author.evmAddress}`,
                         '_blank',
                         'noopener,noreferrer'
                       )
@@ -248,7 +243,21 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
           <Divider sx={{ margin: '12px 0' }} />
           <StyleBoxContent container spacing='16px'>
             <Grid item xs={6} sx={{ textAlign: 'center' }}>
-              <p className='token'>{`${author.userStatistic?.currentAum || 1000} USDT`}</p>
+              <AppTooltip
+                title={`${caculateAum} USDT`}
+                className='primary'
+                arrow
+              >
+                <Stack direction='row' justifyContent='center'>
+                  <Typography
+                    className={classNames('token', 'ellipsis')}
+                    sx={{ cursor: 'pointer' }}
+                  >
+                    {`${caculateAum}`}
+                  </Typography>
+                  <Typography className={'token'}>$ </Typography>
+                </Stack>
+              </AppTooltip>
               {t('AUM')}
             </Grid>
             <Grid item xs={6} sx={{ textAlign: 'center' }}>
@@ -259,27 +268,19 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
         </StyleCardContent>
         <StyleCardActions>
           {checkFavoriteAuthor ? (
-            <Button
-              variant='outlined'
+            <FavoriteButton
+              checkMyAuthor={checkMyAuthor}
+              startIcon={<DeleteIconSvg />}
+              label={t('remove_favorite')}
               onClick={checkLogin(handleFavoriteAlpha)}
-              startIcon={<HeartFillSvg />}
-              className='custom'
-              sx={{
-                padding: '10px 20px',
-                borderRadius: '8px',
-              }}
-            >
-              {t('remove_favorite')}
-            </Button>
+            />
           ) : (
-            <Button
-              disabled={checkMyAuthor}
-              className='custom'
-              variant='outlined'
+            <FavoriteButton
+              checkMyAuthor={checkMyAuthor}
+              startIcon={<HeartFillSvg />}
+              label={t('add_to_favorite')}
               onClick={checkLogin(handleFavoriteAlpha)}
-            >
-              {t('add_to_favorite')}
-            </Button>
+            />
           )}
         </StyleCardActions>
       </StyleCard>

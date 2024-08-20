@@ -48,6 +48,8 @@ import { GenerateUtil } from '@/utils/generate';
 import Constants from '@/utils/constant';
 import { userAuthRequest, userRequest } from '@/request/user.request';
 import { HeartFillSvg } from '@/components/svgs/HeartFill';
+import FavoriteButton from '@/components/button/FavoriteButton';
+import { DeleteIconSvg } from '@/components/svgs/DeleteIcon';
 
 const AuthorCoverImage = styled('img')(({ theme }) => ({
   width: '100%',
@@ -144,13 +146,14 @@ export const AuthorComponent = () => {
     open: visibleUserFavorite,
     data: dataUserFavorite,
     itemCount: itemCountUserFavorite,
+    fetchData: fetchDataUserFavorite,
     onLoadMore,
+    setLoading: setLoadingUserFavorite,
+    loading: loadingUserFavorite,
   } = useUserFavorite(author?.id as number);
   const dispatch = useAppDispatch();
 
   const t = useTranslations('index');
-  console.log(author);
-  console.log(author?.userFavorite?.followerIds?.length);
   const searchParams = useSearchParams();
   const router = useIntlRouter();
   const isSmDown = useMediaQuery((theme: Theme) =>
@@ -186,6 +189,7 @@ export const AuthorComponent = () => {
     );
     const res = await userRequest.getInfoById(author.id);
     setAuthor(res);
+    setLoadingUserFavorite(true);
   }, [author?.id, checkFavoriteAuthor, dispatch, myProfile?.id]);
   return (
     <DefaultLayout>
@@ -244,8 +248,16 @@ export const AuthorComponent = () => {
                   </Stack>
 
                   <TotalFavorite
-                    onClick={() => openUserFavorite()}
-                    className='hover'
+                    onClick={
+                      author?.userFavorite?.followerIds?.length
+                        ? () => openUserFavorite()
+                        : undefined
+                    }
+                    className={
+                      author?.userFavorite?.followerIds?.length
+                        ? 'hover'
+                        : undefined
+                    }
                   >
                     {t('favorites_val', {
                       value: author?.userFavorite?.followerIds?.length || 0,
@@ -283,26 +295,17 @@ export const AuthorComponent = () => {
                   </Grid>
                   <DividerItem />
                   {checkFavoriteAuthor ? (
-                    <Button
-                      variant='outlined'
+                    <FavoriteButton
+                      startIcon={<DeleteIconSvg />}
+                      label={t('remove_favorite')}
                       onClick={checkLogin(handleFavoriteAlpha)}
-                      startIcon={<HeartFillSvg />}
-                      className='custom'
-                      sx={{
-                        padding: '10px 20px',
-                        borderRadius: '8px',
-                      }}
-                    >
-                      {t('remove_favorite')}
-                    </Button>
+                    />
                   ) : (
-                    <Button
-                      className='custom'
-                      variant='outlined'
+                    <FavoriteButton
+                      startIcon={<HeartFillSvg />}
+                      label={t('add_to_favorite')}
                       onClick={checkLogin(handleFavoriteAlpha)}
-                    >
-                      {t('add_to_favorite')}
-                    </Button>
+                    />
                   )}
                 </SocialNetworkList>
               </InfoWrapper>
@@ -321,9 +324,11 @@ export const AuthorComponent = () => {
               {tabName === AuthorPageTabName.OVERVIEW && (
                 <UserOverview isAuthorPage />
               )}
-              {tabName === AuthorPageTabName.CREATED_BOT && <BotListShare />}
+              {tabName === AuthorPageTabName.CREATED_BOT && (
+                <BotListShare creatorId={author?.id} />
+              )}
               {tabName === AuthorPageTabName.CREATED_ALPHA && (
-                <AlphaListShare />
+                <AlphaListShare params={{ creatorId: author?.id }} />
               )}
             </Box>
           </Box>
@@ -334,6 +339,9 @@ export const AuthorComponent = () => {
           onLoadMore={onLoadMore}
           onClose={closeUserFavorite}
           itemCount={itemCountUserFavorite as number}
+          fetchData={fetchDataUserFavorite}
+          setLoading={setLoadingUserFavorite}
+          loading={loadingUserFavorite}
         />
       </AppContainer>
     </DefaultLayout>

@@ -14,7 +14,11 @@ import { BotListTopWrap } from '@/sections/bot-list/BotListTopWrap';
 import { Hidden, LinearProgress, Theme, useMediaQuery } from '@mui/material';
 import { Fragment } from 'react';
 
-export const BotListShare = () => {
+export const BotListShare = ({
+  creatorId = undefined,
+}: {
+  creatorId?: number;
+}) => {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
@@ -26,7 +30,7 @@ export const BotListShare = () => {
 
   const { handleChangePage, handleChangeSort, formik } = useFetchBotList({
     status: BotStatus.REGULAR,
-    creatorId: myProfile?.id,
+    creatorId: creatorId || myProfile?.id,
   });
 
   return (

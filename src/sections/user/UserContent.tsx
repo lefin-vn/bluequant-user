@@ -119,7 +119,10 @@ const UserChildContent = ({
     open: visibleUserFavorite,
     data: dataUserFavorite,
     itemCount: itemCountUserFavorite,
+    fetchData: fetchDataUserFavorite,
     onLoadMore,
+    setLoading: setLoadingUserFavorite,
+    loading: loadingUserFavorite,
   } = useUserFavorite(userInfo.id);
   const dispatch = useAppDispatch();
   const [errorMessage, setErrorMessage] = useState('');
@@ -262,7 +265,7 @@ const UserChildContent = ({
               userInfo={userInfo}
               isSmDown={isSmDown}
               handleOpen={openUserFavorite}
-              totalFavourite={itemCountUserFavorite}
+              totalFavourite={myProfile?.userFavorite?.followerIds?.length}
             />
           </Stack>
         )}
@@ -271,7 +274,7 @@ const UserChildContent = ({
             userInfo={userInfo}
             isSmDown={isSmDown}
             handleOpen={openUserFavorite}
-            totalFavourite={itemCountUserFavorite}
+            totalFavourite={myProfile?.userFavorite?.followerIds?.length}
           />
         </Hidden>
         <Stack
@@ -524,6 +527,9 @@ const UserChildContent = ({
         onLoadMore={onLoadMore}
         onClose={closeUserFavorite}
         itemCount={itemCountUserFavorite as number}
+        fetchData={fetchDataUserFavorite}
+        setLoading={setLoadingUserFavorite}
+        loading={loadingUserFavorite}
       />
     </ChildPaddingContainer>
   );

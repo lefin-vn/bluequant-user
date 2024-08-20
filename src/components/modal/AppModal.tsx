@@ -7,7 +7,7 @@ import React, { ForwardedRef, forwardRef } from 'react';
 type Props = {
   open: boolean;
   onClose: any;
-  width?: number;
+  width?: any;
   children: any;
   sx?: SxProps;
 };
