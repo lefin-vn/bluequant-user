@@ -47,6 +47,8 @@ import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { UserAvatar } from './styles/user-component-style';
+import useUserFavorite from '@/hooks/use-favorite-user';
+import FavoriteModal from '@/components/modal/ModalFavorite';
 
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -59,9 +61,13 @@ const FilterLabel = styled(Typography)(({ theme }) => ({
 const UserAvatarInfo = ({
   userInfo,
   isSmDown,
+  handleOpen,
+  totalFavourite,
 }: {
   userInfo: any;
   isSmDown: boolean;
+  handleOpen: () => void;
+  totalFavourite: any;
 }) => {
   return (
     <Stack
@@ -79,8 +85,10 @@ const UserAvatarInfo = ({
       <Typography
         variant={isSmDown ? ('sub' as any) : ('body2' as any)}
         sx={{ color: '#6F767E' }}
+        onClick={() => handleOpen()}
+        className='hover'
       >
-        {userInfo?.totalFavourite || '4870 favourites'}
+        {`${totalFavourite} favourites` || '0 favourites'}
       </Typography>
     </Stack>
   );
@@ -105,6 +113,17 @@ const UserChildContent = ({
     handleClose: closeChangeAvatar,
     handleOpen: openChangeAvatar,
   } = useVisible();
+  const {
+    handleClose: closeUserFavorite,
+    handleOpen: openUserFavorite,
+    open: visibleUserFavorite,
+    data: dataUserFavorite,
+    itemCount: itemCountUserFavorite,
+    fetchData: fetchDataUserFavorite,
+    onLoadMore,
+    setLoading: setLoadingUserFavorite,
+    loading: loadingUserFavorite,
+  } = useUserFavorite(userInfo.id);
   const dispatch = useAppDispatch();
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -242,11 +261,21 @@ const UserChildContent = ({
                 />
               </Box>
             </Box>
-            <UserAvatarInfo userInfo={userInfo} isSmDown={isSmDown} />
+            <UserAvatarInfo
+              userInfo={userInfo}
+              isSmDown={isSmDown}
+              handleOpen={openUserFavorite}
+              totalFavourite={myProfile?.userFavorite?.followerIds?.length}
+            />
           </Stack>
         )}
         <Hidden smUp>
-          <UserAvatarInfo userInfo={userInfo} isSmDown={isSmDown} />
+          <UserAvatarInfo
+            userInfo={userInfo}
+            isSmDown={isSmDown}
+            handleOpen={openUserFavorite}
+            totalFavourite={myProfile?.userFavorite?.followerIds?.length}
+          />
         </Hidden>
         <Stack
           sx={{
@@ -491,6 +520,16 @@ const UserChildContent = ({
         open={visibleChangeAvatar}
         onClose={closeChangeAvatar}
         userName={myProfile?.name}
+      />
+      <FavoriteModal
+        visible={visibleUserFavorite}
+        data={dataUserFavorite}
+        onLoadMore={onLoadMore}
+        onClose={closeUserFavorite}
+        itemCount={itemCountUserFavorite as number}
+        fetchData={fetchDataUserFavorite}
+        setLoading={setLoadingUserFavorite}
+        loading={loadingUserFavorite}
       />
     </ChildPaddingContainer>
   );

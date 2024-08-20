@@ -39,6 +39,9 @@ export class SSRequest {
       // }
     );
   };
+  static getAuthorDetailById = async (id) => {
+    return await this.get(`${this.userUrl}/${id}`, {}, { cache: 'no-cache' });
+  };
 
   static getTopCorrelationToAlpha = async (): Promise<AlphaDto[]> => {
     return await this.get(

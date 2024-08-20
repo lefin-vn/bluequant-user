@@ -7,7 +7,6 @@ import {
   UpdateAuthorList,
 } from '../actions/user-action';
 import { RootState } from '../store';
-const set = require('lodash.set');
 
 export type IUserSlice = {
   loadingLogin?: boolean;
@@ -70,8 +69,11 @@ const userSlice = createSlice({
     },
     updateAuthorList: (state: IUserSlice, { payload }: UpdateAuthorList) => {
       const newAuthorListData = state.authorList?.data?.map((item) => {
-        if (item.id === payload.authorId && item.userFavorite)
-          set(item.userFavorite, 'followerIds', payload.newFollowerIds);
+        if (item.id === payload.authorId)
+          item.userFavorite = {
+            ...item.userFavorite,
+            followerIds: payload.newFollowerIds,
+          };
         return item;
       });
       if (!!newAuthorListData?.length && state.authorList)

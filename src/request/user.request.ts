@@ -1,4 +1,4 @@
-import { LoginResponse } from '@/dto/common.dto';
+import { LoginResponse, PageDto } from '@/dto/common.dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { AxiosCSRequest } from './base/axios';
 import { SSRequest } from './base/server-side';
@@ -15,6 +15,9 @@ class UserRequest extends AxiosCSRequest {
 
   getAuthorList = async (params: any): Promise<GetAuthorListSuccess> => {
     return await this.get(`/search`, params);
+  };
+  getUserFavorite = async (id, body): Promise<PageDto<UserDto>> => {
+    return await this.get(`/${id}/followers`, body);
   };
 }
 

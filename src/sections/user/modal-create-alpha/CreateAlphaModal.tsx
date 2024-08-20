@@ -62,7 +62,6 @@ export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
   const handleCreateAlpha = () => {
     formik.handleSubmit();
   };
-  console.log(paramsGetAlphaMarketplace);
   const handleUpdateProfile = async (data: AlphaDto) => {
     const postData = { ...data };
     try {
