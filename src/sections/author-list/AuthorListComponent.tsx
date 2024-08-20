@@ -100,7 +100,7 @@ export const AuthorListComponent = () => {
                       <Grid container columnSpacing='14px' rowSpacing='40px'>
                         {React.Children.toArray(
                           authorList.data.map((item) => (
-                            <Grid item xs={12} sm={4}>
+                            <Grid item xs={12} sm={4} className='common-hover'>
                               <AuthorCard author={item} />
                             </Grid>
                           ))

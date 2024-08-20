@@ -14,7 +14,7 @@ export const AuthorFavorite = () => {
           <Grid container columnSpacing='14px' rowSpacing='40px'>
             {React.Children.toArray(
               AuthorData.map((item) => (
-                <Grid item xs={12} sm={3}>
+                <Grid item xs={12} sm={3} className='common-hover'>
                   <AuthorCard author={item as any} />
                 </Grid>
               ))

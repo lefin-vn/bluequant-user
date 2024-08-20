@@ -75,7 +75,7 @@ export const HomeTopPerformance = () => {
           <AppGrid container spacing={2.5}>
             {React.Children.toArray(
               alphaMarketplace?.data?.map((item, index) => (
-                <AppGrid xs={3}>
+                <AppGrid xs={3} className='common-hover'>
                   <AlphaCard
                     alphaPerformance={(item as AlphaDto)?.alphaPerformance}
                     haveOwned={index % 3 === 0}

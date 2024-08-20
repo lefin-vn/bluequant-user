@@ -67,6 +67,7 @@ const CardAlphaGridShareLazy = ({
             <AppGrid
               xs={itemProps?.xs || defaultXs}
               sm={itemProps?.sm || defaultSm}
+              className='common-hover'
             >
               <LazyLoad
                 style={{ height: '100%' }}

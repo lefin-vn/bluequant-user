@@ -25,3 +25,12 @@ a:hover,
 .hover:hover {
   opacity: 0.6;
 }
+
+.common-hover {
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.common-hover:hover {
+  transform: translateY(-0.25rem);
+}
