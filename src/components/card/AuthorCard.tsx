@@ -32,8 +32,8 @@ import { AppTooltip } from '../tooltip/AppTooltip';
 import { FormatUtil } from '@/utils/format';
 import { NavigationLink } from '../NavigationLink';
 import { DeleteIconSvg } from '../svgs/DeleteIcon';
-import classNames from 'classnames';
 import FavoriteButton from '../button/FavoriteButton';
+import { NumUtil } from '@/utils/number';
 const StyleAuthorCard = styled(CardWhiteShadow)(({ theme }) => ({
   padding: '0 0 16px',
   boxShadow: '0px 6px 30px 0px #7676761A',
@@ -123,7 +123,7 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
     !!author?.userFavorite?.followerIds?.includes(myProfile?.id);
   const caculateAum =
     author.userStatistic?.depositAmount && author.userStatistic?.withdrawAmount
-      ? `${FormatUtil.formatCurrency(author.userStatistic?.depositAmount - author.userStatistic?.withdrawAmount)}`
+      ? `${FormatUtil.formatCurrency(NumUtil.subtract(author.userStatistic?.depositAmount, author.userStatistic?.withdrawAmount))}`
       : '0';
   const handleFavoriteAlpha = useCallback(async () => {
     if (!author?.id || !myProfile?.id) return;
@@ -204,27 +204,16 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
                 color='text.primary'
                 sx={{ fontSize: '13px' }}
               >
-                <AppTooltip
-                  className='primary'
-                  title={author.evmAddress}
-                  arrow
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    e.preventDefault();
-                  }}
-                >
-                  <Box
-                    onClick={() =>
-                      window.open(
-                        `${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${author.evmAddress}`,
-                        '_blank',
-                        'noopener,noreferrer'
-                      )
-                    }
+                <AppTooltip className='primary' title={author.evmAddress} arrow>
+                  <a
+                    href={`${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${author?.evmAddress}`}
+                    target='_blank'
+                    rel='noopener noreferrer'
                     className='hover'
+                    style={{ textDecoration: 'none', color: '#000000ad' }}
                   >
-                    {FormatUtil.ellipsisAddress(author.evmAddress as any)}
-                  </Box>
+                    {FormatUtil.ellipsisAddress(author?.evmAddress as any)}
+                  </a>
                 </AppTooltip>
               </Typography>
 
@@ -250,7 +239,7 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
               >
                 <Stack direction='row' justifyContent='center'>
                   <Typography
-                    className={classNames('token', 'ellipsis')}
+                    className='token ellipsis'
                     sx={{ cursor: 'pointer' }}
                   >
                     {`${caculateAum}`}

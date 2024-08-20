@@ -131,21 +131,17 @@ const FavoriteModal = ({
                       sx={{
                         fontSize: '13px',
                         marginLeft: user?.name ? '8px' : '0',
-                        color: '#000000ad',
                       }}
                     >
-                      <Box
-                        onClick={() =>
-                          window.open(
-                            `${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${user?.evmAddress}`,
-                            '_blank',
-                            'noopener,noreferrer'
-                          )
-                        }
+                      <a
+                        href={`${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${user?.evmAddress}`}
+                        target='_blank'
+                        rel='noopener noreferrer'
                         className='hover'
+                        style={{ textDecoration: 'none', color: '#000000ad' }}
                       >
                         {FormatUtil.ellipsisAddress(user?.evmAddress as any)}
-                      </Box>
+                      </a>
                     </Typography>
 
                     <ContentCopy
