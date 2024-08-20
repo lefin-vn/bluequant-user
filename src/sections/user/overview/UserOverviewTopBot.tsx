@@ -50,7 +50,7 @@ export function UserOverviewTopBot({ isAuthorPage }) {
       <Hidden smDown>
         <AppGrid container spacing={2} minWidth={600}>
           {botPStatsList?.data?.map((item, index) => (
-            <AppGrid key={index} xs={6} className='common-hover'>
+            <AppGrid key={index} xs={6}>
               <BotCard
                 bot={item}
                 haveCopied={

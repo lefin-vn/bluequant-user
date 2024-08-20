@@ -30,7 +30,7 @@ export const SwiperAlphaCardMobile = ({
       >
         {React.Children.toArray(
           alphas?.map((item, index) => (
-            <SwiperSlide className='common-hover'>
+            <SwiperSlide>
               <AlphaCard
                 alphaPerformance={item?.alphaPerformance}
                 haveOwned={index % 3 === 0}

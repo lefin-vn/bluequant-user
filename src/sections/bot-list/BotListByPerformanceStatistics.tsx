@@ -31,7 +31,7 @@ const BotListByPStatisticsBase = ({
         {React.Children.toArray(
           bots?.length > 0 &&
             bots?.map((item: BotDto, index) => (
-              <AppGrid xs={12} sm={4} className='common-hover'>
+              <AppGrid xs={12} sm={4}>
                 <LazyLoad style={{ height: '100%' }} height={200} offset={200}>
                   <BotCard
                     bot={item}

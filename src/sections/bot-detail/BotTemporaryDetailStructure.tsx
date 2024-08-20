@@ -69,7 +69,7 @@ export const BotTemporaryDetailStructure = ({ bot, isCreatedBot }: Props) => {
       >
         {React.Children.toArray(
           bot?.botCompositions?.map((item, index) => (
-            <AppGrid key={index} xs={12} sm={6} className='common-hover'>
+            <AppGrid key={index} xs={12} sm={6}>
               <BotTemporaryAlphaCard
                 alphaPerformance={item.alpha.alphaPerformance}
                 alpha={item.alpha}

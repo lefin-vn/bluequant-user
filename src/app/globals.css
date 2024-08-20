@@ -26,11 +26,12 @@ a:hover,
   opacity: 0.6;
 }
 
-.common-hover {
+.cm-hv-card {
   cursor: pointer;
   transition: all 0.2s ease-in-out;
 }
 
-.common-hover:hover {
+.cm-hv-card:hover {
   transform: translateY(-0.25rem);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
 }

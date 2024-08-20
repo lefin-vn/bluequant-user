@@ -43,7 +43,7 @@ export function UserBotTemporaryList() {
         <AppGrid container spacing={2.5} sx={{ pt: 1.5 }}>
           {React.Children.toArray(
             botPStatsList.data?.map((item: any) => (
-              <AppGrid xs={12} sm={3} className='common-hover'>
+              <AppGrid xs={12} sm={3}>
                 <TemporaryBotCard bot={item} />
               </AppGrid>
             ))
