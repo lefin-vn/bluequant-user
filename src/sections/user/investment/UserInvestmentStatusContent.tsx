@@ -31,11 +31,8 @@ export const RenderStatusContent = ({
             className='custom'
             variant='contained'
             onClick={handleOpenAjustInvestment}
-            sx={{
-              flex: 2,
-            }}
           >
-            {t('adjust_investment')}
+            {t('invest_more')}
           </BtnEdit>
         </Fragment>
       );
@@ -52,11 +49,8 @@ export const RenderStatusContent = ({
             className='custom'
             variant='contained'
             onClick={handleOpenAjustInvestment}
-            sx={{
-              flex: 2,
-            }}
           >
-            {t('adjust_investment')}
+            {t('invest_more')}
           </BtnEdit>
         </Fragment>
       );

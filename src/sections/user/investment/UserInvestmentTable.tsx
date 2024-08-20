@@ -119,7 +119,7 @@ export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
                   <TitleTableCell sx={{ width: '15%' }}>
                     {t('bot_name')}
                   </TitleTableCell>
-                  <TitleTableCell sx={{ width: '15%' }} align='center'>
+                  <TitleTableCell sx={{ width: '15%' }} align='right'>
                     {t('investment')} (USDT)
                   </TitleTableCell>
                   <TitleTableCell sx={{ width: '15%' }}>
@@ -128,10 +128,10 @@ export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
                   <TitleTableCell sx={{ width: '10%' }}>
                     {t('status')}
                   </TitleTableCell>
-                  <TitleTableCell sx={{ width: '12%' }}>
+                  <TitleTableCell sx={{ width: '15%' }}>
                     {t('last_7_days')}
                   </TitleTableCell>
-                  <TitleTableCell sx={{ width: '33%' }}>
+                  <TitleTableCell sx={{ width: '30%' }}>
                     {t('actions')}
                   </TitleTableCell>
                 </TableRow>
@@ -165,7 +165,7 @@ export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
                         </NavigationLink>
                       </TableCell>
                       <TableCell
-                        align='center'
+                        align='right'
                         sx={{
                           color: '#1976d2 !important',
                           fontWeight: 'bold !important',
@@ -192,8 +192,8 @@ export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
                           }
                         >
                           {Number(row?.lastSevenDays) < 0
-                            ? `-${Math.abs(Number(row?.lastSevenDays))}%`
-                            : `+${Math.abs(Number(row?.lastSevenDays))}%`}
+                            ? `-${Math.abs(Number(row?.lastSevenDays)) || 0}%`
+                            : `+${Math.abs(Number(row?.lastSevenDays)) || 0}%`}
                         </Typography>
                       </TitleAmount>
                       <TableCell>
@@ -229,6 +229,17 @@ export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
             <Stack flexDirection='column' gap={3}>
               <LabelNameBot>{bot?.bot?.name}</LabelNameBot>
               <Stack flexDirection='column' gap={1.5}>
+                <Stack justifyContent='space-between'>
+                  <LabelMount>{`${t('total_invest')}`}:</LabelMount>
+                  <Typography
+                    color={'rgb(25, 118, 210)'}
+                    fontWeight={700}
+                    fontSize={20}
+                  >
+                    {`${FormatUtil.formatCurrency(bot?.totalDeposit) || 0} `}
+                    <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
+                  </Typography>
+                </Stack>
                 <Stack justifyContent='space-between'>
                   <LabelMount>{t('amount')}</LabelMount>
                   <LabelBalance>

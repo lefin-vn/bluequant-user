@@ -348,6 +348,7 @@
     "successfully_val": "{value} successfully",
     "stop_val": "Stop {value}",
     "total_investment": "Total investment",
-    "adjust_investment": "Adjust Investment"
+    "adjust_investment": "Adjust Investment",
+    "invest_more": "Invest More"
   }
 }

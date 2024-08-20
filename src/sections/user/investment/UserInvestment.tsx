@@ -57,7 +57,7 @@ export function UserInvestment() {
   };
 
   const totalInvest = botTransactions.data?.reduce(
-    (total, item) => total + Number(item.totalDeposit),
+    (total, item) => total + Number(item.totalDeposit) || 0,
     0
   );
   return (

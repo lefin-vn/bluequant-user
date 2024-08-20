@@ -235,14 +235,14 @@ export function BotDetailAction({
         open={visibleModalStopBot}
         handleClose={closeModalStopBot}
         isOnDetail
-        totalInvest={myBotTransaction.totalDeposit}
+        totalInvest={myBotTransaction?.totalDeposit}
       />
       <ModalRunBot
         open={visibleModalRunBot}
         handleClose={closeModalRunBot}
         bot={bot}
         isOnDetail
-        totalInvest={myBotTransaction.totalDeposit}
+        totalInvest={myBotTransaction?.totalDeposit}
       />
     </CardWhiteShadow>
   );
