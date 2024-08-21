@@ -6,6 +6,8 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useTranslations } from 'next-intl';
 import { AppModal } from './AppModal';
+import { NavigationLink } from '../NavigationLink';
+import { setRedirectUrl } from '@/redux/slices/wallet-slice';
 
 export function ModalVerifyLogin({ onClose }) {
   const { visibleModalLayout } = useModalLayout();
@@ -13,13 +15,13 @@ export function ModalVerifyLogin({ onClose }) {
   const router = useIntlRouter();
 
   const handleLoginRedirect = () => {
+    dispatch(setRedirectUrl(window.location.href));
     dispatch(
       setModalFullLayout({
         visible: false,
         modalLayout: ModalLayout.SUGGEST_LOGIN,
       })
     );
-    router.push('/login');
   };
 
   const t = useTranslations('index');
@@ -33,15 +35,15 @@ export function ModalVerifyLogin({ onClose }) {
         <Typography id='modal-modal-description' sx={{ mt: 2 }}>
           {t('description_verify_login')}
         </Typography>
-        <Button
-          variant='contained'
+        <NavigationLink
           color='primary'
           className='custom'
           onClick={handleLoginRedirect}
-          sx={{ mt: 3, width: '100px' }}
+          href={'/login'}
+          // sx={{ mt: 3, width: '100px' }}
         >
           {t('login')}
-        </Button>
+        </NavigationLink>
       </div>
     </AppModal>
   );
