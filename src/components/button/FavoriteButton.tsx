@@ -4,7 +4,7 @@ import Button from '@mui/material/Button';
 interface FavoriteButtonProps {
   checkMyAuthor?: boolean;
   startIcon: React.ReactNode;
-  label: string;
+  label: any;
   onClick?: () => void;
 }
 
@@ -21,6 +21,7 @@ const FavoriteButton: React.FC<FavoriteButtonProps> = ({
       startIcon={startIcon}
       className='custom'
       disabled={checkMyAuthor}
+      sx={{ minWidth: '165px' }}
     >
       {label}
     </Button>

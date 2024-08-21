@@ -20,8 +20,8 @@ import { useTranslations } from 'next-intl';
 import { NavigationLink } from '../NavigationLink';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
-import { ContentCopy } from '@mui/icons-material';
 import { FormatUtil } from '@/utils/format';
+import { CopyIcon } from '../icon/CopyIcon';
 
 const SkeletonComponent = () => {
   const skeletonItems = GenerateUtil.generateSkeletonArray(4);
@@ -107,30 +107,49 @@ const FavoriteModal = ({
             >
               <>
                 <Stack alignItems='center'>
-                  <Avatar
-                    alt={'alpha avatar'}
-                    src={
-                      GenerateUtil.url(user?.avatar) ||
-                      Constants.defaultAlphaImage
+                  <NavigationLink
+                    href={
+                      checkMyAuthor(user)
+                        ? `/my-profile`
+                        : `/author/${user.name}_${user.id}`
                     }
-                  />
-                  <Typography
-                    sx={{
-                      fontWeight: 600,
-                      marginLeft: '13px',
-                      fontSize: '16px',
-                      maxWidth: '180px',
+                    style={{
+                      textDecoration: 'none',
+                      color: 'unset',
                     }}
                   >
-                    {user.name}
-                  </Typography>
+                    <Stack alignItems='center'>
+                      <Avatar
+                        alt={'alpha avatar'}
+                        src={
+                          GenerateUtil.url(user?.avatar) ||
+                          Constants.defaultAlphaImage
+                        }
+                      />
+                      <Typography
+                        sx={{
+                          fontWeight: 600,
+                          marginLeft: '13px',
+                          fontSize: '16px',
+                          maxWidth: '180px',
+                        }}
+                      >
+                        {user.name}
+                      </Typography>
+                    </Stack>
+                  </NavigationLink>
 
-                  <Stack alignItems='center' sx={{ marginTop: '5px' }}>
+                  <Stack
+                    alignItems='center'
+                    sx={{
+                      marginTop: '5px',
+                      marginLeft: user?.name ? '8px' : '0',
+                    }}
+                  >
                     <Typography
                       variant={'body2Semi' as any}
                       sx={{
                         fontSize: '13px',
-                        marginLeft: user?.name ? '8px' : '0',
                       }}
                     >
                       <a
@@ -143,15 +162,7 @@ const FavoriteModal = ({
                         {FormatUtil.ellipsisAddress(user?.evmAddress as any)}
                       </a>
                     </Typography>
-
-                    <ContentCopy
-                      fontSize='small'
-                      sx={{ marginLeft: '6px', fontSize: '13px' }}
-                      className='hover'
-                      onClick={() => {
-                        navigator.clipboard.writeText(user?.evmAddress);
-                      }}
-                    />
+                    <CopyIcon CopyValue={user?.evmAddress} />
                   </Stack>
                 </Stack>
               </>
