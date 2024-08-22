@@ -16,15 +16,15 @@ import {
   CardContent,
   CardHeader,
   CardMedia,
+  CircularProgress,
   Divider,
   Grid,
   Stack,
   styled,
   Typography,
 } from '@mui/material';
-import { ContentCopy } from '@mui/icons-material';
 import { useTranslations } from 'next-intl';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { HeartFillSvg } from '../svgs/HeartFill';
 import { GenerateUtil } from '@/utils/generate';
 import Constants from '@/utils/constant';
@@ -34,6 +34,7 @@ import { NavigationLink } from '../NavigationLink';
 import { DeleteIconSvg } from '../svgs/DeleteIcon';
 import FavoriteButton from '../button/FavoriteButton';
 import { NumUtil } from '@/utils/number';
+import { CopyIcon } from '../icon/CopyIcon';
 const StyleAuthorCard = styled(CardWhiteShadow)(({ theme }) => ({
   padding: '0 0 16px',
   boxShadow: '0px 6px 30px 0px #7676761A',
@@ -113,20 +114,22 @@ const StyleCardActions = styled(CardActions)(({ theme }) => ({
 }));
 
 export const AuthorCard = ({ author }: { author: UserDto }) => {
+  const [loading, setLoading] = useState(false);
   const { checkLogin } = useVerifyLogin();
   const t = useTranslations('index');
   const dispatch = useAppDispatch();
-  const { myProfile, authorList } = useAppSelector(getUserSlice);
+  const { myProfile } = useAppSelector(getUserSlice);
   const checkMyAuthor = myProfile?.id === author?.id;
   const checkFavoriteAuthor =
     !!myProfile?.id &&
     !!author?.userFavorite?.followerIds?.includes(myProfile?.id);
-  const caculateAum =
+  const authorAUM =
     author.userStatistic?.depositAmount && author.userStatistic?.withdrawAmount
       ? `${FormatUtil.formatCurrency(NumUtil.subtract(author.userStatistic?.depositAmount, author.userStatistic?.withdrawAmount))}`
       : '0';
   const handleFavoriteAlpha = useCallback(async () => {
     if (!author?.id || !myProfile?.id) return;
+    setLoading(true);
     const newFavoriteUserIds = await userAuthRequest.changeFavoriteAuthor(
       author.id,
       checkFavoriteAuthor
@@ -147,6 +150,7 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
           : SnackBarMessage.REMOVE_FAVORITE_SUCCESS,
       })
     );
+    setLoading(false);
   }, [author.id, checkFavoriteAuthor, dispatch, myProfile?.id]);
 
   return (
@@ -173,9 +177,7 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
           <StyleBoxContentHeader>
             <NavigationLink
               href={
-                checkMyAuthor
-                  ? `/my-profile`
-                  : `/author/${author.name}_${author.id}`
+                checkMyAuthor ? `/my-profile` : GenerateUtil.genUserUrl(author)
               }
               style={{ textDecoration: 'none' }}
             >
@@ -184,7 +186,7 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
                 sx={{ minHeight: '40px', color: 'black' }}
                 className='ellipsis'
               >
-                {author.name ? author.name : 'View detail'}
+                {author.name ? author.name : 'Unknow'}
               </Typography>
             </NavigationLink>
           </StyleBoxContentHeader>
@@ -218,31 +220,20 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
               </Typography>
 
               <AppTooltip title={'Copy'} className='primary' arrow>
-                <ContentCopy
-                  fontSize='small'
-                  sx={{ marginLeft: '6px', fontSize: '13px' }}
-                  className='hover'
-                  onClick={() => {
-                    navigator.clipboard.writeText(author?.evmAddress);
-                  }}
-                />
+                <CopyIcon CopyValue={author?.evmAddress} />
               </AppTooltip>
             </Stack>
           </Stack>
           <Divider sx={{ margin: '12px 0' }} />
           <StyleBoxContent container spacing='16px'>
             <Grid item xs={6} sx={{ textAlign: 'center' }}>
-              <AppTooltip
-                title={`${caculateAum} USDT`}
-                className='primary'
-                arrow
-              >
+              <AppTooltip title={`${authorAUM} USDT`} className='primary' arrow>
                 <Stack direction='row' justifyContent='center'>
                   <Typography
                     className='token ellipsis'
                     sx={{ cursor: 'pointer' }}
                   >
-                    {`${caculateAum}`}
+                    {`${authorAUM}`}
                   </Typography>
                   <Typography className={'token'}>$ </Typography>
                 </Stack>
@@ -259,15 +250,19 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
           {checkFavoriteAuthor ? (
             <FavoriteButton
               checkMyAuthor={checkMyAuthor}
-              startIcon={<DeleteIconSvg />}
-              label={t('remove_favorite')}
+              startIcon={loading ? '' : <DeleteIconSvg />}
+              label={
+                loading ? <CircularProgress size={20} /> : t('remove_favorite')
+              }
               onClick={checkLogin(handleFavoriteAlpha)}
             />
           ) : (
             <FavoriteButton
               checkMyAuthor={checkMyAuthor}
-              startIcon={<HeartFillSvg />}
-              label={t('add_to_favorite')}
+              startIcon={loading ? '' : <HeartFillSvg />}
+              label={
+                loading ? <CircularProgress size={20} /> : t('add_to_favorite')
+              }
               onClick={checkLogin(handleFavoriteAlpha)}
             />
           )}

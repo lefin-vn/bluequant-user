@@ -44,7 +44,7 @@ const BoxTwo = styled('div')(({ theme }) => ({
   width: '100%',
   background: '#FFFFFF',
   marginTop: 20,
-  padding: '39.29px 23.57px',
+  padding: '7px 23.57px',
   [theme.breakpoints.down('sm')]: {
     padding: '12px 24px',
     marginTop: 0,

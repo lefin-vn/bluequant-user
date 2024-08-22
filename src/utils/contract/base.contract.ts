@@ -91,9 +91,9 @@ export class ContractService {
         nonce,
       });
       callbackStatus && callbackStatus();
-      this.handleVerifyTransaction(transaction.hash, type);
+      await this.handleVerifyTransaction(transaction.hash, type);
       const receipt = await transaction.wait(1);
-      this.handleVerifyTransaction(transaction.hash, type);
+      await this.handleVerifyTransaction(transaction.hash, type);
       return receipt;
     } catch (error: any) {
       console.log('error: ', error);

@@ -28,6 +28,7 @@ import Image from 'next/image';
 import { toast } from 'react-toastify';
 import { IThemeCustom } from '../theme/theme';
 import { useMetamaskListen } from '@/hooks/metamask/use-metamask-listen';
+import { useEffect, useState } from 'react';
 
 const debounce = require('lodash.debounce');
 
@@ -68,8 +69,9 @@ const MetaMaskButton = styled(BtnConnect)(({ theme }) => ({
 export default function LoginComponent() {
   const t = useTranslations('index');
   const router = useIntlRouter();
+  const { redirectUrl } = useAppSelector(getWalletSlice);
+  console.log(redirectUrl);
   const listen = useMetamaskListen();
-
   const toastErrorSupportNetwork = debounce(() => {
     toast.warning(t('error_un_support_network'), { position: 'bottom-center' });
   }, 200);
@@ -117,7 +119,11 @@ export default function LoginComponent() {
   };
 
   if (isConnected && token) {
-    router.push('/');
+    if (redirectUrl) {
+      router.push(redirectUrl);
+    } else {
+      router.push('/');
+    }
   }
 
   const isShowKeepExtensions =

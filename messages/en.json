@@ -349,6 +349,9 @@
     "stop_val": "Stop {value}",
     "total_investment": "Total investment",
     "adjust_investment": "Adjust Investment",
-    "invest_more": "Invest More"
+    "invest_more": "Invest More",
+    "since_trading": "Since Trading",
+    "return_from_trading": "Return from trading",
+    "go_to_login": "Go to login page"
   }
 }

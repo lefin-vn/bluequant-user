@@ -21,6 +21,7 @@ export type IWalletSlice = {
   balance: string | null;
   usdtBalance: string | null;
   chainId: string | null;
+  redirectUrl: string | null;
 };
 
 const initialState: IWalletSlice = {
@@ -30,6 +31,7 @@ const initialState: IWalletSlice = {
   balance: null,
   usdtBalance: null,
   chainId: null,
+  redirectUrl: null,
 };
 
 const sliceName = 'walletSlice';
@@ -38,6 +40,12 @@ const walletSlice = createSlice({
   name: sliceName,
   initialState,
   reducers: {
+    setRedirectUrl: (state, action) => {
+      state.redirectUrl = action.payload;
+    },
+    clearRedirectUrl: (state) => {
+      state.redirectUrl = null;
+    },
     connectWallet: (state: IWalletSlice, { payload }: ConnectWalletAction) => {
       state.wallet = payload.wallet;
       state.balance = payload.balance;
@@ -48,6 +56,7 @@ const walletSlice = createSlice({
       state.wallet = null;
       state.balance = null;
       state.chainId = null;
+      window.location.reload();
     },
     getProfileBalanceSuccess: (
       state: IWalletSlice,
@@ -82,7 +91,9 @@ export const getWalletSlice = (state: RootState): IWalletSlice =>
   state[sliceName];
 
 export const {
+  setRedirectUrl,
   connectWallet,
+  clearRedirectUrl,
   disconnectWallet,
   pageLoadedWallet,
   loadingWallet,
