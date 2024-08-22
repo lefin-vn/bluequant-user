@@ -56,6 +56,7 @@ const walletSlice = createSlice({
       state.wallet = null;
       state.balance = null;
       state.chainId = null;
+      window.location.reload();
     },
     getProfileBalanceSuccess: (
       state: IWalletSlice,
