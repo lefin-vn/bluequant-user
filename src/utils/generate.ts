@@ -32,7 +32,7 @@ export class GenerateUtil {
     return Array.from({ length: n }, (_, i) => i);
   };
   static genUserUrl = (author: UserDto) => {
-    if (author.name) return author.name;
-    return author.evmAddress;
+    if (author.name) return `/author/${author.name}_${author.id}`;
+    return `/author/${author.evmAddress}_${author.id}`;
   };
 }

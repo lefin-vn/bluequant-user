@@ -177,9 +177,7 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
           <StyleBoxContentHeader>
             <NavigationLink
               href={
-                checkMyAuthor
-                  ? `/my-profile`
-                  : `/author/${GenerateUtil.genUserUrl(author)}_${author.id}`
+                checkMyAuthor ? `/my-profile` : GenerateUtil.genUserUrl(author)
               }
               style={{ textDecoration: 'none' }}
             >
@@ -253,7 +251,7 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
             <FavoriteButton
               checkMyAuthor={checkMyAuthor}
               startIcon={loading ? '' : <DeleteIconSvg />}
-              textContent={
+              label={
                 loading ? <CircularProgress size={20} /> : t('remove_favorite')
               }
               onClick={checkLogin(handleFavoriteAlpha)}
@@ -262,7 +260,7 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
             <FavoriteButton
               checkMyAuthor={checkMyAuthor}
               startIcon={loading ? '' : <HeartFillSvg />}
-              textContent={
+              label={
                 loading ? <CircularProgress size={20} /> : t('add_to_favorite')
               }
               onClick={checkLogin(handleFavoriteAlpha)}

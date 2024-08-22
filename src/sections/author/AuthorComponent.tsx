@@ -297,13 +297,13 @@ export const AuthorComponent = () => {
                   {checkFavoriteAuthor ? (
                     <FavoriteButton
                       startIcon={<DeleteIconSvg />}
-                      textContent={t('remove_favorite')}
+                      label={t('remove_favorite')}
                       onClick={checkLogin(handleFavoriteAlpha)}
                     />
                   ) : (
                     <FavoriteButton
                       startIcon={<HeartFillSvg />}
-                      textContent={t('add_to_favorite')}
+                      label={t('add_to_favorite')}
                       onClick={checkLogin(handleFavoriteAlpha)}
                     />
                   )}
