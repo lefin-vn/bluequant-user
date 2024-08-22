@@ -123,7 +123,7 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
   const checkFavoriteAuthor =
     !!myProfile?.id &&
     !!author?.userFavorite?.followerIds?.includes(myProfile?.id);
-  const caculateAum =
+  const authorAUM =
     author.userStatistic?.depositAmount && author.userStatistic?.withdrawAmount
       ? `${FormatUtil.formatCurrency(NumUtil.subtract(author.userStatistic?.depositAmount, author.userStatistic?.withdrawAmount))}`
       : '0';
@@ -179,7 +179,7 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
               href={
                 checkMyAuthor
                   ? `/my-profile`
-                  : `/author/${author.name}_${author.id}`
+                  : `/author/${GenerateUtil.genUserUrl(author)}_${author.id}`
               }
               style={{ textDecoration: 'none' }}
             >
@@ -188,7 +188,7 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
                 sx={{ minHeight: '40px', color: 'black' }}
                 className='ellipsis'
               >
-                {author.name ? author.name : 'View detail'}
+                {author.name ? author.name : 'Unknow'}
               </Typography>
             </NavigationLink>
           </StyleBoxContentHeader>
@@ -229,17 +229,13 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
           <Divider sx={{ margin: '12px 0' }} />
           <StyleBoxContent container spacing='16px'>
             <Grid item xs={6} sx={{ textAlign: 'center' }}>
-              <AppTooltip
-                title={`${caculateAum} USDT`}
-                className='primary'
-                arrow
-              >
+              <AppTooltip title={`${authorAUM} USDT`} className='primary' arrow>
                 <Stack direction='row' justifyContent='center'>
                   <Typography
                     className='token ellipsis'
                     sx={{ cursor: 'pointer' }}
                   >
-                    {`${caculateAum}`}
+                    {`${authorAUM}`}
                   </Typography>
                   <Typography className={'token'}>$ </Typography>
                 </Stack>
@@ -257,7 +253,7 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
             <FavoriteButton
               checkMyAuthor={checkMyAuthor}
               startIcon={loading ? '' : <DeleteIconSvg />}
-              label={
+              textContent={
                 loading ? <CircularProgress size={20} /> : t('remove_favorite')
               }
               onClick={checkLogin(handleFavoriteAlpha)}
@@ -266,7 +262,7 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
             <FavoriteButton
               checkMyAuthor={checkMyAuthor}
               startIcon={loading ? '' : <HeartFillSvg />}
-              label={
+              textContent={
                 loading ? <CircularProgress size={20} /> : t('add_to_favorite')
               }
               onClick={checkLogin(handleFavoriteAlpha)}

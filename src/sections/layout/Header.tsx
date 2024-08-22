@@ -396,7 +396,10 @@ export function Header({ height }) {
                             </PopoverUserMenuItem>
                             <Divider />
                             <PopoverUserMenuItem
-                              onClick={() => dispatch(disconnectWallet())}
+                              onClick={() => {
+                                window.location.reload();
+                                dispatch(disconnectWallet());
+                              }}
                             >
                               <ListItemText>{t('log_out')}</ListItemText>
                             </PopoverUserMenuItem>

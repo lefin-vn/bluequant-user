@@ -4,6 +4,7 @@ import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 import { useAppDispatch } from '@/redux/store';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
+import ArrowRightAltIcon from '@mui/icons-material/ArrowRightAlt';
 import { useTranslations } from 'next-intl';
 import { AppModal } from './AppModal';
 import { NavigationLink } from '../NavigationLink';
@@ -15,7 +16,6 @@ export function ModalVerifyLogin({ onClose }) {
   const router = useIntlRouter();
 
   const handleLoginRedirect = () => {
-    dispatch(setRedirectUrl(window.location.href));
     dispatch(
       setModalFullLayout({
         visible: false,
@@ -28,7 +28,7 @@ export function ModalVerifyLogin({ onClose }) {
 
   return (
     <AppModal open={visibleModalLayout} onClose={onClose}>
-      <div style={{ padding: 20 }}>
+      <div style={{ padding: '10px 20px' }}>
         <Typography id='modal-modal-title' variant='h5' component='h2'>
           {t('title_verify_login')}
         </Typography>
@@ -36,13 +36,28 @@ export function ModalVerifyLogin({ onClose }) {
           {t('description_verify_login')}
         </Typography>
         <NavigationLink
-          color='primary'
-          className='custom'
-          onClick={handleLoginRedirect}
+          onClick={() => {
+            dispatch(setRedirectUrl(window.location.href));
+            handleLoginRedirect();
+          }}
           href={'/login'}
-          // sx={{ mt: 3, width: '100px' }}
+          style={{
+            textDecoration: 'none',
+            color: 'unset',
+          }}
         >
-          {t('login')}
+          <Button
+            variant='contained'
+            className='custom'
+            sx={{
+              mt: 3,
+              minWidth: '100px',
+              display: 'flex',
+              alignItems: 'center',
+            }}
+          >
+            {t('go_to_login')} <ArrowRightAltIcon sx={{ marginLeft: '5px' }} />
+          </Button>
         </NavigationLink>
       </div>
     </AppModal>

@@ -1,6 +1,7 @@
 import { NestedKeyOf } from 'next-intl';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { RegexUtils } from './regex';
+import { UserDto } from '@/dto/user-dto/user-dto';
 
 export class GenerateUtil {
   static placeholder = (t: any, field: NestedKeyOf<IntlMessages['index']>) =>
@@ -29,5 +30,9 @@ export class GenerateUtil {
   };
   static generateSkeletonArray = (n) => {
     return Array.from({ length: n }, (_, i) => i);
+  };
+  static genUserUrl = (author: UserDto) => {
+    if (author.name) return author.name;
+    return author.evmAddress;
   };
 }
