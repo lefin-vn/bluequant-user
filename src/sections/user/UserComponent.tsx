@@ -60,7 +60,9 @@ export const UserComponent = ({
             }}
           />
 
-          {tab === IUserPageTab.OVERVIEW && <UserOverview />}
+          {tab === IUserPageTab.OVERVIEW && (
+            <UserOverview userInfo={userInfo} />
+          )}
           {tab === IUserPageTab.BOT && <UserBot />}
           {tab === IUserPageTab.WALLET && <UserWallet />}
           {tab === IUserPageTab.INVESTMENT &&

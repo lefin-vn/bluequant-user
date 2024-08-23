@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, ToggleButtonGroup, useTheme } from '@mui/material';
+import { Box, SxProps, ToggleButtonGroup, useTheme } from '@mui/material';
 import ToggleButton from '@mui/material/ToggleButton';
 import React, { useState } from 'react';
 import { AppGrid } from '../Grid';
@@ -20,11 +20,13 @@ export const AppToggle = ({
   onChange,
   defaultValue,
   data,
+  sx,
 }: {
   width?: number;
   onChange?: (state) => void;
   defaultValue?: any;
   data: AppToggleData;
+  sx?: SxProps;
 }) => {
   const theme = useTheme();
   const [state, setState] = useState<string | null>(
@@ -49,6 +51,7 @@ export const AppToggle = ({
         [`${theme.breakpoints.down('sm')}`]: {
           maxWidth: '100%',
         },
+        ...sx,
       }}
     >
       <ToggleButtonGroup
