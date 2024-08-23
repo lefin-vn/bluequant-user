@@ -18,7 +18,7 @@ import { PnlChartInterface } from '@/dto/chart';
 
 export function ProfileStatsShare() {
   const t = useTranslations('index');
-  const [time, setTime] = useState<ITime>(ITime.LAST_MONTH);
+  const [time, setTime] = useState<ITime>(ITime.ONE_MONTH);
 
   const originalChartData = StorageUtils.CSVContentToJSON(
     pStatsData.chartData

@@ -1,20 +1,31 @@
 'use client';
 
-import { Box, Theme, Typography, useMediaQuery } from '@mui/material';
-import { useTranslations } from 'next-intl';
-import React, { useState } from 'react';
-import { AppGrid } from '../Grid';
 import { ITime } from '@/dto/storage-dto/storage.enum';
+import { Box, Theme, useMediaQuery } from '@mui/material';
+import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 import { AppToggle } from '../toggle/AppToggle';
+
+type BtnTimeProps = {
+  updateTime: (time: ITime) => void;
+  isShowSinceDOB?: boolean;
+  isShowSinceTrading?: boolean;
+  width?: number;
+  isShowAll?: boolean;
+  isShowOneYear?: boolean;
+  isShowOneWeek?: boolean;
+};
 
 export const BtnTime = ({
   updateTime,
-  isHiddenSinceDOB,
-}: {
-  updateTime: (time: ITime) => void;
-  isHiddenSinceDOB?: boolean;
-}) => {
-  const [time, setTime] = useState<ITime>(ITime.LAST_MONTH);
+  isShowSinceDOB = false,
+  isShowSinceTrading = false,
+  isShowOneWeek = false,
+  isShowOneYear = false,
+  isShowAll = false,
+  width = 300,
+}: BtnTimeProps) => {
+  const [time, setTime] = useState<ITime>(ITime.ONE_MONTH);
   const t = useTranslations('index');
 
   const isSmDown = useMediaQuery((theme: Theme) =>
@@ -29,17 +40,38 @@ export const BtnTime = ({
   return (
     <Box justifyContent='flex-end' display={'flex'}>
       <AppToggle
-        width={isHiddenSinceDOB ? 150 : 300}
+        width={width}
         onChange={handleTime}
-        defaultValue={ITime.LAST_MONTH}
+        defaultValue={ITime.ONE_MONTH}
         data={{
           ariaLabel: 'PNL chart time toggle',
           options: [
-            { value: ITime.LAST_MONTH, label: t(ITime.LAST_MONTH) },
+            {
+              value: ITime.ONE_WEEK,
+              label: t(ITime.ONE_WEEK),
+              disabled: !isShowOneWeek,
+            },
+            { value: ITime.ONE_MONTH, label: t(ITime.ONE_MONTH) },
+            {
+              value: ITime.ONE_YEAR,
+              label: t(ITime.ONE_YEAR),
+              disabled: !isShowOneYear,
+            },
+
             {
               value: ITime.SINCE_DOB,
               label: t(ITime.SINCE_DOB),
-              disabled: isHiddenSinceDOB,
+              disabled: !isShowSinceDOB,
+            },
+            {
+              value: ITime.ALL,
+              label: t(ITime.ALL),
+              disabled: !isShowAll,
+            },
+            {
+              value: ITime.SINCE_TRADING,
+              label: t(ITime.SINCE_TRADING),
+              disabled: !isShowSinceTrading,
             },
           ],
         }}

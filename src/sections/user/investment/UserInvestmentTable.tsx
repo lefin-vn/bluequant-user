@@ -43,6 +43,7 @@ import {
   TitleTableCell,
 } from '../styles/user-investment-table-style';
 import { RenderStatusContent } from './UserInvestmentStatusContent';
+import { BalanceLabelValue } from '@/common/info/BalanceLabelValue';
 
 export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
   const [inputValueCapital, setInputValueCapital] = useState('');
@@ -242,9 +243,7 @@ export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
                 </Stack>
                 <Stack justifyContent='space-between'>
                   <LabelMount>{t('amount')}</LabelMount>
-                  <LabelBalance>
-                    {t('balance_val', { value: usdtBalance })}
-                  </LabelBalance>
+                  <BalanceLabelValue balance={usdtBalance} />
                 </Stack>
                 <Stack
                   borderRadius={1.5}

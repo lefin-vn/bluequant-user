@@ -156,7 +156,7 @@ export function ModalReviewSelectAlpha({
               </Typography>
               <Grid container spacing={2}>
                 <Grid item xs={12} sm={8}>
-                  <BotDetailPnlChart isHiddenSinceDOB />
+                  <BotDetailPnlChart widthToggle={150} />
                 </Grid>
                 <Grid item xs={12} sm={4}>
                   <BotDetailStats />

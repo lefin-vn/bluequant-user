@@ -24,6 +24,7 @@ import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import { useContext, useState } from 'react';
 import { toast } from 'react-toastify';
 import { NavigationLink } from '../NavigationLink';
+import { BalanceLabelValue } from '@/common/info/BalanceLabelValue';
 
 const LabelAmount = styled(Stack)(({ theme }) => ({
   fontSize: 14,
@@ -164,11 +165,12 @@ export function ModalRunBot({
         <LabelAmount>
           <b>{t('deposit_val', { value: t('more') })}</b>
         </LabelAmount>
-        <LabelBalance>
-          {t('balance_val', {
-            value: FormatUtil.formatCurrency(usdtBalance) || 0,
-          })}
-        </LabelBalance>
+        <BalanceLabelValue
+          balance={usdtBalance}
+          sx={{
+            marginTop: '24px',
+          }}
+        />
       </Stack>
       <Box1>
         <Stack>

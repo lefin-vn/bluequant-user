@@ -1,9 +1,16 @@
 import { AppModal } from '@/components/modal/AppModal';
-import { Backdrop, CircularProgress, Stack, styled } from '@mui/material';
+import {
+  Avatar,
+  Backdrop,
+  CircularProgress,
+  Stack,
+  styled,
+} from '@mui/material';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useTranslations } from 'next-intl';
 
+import { BalanceLabelValue } from '@/common/info/BalanceLabelValue';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
@@ -12,13 +19,23 @@ import { getUserSlice } from '@/redux/slices/user-slice';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
-import { FormatUtil } from '@/utils/format';
+import Constants from '@/utils/constant';
+import { GenerateUtil } from '@/utils/generate';
 import { useContext, useState } from 'react';
 import { toast } from 'react-toastify';
+import { LivePnlChart } from '../chart/LivePnlChart';
 
-const LabelAmount = styled('div')(({ theme }) => ({
-  fontSize: 14,
+const BoxBotName = styled(Stack)(({ theme }) => ({
+  width: '100%',
+  borderRadius: '9px',
+  border: '1px solid #F4F4F4',
+  background: '#F4F4F4',
   marginTop: 24,
+  padding: '12px 16px',
+}));
+const LabelBotName = styled('div')(({ theme }) => ({
+  fontSize: 20,
+  alignSelf: 'center',
 }));
 const LabelBalance = styled('div')(({ theme }) => ({
   fontSize: 14,
@@ -77,7 +94,7 @@ export function ModalStopBot({
   };
 
   return (
-    <AppModal open={open} onClose={handleClose}>
+    <AppModal open={open} onClose={handleClose} width={'900px'}>
       <Backdrop
         sx={{ color: '#fff', zIndex: (theme) => theme.zIndex.drawer + 1 }}
         open={isLoading}
@@ -94,18 +111,38 @@ export function ModalStopBot({
       >
         <b>{t('stop_val', { value: 'bot' })}</b>
       </Typography>
-      <Stack justifyContent='space-between'>
-        <LabelAmount>
-          <span>{`${t('bot_name')}: `}</span>
-          <b>{bot?.name}</b>
-        </LabelAmount>
-        <LabelBalance>
-          {t('balance_val', {
-            value: FormatUtil.formatCurrency(totalInvest),
-          })}
-        </LabelBalance>
+      <Stack
+        flexDirection={'column'}
+        gap={2}
+        overflow={'auto'}
+        maxHeight={'80vh'}
+      >
+        <BoxBotName spacing={2}>
+          <Avatar
+            src={GenerateUtil.url(bot?.avatar) || Constants.defaultAlphaImage}
+            sx={{
+              width: 38,
+              height: 38,
+            }}
+            alt='robot avatar'
+          />
+          <LabelBotName>
+            <b>{bot?.name}</b>
+          </LabelBotName>
+        </BoxBotName>
+        <BalanceLabelValue
+          balance={totalInvest}
+          label={t('total_investment')}
+          fontSizeLabel={18}
+          fontSize={22}
+        />
+        <BalanceLabelValue
+          balance={totalInvest}
+          fontSizeLabel={18}
+          fontSize={22}
+        />
+        <LivePnlChart />
       </Stack>
-
       <Stack
         justifyContent='center'
         alignItems='center'
