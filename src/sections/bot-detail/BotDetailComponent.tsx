@@ -73,12 +73,12 @@ export const BotDetailComponent = () => {
     }
   };
 
-  const myCopiedBot = bot?.botUserStatistic?.find(
+  const haveCopied = bot?.botUserStatistics?.find(
     (item) => item.userId === myProfile?.id
   );
 
   const botAction =
-    myCopiedBot && myCopiedBot.status === BotTransactionStatus.RUNNING
+    haveCopied && haveCopied.status === BotTransactionStatus.RUNNING
       ? BotAction.STOP_BOT
       : BotAction.RUN_BOT;
 
@@ -114,7 +114,7 @@ export const BotDetailComponent = () => {
                   <BotDetailAction
                     action={BotAction.COPY_BOT}
                     bot={bot as BotDto}
-                    myBotTransaction={myCopiedBot as BotUserStatistics}
+                    myBotTransaction={haveCopied as BotUserStatistics}
                   />
                 </AppGrid>
               </Hidden>
@@ -123,9 +123,9 @@ export const BotDetailComponent = () => {
                 <Box pt={0.25} pb={{ xs: 0, sm: 20 }}>
                   {tab === BotTabName.CHART && (
                     <Fragment>
-                      <BotDetailPnlChart />
+                      <BotDetailPnlChart isShowSinceDOB />
                       <BotDetailFeesChart />
-                      <BotDetailAumChart />
+                      <BotDetailAumChart bot={bot as BotDto} />
                     </Fragment>
                   )}
                   {tab === BotTabName.BOT_STRUCTURE && isBotTemporary && (
@@ -145,13 +145,13 @@ export const BotDetailComponent = () => {
                   <Box sx={{ mt: 1 }}>
                     <BotDetailAction
                       action={
-                        !!myCopiedBot || isCreatedBot
+                        !!haveCopied || isCreatedBot
                           ? botAction
                           : BotAction.COPY_BOT
                       }
                       bot={bot as BotDto}
                       isCreatedBot={isCreatedBot}
-                      myBotTransaction={myCopiedBot as BotUserStatistics}
+                      myBotTransaction={haveCopied as BotUserStatistics}
                     />
                   </Box>
                 </AppGrid>

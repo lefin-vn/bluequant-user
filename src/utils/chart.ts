@@ -32,6 +32,7 @@ export class ChartUtils {
           type: ChartTime.LAST_MONTH,
           value: data,
         };
+
       case ChartTime.SINCE_DOB:
         return {
           type: ChartTime.LAST_MONTH,
@@ -46,7 +47,13 @@ export class ChartUtils {
     yData: string[]
   ): ChartInterface {
     switch (time) {
-      case ITime.LAST_MONTH:
+      case ITime.ONE_WEEK:
+        return {
+          xAxisData: xData.slice(-7),
+          yAxisData: yData.slice(-7),
+        };
+
+      case ITime.ONE_MONTH:
         const date = new Date(xData[xData.length - 1]);
 
         // Get the same day of the previous month
@@ -55,12 +62,28 @@ export class ChartUtils {
         const startIndex = xData.findIndex((item) =>
           new RegExp(previousDate).test(item)
         );
+        if (startIndex === -1) {
+          return {
+            xAxisData: xData,
+            yAxisData: yData,
+          };
+        }
 
         return {
           xAxisData: xData.slice(startIndex),
           yAxisData: yData.slice(startIndex),
         };
+      case ITime.ONE_YEAR:
+        return {
+          xAxisData: xData.slice(-365),
+          yAxisData: yData.slice(-365),
+        };
       case ITime.SINCE_DOB:
+        return {
+          xAxisData: xData,
+          yAxisData: yData,
+        };
+      default:
         return {
           xAxisData: xData,
           yAxisData: yData,

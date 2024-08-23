@@ -37,7 +37,7 @@ const BotListByPStatisticsBase = ({
                     bot={item}
                     haveCopied={
                       !isOnProfile &&
-                      item?.botUserStatistic?.some(
+                      item?.botUserStatistics?.some(
                         (value) => value.userId === myProfile?.id
                       )
                     }

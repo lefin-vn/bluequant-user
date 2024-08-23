@@ -1,25 +1,26 @@
 'use client';
 
+import { ValueDirectionChartShare } from '@/common/value-direction/ValueDirectionChart';
+import { BtnTime } from '@/components/button/BtnTime';
 import { CardWhiteShadow } from '@/components/card/Card';
+import { PnlChartTrading } from '@/components/chart/PnlChartTrading';
 import { AppGrid } from '@/components/Grid';
+import { botPStatsData, pnlBotDetailData } from '@/data/bot-detail-data';
+import { PnlChartInterface } from '@/dto/chart';
+import { ITime } from '@/dto/storage-dto/storage.enum';
+import { ChartUtils } from '@/utils/chart';
 import { StorageUtils } from '@/utils/storage';
 import { Box, Theme, Typography, useMediaQuery } from '@mui/material';
-import { PnlChartInterface } from '@/dto/chart';
-import { useState } from 'react';
-import { ChartUtils } from '@/utils/chart';
 import { useTranslations } from 'next-intl';
-import { LineChart } from '@/components/chart/LineChart';
-import { botPStatsData, pnlBotDetailData } from '@/data/bot-detail-data';
-import { BtnTime } from '@/components/button/BtnTime';
-import { ITime } from '@/dto/storage-dto/storage.enum';
-import { ValueDirectionChartShare } from '@/common/value-direction/ValueDirectionChart';
-import { PnlChartTrading } from '@/components/chart/PnlChartTrading';
+import { useState } from 'react';
 
 type PnlChartProps = {
-  isHiddenSinceDOB?: boolean;
+  isShowSinceDOB?: boolean;
+  widthToggle?: number;
 };
 export const BotDetailPnlChart = ({
-  isHiddenSinceDOB = false,
+  isShowSinceDOB = false,
+  widthToggle,
 }: PnlChartProps) => {
   const t = useTranslations('index');
 
@@ -30,7 +31,7 @@ export const BotDetailPnlChart = ({
   const oYAxisData = originalChartData.map((item) => item.profit_and_loss);
 
   const lastMonthChartData = ChartUtils.getChartData(
-    ITime.LAST_MONTH,
+    ITime.ONE_MONTH,
     oXAxisData,
     oYAxisData
   );
@@ -61,7 +62,8 @@ export const BotDetailPnlChart = ({
         <AppGrid xs={12} sm={4.5}>
           <BtnTime
             updateTime={(cTime) => updateChartData(cTime)}
-            isHiddenSinceDOB={isHiddenSinceDOB}
+            isShowSinceDOB={isShowSinceDOB}
+            width={widthToggle || 300}
           />
         </AppGrid>
       </AppGrid>

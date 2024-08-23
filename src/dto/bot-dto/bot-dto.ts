@@ -19,7 +19,7 @@ export interface BotDto {
   creator?: UserDto;
   botPerformance?: BotPStatisticDto;
   botCompositions?: BotCompositions[];
-  botUserStatistic?: BotUserStatistics[];
+  botUserStatistics?: BotUserStatistics[];
 }
 
 export interface BotCompositions extends AbstractTimeEntityDto {

@@ -55,7 +55,7 @@ export function UserOverviewTopBot({ isAuthorPage }) {
                 bot={item}
                 haveCopied={
                   !isAuthorPage &&
-                  item?.botUserStatistic?.some(
+                  item?.botUserStatistics?.some(
                     (value) => value.userId === myProfile?.id
                   )
                 }
@@ -78,7 +78,7 @@ export function UserOverviewTopBot({ isAuthorPage }) {
                   bot={item}
                   haveCopied={
                     !isAuthorPage &&
-                    item?.botUserStatistic?.some(
+                    item?.botUserStatistics?.some(
                       (value) => value.userId === myProfile?.id
                     )
                   }

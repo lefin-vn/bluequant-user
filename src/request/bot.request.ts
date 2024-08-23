@@ -18,6 +18,10 @@ class BotRequest extends AxiosCSRequest {
   getDetail = async (id: number): Promise<any> => {
     return await this.get(`/${id}`);
   };
+
+  getAumHistories = async (id: number, params: any): Promise<any> => {
+    return await this.get(`/${id}/aum-histories`, params);
+  };
 }
 
 class BotAuthRequest extends AxiosCSRequest {
