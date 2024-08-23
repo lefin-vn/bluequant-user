@@ -89,7 +89,7 @@ export function ModalCreateApi() {
       <AppModal
         open={visibleModalCreateApi}
         onClose={closeModalCreateApi}
-        sx={{ height: '100%' }}
+        sx={{ height: 'auto' }}
       >
         <AppScroll
           sx={{
@@ -150,33 +150,8 @@ export function ModalCreateApi() {
                     <InstructionText sx={{ marginTop: '8px' }}>
                       {t('create_api_key_login_suggest')}
                     </InstructionText>
-                    <InstructionText>
-                      {t('create_api_key_ip_suggest')}
-                    </InstructionText>
                   </Stack>
-                  <ContainsIp>
-                    <Stack alignItems='center' spacing={1}>
-                      <InstructionText className='ellipsis'>
-                        192.10.145.102,35.177.78343.433
-                      </InstructionText>
-                      <AppTooltip title={'Copy'} className='primary' arrow>
-                        <IconButton
-                          onClick={() => {
-                            navigator.clipboard.writeText(
-                              '192.10.145.102,35.177.78343.433'
-                            );
-                          }}
-                        >
-                          <AppSvgIcon
-                            width={16}
-                            height={16}
-                            icon={<IconCopySvg />}
-                            className='hover'
-                          />
-                        </IconButton>
-                      </AppTooltip>
-                    </Stack>
-                  </ContainsIp>
+
                   <InstructionText sx={{ marginTop: '8px' }}>
                     {t('create_api_key_paste_suggest')}
                   </InstructionText>
@@ -199,11 +174,6 @@ export function ModalCreateApi() {
                     <MenuItem value='Binance'>
                       <b>Binance</b>
                     </MenuItem>
-
-                    <MenuItem value='BBBB'>BBBB</MenuItem>
-                    <MenuItem value='CCCC'>CCCC</MenuItem>
-                    <MenuItem value='DDD'>DDD</MenuItem>
-                    <MenuItem value='E'>E</MenuItem>
                   </Select>
                   <Box>
                     <TitleInput>{t('api_name')}</TitleInput>
