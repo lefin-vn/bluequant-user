@@ -14,6 +14,8 @@ export class SSRequest {
   static transactionAuthAPIUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/transaction-auth`;
   static botAuthUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/bot-auth`;
   static algorithmUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/algorithm`;
+  static apiKeyAuthUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/api_key-auth`;
+
   // revalidate
   static reRenderExample = Number(process.env.REVALIDATE_ALPHA_LIST);
   // static reRenderBotList = Number(process.env.REVALIDATE_BOT_LIST);
