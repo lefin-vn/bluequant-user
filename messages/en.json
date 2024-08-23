@@ -226,7 +226,7 @@
     "create_api_key_login_suggest": "1. Log in to your exchange account and go to API settings",
     "create_api_key_ip_suggest": "2. Turn on IP whitelisting and copy/paste the following list of IP addresses:",
     "number": "3.10.145.102,35.177.78...",
-    "create_api_key_paste_suggest": "3. Paste generated data in inputs below",
+    "create_api_key_paste_suggest": "2. Paste generated data in inputs below",
     "exchange": "Exchange",
     "api_name": "API name",
     "enter_api_name": "Enter API name",

@@ -27,6 +27,7 @@ import {
 import { useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
 import { MainUserContentTab } from '../styles/user-component-style';
+import { ModalCreateApi } from '@/components/modal/ModalCreateApi';
 
 export const UserApi = () => {
   const t = useTranslations('index');
@@ -35,7 +36,6 @@ export const UserApi = () => {
   );
 
   const alginNumber = isSmDown ? 'left' : 'right';
-  // temp
   const formik = useFormik({
     initialValues: {},
     onSubmit: () => {},
@@ -50,13 +50,7 @@ export const UserApi = () => {
           sx={{ mb: 1 }}
         >
           <Typography variant={'title1Semi' as any}>{t('api_list')}</Typography>
-          <Button
-            sx={{ height: 40, fontWeight: 600 }}
-            className='custom'
-            variant='contained'
-          >
-            {t('create_api')}
-          </Button>
+          <ModalCreateApi />
         </Stack>
         <Box sx={{ display: 'flex', marginBottom: '16px' }}>
           <Box sx={{ flex: '0 1 500px' }}>

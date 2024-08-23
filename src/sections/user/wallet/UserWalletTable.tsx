@@ -30,6 +30,7 @@ import { useTranslations } from 'next-intl';
 import React, { Fragment } from 'react';
 import { IThemeCustom } from '../../theme/theme';
 import { BtnEdit } from '../styles/user-investment-status-content-style';
+import { CopyIcon } from '@/components/icon/CopyIcon';
 
 const TitleTableCell = styled(TableCell)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2,
@@ -138,6 +139,9 @@ export function UserWalletTable({
                                 </Box>
                               </AppTooltip>
                             </Typography>
+                            <CopyIcon
+                              CopyValue={row.networkTransaction?.txHash}
+                            />
                             {row.networkTransaction?.status ===
                               NetworkTxStatus.PENDING && (
                               <BtnEdit
@@ -166,31 +170,34 @@ export function UserWalletTable({
                           )}
                         </TableCell>
                         <TableCell>
-                          <Typography
-                            variant={'body2Semi' as any}
-                            color='text.primary'
-                          >
-                            <AppTooltip
-                              className='primary'
-                              title={getToAddress(row)}
-                              arrow
+                          <Stack alignItems='center'>
+                            <Typography
+                              variant={'body2Semi' as any}
+                              color='text.primary'
                             >
-                              <Box
-                                onClick={() =>
-                                  window.open(
-                                    `${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${getToAddress(row)}`,
-                                    '_blank',
-                                    'noopener,noreferrer'
-                                  )
-                                }
-                                className='hover'
+                              <AppTooltip
+                                className='primary'
+                                title={getToAddress(row)}
+                                arrow
                               >
-                                {FormatUtil.ellipsisAddress(
-                                  getToAddress(row) as string
-                                )}
-                              </Box>
-                            </AppTooltip>
-                          </Typography>
+                                <Box
+                                  onClick={() =>
+                                    window.open(
+                                      `${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${getToAddress(row)}`,
+                                      '_blank',
+                                      'noopener,noreferrer'
+                                    )
+                                  }
+                                  className='hover'
+                                >
+                                  {FormatUtil.ellipsisAddress(
+                                    getToAddress(row) as string
+                                  )}
+                                </Box>
+                              </AppTooltip>
+                            </Typography>
+                            <CopyIcon CopyValue={getToAddress(row)} />
+                          </Stack>
                         </TableCell>
                         <TableCell>
                           {`${valueFee(row.networkTransaction)}`}
