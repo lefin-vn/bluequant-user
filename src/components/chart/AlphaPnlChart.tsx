@@ -16,7 +16,6 @@ export function AlphaPnlChart({
   dataFilePath?: string;
 }) {
   const [data, setData] = useState<any>([]);
-
   // COMMENT TO FIX DATA EXTEND PERFORMANCE
   const getDataByFilePath = async () => {
     // if (dataFilePath) {
@@ -35,6 +34,8 @@ export function AlphaPnlChart({
 
   const oXAxisData = data.map((item) => item.timestamp);
   const oYAxisData = data.map((item) => item.profit_and_loss);
+
+  console.log('re-render AlphaPnlChart');
 
   return (
     <Box

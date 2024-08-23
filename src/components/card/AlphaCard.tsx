@@ -111,7 +111,7 @@ const AlphaInfo = ({ alpha, myProfile }: { alpha?: AlphaDto; myProfile }) => {
           width: 38,
           height: 38,
         }}
-        alt='robot avatar'
+        alt={`alpha ${alpha?.name} avatar`}
       />
       <Box>
         <NavigationLink
@@ -123,7 +123,7 @@ const AlphaInfo = ({ alpha, myProfile }: { alpha?: AlphaDto; myProfile }) => {
             className='ellipsis'
             component='h2'
           >
-            {alpha?.name || 'Alpha name'}
+            {alpha?.name || 'Unknown'}
           </AlphaNameTypography>
         </NavigationLink>
         <Stack>
@@ -148,13 +148,26 @@ const AlphaInfo = ({ alpha, myProfile }: { alpha?: AlphaDto; myProfile }) => {
   );
 };
 
+const IconFavoriteAlpha = ({ id }) => {
+  const { handleFavoriteAlpha } = useFavoriteAlpha();
+  const { checkLogin } = useVerifyLogin();
+
+  const { alphaFavorite } = useAppSelector(getAlphaSlice);
+  return (
+    <AppSvgIcon
+      height={24}
+      width={24}
+      icon={alphaFavorite.includes(id) ? <HeartFillSvg /> : <HeartBorderSvg />}
+      onClick={checkLogin(() => handleFavoriteAlpha(alphaFavorite, id))}
+    />
+  );
+};
+
 export interface IAlphaCardProps {
   enableCheckBox?: boolean;
   enableFollowHeart?: boolean;
   isChecked?: boolean;
   showBtnBuy?: boolean;
-  haveOwned?: boolean;
-  haveCreated?: boolean;
   isOnProfile?: boolean;
   unCheckedRed?: boolean;
   alphaPerformance?: AlphaPerformanceDto;
@@ -172,8 +185,6 @@ function AlphaCardComponent({
   enableFollowHeart = true,
   showBtnBuy = true,
   isChecked = false,
-  haveOwned = false,
-  haveCreated = false,
   isOnProfile = false,
   unCheckedRed = false,
   isOverview = false,
@@ -184,13 +195,17 @@ function AlphaCardComponent({
   const isRedMode = (alphaPerformance?.rOneYear as number) < 0;
   const t = useTranslations('index');
   const { checkLogin } = useVerifyLogin();
-  const { handleFavoriteAlpha } = useFavoriteAlpha();
   const { myProfile } = useAppSelector(getUserSlice);
-  const { alphaFavorite } = useAppSelector(getAlphaSlice);
+  // const { alphaFavorite } = useAppSelector(getAlphaSlice);
+  // console.log('alpha favorite: ', alphaFavorite);
+  const isOwner = GenerateUtil.isOwnerAlpha(myProfile?.id, alpha);
+  const isCreator = myProfile?.id === alpha?.creator?.id;
+
   const buyAlpha = () => {
     handleBuyAlpha(alpha);
     openModalBuyAlpha();
   };
+
   const titleStatusTooltip = (status) => {
     switch (status) {
       case AlphaStatus.PENDING:
@@ -214,6 +229,60 @@ function AlphaCardComponent({
     onCheckSelect && onCheckSelect(alpha, value);
   };
 
+  const AlphaStatusInfoStack = () => {
+    return (
+      <Stack justifyContent='space-between' mb={2}>
+        <Stack direction='column' alignItems='center'>
+          <Typography sx={{ fontWeight: 400, fontSize: '12px' }}>
+            {t('status')}
+          </Typography>
+          <CustomTooltip title={titleStatusTooltip(alpha?.status)}>
+            <Chip
+              label={alpha?.status}
+              color={colorStatus(alpha?.status as string)}
+              variant='outlined'
+              sx={{
+                cursor: 'pointer',
+                fontSize: 10,
+                height: 15,
+                marginTop: '2px',
+                borderRadius: 1,
+                '& .MuiChip-label': {
+                  padding: '0 5px',
+                },
+              }}
+            />
+          </CustomTooltip>
+        </Stack>
+
+        <Stack direction='column' alignItems='center'>
+          <Typography
+            sx={{ fontWeight: 400, fontSize: '12px', marginBottom: '2px' }}
+          >
+            {FormatUtil.capitalizeFirstLetter(t('is_selling'))}
+          </Typography>
+          {alpha?.isSelling ? (
+            <CheckIcon sx={{ color: '#66aee3', fontSize: '15px' }} />
+          ) : (
+            <CloseIcon sx={{ color: '#ff00009e', fontSize: '15px' }} />
+          )}
+        </Stack>
+        <Stack direction='column' alignItems='center'>
+          <Typography
+            sx={{ fontWeight: 400, fontSize: '12px', marginBottom: '2px' }}
+          >
+            {FormatUtil.capitalizeFirstLetter(t('is_minted'))}
+          </Typography>
+          {alpha?.tokenId ? (
+            <CheckIcon sx={{ color: '#66aee3', fontSize: '15px' }} />
+          ) : (
+            <CloseIcon sx={{ color: '#ff00009e', fontSize: '15px' }} />
+          )}
+        </Stack>
+      </Stack>
+    );
+  };
+
   return (
     <StyleAlphaCard className='alpha-card cm-hv-card'>
       <Stack justifyContent='space-between'>
@@ -226,22 +295,7 @@ function AlphaCardComponent({
             unCheckedRed={unCheckedRed}
           />
         )}
-        {enableFollowHeart && !isOverview && (
-          <AppSvgIcon
-            height={24}
-            width={24}
-            icon={
-              alphaFavorite.includes(alpha.id!) ? (
-                <HeartFillSvg />
-              ) : (
-                <HeartBorderSvg />
-              )
-            }
-            onClick={checkLogin(() =>
-              handleFavoriteAlpha(alphaFavorite, alpha.id)
-            )}
-          />
-        )}
+        {enableFollowHeart && <IconFavoriteAlpha id={alpha?.id} />}
       </Stack>
       <AppGrid mt={2} mb={1} container>
         <AppGrid xs={6}>
@@ -264,57 +318,7 @@ function AlphaCardComponent({
           </AlphaValueDesTypography>
         </AppGrid>
       </AppGrid>
-      {(haveOwned || haveCreated) && isOnProfile && !isOverview && (
-        <Stack justifyContent='space-between' mb={2}>
-          <Stack direction='column' alignItems='center'>
-            <Typography sx={{ fontWeight: 400, fontSize: '12px' }}>
-              {t('status')}
-            </Typography>
-            <CustomTooltip title={titleStatusTooltip(alpha?.status)}>
-              <Chip
-                label={alpha?.status}
-                color={colorStatus(alpha?.status as string)}
-                variant='outlined'
-                sx={{
-                  cursor: 'pointer',
-                  fontSize: 10,
-                  height: 15,
-                  marginTop: '2px',
-                  borderRadius: 1,
-                  '& .MuiChip-label': {
-                    padding: '0 5px',
-                  },
-                }}
-              />
-            </CustomTooltip>
-          </Stack>
-
-          <Stack direction='column' alignItems='center'>
-            <Typography
-              sx={{ fontWeight: 400, fontSize: '12px', marginBottom: '2px' }}
-            >
-              {FormatUtil.capitalizeFirstLetter(t('is_selling'))}
-            </Typography>
-            {alpha?.isSelling ? (
-              <CheckIcon sx={{ color: '#66aee3', fontSize: '15px' }} />
-            ) : (
-              <CloseIcon sx={{ color: '#ff00009e', fontSize: '15px' }} />
-            )}
-          </Stack>
-          <Stack direction='column' alignItems='center'>
-            <Typography
-              sx={{ fontWeight: 400, fontSize: '12px', marginBottom: '2px' }}
-            >
-              {FormatUtil.capitalizeFirstLetter(t('is_minted'))}
-            </Typography>
-            {alpha?.tokenId ? (
-              <CheckIcon sx={{ color: '#66aee3', fontSize: '15px' }} />
-            ) : (
-              <CloseIcon sx={{ color: '#ff00009e', fontSize: '15px' }} />
-            )}
-          </Stack>
-        </Stack>
-      )}
+      {(isOwner || isCreator) && isOnProfile && AlphaStatusInfoStack()}
       <AlphaPnlChart isRedMode={true} dataFilePath={alpha?.pnlUrl} />
       {/* {alpha?.owner?.id &&
         alpha?.owner?.id === myProfile?.id &&
@@ -326,10 +330,9 @@ function AlphaCardComponent({
             sx={{ marginTop: 1.8, width: '100%', borderRadius: 1 }}
           />
         )} */}
-      {!haveCreated &&
-        !haveOwned &&
-        alpha?.status === AlphaStatus.APPROVE &&
-        !isOverview && (
+      {alpha?.status === AlphaStatus.APPROVE &&
+        alpha.tokenId &&
+        alpha.isSelling && (
           <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
             <Typography variant={'body' as any} component='div'>
               <span>{t('price')}: </span>
@@ -338,6 +341,7 @@ function AlphaCardComponent({
             {showBtnBuy && (
               <Button
                 sx={{ height: 30 }}
+                disabled={isOwner}
                 className='custom'
                 variant='contained'
                 onClick={checkLogin(() => buyAlpha())}
@@ -370,8 +374,8 @@ function AlphaCardComponent({
 const areEqual = (prevProps, nextProps) => {
   return (
     prevProps.isChecked === nextProps.isChecked &&
-    prevProps.haveOwned === nextProps.haveOwned &&
-    prevProps.haveCreated === nextProps.haveCreated &&
+    // prevProps.haveOwned === nextProps.haveOwned &&
+    // prevProps.haveCreated === nextProps.haveCreated &&
     prevProps.alpha === nextProps.alpha
   );
 };

@@ -6,9 +6,6 @@ import { AppGrid } from '@/components/Grid';
 import { ModalBuyAlpha } from '@/components/modal/ModalBuyAlpha';
 import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
 import { useVisible } from '@/hooks/use-visible';
-import { getUserSlice } from '@/redux/slices/user-slice';
-import { useAppSelector } from '@/redux/store';
-import { GenerateUtil } from '@/utils/generate';
 import { Grid2Props } from '@mui/material';
 import React, { useState } from 'react';
 import LazyLoad from 'react-lazyload';
@@ -45,11 +42,11 @@ const CardAlphaGridShareLazy = ({
   isOnProfile?: boolean;
   alphasChecked?: AlphaDto[];
 } & Grid2Props) => {
+  console.log('Re-render: ');
   const defaultXs = applyDefault ? 12 : undefined;
   const defaultSm = applyDefault ? 4 : undefined;
 
   const [chooseBuyAlpha, setChooseBuyAlpha] = useState<AlphaDto>();
-  const { myProfile } = useAppSelector(getUserSlice);
 
   const {
     open: visibleModalBuyAlpha,
@@ -79,8 +76,6 @@ const CardAlphaGridShareLazy = ({
                   alphaPerformance={
                     alpha?.alphaPerformance as AlphaPerformanceDto
                   }
-                  haveOwned={GenerateUtil.isOwnerAlpha(myProfile?.id, alpha)}
-                  haveCreated={myProfile?.id === alpha?.creator?.id}
                   openModalBuyAlpha={openModalBuyAlpha}
                   handleBuyAlpha={(alpha) => {
                     setChooseBuyAlpha(alpha);

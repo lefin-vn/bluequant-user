@@ -48,6 +48,7 @@ export function useFetchAlphaList(
   const handleFilter = (data: GetAlphaListDto) => {
     fetchAlphaList(
       {
+        ...paramsGetAlphaMarketplace,
         ...data,
         page: 0,
       },
