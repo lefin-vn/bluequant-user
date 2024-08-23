@@ -35,18 +35,20 @@ export const UserBot = () => {
   return (
     <Fragment>
       <UserSubTabContainer gap={2}>
-        <AppToggle
-          width={300}
-          onChange={onChangeBotOwnerTab}
-          defaultValue={botOwnerTab}
-          data={{
-            ariaLabel: 'user bot tab toggle',
-            options: [
-              { value: IUserBotBtn.CREATED_BOT, label: t('created_bot') },
-              { value: IUserBotBtn.COPIED_BOT, label: t('copied_bot') },
-            ],
-          }}
-        />
+        {botStatus !== IUserCreatedBotBtn.TEMPORARY_BOT && (
+          <AppToggle
+            width={300}
+            onChange={onChangeBotOwnerTab}
+            defaultValue={botOwnerTab}
+            data={{
+              ariaLabel: 'user bot tab toggle',
+              options: [
+                { value: IUserBotBtn.CREATED_BOT, label: t('created_bot') },
+                { value: IUserBotBtn.COPIED_BOT, label: t('copied_bot') },
+              ],
+            }}
+          />
+        )}
         <Stack direction='row' gap={2} width={'100%'} justifyContent='end'>
           {botOwnerTab === IUserBotBtn.CREATED_BOT && (
             <AppToggle
