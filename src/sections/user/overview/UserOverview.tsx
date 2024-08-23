@@ -1,8 +1,12 @@
 import { ProfileInfoShare } from '@/common/profile/ProfileInfo';
 import { ProfileStatsShare } from '@/common/profile/ProfileStats';
 import { AppGrid } from '@/components/Grid';
+import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
+import { useFetchUserStatistic } from '@/hooks/fetch/use-fetch-user-statistic';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppSelector } from '@/redux/store';
 import { MainUserContentTab } from '@/sections/user/styles/user-component-style';
 import { Stack } from '@mui/material';
 import { ProfilePerformanceShare } from '../../../common/profile/ProfilePerformance';
@@ -14,8 +18,18 @@ export const UserOverview = ({
 }: {
   isAuthorPage?: boolean;
 }) => {
-  useFetchAlphaList({ take: 8 });
-  useFetchBotList({ take: 8 });
+  const { myProfile } = useAppSelector(getUserSlice);
+  useFetchAlphaList({
+    ownerId: myProfile?.id,
+    take: 6,
+    orderBy: GetAlphaPStatisticsSort.topReturnMonth,
+  });
+  useFetchBotList({
+    take: 6,
+    creatorId: myProfile?.id,
+    orderBy: 'botStatistic.rOneMonth',
+  });
+  useFetchUserStatistic();
 
   return (
     <MainUserContentTab>

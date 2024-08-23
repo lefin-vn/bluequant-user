@@ -114,5 +114,5 @@ export function useFetchBotList(
     onReset: handleResetFilter,
   });
 
-  return { formik, handleChangePage, handleChangeSort };
+  return { formik, handleChangePage, handleChangeSort, fetchBotList };
 }

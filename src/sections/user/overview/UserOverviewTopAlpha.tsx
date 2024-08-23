@@ -1,12 +1,16 @@
 'use client';
 
 import { AppGrid } from '@/components/Grid';
-import { NavigationLink } from '@/components/NavigationLink';
 import { AlphaCard } from '@/components/card/AlphaCard';
 import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
-import { AuthorPageTabName, IUserPageTab } from '@/dto/user-dto/user.enum';
-import { getAlphaSlice } from '@/redux/slices/alpha-slice';
+import {
+  ALPHA_LIST_TYPE,
+  GetAlphaPStatisticsSort,
+} from '@/dto/alpha-dto/alpha.enum';
+import { Sort } from '@/dto/common.dto';
+import { getAllAlphaStart, getAlphaSlice } from '@/redux/slices/alpha-slice';
+import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import {
   Box,
@@ -18,10 +22,13 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useDispatch } from 'react-redux';
 import 'swiper/css';
 
 export const UserOverviewTopAlpha = ({ isAuthorPage }) => {
   const { alphaMarketplace } = useAppSelector(getAlphaSlice);
+  const { myProfile } = useAppSelector(getUserSlice);
+  const dispatch = useDispatch();
 
   const t = useTranslations('index');
   const isSmDown = useMediaQuery((theme: Theme) =>
@@ -49,8 +56,8 @@ export const UserOverviewTopAlpha = ({ isAuthorPage }) => {
             <AppGrid key={index} xs={6}>
               <AlphaCard
                 alphaPerformance={(item as AlphaDto)?.alphaPerformance}
-                haveOwned={index % 3 === 0}
                 alpha={item}
+                isOverview
               />
             </AppGrid>
           ))}
@@ -59,22 +66,30 @@ export const UserOverviewTopAlpha = ({ isAuthorPage }) => {
       <Hidden smUp>
         <SwiperAlphaCardMobile alphas={alphaMarketplace?.data} />
       </Hidden>
-      <Box textAlign='center'>
-        <NavigationLink
-          href={
-            isAuthorPage
-              ? `/author/example?tab=${AuthorPageTabName.CREATED_ALPHA}`
-              : `/user?tab=${IUserPageTab.ALPHA}`
-          }
-        >
+      {alphaMarketplace?.meta?.hasNextPage && (
+        <Box textAlign='center'>
           <Button
             sx={{ mt: 1.5, width: isSmDown ? '100%' : '100px' }}
             variant='outlined'
+            onClick={() =>
+              dispatch(
+                getAllAlphaStart({
+                  params: {
+                    page: 0,
+                    take: 1000,
+                    ownerId: myProfile?.id,
+                    orderBy: GetAlphaPStatisticsSort.topReturnMonth,
+                    sortBy: Sort.DESC,
+                  },
+                  apiType: ALPHA_LIST_TYPE.SEARCH,
+                })
+              )
+            }
           >
             {t('see_all')}
           </Button>
-        </NavigationLink>
-      </Box>
+        </Box>
+      )}
     </Stack>
   );
 };

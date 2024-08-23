@@ -130,9 +130,11 @@ export const BotInfo = ({ bot }: { bot?: BotDto }) => {
 export function BotCard({
   bot,
   haveCopied = false,
+  isOverview = false,
 }: {
   bot: BotDto;
   haveCopied?: boolean;
+  isOverview?: boolean;
 }) {
   const t = useTranslations('index');
   const botPStatistic = bot?.botPerformance as BotPStatisticDto;
@@ -151,19 +153,21 @@ export function BotCard({
     <StyleBotCard className='cm-hv-card'>
       <Stack justifyContent='space-between'>
         <BotInfo bot={bot} />
-        <AppSvgIcon
-          width={24}
-          height={24}
-          icon={<HeartBorderSvg />}
-          onClick={checkLogin(() => {
-            dispatch(
-              setSnackBarMessage({
-                visible: true,
-                snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
-              })
-            );
-          })}
-        />
+        {!isOverview && (
+          <AppSvgIcon
+            width={24}
+            height={24}
+            icon={<HeartBorderSvg />}
+            onClick={checkLogin(() => {
+              dispatch(
+                setSnackBarMessage({
+                  visible: true,
+                  snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
+                })
+              );
+            })}
+          />
+        )}
         {/* <AppSvgIcon width={24} height={24} icon={<HeartFillSvg />} /> */}
       </Stack>
       <AppGrid mt={2} mb={1} container>
@@ -172,7 +176,7 @@ export function BotCard({
             className={isRedMode ? 'red' : 'green'}
             component='div'
           >
-            {botPStatistic?.rOneYear}%
+            {botPStatistic?.rOneYear || 0}%
           </BotValueTypography>
           <BotValueDesTypography component='label'>
             {t('monthly_returns')}
@@ -180,7 +184,7 @@ export function BotCard({
         </AppGrid>
         <AppGrid xs={6}>
           <BotValueTypography component='div'>
-            {FormatUtil.formatCurrency(botPStatistic?.currentAum)} USDT
+            {(FormatUtil.formatCurrency(botPStatistic?.currentAum), 0)} USDT
           </BotValueTypography>
           <BotValueDesTypography component='label'>
             {t('estimated_monthly_earnings')}
@@ -188,32 +192,37 @@ export function BotCard({
         </AppGrid>
       </AppGrid>
       <BotPnlChart isRedMode={isRedMode} dataFilePath={''} />
-      {haveCopied ? (
-        <HaveOwnerBox>
-          <Stack alignItems='center' spacing={0.5}>
-            <CheckCircleIcon />
-            <Typography variant='body2' component='span'>
-              Have copied
-            </Typography>
-          </Stack>
-        </HaveOwnerBox>
-      ) : (
-        <Stack justifyContent='end' sx={{ width: '100%', mt: 1.8 }}>
-          {/* <Typography variant={'body' as any} component='div'>
+      {!isOverview && (
+        <>
+          {haveCopied ? (
+            <HaveOwnerBox>
+              <Stack alignItems='center' spacing={0.5}>
+                <CheckCircleIcon />
+                <Typography variant='body2' component='span'>
+                  Have copied
+                </Typography>
+              </Stack>
+            </HaveOwnerBox>
+          ) : (
+            <Stack justifyContent='end' sx={{ width: '100%', mt: 1.8 }}>
+              {/* <Typography variant={'body' as any} component='div'>
             <span>{t('price')}: </span>
             {FormatUtil.formatCurrency(bot?.price)} USDT
           </Typography> */}
 
-          <Button
-            sx={{ height: 30 }}
-            className='custom'
-            variant='contained'
-            onClick={checkLogin(openModalCopyBot)}
-          >
-            {t('copy')}
-          </Button>
-        </Stack>
+              <Button
+                sx={{ height: 30 }}
+                className='custom'
+                variant='contained'
+                onClick={checkLogin(openModalCopyBot)}
+              >
+                {t('copy')}
+              </Button>
+            </Stack>
+          )}
+        </>
       )}
+
       <ModalCopyBot
         totalAlpha={0}
         open={visibleModalCopyBot}
