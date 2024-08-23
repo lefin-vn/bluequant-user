@@ -4,6 +4,7 @@ export enum GetAlphaPStatisticsSort {
   topAum = 'alphaPerformance.currentAum',
   topPrice = 'price',
   topGeneratedFee = 'alphaPerformance.cumulativeGeneratedFee',
+  topReturnMonth = 'alphaStatistic.rOneMonth',
 }
 
 export enum AlphaStatus {

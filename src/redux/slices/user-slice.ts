@@ -1,5 +1,5 @@
 import { ErrorAction, PageDto } from '@/dto/common.dto';
-import { UserDto } from '@/dto/user-dto/user-dto';
+import { UserDto, UserStatisticDto } from '@/dto/user-dto/user-dto';
 import { createSlice } from '@reduxjs/toolkit';
 import {
   GetAuthorListStart,
@@ -17,6 +17,7 @@ export type IUserSlice = {
   authorList?: PageDto<UserDto>;
   loadingAuthorList?: boolean;
   paramsGetAuthorList?: any;
+  statistic?: UserStatisticDto;
 };
 
 const initialState: IUserSlice = {
@@ -28,6 +29,7 @@ const initialState: IUserSlice = {
   authorList: {} as any,
   loadingAuthorList: false,
   paramsGetAuthorList: {},
+  statistic: {} as any,
 };
 
 const sliceName = 'userSlice';
@@ -79,6 +81,17 @@ const userSlice = createSlice({
       if (!!newAuthorListData?.length && state.authorList)
         state.authorList.data = newAuthorListData;
     },
+    getStatisticStart: (state: IUserSlice) => {},
+    getStatisticSuccess: (
+      state: IUserSlice,
+      { payload }: { payload: UserStatisticDto }
+    ) => {
+      state.statistic = payload;
+    },
+    getStatisticError: (
+      state: IUserSlice,
+      { payload }: { payload: ErrorAction }
+    ) => {},
   },
 });
 
@@ -92,6 +105,9 @@ export const {
   getAuthorListSuccess,
   getAuthorListError,
   updateAuthorList,
+  getStatisticStart,
+  getStatisticSuccess,
+  getStatisticError,
 } = userSlice.actions;
 
 export default userSlice.reducer;

@@ -140,5 +140,6 @@ export function useFetchAlphaList(
     handleChangeSort,
     handleFilter,
     handleChangeStatus,
+    fetchAlphaList,
   };
 }

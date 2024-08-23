@@ -1,5 +1,5 @@
 import { LoginResponse, PageDto } from '@/dto/common.dto';
-import { UserDto } from '@/dto/user-dto/user-dto';
+import { UserDto, UserStatisticDto } from '@/dto/user-dto/user-dto';
 import { AxiosCSRequest } from './base/axios';
 import { SSRequest } from './base/server-side';
 import { GetAuthorListSuccess } from '@/redux/actions/user-action';
@@ -36,6 +36,10 @@ class UserAuthRequest extends AxiosCSRequest {
     status: boolean
   ): Promise<number[]> => {
     return await this.post(`/${authorId}/favorite/${status}`);
+  };
+
+  getStatistic = async (): Promise<UserStatisticDto> => {
+    return await this.get('/statistic');
   };
 }
 

@@ -1,10 +1,9 @@
 'use client';
 
 import { AppGrid } from '@/components/Grid';
-import { NavigationLink } from '@/components/NavigationLink';
-import { BotCard } from '@/sections/bot-list/BotCard';
-import { getBotSlice } from '@/redux/slices/bot-slice';
+import { getBotPStatsStart, getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
+import { BotCard } from '@/sections/bot-list/BotCard';
 import {
   Box,
   Button,
@@ -17,15 +16,15 @@ import {
 import { useTranslations } from 'next-intl';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import { IUserPageTab } from '@/dto/user-dto/user.enum';
-import 'swiper/css';
-import { AuthorPageTabName } from '@/dto/user-dto/user.enum';
 import { BoxSwiperHorizontal } from '@/components/swiper/BoxSwiper';
 import { getUserSlice } from '@/redux/slices/user-slice';
+import { useDispatch } from 'react-redux';
+import 'swiper/css';
 
 export function UserOverviewTopBot({ isAuthorPage }) {
   const { botPStatsList } = useAppSelector(getBotSlice);
   const { myProfile } = useAppSelector(getUserSlice);
+  const dispatch = useDispatch();
 
   const t = useTranslations('index');
   const isSmDown = useMediaQuery((theme: Theme) =>
@@ -59,6 +58,7 @@ export function UserOverviewTopBot({ isAuthorPage }) {
                     (value) => value.userId === myProfile?.id
                   )
                 }
+                isOverview
               />
             </AppGrid>
           ))}
@@ -82,28 +82,31 @@ export function UserOverviewTopBot({ isAuthorPage }) {
                       (value) => value.userId === myProfile?.id
                     )
                   }
+                  isOverview
                 />
               </SwiperSlide>
             ))}
           </Swiper>
         </BoxSwiperHorizontal>
       </Hidden>
-      <Box textAlign='center'>
-        <NavigationLink
-          href={
-            isAuthorPage
-              ? `/author/example?tab=${AuthorPageTabName.CREATED_BOT}`
-              : `/user?tab=${IUserPageTab.BOT}`
-          }
-        >
+      {botPStatsList?.meta?.hasNextPage && (
+        <Box textAlign='center'>
           <Button
             sx={{ mt: 1.5, width: isSmDown ? '100%' : '100px' }}
             variant='outlined'
+            onClick={() =>
+              dispatch(
+                getBotPStatsStart({
+                  take: 1000,
+                  creatorId: myProfile?.id,
+                })
+              )
+            }
           >
             {t('see_all')}
           </Button>
-        </NavigationLink>
-      </Box>
+        </Box>
+      )}
     </Stack>
   );
 }

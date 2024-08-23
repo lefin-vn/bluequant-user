@@ -162,6 +162,7 @@ export interface IAlphaCardProps {
   openModalBuyAlpha?: () => void;
   handleBuyAlpha?: (alpha: AlphaDto) => void;
   onCheckSelect?: (alphas: AlphaDto, checked: boolean) => void;
+  isOverview?: boolean;
 }
 
 function AlphaCardComponent({
@@ -175,6 +176,7 @@ function AlphaCardComponent({
   haveCreated = false,
   isOnProfile = false,
   unCheckedRed = false,
+  isOverview = false,
   openModalBuyAlpha = () => {},
   handleBuyAlpha = (alpha: AlphaDto) => {},
   onCheckSelect = () => {},
@@ -224,7 +226,7 @@ function AlphaCardComponent({
             unCheckedRed={unCheckedRed}
           />
         )}
-        {enableFollowHeart && (
+        {enableFollowHeart && !isOverview && (
           <AppSvgIcon
             height={24}
             width={24}
@@ -262,7 +264,7 @@ function AlphaCardComponent({
           </AlphaValueDesTypography>
         </AppGrid>
       </AppGrid>
-      {(haveOwned || haveCreated) && isOnProfile && (
+      {(haveOwned || haveCreated) && isOnProfile && !isOverview && (
         <Stack justifyContent='space-between' mb={2}>
           <Stack direction='column' alignItems='center'>
             <Typography sx={{ fontWeight: 400, fontSize: '12px' }}>
@@ -324,26 +326,29 @@ function AlphaCardComponent({
             sx={{ marginTop: 1.8, width: '100%', borderRadius: 1 }}
           />
         )} */}
-      {!haveCreated && !haveOwned && alpha?.status === AlphaStatus.APPROVE && (
-        <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
-          <Typography variant={'body' as any} component='div'>
-            <span>{t('price')}: </span>
-            {FormatUtil.formatCurrency(alpha?.price)} USDT
-          </Typography>
-          {showBtnBuy && (
-            <Button
-              sx={{ height: 30 }}
-              className='custom'
-              variant='contained'
-              onClick={checkLogin(() => buyAlpha())}
-            >
-              {t('buy')}
-            </Button>
-          )}
-        </Stack>
-      )}
+      {!haveCreated &&
+        !haveOwned &&
+        alpha?.status === AlphaStatus.APPROVE &&
+        !isOverview && (
+          <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
+            <Typography variant={'body' as any} component='div'>
+              <span>{t('price')}: </span>
+              {FormatUtil.formatCurrency(alpha?.price)} USDT
+            </Typography>
+            {showBtnBuy && (
+              <Button
+                sx={{ height: 30 }}
+                className='custom'
+                variant='contained'
+                onClick={checkLogin(() => buyAlpha())}
+              >
+                {t('buy')}
+              </Button>
+            )}
+          </Stack>
+        )}
 
-      {alpha?.status === AlphaStatus.PENDING && !isOnProfile && (
+      {alpha?.status === AlphaStatus.PENDING && !isOnProfile && !isOverview && (
         <Chip
           label={t('alpha_is_awaiting_approval')}
           color='warning'
@@ -351,7 +356,7 @@ function AlphaCardComponent({
           sx={{ marginTop: 1.5, width: '100%', borderRadius: 1 }}
         />
       )}
-      {alpha?.status === AlphaStatus.REJECT && !isOnProfile && (
+      {alpha?.status === AlphaStatus.REJECT && !isOnProfile && !isOverview && (
         <Chip
           label={t('alpha_is_rejected')}
           color='warning'

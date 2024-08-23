@@ -1,8 +1,9 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
-import { profilePerformanceData } from '@/data/profile-overview-data';
+import { CardWhiteShadow } from '@/components/card/Card';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppSelector } from '@/redux/store';
 import { FormatUtil } from '@/utils/format';
 import { Box, Divider, Typography } from '@mui/material';
 import { Stack } from '@mui/system';
@@ -11,7 +12,7 @@ import { ReturnDirectionShare } from './ReturnDirection';
 
 export function ProfilePerformanceShare() {
   const t = useTranslations('index');
-  const cuPerfomanceData = profilePerformanceData[0];
+  const { statistic } = useAppSelector(getUserSlice);
 
   return (
     <CardWhiteShadow>
@@ -31,7 +32,7 @@ export function ProfilePerformanceShare() {
             <AppGrid xs={6}>
               <Typography
                 sx={{ textAlign: 'end' }}
-              >{`${FormatUtil.formatCurrency(cuPerfomanceData.aum)} USDT`}</Typography>
+              >{`${(FormatUtil.formatCurrency(statistic?.currentAum || 0), 0)} USDT`}</Typography>
             </AppGrid>
             <AppGrid xs={6}>
               <Typography variant={'body2' as any}>
@@ -39,9 +40,7 @@ export function ProfilePerformanceShare() {
               </Typography>
             </AppGrid>
             <AppGrid xs={6} textAlign='end'>
-              <ReturnDirectionShare
-                percentage={cuPerfomanceData.oneDayReturn}
-              />
+              <ReturnDirectionShare percentage={statistic?.rOneMonth || 0} />
             </AppGrid>
             <AppGrid xs={6}>
               <Typography variant={'body2' as any}>
@@ -49,9 +48,7 @@ export function ProfilePerformanceShare() {
               </Typography>
             </AppGrid>
             <AppGrid xs={6} textAlign='end'>
-              <ReturnDirectionShare
-                percentage={cuPerfomanceData.threeMonthsReturn}
-              />
+              <ReturnDirectionShare percentage={statistic?.rThreeMonth || 0} />
             </AppGrid>
           </AppGrid>
         </Box>

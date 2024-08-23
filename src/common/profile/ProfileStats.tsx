@@ -1,24 +1,27 @@
 'use client';
 
+import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDirectionMonthLabel';
+import { BtnTime } from '@/components/button/BtnTime';
 import { CardTopItem } from '@/components/card/Card';
 import { LineChart } from '@/components/chart/LineChart';
 import { AppGrid } from '@/components/Grid';
 import { pStatsData } from '@/data/profile-overview-data';
+import { PnlChartInterface } from '@/dto/chart';
+import { ITime } from '@/dto/storage-dto/storage.enum';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppSelector } from '@/redux/store';
 import { ChartUtils } from '@/utils/chart';
 import { FormatUtil } from '@/utils/format';
 import { StorageUtils } from '@/utils/storage';
 import { Box, Stack, Theme, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDirectionMonthLabel';
-import { BtnTime } from '@/components/button/BtnTime';
 import { ValueDirectionChartShare } from '../value-direction/ValueDirectionChart';
-import { ITime } from '@/dto/storage-dto/storage.enum';
-import { PnlChartInterface } from '@/dto/chart';
 
 export function ProfileStatsShare() {
   const t = useTranslations('index');
   const [time, setTime] = useState<ITime>(ITime.ONE_MONTH);
+  const { statistic } = useAppSelector(getUserSlice);
 
   const originalChartData = StorageUtils.CSVContentToJSON(
     pStatsData.chartData
@@ -40,6 +43,7 @@ export function ProfileStatsShare() {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
+
   return (
     <CardTopItem sx={{ p: 3 }}>
       <Stack direction='column' spacing={isSmDown ? 3 : 4}>
@@ -63,7 +67,7 @@ export function ProfileStatsShare() {
               <Typography variant={'body' as any}>{t('total_aum')}</Typography>
               <Typography
                 variant={'h4' as any}
-              >{`${FormatUtil.formatCurrency(pStatsData.aum)} USDT`}</Typography>
+              >{`${(FormatUtil.formatCurrency(statistic?.currentAum || 0), 0)} USDT`}</Typography>
               <ValueDirectionMonthLabelShare
                 percentage={pStatsData.pMonthAum}
               />
@@ -72,7 +76,9 @@ export function ProfileStatsShare() {
           <AppGrid xs={12} sm={6}>
             <Stack direction='column'>
               <Typography variant={'body' as any}>{t('returns')}</Typography>
-              <ValueDirectionChartShare percentage={pStatsData.return} />
+              <ValueDirectionChartShare
+                percentage={statistic?.rOneMonth || 0}
+              />
               <ValueDirectionMonthLabelShare
                 percentage={pStatsData.pMonthReturn}
               />
