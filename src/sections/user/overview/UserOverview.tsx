@@ -12,12 +12,17 @@ import { Stack } from '@mui/material';
 import { ProfilePerformanceShare } from '../../../common/profile/ProfilePerformance';
 import { UserOverviewTopAlpha } from './UserOverviewTopAlpha';
 import { UserOverviewTopBot } from './UserOverviewTopBot';
+import { UserDto } from '@/dto/user-dto/user-dto';
+
+type UserOverviewProps = {
+  isAuthorPage?: boolean;
+  userInfo?: UserDto;
+};
 
 export const UserOverview = ({
   isAuthorPage = false,
-}: {
-  isAuthorPage?: boolean;
-}) => {
+  userInfo,
+}: UserOverviewProps) => {
   const { myProfile } = useAppSelector(getUserSlice);
   useFetchAlphaList({
     ownerId: myProfile?.id,
@@ -40,7 +45,7 @@ export const UserOverview = ({
         </AppGrid>
         <AppGrid xs={12} sm={8}>
           <Stack direction='column' spacing={1}>
-            <ProfileStatsShare />
+            <ProfileStatsShare userInfo={userInfo} />
             <UserOverviewTopBot isAuthorPage={isAuthorPage} />
             <UserOverviewTopAlpha isAuthorPage={isAuthorPage} />
           </Stack>

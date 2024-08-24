@@ -322,7 +322,7 @@ export const AuthorComponent = () => {
             />
             <Box sx={{ pb: 20, pt: 2 }}>
               {tabName === AuthorPageTabName.OVERVIEW && (
-                <UserOverview isAuthorPage />
+                <UserOverview isAuthorPage userInfo={author} />
               )}
               {tabName === AuthorPageTabName.CREATED_BOT && (
                 <BotListShare creatorId={author?.id} />

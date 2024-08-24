@@ -43,24 +43,30 @@ export const BtnTime = ({
         width={width}
         onChange={handleTime}
         defaultValue={ITime.ONE_MONTH}
+        sx={{
+          marginTop: isSmDown ? 2 : 0,
+        }}
         data={{
           ariaLabel: 'PNL chart time toggle',
           options: [
             {
               value: ITime.ONE_WEEK,
-              label: t(ITime.ONE_WEEK),
+              label: isSmDown ? '1w' : t(ITime.ONE_WEEK),
               disabled: !isShowOneWeek,
             },
-            { value: ITime.ONE_MONTH, label: t(ITime.ONE_MONTH) },
+            {
+              value: ITime.ONE_MONTH,
+              label: isSmDown ? '1m' : t(ITime.ONE_MONTH),
+            },
             {
               value: ITime.ONE_YEAR,
-              label: t(ITime.ONE_YEAR),
+              label: isSmDown ? '1y' : t(ITime.ONE_YEAR),
               disabled: !isShowOneYear,
             },
 
             {
               value: ITime.SINCE_DOB,
-              label: t(ITime.SINCE_DOB),
+              label: isSmDown ? 'Dob' : t(ITime.SINCE_DOB),
               disabled: !isShowSinceDOB,
             },
             {
@@ -70,7 +76,7 @@ export const BtnTime = ({
             },
             {
               value: ITime.SINCE_TRADING,
-              label: t(ITime.SINCE_TRADING),
+              label: isSmDown ? 'std' : t(ITime.SINCE_TRADING),
               disabled: !isShowSinceTrading,
             },
           ],

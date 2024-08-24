@@ -4,40 +4,74 @@ import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDir
 import { BtnTime } from '@/components/button/BtnTime';
 import { CardTopItem } from '@/components/card/Card';
 import { LineChart } from '@/components/chart/LineChart';
+import { LoadingChart } from '@/components/chart/loadingChart';
 import { AppGrid } from '@/components/Grid';
 import { pStatsData } from '@/data/profile-overview-data';
-import { PnlChartInterface } from '@/dto/chart';
 import { ITime } from '@/dto/storage-dto/storage.enum';
+import { UserDto } from '@/dto/user-dto/user-dto';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
+import { userRequest } from '@/request/user.request';
 import { ChartUtils } from '@/utils/chart';
+import { FilterUtils } from '@/utils/filter';
 import { FormatUtil } from '@/utils/format';
-import { StorageUtils } from '@/utils/storage';
+import { GenerateUtil } from '@/utils/generate';
 import { Box, Stack, Theme, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
 import { ValueDirectionChartShare } from '../value-direction/ValueDirectionChart';
 
-export function ProfileStatsShare() {
+type ProfileStatsShareProps = {
+  userInfo?: UserDto | any;
+};
+export function ProfileStatsShare({ userInfo }: ProfileStatsShareProps) {
   const t = useTranslations('index');
-  const [time, setTime] = useState<ITime>(ITime.ONE_MONTH);
   const { statistic } = useAppSelector(getUserSlice);
 
-  const originalChartData = StorageUtils.CSVContentToJSON(
-    pStatsData.chartData
-  ) as PnlChartInterface[];
-  const oXAxisData = originalChartData.map((item) => item.timestamp);
-  const oYAxisData = originalChartData.map((item) => item.profit_and_loss);
-  const oChartData = ChartUtils.getChartData(time, oXAxisData, oYAxisData);
+  const [chartData, setChartData] = useState<any>([]);
+  const [chartDataConvert, setChartDataConvert] = useState<any>();
+  const [isLoading, setIsLoading] = useState(false);
 
-  const [xData, setXData] = useState<string[]>(oChartData.xAxisData);
-  const [yData, setYData] = useState<string[]>(oChartData.yAxisData);
+  const extractChartData = (data, iTime) => {
+    const oXAxisData = data?.map((item) => item.timestamp);
+    const oYAxisData = data?.map((item) => item.totalDeposit);
+    const chartData = ChartUtils.getChartData(iTime, oXAxisData, oYAxisData);
+    return chartData;
+  };
+
+  const fetchChartData = async (iTime = ITime.ONE_MONTH) => {
+    const query = {
+      startDate: GenerateUtil.getTimeBefore(iTime, new Date()),
+    };
+    const requestParams = FilterUtils.cleanObject(query);
+    try {
+      setIsLoading(true);
+      const data = await userRequest.getAumHistories(
+        userInfo.id as number,
+        requestParams
+      );
+      setChartData(data);
+      const chartDataConvert = extractChartData(data, iTime);
+      setChartDataConvert(chartDataConvert);
+    } catch (error: any) {
+      toast.error(error.data.message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchChartData();
+  }, []);
 
   const updateChartData = (cTime: ITime) => {
-    setTime(cTime);
-    const chartData = ChartUtils.getChartData(cTime, oXAxisData, oYAxisData);
-    setXData(chartData.xAxisData);
-    setYData(chartData.yAxisData);
+    if (cTime === ITime.ONE_MONTH || cTime === ITime.ONE_WEEK) {
+      const chartDataUpdated = extractChartData(chartData, cTime);
+      setChartDataConvert(chartDataUpdated);
+    } else {
+      fetchChartData(cTime);
+    }
   };
 
   const isSmDown = useMediaQuery((theme: Theme) =>
@@ -45,20 +79,34 @@ export function ProfileStatsShare() {
   );
 
   return (
-    <CardTopItem sx={{ p: 3 }}>
-      <Stack direction='column' spacing={isSmDown ? 3 : 4}>
+    <CardTopItem sx={{ p: 3, position: 'relative' }}>
+      <LoadingChart isLoading={isLoading} />
+      <Stack
+        direction='column'
+        spacing={isSmDown ? 3 : 4}
+        sx={{
+          opacity: isLoading ? 0.2 : 1,
+        }}
+      >
         <AppGrid container>
           <AppGrid
             xs={0.2}
             sx={{ background: '#B1BCFF', borderRadius: 1 }}
           ></AppGrid>
-          <AppGrid xs={11.8} sm={7.3} sx={{ pl: 2 }}>
+          <AppGrid xs={11.8} sm={3.5} sx={{ pl: 2 }}>
             <Typography variant={'title1Semi' as any}>
               {t('statistic')}
             </Typography>
           </AppGrid>
-          <AppGrid xs={12} sm={4.5}>
-            <BtnTime updateTime={(cTime) => updateChartData(cTime)} />
+          <AppGrid xs={12} sm={8}>
+            <BtnTime
+              updateTime={(cTime) => updateChartData(cTime)}
+              isShowOneWeek
+              isShowOneYear
+              isShowAll
+              isShowSinceDOB
+              width={800}
+            />
           </AppGrid>
         </AppGrid>
         <AppGrid justifyContent='space-between' container rowGap={3}>
@@ -92,8 +140,8 @@ export function ProfileStatsShare() {
           }}
         >
           <LineChart
-            xAxisData={xData}
-            yAxisData={yData}
+            xAxisData={chartDataConvert?.xAxisData || []}
+            yAxisData={chartDataConvert?.yAxisData || []}
             lineColor={ChartUtils.pnlChartLineColor(false)}
             isShowNoData
           />

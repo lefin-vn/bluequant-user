@@ -19,6 +19,10 @@ class UserRequest extends AxiosCSRequest {
   getUserFavorite = async (id, body): Promise<PageDto<UserDto>> => {
     return await this.get(`/${id}/followers`, body);
   };
+
+  getAumHistories = async (id: number, params: any): Promise<any> => {
+    return await this.get(`/${id}/aum-histories`, params);
+  };
 }
 
 class UserAuthRequest extends AxiosCSRequest {
