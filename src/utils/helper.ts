@@ -29,7 +29,7 @@ export class HelperUtil {
   };
 
   static generateOwnerAlpha = (
-    userId: number,
+    userId?: number,
     creator?: UserDto,
     owner?: UserDto
   ): UserDto | undefined => {

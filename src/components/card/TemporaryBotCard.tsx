@@ -3,13 +3,11 @@
 import { CardWhiteShadow } from '@/components/card/Card';
 import { BotPnlChart } from '@/components/chart/BotPnlChart';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
-import { UserDto } from '@/dto/user-dto/user-dto';
 import { useIntlRouter } from '@/navigation';
 import Constants from '@/utils/constant';
 import { GenerateUtil } from '@/utils/generate';
 import { Avatar, Box, Stack, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
 import { IThemeCustom } from '../../sections/theme/theme';
 import { NavigationLink } from '../NavigationLink';
 
@@ -27,21 +25,7 @@ const OwnerNameTypography = styled(Typography)(({ theme }) => ({
 })) as typeof Typography;
 
 export const BotInfo = ({ bot }: { bot: BotDto }) => {
-  const [owner, setOwner] = useState<UserDto>();
-
-  // const getOwner = async (ownerId: number) => {
-  //   const user = await userRequest.getInfoById(ownerId);
-  //   setOwner(user);
-  // };
-
   const router = useIntlRouter();
-
-  // useEffect(() => {
-  //   if (bot.ownerId && !bot?.owner) {
-  //     getOwner(bot.ownerId);
-  //   }
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [bot.ownerId]);
 
   const linkToDetail = bot?.slug
     ? `/bot/${bot?.slug}_${bot?.id}`

@@ -1,0 +1,34 @@
+import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { UserDto } from '@/dto/user-dto/user-dto';
+
+export interface IAlphaCardProps {
+  enableCheckBox?: boolean;
+  enableFollowHeart?: boolean;
+  isChecked?: boolean;
+  unCheckedRed?: boolean;
+  showBtnBuy?: boolean;
+  isOnProfile?: boolean;
+  alphaPerformance?: AlphaPerformanceDto;
+  alpha: AlphaDto;
+  openModalBuyAlpha?: () => void;
+  handleBuyAlpha?: (alpha: AlphaDto) => void;
+  onCheckSelect?: (alphas: AlphaDto, checked: boolean) => void;
+  isOverview?: boolean;
+}
+
+export interface AlphaTopInfoProps {
+  alpha?: AlphaDto;
+  myProfile?: UserDto;
+  enableCheckBox?: boolean;
+  enableFollowHeart?: boolean;
+  isChecked?: boolean;
+  unCheckedRed?: boolean;
+  onCheckSelect?: (alphas: AlphaDto, checked: boolean) => void;
+}
+
+export interface BuyInfoStackProps {
+  alpha?: AlphaDto;
+  showBtnBuy?: boolean;
+  buyAlpha: () => void;
+  isOwner?: boolean;
+}

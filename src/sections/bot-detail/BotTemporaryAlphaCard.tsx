@@ -2,7 +2,7 @@
 
 import { AppGrid } from '@/components/Grid';
 import { NavigationLink } from '@/components/NavigationLink';
-import { IAlphaCardProps } from '@/components/card/AlphaCard';
+import { IAlphaCardProps } from '@/components/card/AlphaCard/interface';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { AlphaPnlChart } from '@/components/chart/AlphaPnlChart';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
@@ -112,15 +112,6 @@ const AlphaInfo = ({ alpha }: { alpha: AlphaDto }) => {
     </Stack>
   );
 };
-
-// export interface IAlphaCardProps {
-//   enableCheckBox?: boolean;
-//   enableFollowHeart?: boolean;
-//   isChecked?: boolean;
-//   showBtnBuy?: boolean;
-//   alphaPerformance: AlphaPerformanceDto;
-//   alpha: AlphaDto;
-// }
 
 export function BotTemporaryAlphaCard({
   alphaPerformance,

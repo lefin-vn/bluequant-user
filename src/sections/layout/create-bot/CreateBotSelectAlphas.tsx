@@ -1,15 +1,15 @@
 'use client';
 
 import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
-import { IAlphaCardProps } from '@/components/card/AlphaCard';
+import { AppGrid } from '@/components/Grid';
+import { AppPagination } from '@/components/Pagination';
+import { IAlphaCardProps } from '@/components/card/AlphaCard/interface';
 import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
 import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
-import { AppGrid } from '@/components/Grid';
 import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlpha';
-import { AppPagination } from '@/components/Pagination';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { useVisible } from '@/hooks/use-visible';
