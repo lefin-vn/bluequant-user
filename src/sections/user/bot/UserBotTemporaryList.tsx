@@ -9,6 +9,7 @@ import { getBotSlice } from '@/redux/slices/bot-slice';
 import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { BotCard } from '@/sections/bot-list/BotCard';
 import { Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React from 'react';
@@ -44,7 +45,13 @@ export function UserBotTemporaryList() {
           {React.Children.toArray(
             botList.data?.map((item: any) => (
               <AppGrid xs={12} sm={3}>
-                <TemporaryBotCard bot={item} />
+                <BotCard
+                  bot={item}
+                  isMyProfile
+                  botUserStatistic={item?.botUserStatistics?.find(
+                    (value) => value.userId === myProfile?.id
+                  )}
+                />
               </AppGrid>
             ))
           )}

@@ -14,10 +14,10 @@ import { getUserSlice } from '@/redux/slices/user-slice';
 
 const BotListByStatisticBase = ({
   bots,
-  isOnProfile,
+  isMyProfile,
 }: {
   bots: BotDto[];
-  isOnProfile?: boolean;
+  isMyProfile?: boolean;
 }) => {
   const { myProfile } = useAppSelector(getUserSlice);
 
@@ -35,12 +35,10 @@ const BotListByStatisticBase = ({
                 <LazyLoad style={{ height: '100%' }} height={200} offset={200}>
                   <BotCard
                     bot={item}
-                    haveCopied={
-                      !isOnProfile &&
-                      item?.botUserStatistics?.some(
-                        (value) => value.userId === myProfile?.id
-                      )
-                    }
+                    isMyProfile={isMyProfile}
+                    botUserStatistic={item?.botUserStatistics?.find(
+                      (value) => value.userId === myProfile?.id
+                    )}
                   />
                 </LazyLoad>
               </AppGrid>
