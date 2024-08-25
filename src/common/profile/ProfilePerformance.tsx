@@ -10,7 +10,7 @@ import { Stack } from '@mui/system';
 import { useTranslations } from 'next-intl';
 import { ReturnDirectionShare } from './ReturnDirection';
 
-export function ProfilePerformanceShare() {
+export function ProfileStatisticShare() {
   const t = useTranslations('index');
   const { statistic } = useAppSelector(getUserSlice);
 
@@ -21,9 +21,7 @@ export function ProfilePerformanceShare() {
         divider={<Divider orientation='horizontal' flexItem />}
         spacing={2}
       >
-        <Typography variant={'title1Semi' as any}>
-          {t('performance')}
-        </Typography>
+        <Typography variant={'title1Semi' as any}>{t('statistic')}</Typography>
         <Box>
           <AppGrid container>
             <AppGrid xs={6}>

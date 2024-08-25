@@ -1,5 +1,5 @@
-import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
-import { BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
+import { AlphaDto, AlphaStatisticDto } from '@/dto/alpha-dto/alpha-dto';
+import { BotStatisticDto } from '@/dto/bot-dto/bot-dto';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { AlphaCard } from '../card/AlphaCard';
 import { BotCard } from '@/sections/bot-list/BotCard';
@@ -25,7 +25,7 @@ export const TypeCardComponent = ({
 
         return (
           <AlphaCard
-            alphaPerformance={alpha?.alphaPerformance as AlphaPerformanceDto}
+            alphaStatistic={alpha?.alphaStatistic as AlphaStatisticDto}
             alpha={alpha}
           />
         );

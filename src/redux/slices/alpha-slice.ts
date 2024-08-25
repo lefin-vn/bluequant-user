@@ -1,10 +1,9 @@
 import { AlphaDto, GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
+import { ALPHA_LIST_TYPE } from '@/dto/alpha-dto/alpha.enum';
 import { ErrorAction, PageDto } from '@/dto/common.dto';
 import { createSlice } from '@reduxjs/toolkit';
-import { ALPHA_LIST_TYPE } from '@/dto/alpha-dto/alpha.enum';
 import {
   CreateAlphaAction,
-  GetAlphaPStatisticsStart,
   GetAlphaPStatisticsSuccess,
 } from '../actions/alpha-action';
 import { RootState } from '../store';
@@ -12,7 +11,7 @@ import { RootState } from '../store';
 export type IAlphaSlice = {
   paramsGetAlphaMarketplace: GetAlphaListDto;
   alphaMarketplace: PageDto<AlphaDto> | any;
-  loadingGetAlphaPStatsList: boolean;
+  loadingGetAlphaList: boolean;
   alphaFavorite: number[];
   loadingGetAlphaFavorite: boolean;
   errorMessage?: string;
@@ -21,7 +20,7 @@ export type IAlphaSlice = {
 
 const initialState: IAlphaSlice = {
   paramsGetAlphaMarketplace: {},
-  loadingGetAlphaPStatsList: false,
+  loadingGetAlphaList: false,
   alphaMarketplace: {} as any,
   alphaFavorite: [],
   loadingGetAlphaFavorite: false,
@@ -40,26 +39,26 @@ const alphaSlice = createSlice({
       }: { payload: { params: GetAlphaListDto; apiType: ALPHA_LIST_TYPE } }
     ) => {
       state.paramsGetAlphaMarketplace = payload.params;
-      state.loadingGetAlphaPStatsList = true;
+      state.loadingGetAlphaList = true;
     },
-    getAlphaPStatsSuccess: (
+    getAlphaListSuccess: (
       state: IAlphaSlice,
       { payload }: GetAlphaPStatisticsSuccess
     ) => {
       state.alphaMarketplace = payload;
-      state.loadingGetAlphaPStatsList = false;
+      state.loadingGetAlphaList = false;
     },
-    getAlphaPStatsError: (state: IAlphaSlice, { payload }: ErrorAction) => {
-      state.loadingGetAlphaPStatsList = false;
+    getAlphaListError: (state: IAlphaSlice, { payload }: ErrorAction) => {
+      state.loadingGetAlphaList = false;
     },
     createAlpha: (state: IAlphaSlice, { payload }: CreateAlphaAction) => {
-      state.loadingGetAlphaPStatsList = true;
+      state.loadingGetAlphaList = true;
     },
     createAlphaSuccess: (
       state: IAlphaSlice,
       { payload }: CreateAlphaAction
     ) => {
-      state.loadingGetAlphaPStatsList = false;
+      state.loadingGetAlphaList = false;
     },
     getAlphaFavoriteStart: (state: IAlphaSlice) => {
       state.loadingGetAlphaFavorite = true;
@@ -82,8 +81,8 @@ export const getAlphaSlice = (state: RootState): IAlphaSlice =>
 
 export const {
   getAllAlphaStart,
-  getAlphaPStatsSuccess,
-  getAlphaPStatsError,
+  getAlphaListSuccess,
+  getAlphaListError,
   createAlpha,
   createAlphaSuccess,
   getAlphaFavoriteStart,

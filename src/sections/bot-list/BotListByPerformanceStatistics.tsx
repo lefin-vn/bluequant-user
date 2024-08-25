@@ -12,7 +12,7 @@ import { BotCard } from './BotCard';
 import { useAppSelector } from '@/redux/store';
 import { getUserSlice } from '@/redux/slices/user-slice';
 
-const BotListByPStatisticsBase = ({
+const BotListByStatisticBase = ({
   bots,
   isOnProfile,
 }: {
@@ -51,4 +51,4 @@ const BotListByPStatisticsBase = ({
   );
 };
 
-export const BotListByPStatistics = memo(BotListByPStatisticsBase);
+export const BotListByStatistic = memo(BotListByStatisticBase);

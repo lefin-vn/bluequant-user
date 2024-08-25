@@ -43,7 +43,7 @@ export interface StatisticsDto {
 
 export function AlphaDetailStatistics() {
   const { alpha } = useContext(ServerSideContext);
-  const alphaPerformance = alpha?.alphaPerformance;
+  const alphaStatistic = alpha?.alphaStatistic;
 
   const t = useTranslations('index');
 
@@ -51,36 +51,36 @@ export function AlphaDetailStatistics() {
     StatisticRange.ONE_WEEK
   );
 
-  const alphaPerformanceByRange: Record<StatisticRange, StatisticsDto> = {
+  const alphaStatisticByRange: Record<StatisticRange, StatisticsDto> = {
     [StatisticRange.ONE_WEEK]: {
-      return: alphaPerformance?.rOneWeek,
-      sharpe: alphaPerformance?.sOneWeek,
-      turnover: alphaPerformance?.tOneWeek,
-      dd: alphaPerformance?.ddOneWeek,
+      return: alphaStatistic?.rOneWeek,
+      sharpe: alphaStatistic?.sOneWeek,
+      turnover: alphaStatistic?.tOneWeek,
+      dd: alphaStatistic?.ddOneWeek,
     },
     [StatisticRange.ONE_MONTH]: {
-      return: alphaPerformance?.rOneMonth,
-      sharpe: alphaPerformance?.sOneMonth,
-      turnover: alphaPerformance?.tOneMonth,
-      dd: alphaPerformance?.ddOneMonth,
+      return: alphaStatistic?.rOneMonth,
+      sharpe: alphaStatistic?.sOneMonth,
+      turnover: alphaStatistic?.tOneMonth,
+      dd: alphaStatistic?.ddOneMonth,
     },
     [StatisticRange.THREE_MONTHS]: {
-      return: alphaPerformance?.rThreeMonths,
-      sharpe: alphaPerformance?.sThreeMonths,
-      turnover: alphaPerformance?.tThreeMonths,
-      dd: alphaPerformance?.ddThreeMonths,
+      return: alphaStatistic?.rThreeMonths,
+      sharpe: alphaStatistic?.sThreeMonths,
+      turnover: alphaStatistic?.tThreeMonths,
+      dd: alphaStatistic?.ddThreeMonths,
     },
     [StatisticRange.ONE_YEAR]: {
-      return: alphaPerformance?.rOneYear,
-      sharpe: alphaPerformance?.sOneYear,
-      turnover: alphaPerformance?.tOneYear,
-      dd: alphaPerformance?.ddOneYear,
+      return: alphaStatistic?.rOneYear,
+      sharpe: alphaStatistic?.sOneYear,
+      turnover: alphaStatistic?.tOneYear,
+      dd: alphaStatistic?.ddOneYear,
     },
     [StatisticRange.SINCE_DOB]: {
-      return: alphaPerformance?.rSinceDOB,
-      sharpe: alphaPerformance?.sSinceDOB,
-      turnover: alphaPerformance?.tSinceDOB,
-      dd: alphaPerformance?.ddSinceDOB,
+      return: alphaStatistic?.rSinceDOB,
+      sharpe: alphaStatistic?.sSinceDOB,
+      turnover: alphaStatistic?.tSinceDOB,
+      dd: alphaStatistic?.ddSinceDOB,
     },
   };
 
@@ -172,7 +172,7 @@ export function AlphaDetailStatistics() {
         <AppGrid xs={6}>
           <Typography
             sx={{ textAlign: 'end' }}
-          >{`${alphaPerformanceByRange[rangeStats].return}%`}</Typography>
+          >{`${alphaStatisticByRange[rangeStats].return}%`}</Typography>
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
@@ -182,7 +182,7 @@ export function AlphaDetailStatistics() {
         <AppGrid xs={6}>
           <Typography
             sx={{ textAlign: 'end' }}
-          >{`${alphaPerformanceByRange[rangeStats].sharpe}%`}</Typography>
+          >{`${alphaStatisticByRange[rangeStats].sharpe}%`}</Typography>
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
@@ -192,7 +192,7 @@ export function AlphaDetailStatistics() {
         <AppGrid xs={6}>
           <Typography
             sx={{ textAlign: 'end' }}
-          >{`${alphaPerformanceByRange[rangeStats].turnover}%`}</Typography>
+          >{`${alphaStatisticByRange[rangeStats].turnover}%`}</Typography>
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
@@ -202,7 +202,7 @@ export function AlphaDetailStatistics() {
         <AppGrid xs={6}>
           <Typography
             sx={{ textAlign: 'end' }}
-          >{`${alphaPerformanceByRange[rangeStats].dd}%`}</Typography>
+          >{`${alphaStatisticByRange[rangeStats].dd}%`}</Typography>
         </AppGrid>
       </AppGrid>
     </CardWhiteShadow>

@@ -14,7 +14,7 @@ import { useTranslations } from 'next-intl';
 import React from 'react';
 
 export function UserBotTemporaryList() {
-  const { botPStatsList } = useAppSelector(getBotSlice);
+  const { botList } = useAppSelector(getBotSlice);
   const { myProfile } = useAppSelector(getUserSlice);
   useFetchBotList({
     status: BotStatus.TEMPORARY,
@@ -37,12 +37,12 @@ export function UserBotTemporaryList() {
       })}
     >
       <Typography variant={'body2' as any}>
-        {t('total_bots', { totalBot: botPStatsList.meta?.itemCount || 0 })}
+        {t('total_bots', { totalBot: botList.meta?.itemCount || 0 })}
       </Typography>
-      {botPStatsList && botPStatsList.data?.length > 0 ? (
+      {botList && botList.data?.length > 0 ? (
         <AppGrid container spacing={2.5} sx={{ pt: 1.5 }}>
           {React.Children.toArray(
-            botPStatsList.data?.map((item: any) => (
+            botList.data?.map((item: any) => (
               <AppGrid xs={12} sm={3}>
                 <TemporaryBotCard bot={item} />
               </AppGrid>

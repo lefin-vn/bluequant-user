@@ -5,19 +5,19 @@ import {
   GetBotTransactionStart,
 } from '../actions/bot-action';
 import {
-  getBotPStatsError,
-  getBotPStatsStart,
-  getBotPStatsSuccess,
+  getBotListError,
+  getBotListStart,
+  getBotListSuccess,
   getBotTransactionStart,
   getBotTransactionSuccess,
 } from '../slices/bot-slice';
 
-function* watchGetBotPStats({ payload }: GetBotPStatisticsStart) {
+function* watchGetBotList({ payload }: GetBotPStatisticsStart) {
   try {
     const response = yield botRequest.getAll(payload);
-    yield put(getBotPStatsSuccess(response));
+    yield put(getBotListSuccess(response));
   } catch (error: any) {
-    yield put(getBotPStatsError(error));
+    yield put(getBotListError(error));
   }
 }
 
@@ -26,11 +26,11 @@ function* watchGetBotTransactionStart({ payload }: GetBotTransactionStart) {
     const response = yield botAuthRequest.getBotTransaction(payload);
     yield put(getBotTransactionSuccess(response));
   } catch (error: any) {
-    yield put(getBotPStatsError(error));
+    yield put(getBotListError(error));
   }
 }
 
 export default function* botSaga() {
-  yield takeLatest(getBotPStatsStart, watchGetBotPStats);
+  yield takeLatest(getBotListStart, watchGetBotList);
   yield takeLatest(getBotTransactionStart, watchGetBotTransactionStart);
 }

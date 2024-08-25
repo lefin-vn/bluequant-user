@@ -31,7 +31,7 @@ import {
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 
-export const HomeTopPerformance = () => {
+export const HomeTopStatistic = () => {
   const t = useTranslations('index');
   const [orderBy, setOrderBy] = useState<string>('botAum');
   const [sortBy, setSortBy] = useState<Sort>(Sort.DESC);
@@ -45,7 +45,7 @@ export const HomeTopPerformance = () => {
   return (
     <AppContainer sx={{ pt: 10 }} maxWidth='xl'>
       <ChildPaddingContainer>
-        <HomePageTitle>{t('top_performance')}</HomePageTitle>
+        <HomePageTitle>{t('top_statistic')}</HomePageTitle>
         <HomepageDescription>{t('top_by_returns')}</HomepageDescription>
         <Stack mt={3} mb={{ xs: 1.5, sm: 3 }} justifyContent='space-between'>
           <AppToggle
@@ -77,7 +77,7 @@ export const HomeTopPerformance = () => {
               alphaMarketplace?.data?.map((item, index) => (
                 <AppGrid xs={3}>
                   <AlphaCard
-                    alphaPerformance={(item as AlphaDto)?.alphaPerformance}
+                    alphaStatistic={(item as AlphaDto)?.alphaStatistic}
                     alpha={item}
                   />
                 </AppGrid>

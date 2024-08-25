@@ -10,7 +10,7 @@ import { useAppDispatch } from '@/redux/store';
 import { MainUserContentTab } from '@/sections/user/styles/user-component-style';
 import { Stack } from '@mui/material';
 import { useEffect } from 'react';
-import { ProfilePerformanceShare } from '../../../common/profile/ProfilePerformance';
+import { ProfileStatisticShare } from '../../../common/profile/ProfilePerformance';
 import { UserOverviewTopAlpha } from './UserOverviewTopAlpha';
 import { UserOverviewTopBot } from './UserOverviewTopBot';
 
@@ -42,7 +42,7 @@ export const UserOverview = ({
     <MainUserContentTab>
       <AppGrid spacing={1} container>
         <AppGrid xs={12} sm={4}>
-          <ProfilePerformanceShare />
+          <ProfileStatisticShare />
           <ProfileInfoShare />
         </AppGrid>
         <AppGrid xs={12} sm={8}>

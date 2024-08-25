@@ -5,7 +5,7 @@ import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { ModalCopyBot } from '@/components/modal/ModalCopyBot';
 import { NavigationLink } from '@/components/NavigationLink';
 import { HeartBorderSvg } from '@/components/svgs/HeartBorder';
-import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
+import { BotDto, BotStatisticDto } from '@/dto/bot-dto/bot-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
 import { useVisible } from '@/hooks/use-visible';
@@ -137,7 +137,7 @@ export function BotCard({
   isOverview?: boolean;
 }) {
   const t = useTranslations('index');
-  const botPStatistic = bot?.botPerformance as BotPStatisticDto;
+  const botStatistic = bot?.botStatistic as BotStatisticDto;
   const {
     open: visibleModalCopyBot,
     handleOpen: openModalCopyBot,
@@ -145,7 +145,7 @@ export function BotCard({
   } = useVisible();
   const { checkLogin } = useVerifyLogin();
 
-  const isRedMode = Number(botPStatistic?.rOneYear) < 0;
+  const isRedMode = Number(botStatistic?.rOneYear) < 0;
 
   const dispatch = useAppDispatch();
 
@@ -176,7 +176,7 @@ export function BotCard({
             className={isRedMode ? 'red' : 'green'}
             component='div'
           >
-            {botPStatistic?.rOneYear || 0}%
+            {botStatistic?.rOneYear || 0}%
           </BotValueTypography>
           <BotValueDesTypography component='label'>
             {t('monthly_returns')}
@@ -184,7 +184,7 @@ export function BotCard({
         </AppGrid>
         <AppGrid xs={6}>
           <BotValueTypography component='div'>
-            {(FormatUtil.formatCurrency(botPStatistic?.currentAum), 0)} USDT
+            {(FormatUtil.formatCurrency(botStatistic?.currentAum), 0)} USDT
           </BotValueTypography>
           <BotValueDesTypography component='label'>
             {t('estimated_monthly_earnings')}

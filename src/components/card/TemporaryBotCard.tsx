@@ -60,9 +60,9 @@ export const BotInfo = ({ bot }: { bot: BotDto }) => {
 };
 
 export function TemporaryBotCard({ bot }: { bot: BotDto }) {
-  const botPStatistic = bot.botPerformance;
+  const botStatistic = bot.botStatistic;
   const t = useTranslations('index');
-  const isRedMode = Number(botPStatistic?.rOneYear) < 0;
+  const isRedMode = Number(botStatistic?.rOneYear) < 0;
   return (
     <StyleBotCard>
       <BotInfo bot={bot} />

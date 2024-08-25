@@ -6,7 +6,7 @@ import { CardTopItem } from '@/components/card/Card';
 import { LineChart } from '@/components/chart/LineChart';
 import { LoadingChart } from '@/components/chart/loadingChart';
 import { AppGrid } from '@/components/Grid';
-import { pStatsData } from '@/data/profile-overview-data';
+import { statisticData } from '@/data/profile-overview-data';
 import { ITime } from '@/dto/storage-dto/storage.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { getUserSlice } from '@/redux/slices/user-slice';
@@ -119,7 +119,7 @@ export function ProfileAUMChartStatistic({
                 variant={'h4' as any}
               >{`${(FormatUtil.formatCurrency(statistic?.currentAum || 0), 0)} USDT`}</Typography>
               <ValueDirectionMonthLabelShare
-                percentage={pStatsData.pMonthAum}
+                percentage={statisticData?.pMonthAum}
               />
             </Stack>
           </AppGrid>
@@ -130,7 +130,7 @@ export function ProfileAUMChartStatistic({
                 percentage={statistic?.rOneMonth || 0}
               />
               <ValueDirectionMonthLabelShare
-                percentage={pStatsData.pMonthReturn}
+                percentage={statisticData.pMonthReturn}
               />
             </Stack>
           </AppGrid>

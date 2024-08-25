@@ -82,11 +82,8 @@ export function UpdateBotEditAlphasComponent({
   bot?: BotDto;
   setBot?: (bot: BotDto) => void;
 }) {
-  const {
-    alphaMarketplace,
-    loadingGetAlphaPStatsList,
-    paramsGetAlphaMarketplace,
-  } = useAppSelector(getAlphaSlice);
+  const { alphaMarketplace, loadingGetAlphaList, paramsGetAlphaMarketplace } =
+    useAppSelector(getAlphaSlice);
 
   const [alphasOld, setAlphasOld] = useState<AlphaDto[]>([]);
   const [algorithm, setAlgorithm] = useState<number | undefined>(
@@ -230,7 +227,7 @@ export function UpdateBotEditAlphasComponent({
                   isChecked={isChecked()}
                 />
               </Hidden>
-              {loadingGetAlphaPStatsList && (
+              {loadingGetAlphaList && (
                 <LinearProgress sx={{ marginBottom: 2 }} />
               )}
               <CardAlphaGridShare

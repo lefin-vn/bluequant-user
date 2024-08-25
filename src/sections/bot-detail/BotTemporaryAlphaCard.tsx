@@ -114,7 +114,7 @@ const AlphaInfo = ({ alpha }: { alpha: AlphaDto }) => {
 };
 
 export function BotTemporaryAlphaCard({
-  alphaPerformance,
+  alphaStatistic,
   alpha,
   enableCheckBox = false,
   enableFollowHeart = true,
@@ -122,7 +122,7 @@ export function BotTemporaryAlphaCard({
   isChecked,
   structureVal,
 }: IAlphaCardProps & { structureVal?: number }) {
-  const isRedMode = (alphaPerformance?.rOneYear as number) < 0;
+  const isRedMode = (alphaStatistic?.rOneYear as number) < 0;
   const t = useTranslations('index');
 
   const dispatch = useAppDispatch();
@@ -155,7 +155,7 @@ export function BotTemporaryAlphaCard({
             className={isRedMode ? 'red' : 'green'}
             component='div'
           >
-            {alphaPerformance?.rOneYear}%
+            {alphaStatistic?.rOneYear}%
           </AlphaValueTypography>
           <AlphaValueDesTypography component='label'>
             {t('monthly_returns')}
@@ -163,7 +163,7 @@ export function BotTemporaryAlphaCard({
         </AppGrid>
         <AppGrid xs={6}>
           <AlphaValueTypography component='div'>
-            {FormatUtil.formatCurrency(alphaPerformance?.currentAum)} USDT
+            {FormatUtil.formatCurrency(alphaStatistic?.currentAum)} USDT
           </AlphaValueTypography>
           <AlphaValueDesTypography component='label'>
             {t('estimated_monthly_earnings')}

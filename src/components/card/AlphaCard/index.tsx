@@ -15,7 +15,7 @@ import { IAlphaCardProps } from './interface';
 import { StyleAlphaCard } from './style';
 
 function AlphaCardComponent({
-  alphaPerformance,
+  alphaStatistic,
   alpha,
   enableCheckBox = false,
   enableFollowHeart = true,
@@ -28,7 +28,7 @@ function AlphaCardComponent({
   handleBuyAlpha = (alpha: AlphaDto) => {},
   onCheckSelect = () => {},
 }: IAlphaCardProps) {
-  const isRedMode = (alphaPerformance?.rOneYear as number) < 0;
+  const isRedMode = (alphaStatistic?.rOneYear as number) < 0;
   console.log('re-render: ', alpha.id);
 
   const { myProfile } = useAppSelector(getUserSlice);
@@ -55,7 +55,7 @@ function AlphaCardComponent({
       />
       <AlphaBodyStatisticInfo
         isRedMode={isRedMode}
-        alphaPerformance={alphaPerformance}
+        alphaStatistic={alphaStatistic}
       />
       {(isOwner || isCreator) && isOnProfile && (
         <AlphaStateInfoStack alpha={alpha} />

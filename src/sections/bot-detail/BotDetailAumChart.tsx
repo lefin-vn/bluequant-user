@@ -91,7 +91,7 @@ export function BotDetailAumChart({ bot }: Props) {
           </AppGrid>
         </AppGrid>
         {/* <Box sx={{ mt: 4 }}>
-          <ValueDirectionChartShare percentage={botPStatsData.rOneMonth} />
+          <ValueDirectionChartShare percentage={botStatisticData.rOneMonth} />
         </Box> */}
         <Box
           sx={{

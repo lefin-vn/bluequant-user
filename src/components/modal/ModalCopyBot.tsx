@@ -245,7 +245,7 @@ export function ModalCopyBot({
         </Stack>
       </BoxFour>
       <div style={{ marginTop: 48 }}>
-        <b>{t('performance_fee_val', { value: 20 })}</b>
+        <b>{t('statistic_fee_val', { value: 20 })}</b>
         <div>({t('only_if_positive_returns')})</div>
         <div style={{ marginTop: 12 }}>{t('in_which')}</div>
         <Stack alignItems={'center'}>

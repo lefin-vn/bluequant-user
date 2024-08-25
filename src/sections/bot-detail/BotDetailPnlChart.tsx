@@ -5,7 +5,7 @@ import { BtnTime } from '@/components/button/BtnTime';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { PnlChartTrading } from '@/components/chart/PnlChartTrading';
 import { AppGrid } from '@/components/Grid';
-import { botPStatsData, pnlBotDetailData } from '@/data/bot-detail-data';
+import { botStatisticData, pnlBotDetailData } from '@/data/bot-detail-data';
 import { PnlChartInterface } from '@/dto/chart';
 import { ITime } from '@/dto/storage-dto/storage.enum';
 import { ChartUtils } from '@/utils/chart';
@@ -68,7 +68,7 @@ export const BotDetailPnlChart = ({
         </AppGrid>
       </AppGrid>
       <Box sx={{ mt: isSmDown ? 3 : 4 }}>
-        <ValueDirectionChartShare percentage={botPStatsData.rOneMonth} />
+        <ValueDirectionChartShare percentage={botStatisticData.rOneMonth} />
         <Typography>{t('return_from_30_days')}</Typography>
       </Box>
       <Box

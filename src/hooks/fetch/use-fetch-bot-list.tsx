@@ -1,7 +1,7 @@
 import { GetBotPStatisticsDto } from '@/dto/bot-dto/bot-dto';
 import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
 import { Sort } from '@/dto/common.dto';
-import { getBotPStatsStart, getBotSlice } from '@/redux/slices/bot-slice';
+import { getBotListStart, getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { FilterUtils } from '@/utils/filter';
 import { useFormik } from 'formik';
@@ -13,7 +13,7 @@ export function useFetchBotList(
   isFirstGetData: boolean = true
 ) {
   const dispatch = useAppDispatch();
-  const { paramsGetBotPStatsList } = useAppSelector(getBotSlice);
+  const { paramsGetBotList } = useAppSelector(getBotSlice);
 
   useEffect(() => {
     isFirstGetData &&
@@ -31,11 +31,11 @@ export function useFetchBotList(
 
   const fetchBotList = (params: GetBotPStatisticsDto, filterReset = false) => {
     let requestParams: GetBotPStatisticsDto = {
-      ...(!filterReset && { ...paramsGetBotPStatsList }),
+      ...(!filterReset && { ...paramsGetBotList }),
       ...params,
     };
     requestParams = FilterUtils.cleanObject(requestParams);
-    dispatch(getBotPStatsStart(requestParams));
+    dispatch(getBotListStart(requestParams));
   };
 
   const handleFilter = (data: GetBotPStatisticsDto) => {
@@ -48,7 +48,7 @@ export function useFetchBotList(
   const handleResetFilter = () => {
     fetchBotList(
       {
-        orderBy: paramsGetBotPStatsList?.orderBy,
+        orderBy: paramsGetBotList?.orderBy,
       },
       true
     );
@@ -64,7 +64,7 @@ export function useFetchBotList(
 
   const handleChangePage = (page: number) => {
     fetchBotList({
-      ...paramsGetBotPStatsList,
+      ...paramsGetBotList,
       page: page - 1,
     });
   };
