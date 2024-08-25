@@ -1,40 +1,42 @@
+import { ProfileAUMChartStatistic } from '@/common/profile/ProfileAUMChartStatistic';
 import { ProfileInfoShare } from '@/common/profile/ProfileInfo';
-import { ProfileStatsShare } from '@/common/profile/ProfileStats';
 import { AppGrid } from '@/components/Grid';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
+import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
-import { useFetchUserStatistic } from '@/hooks/fetch/use-fetch-user-statistic';
-import { getUserSlice } from '@/redux/slices/user-slice';
-import { useAppSelector } from '@/redux/store';
+import { getUserStatisticStart } from '@/redux/slices/user-slice';
+import { useAppDispatch } from '@/redux/store';
 import { MainUserContentTab } from '@/sections/user/styles/user-component-style';
 import { Stack } from '@mui/material';
+import { useEffect } from 'react';
 import { ProfilePerformanceShare } from '../../../common/profile/ProfilePerformance';
 import { UserOverviewTopAlpha } from './UserOverviewTopAlpha';
 import { UserOverviewTopBot } from './UserOverviewTopBot';
-import { UserDto } from '@/dto/user-dto/user-dto';
 
 type UserOverviewProps = {
-  isAuthorPage?: boolean;
-  userInfo?: UserDto;
+  isMyProfile?: boolean;
+  userInfo: UserDto;
 };
 
 export const UserOverview = ({
-  isAuthorPage = false,
+  isMyProfile = false,
   userInfo,
 }: UserOverviewProps) => {
-  const { myProfile } = useAppSelector(getUserSlice);
+  const dispatch = useAppDispatch();
   useFetchAlphaList({
-    ownerId: myProfile?.id,
+    ownerId: userInfo.id,
     take: 6,
     orderBy: GetAlphaPStatisticsSort.topReturnMonth,
   });
   useFetchBotList({
     take: 6,
-    creatorId: myProfile?.id,
+    creatorId: userInfo.id,
     orderBy: 'botStatistic.rOneMonth',
   });
-  useFetchUserStatistic();
+  useEffect(() => {
+    userInfo.id && dispatch(getUserStatisticStart({ id: userInfo.id }));
+  }, [userInfo.id]);
 
   return (
     <MainUserContentTab>
@@ -45,9 +47,9 @@ export const UserOverview = ({
         </AppGrid>
         <AppGrid xs={12} sm={8}>
           <Stack direction='column' spacing={1}>
-            <ProfileStatsShare userInfo={userInfo} />
-            <UserOverviewTopBot isAuthorPage={isAuthorPage} />
-            <UserOverviewTopAlpha isAuthorPage={isAuthorPage} />
+            <ProfileAUMChartStatistic userInfo={userInfo} />
+            <UserOverviewTopBot isMyProfile={isMyProfile} />
+            <UserOverviewTopAlpha />
           </Stack>
         </AppGrid>
       </AppGrid>

@@ -22,13 +22,14 @@ import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { ValueDirectionChartShare } from '../value-direction/ValueDirectionChart';
 
-type ProfileStatsShareProps = {
+type ProfileAUMChartStatisticProps = {
   userInfo?: UserDto | any;
 };
-export function ProfileStatsShare({ userInfo }: ProfileStatsShareProps) {
+export function ProfileAUMChartStatistic({
+  userInfo,
+}: ProfileAUMChartStatisticProps) {
   const t = useTranslations('index');
   const { statistic } = useAppSelector(getUserSlice);
-
   const [chartData, setChartData] = useState<any>([]);
   const [chartDataConvert, setChartDataConvert] = useState<any>();
   const [isLoading, setIsLoading] = useState(false);
@@ -37,6 +38,7 @@ export function ProfileStatsShare({ userInfo }: ProfileStatsShareProps) {
     const oXAxisData = data?.map((item) => item.timestamp);
     const oYAxisData = data?.map((item) => item.totalDeposit);
     const chartData = ChartUtils.getChartData(iTime, oXAxisData, oYAxisData);
+    console.log(chartData);
     return chartData;
   };
 

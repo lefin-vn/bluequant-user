@@ -4,6 +4,7 @@ import { createSlice } from '@reduxjs/toolkit';
 import {
   GetAuthorListStart,
   GetAuthorListSuccess,
+  GetUserStatisticStart,
   UpdateAuthorList,
 } from '../actions/user-action';
 import { RootState } from '../store';
@@ -81,14 +82,17 @@ const userSlice = createSlice({
       if (!!newAuthorListData?.length && state.authorList)
         state.authorList.data = newAuthorListData;
     },
-    getStatisticStart: (state: IUserSlice) => {},
-    getStatisticSuccess: (
+    getUserStatisticStart: (
+      state: IUserSlice,
+      { payload }: GetUserStatisticStart
+    ) => {},
+    getUserStatisticSuccess: (
       state: IUserSlice,
       { payload }: { payload: UserStatisticDto }
     ) => {
       state.statistic = payload;
     },
-    getStatisticError: (
+    getUserStatisticError: (
       state: IUserSlice,
       { payload }: { payload: ErrorAction }
     ) => {},
@@ -105,9 +109,9 @@ export const {
   getAuthorListSuccess,
   getAuthorListError,
   updateAuthorList,
-  getStatisticStart,
-  getStatisticSuccess,
-  getStatisticError,
+  getUserStatisticStart,
+  getUserStatisticSuccess,
+  getUserStatisticError,
 } = userSlice.actions;
 
 export default userSlice.reducer;

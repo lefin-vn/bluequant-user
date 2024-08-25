@@ -1,6 +1,6 @@
-import { ServerSideContextAuthor } from '@/context/ServerSideContext';
+import { ServerSideContextProvider } from '@/context/ServerSideContext';
 import { SSRequest } from '@/request/base/server-side';
-import { AuthorComponent } from '@/sections/author/AuthorComponent';
+import { UserProfileComponent } from '@/sections/user/UserProfileComponent';
 
 export default async function AuthorPage({
   params,
@@ -9,10 +9,10 @@ export default async function AuthorPage({
 }) {
   const arrSlug = params.slug.join('').split('_');
   const id = arrSlug[arrSlug.length - 1];
-  const author = await SSRequest.getAuthorDetailById(id);
+  const user = await SSRequest.getUserById(id);
   return (
-    <ServerSideContextAuthor author={author}>
-      <AuthorComponent />;
-    </ServerSideContextAuthor>
+    <ServerSideContextProvider user={user}>
+      <UserProfileComponent />;
+    </ServerSideContextProvider>
   );
 }

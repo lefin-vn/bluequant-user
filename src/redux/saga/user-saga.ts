@@ -5,13 +5,14 @@ import {
   getMyProfileError,
   getMyProfileStart,
   getMyProfileSuccess,
-  getStatisticError,
-  getStatisticStart,
-  getStatisticSuccess,
+  getUserStatisticError,
+  getUserStatisticStart,
+  getUserStatisticSuccess,
 } from '@/redux/slices/user-slice';
 import { userAuthRequest, userRequest } from '@/request/user.request';
 import { put, takeLatest } from 'redux-saga/effects';
 import { LoginByWallet } from '../actions/auth-action';
+import { GetUserStatisticStart } from '../actions/user-action';
 import {
   loginByWallet,
   loginByWalletError,
@@ -45,12 +46,12 @@ function* watchGetAuthorList({ payload }: any) {
   }
 }
 
-function* watchGetUserStatistic() {
+function* watchGetUserStatistic({ payload }: GetUserStatisticStart) {
   try {
-    const response = yield userAuthRequest.getStatistic();
-    yield put(getStatisticSuccess(response));
+    const response = yield userRequest.getStatistic(payload.id);
+    yield put(getUserStatisticSuccess(response));
   } catch (error: any) {
-    yield put(getStatisticError(error));
+    yield put(getUserStatisticError(error));
   }
 }
 
@@ -58,5 +59,5 @@ export default function* userSaga() {
   yield takeLatest(loginByWallet, watchLoginByWallet);
   yield takeLatest(getMyProfileStart, watchGetMyProfile);
   yield takeLatest(getAuthorListStart, watchGetAuthorList);
-  yield takeLatest(getStatisticStart, watchGetUserStatistic);
+  yield takeLatest(getUserStatisticStart, watchGetUserStatistic);
 }

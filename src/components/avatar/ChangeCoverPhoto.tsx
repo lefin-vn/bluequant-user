@@ -1,19 +1,18 @@
+import { AvatarType } from '@/dto/avatar';
+import { getMyProfileStart } from '@/redux/slices/user-slice';
 import { useAppDispatch } from '@/redux/store';
+import { uploadAuthAPI } from '@/request/upload.request';
+import { userAuthRequest } from '@/request/user.request';
+import { fileUtil } from '@/utils/file';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
-import { Button, DialogActions, Slider, Stack, styled } from '@mui/material';
+import { Button, DialogActions, Stack, styled } from '@mui/material';
+import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import AvatarEditor from 'react-avatar-editor';
 import { useDropzone } from 'react-dropzone';
-import { alphaAuthRequest, alphaRequest } from '@/request/alpha.request';
-import { uploadAuthAPI } from '@/request/upload.request';
-import { fileUtil } from '@/utils/file';
 import { toast } from 'react-toastify';
 import { AppDialog } from '../dialog/Dialog';
 import UploadPlaceholder from './UploadPlaceholder';
-import { useTranslations } from 'next-intl';
-import { getMyProfileStart } from '@/redux/slices/user-slice';
-import { AvatarType } from '@/dto/avatar';
-import { userAuthRequest } from '@/request/user.request';
 
 const debounce = require('lodash.debounce');
 
@@ -107,14 +106,6 @@ export const DialogChangeCoverPhoto = ({
       const path = await uploadAuthAPI.image(formData);
       await userAuthRequest.updateMyProfile({
         coverPhoto: path,
-        name: userName as string,
-        email: '',
-        phoneNumber: '',
-        degree: '',
-        region: '',
-        description: '',
-        instagramUrl: '',
-        evmAddress: '',
       });
       await dispatch(getMyProfileStart());
       onClose();
@@ -130,6 +121,7 @@ export const DialogChangeCoverPhoto = ({
   const handleSlider = (event, value) => {
     setZoom(value);
   };
+
   const Width = Math.min(700, window.innerWidth);
   const Height = (Width / 700) * 200;
   const { getRootProps, getInputProps } = useDropzone({

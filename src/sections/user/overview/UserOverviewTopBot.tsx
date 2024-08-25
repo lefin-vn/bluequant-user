@@ -21,7 +21,7 @@ import { getUserSlice } from '@/redux/slices/user-slice';
 import { useDispatch } from 'react-redux';
 import 'swiper/css';
 
-export function UserOverviewTopBot({ isAuthorPage }) {
+export function UserOverviewTopBot({ isMyProfile }) {
   const { botPStatsList } = useAppSelector(getBotSlice);
   const { myProfile } = useAppSelector(getUserSlice);
   const dispatch = useDispatch();
@@ -53,7 +53,7 @@ export function UserOverviewTopBot({ isAuthorPage }) {
               <BotCard
                 bot={item}
                 haveCopied={
-                  !isAuthorPage &&
+                  isMyProfile &&
                   item?.botUserStatistics?.some(
                     (value) => value.userId === myProfile?.id
                   )
@@ -77,7 +77,7 @@ export function UserOverviewTopBot({ isAuthorPage }) {
                 <BotCard
                   bot={item}
                   haveCopied={
-                    !isAuthorPage &&
+                    isMyProfile &&
                     item?.botUserStatistics?.some(
                       (value) => value.userId === myProfile?.id
                     )

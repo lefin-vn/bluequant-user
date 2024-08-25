@@ -6,6 +6,7 @@ import { UserDto } from '@/dto/user-dto/user-dto';
 import { IUserPageTab } from '@/dto/user-dto/user.enum';
 import { useIntlRouter } from '@/navigation';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
+import { GenerateUtil } from '@/utils/generate';
 import { Theme, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
@@ -45,26 +46,32 @@ export const UserComponent = ({
     theme.breakpoints.down('sm')
   );
 
+  const relativePathUrl = isMyProfile
+    ? `/my-profile`
+    : `${GenerateUtil.genUserUrl(userInfo)}`;
+
   return (
     userInfo && (
       <DefaultLayout background={isSmDown ? '#FCFCFC' : '#F4F4F4'}>
         <BreadCrumbsNav />
-        <ProfileBannerShare isUserPage={true} />
+        <ProfileBannerShare isMyProfile={isMyProfile} user={userInfo} />
         <UserContent userInfo={userInfo}>
           <UserTab
             tab={tab}
             changeTab={(tab: IUserPageTab) => {
               tab === IUserPageTab.OVERVIEW
-                ? router.push('/my-profile')
-                : router.push(`/my-profile?tab=${tab}`);
+                ? router.push(relativePathUrl)
+                : router.push(`${relativePathUrl}?tab=${tab}`);
             }}
           />
 
           {tab === IUserPageTab.OVERVIEW && (
             <UserOverview userInfo={userInfo} />
           )}
-          {tab === IUserPageTab.BOT && <UserBot />}
-          {tab === IUserPageTab.WALLET && <UserWallet />}
+          {tab === IUserPageTab.BOT && (
+            <UserBot relativePathUrl={relativePathUrl} />
+          )}
+          {tab === IUserPageTab.WALLET && <UserWallet userInfo={userInfo} />}
           {tab === IUserPageTab.INVESTMENT &&
             (isSmDown ? <UserInvestmentMobile /> : <UserInvestment />)}
           {tab === IUserPageTab.ALPHA && <UserAlpha />}

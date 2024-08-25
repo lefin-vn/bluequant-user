@@ -25,7 +25,7 @@ import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
 import 'swiper/css';
 
-export const UserOverviewTopAlpha = ({ isAuthorPage }) => {
+export const UserOverviewTopAlpha = () => {
   const { alphaMarketplace } = useAppSelector(getAlphaSlice);
   const { myProfile } = useAppSelector(getUserSlice);
   const dispatch = useDispatch();

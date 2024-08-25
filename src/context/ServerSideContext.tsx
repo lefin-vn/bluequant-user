@@ -11,16 +11,19 @@ interface IServerSideContext {
   setAlpha?: any;
   bot?: BotDto;
   setBot?: any;
-  setAuthor?: any;
-  author?: UserDto;
+  setUser?: any;
+  user?: UserDto;
 }
 
 export const ServerSideContext = createContext<IServerSideContext>({});
 
-export default function ServerSideContextProvider(props: IServerSideContext) {
+export function ServerSideContextProvider(props: IServerSideContext) {
   const [alpha, setAlpha] = useState(props.alpha);
+  const [user, setUser] = useState(props.user);
   return (
-    <ServerSideContext.Provider value={{ ...props, alpha, setAlpha }}>
+    <ServerSideContext.Provider
+      value={{ ...props, alpha, setAlpha, user, setUser }}
+    >
       {props.children}
     </ServerSideContext.Provider>
   );
@@ -29,14 +32,6 @@ export function ServerSideContextBot(props: IServerSideContext) {
   const [bot, setBot] = useState(props.bot);
   return (
     <ServerSideContext.Provider value={{ ...props, bot, setBot }}>
-      {props.children}
-    </ServerSideContext.Provider>
-  );
-}
-export function ServerSideContextAuthor(props: IServerSideContext) {
-  const [author, setAuthor] = useState(props.author);
-  return (
-    <ServerSideContext.Provider value={{ ...props, author, setAuthor }}>
       {props.children}
     </ServerSideContext.Provider>
   );

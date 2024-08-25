@@ -34,6 +34,7 @@ export interface GetTransactionsDto extends QueryListDto {
   status?: NetworkTxStatus | string;
   startDate?: Date;
   endDate?: Date;
+  userId?: number;
 }
 
 export type VerifyTransactionDto = {

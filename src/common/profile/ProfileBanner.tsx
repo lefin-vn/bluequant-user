@@ -1,11 +1,9 @@
 'use client';
 import { DialogChangeCoverPhoto } from '@/components/avatar/ChangeCoverPhoto';
-import { DialogChangeUserAvatar } from '@/components/avatar/ChangeUserAvatar';
 import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
 import { BlueEditIconSvg } from '@/components/svgs/BlueEditIcon';
+import { UserDto } from '@/dto/user-dto/user-dto';
 import { useVisible } from '@/hooks/use-visible';
-import { getUserSlice } from '@/redux/slices/user-slice';
-import { useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
 import { GenerateUtil } from '@/utils/generate';
 import { Box, Button, Theme, styled } from '@mui/material';
@@ -21,17 +19,25 @@ const CoverImage = styled('img')(({ theme }) => ({
   borderBottomLeftRadius: '8px',
 }));
 
-export const ProfileBannerShare = ({ isUserPage }: { isUserPage: boolean }) => {
+export const ProfileBannerShare = ({
+  user,
+  isMyProfile,
+}: {
+  user: UserDto;
+  isMyProfile?: boolean;
+}) => {
   const t = useTranslations('index');
+
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
-  const { myProfile } = useAppSelector(getUserSlice);
+
   const {
-    open: visibleChangeAvatar,
-    handleClose: closeChangeAvatar,
-    handleOpen: openChangeAvatar,
+    open: visibleChangeCoverPhoto,
+    handleClose: closeChangeCoverPhoto,
+    handleOpen: openChangeCoverPhoto,
   } = useVisible();
+
   return (
     <Fragment>
       <Box
@@ -63,16 +69,15 @@ export const ProfileBannerShare = ({ isUserPage }: { isUserPage: boolean }) => {
         >
           <CoverImage
             src={
-              GenerateUtil.url(myProfile?.coverPhoto) ||
-              Constants.defaultCoverPhoto
+              GenerateUtil.url(user?.coverPhoto) || Constants.defaultCoverPhoto
             }
             alt='Cover photo'
           />
-          {isUserPage && (
+          {isMyProfile && (
             <Box sx={{ textAlign: 'end' }}>
               {isSmDown ? (
                 <Button
-                  onClick={openChangeAvatar}
+                  onClick={openChangeCoverPhoto}
                   sx={{
                     color: '#336AEA',
                     position: 'absolute',
@@ -101,7 +106,7 @@ export const ProfileBannerShare = ({ isUserPage }: { isUserPage: boolean }) => {
                   }}
                   color='inherit'
                   variant='contained'
-                  onClick={openChangeAvatar}
+                  onClick={openChangeCoverPhoto}
                 >
                   {t('edit_cover_photo')}
                 </Button>
@@ -111,9 +116,9 @@ export const ProfileBannerShare = ({ isUserPage }: { isUserPage: boolean }) => {
         </Box>
       </Box>
       <DialogChangeCoverPhoto
-        open={visibleChangeAvatar}
-        onClose={closeChangeAvatar}
-        userName={myProfile?.name}
+        open={visibleChangeCoverPhoto}
+        onClose={closeChangeCoverPhoto}
+        userName={user?.name}
       />
     </Fragment>
   );

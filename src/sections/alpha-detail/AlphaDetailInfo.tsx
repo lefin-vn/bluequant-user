@@ -1,8 +1,8 @@
 'use client';
 
-import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 import { DialogChangeAlphaAvatar } from '@/components/avatar/ChangeAlphaAvatar';
+import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import { ChipAlphaMarket } from '@/components/chip/AppChip';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { ModalMintAlpha } from '@/components/modal/ModalMintAlpha';
@@ -21,7 +21,6 @@ import { useIntlRouter } from '@/navigation';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
-import { alphaRequest } from '@/request/alpha.request';
 import Constants from '@/utils/constant';
 import { GenerateUtil } from '@/utils/generate';
 import { HelperUtil } from '@/utils/helper';
@@ -29,20 +28,19 @@ import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import {
   Avatar,
-  avatarClasses,
   Badge,
-  boxClasses,
   Button,
   Divider,
   Hidden,
-  LinearProgress,
   Theme,
   Typography,
+  avatarClasses,
+  boxClasses,
   useMediaQuery,
 } from '@mui/material';
 import { Box, Stack } from '@mui/system';
 import { useTranslations } from 'next-intl';
-import { useContext, useEffect, useMemo, useState } from 'react';
+import { useContext, useMemo } from 'react';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit ? (

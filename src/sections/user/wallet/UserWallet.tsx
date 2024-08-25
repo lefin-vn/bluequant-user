@@ -1,7 +1,18 @@
 import { AppGrid } from '@/components/Grid';
-import { FormikInputDate } from '@/components/formik/FormikInputDate';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { UserWalletMetamask } from '@/components/svgs/MypageWalletMetamask';
+import { AppToggle } from '@/components/toggle/AppToggle';
+import { GetTransactionsDto } from '@/dto/transaction-dto/transaction-dto';
+import {
+  ITransactionBtn,
+  NetworkTxStatus,
+} from '@/dto/transaction-dto/transaction.enum';
+import { UserDto } from '@/dto/user-dto/user-dto';
+import { useFetchTransaction } from '@/hooks/fetch/use-fetch-transaction';
+import { getTransactionSlice } from '@/redux/slices/transaction-slice';
+import { getWalletSlice } from '@/redux/slices/wallet-slice';
+import { useAppSelector } from '@/redux/store';
+import { FormatUtil } from '@/utils/format';
 import {
   Box,
   Button,
@@ -19,26 +30,13 @@ import {
 } from '@mui/material';
 import { useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
-import React, { Fragment, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import * as Yup from 'yup';
 import { IThemeCustom } from '../../theme/theme';
+import { MainUserContentTab } from '../styles/user-component-style';
 import { UserWalletHistoryMobile } from './UserWalletHistoryMobile';
 import { UserWalletTable } from './UserWalletTable';
-import { UserWalletToggle } from './UserWalletToggle';
 import { InvestmentPopover } from './WalletInvestmentsPopover';
-import { useAppSelector } from '@/redux/store';
-import { getWalletSlice } from '@/redux/slices/wallet-slice';
-import { FormatUtil } from '@/utils/format';
-import { MainUserContentTab } from '../styles/user-component-style';
-import { GetTransactionsDto } from '@/dto/transaction-dto/transaction-dto';
-import { AppToggle } from '@/components/toggle/AppToggle';
-import { useState } from 'react';
-import { getTransactionSlice } from '@/redux/slices/transaction-slice';
-import { useFetchTransaction } from '@/hooks/fetch/use-fetch-transaction';
-import {
-  ITransactionBtn,
-  NetworkTxStatus,
-} from '@/dto/transaction-dto/transaction.enum';
 
 const LabelItemTop = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -87,7 +85,7 @@ const CardWhiteShadow = styled(Box)(({ theme }) => ({
 
 type SelectState = NetworkTxStatus | 'ALL';
 
-export function UserWallet() {
+export function UserWallet({ userInfo }: { userInfo: UserDto }) {
   const [status, setStatus] = React.useState<SelectState>('ALL');
   const { usdtBalance } = useAppSelector(getWalletSlice);
   const [tab, setTab] = useState<string>(ITransactionBtn.ALL);
@@ -98,6 +96,7 @@ export function UserWallet() {
   const query: GetTransactionsDto = {
     ...paramsGetTransactions,
     filterType: tab === ITransactionBtn.ALL ? '' : tab,
+    userId: userInfo.id,
   };
 
   const { handleFilter, handleResetFilter } = useFetchTransaction(query);
@@ -120,7 +119,6 @@ export function UserWallet() {
   );
 
   const handleChangeSelect = (event: SelectChangeEvent) => {
-    console.log('event.target.value', event.target.value);
     setStatus(event.target.value as SelectState);
     handleFilter({
       ...paramsGetTransactions,

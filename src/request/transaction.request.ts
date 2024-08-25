@@ -1,8 +1,10 @@
-import { VerifyTransactionDto } from '@/dto/transaction-dto/transaction-dto';
+import {
+  GetTransactionsDto,
+  VerifyTransactionDto,
+} from '@/dto/transaction-dto/transaction-dto';
+import { WriteErrorLogTransactionDto } from '@/dto/transaction-dto/write-transaction-error-log-dto';
 import { AxiosCSRequest } from './base/axios';
 import { SSRequest } from './base/server-side';
-import { WriteErrorLogTransactionDto } from '@/dto/transaction-dto/write-transaction-error-log-dto';
-import { GetTransactionsDto } from '@/dto/transaction-dto/transaction-dto';
 
 class TransactionAuthAPI extends AxiosCSRequest {
   verifyTransaction = async (body: VerifyTransactionDto): Promise<any> => {
@@ -18,6 +20,14 @@ class TransactionAuthAPI extends AxiosCSRequest {
   };
 }
 
+class TransactionAPI extends AxiosCSRequest {
+  searchTransaction = async (params: GetTransactionsDto): Promise<any> => {
+    return await this.get(`/search`, params);
+  };
+}
+
+export const transactionAPI = new TransactionAPI(SSRequest.transactionAPIUrl);
+
 export const transactionAuthAPI = new TransactionAuthAPI(
-  SSRequest.transactionAuthAPIUrl
+  SSRequest.transactionAPIUrl + '-auth'
 );

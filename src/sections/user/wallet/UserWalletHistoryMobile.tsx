@@ -162,7 +162,7 @@ export function UserWalletHistoryMobile() {
                         >
                           <span>
                             {FormatUtil.ellipsisAddress(
-                              senderOrReceiver(item)?.evmAddress
+                              senderOrReceiver(item)?.evmAddress as any
                             )}
                           </span>
                         </AppTooltip>

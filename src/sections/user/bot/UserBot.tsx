@@ -13,7 +13,7 @@ import {
 } from '../styles/user-component-style';
 import { UserBotTemporaryList } from './UserBotTemporaryList';
 
-export const UserBot = () => {
+export const UserBot = ({ relativePathUrl }: { relativePathUrl: string }) => {
   const t = useTranslations('index');
   const searchParams = useSearchParams();
 
@@ -24,11 +24,11 @@ export const UserBot = () => {
   const botStatus = botStatusParams || IUserCreatedBotBtn.REGULAR_BOT;
 
   const onChangeBotOwnerTab = (valueParam) => {
-    window.location.href = `/my-profile?tab=BOT&botOwnerTab=${valueParam}`;
+    window.location.href = `${relativePathUrl}?tab=BOT&botOwnerTab=${valueParam}`;
   };
 
   const onChangeBotStatusTab = (valueParam) => {
-    window.location.href = `/my-profile?tab=BOT&botStatus=${valueParam}`;
+    window.location.href = `${relativePathUrl}?tab=BOT&botStatus=${valueParam}`;
   };
   const dispatch = useAppDispatch();
 

@@ -1,8 +1,8 @@
 import { LoginResponse, PageDto } from '@/dto/common.dto';
 import { UserDto, UserStatisticDto } from '@/dto/user-dto/user-dto';
+import { GetAuthorListSuccess } from '@/redux/actions/user-action';
 import { AxiosCSRequest } from './base/axios';
 import { SSRequest } from './base/server-side';
-import { GetAuthorListSuccess } from '@/redux/actions/user-action';
 
 class UserRequest extends AxiosCSRequest {
   getInfoById = async (id: number): Promise<UserDto> => {
@@ -23,6 +23,10 @@ class UserRequest extends AxiosCSRequest {
   getAumHistories = async (id: number, params: any): Promise<any> => {
     return await this.get(`/${id}/aum-histories`, params);
   };
+
+  getStatistic = async (id: number): Promise<UserStatisticDto> => {
+    return await this.get(`/${id}/statistic`);
+  };
 }
 
 class UserAuthRequest extends AxiosCSRequest {
@@ -40,10 +44,6 @@ class UserAuthRequest extends AxiosCSRequest {
     status: boolean
   ): Promise<number[]> => {
     return await this.post(`/${authorId}/favorite/${status}`);
-  };
-
-  getStatistic = async (): Promise<UserStatisticDto> => {
-    return await this.get('/statistic');
   };
 }
 

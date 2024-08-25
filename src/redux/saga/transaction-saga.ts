@@ -1,15 +1,15 @@
+import { transactionAPI } from '@/request/transaction.request';
 import { put, takeLatest } from 'redux-saga/effects';
+import { GetTransactionsStart } from '../actions/transaction-action';
 import {
   getTransactionsError,
   getTransactionsStart,
   getTransactionsSuccess,
 } from '../slices/transaction-slice';
-import { GetTransactionsStart } from '../actions/transaction-action';
-import { transactionAuthAPI } from '@/request/transaction.request';
 
 function* watchGetTransactions({ payload }: GetTransactionsStart) {
   try {
-    const response = yield transactionAuthAPI.myTransaction(payload);
+    const response = yield transactionAPI.searchTransaction(payload);
     yield put(getTransactionsSuccess(response));
   } catch (error: any) {
     yield put(getTransactionsError(error));

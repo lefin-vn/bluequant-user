@@ -1,18 +1,11 @@
 'use client';
 
-import { getUserSlice } from '@/redux/slices/user-slice';
-import { useAppSelector } from '@/redux/store';
-import { useEffect } from 'react';
+import { ServerSideContext } from '@/context/ServerSideContext';
+import { useContext } from 'react';
 import { UserComponent } from './UserComponent';
 
 export const UserProfileComponent = () => {
-  const { myProfile, loadingGetMyProfile } = useAppSelector(getUserSlice);
+  const { user } = useContext(ServerSideContext);
 
-  return (
-    <UserComponent
-      isMyProfile
-      userInfo={myProfile}
-      // loadingGetUserProfile={loadingGetMyProfile}
-    />
-  );
+  return <UserComponent userInfo={user} isMyProfile={false} />;
 };
