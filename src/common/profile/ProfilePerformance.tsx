@@ -21,7 +21,9 @@ export function ProfileStatisticShare() {
         divider={<Divider orientation='horizontal' flexItem />}
         spacing={2}
       >
-        <Typography variant={'title1Semi' as any}>{t('statistic')}</Typography>
+        <Typography variant={'title1Semi' as any}>
+          {t('performance')}
+        </Typography>
         <Box>
           <AppGrid container>
             <AppGrid xs={6}>

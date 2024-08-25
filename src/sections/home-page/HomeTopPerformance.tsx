@@ -45,7 +45,7 @@ export const HomeTopStatistic = () => {
   return (
     <AppContainer sx={{ pt: 10 }} maxWidth='xl'>
       <ChildPaddingContainer>
-        <HomePageTitle>{t('top_statistic')}</HomePageTitle>
+        <HomePageTitle>{t('top_performance')}</HomePageTitle>
         <HomepageDescription>{t('top_by_returns')}</HomepageDescription>
         <Stack mt={3} mb={{ xs: 1.5, sm: 3 }} justifyContent='space-between'>
           <AppToggle
