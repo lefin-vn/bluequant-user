@@ -31,6 +31,7 @@ import React, { Fragment } from 'react';
 import { IThemeCustom } from '../../theme/theme';
 import { BtnEdit } from '../styles/user-investment-status-content-style';
 import { CopyIcon } from '@/components/icon/CopyIcon';
+import { AppPagination } from '@/components/Pagination';
 
 const TitleTableCell = styled(TableCell)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2,
@@ -49,15 +50,10 @@ const ChipStatus = styled(ChipAlphaStatus)(({ theme }) => ({
 
 const urlTransactionHash = `${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/tx/`;
 
-export function UserWalletTable({
-  params = {},
-}: {
-  params?: GetTransactionsDto;
-}) {
+export function UserWalletTable() {
   const { transactions } = useAppSelector(getTransactionSlice);
   const t = useTranslations('index');
-  const { myProfile } = useAppSelector(getUserSlice);
-  const { handleFilter, handleResetFilter } = useFetchTransaction(params);
+  const { handleChangePage } = useFetchTransaction({});
   const {
     valueAmount,
     colorAmount,
@@ -227,6 +223,11 @@ export function UserWalletTable({
           )}
         </Table>
       </TableContainer>
+      <AppPagination
+        callbackChangePage={handleChangePage}
+        count={transactions?.meta?.pageCount}
+        page={transactions?.meta?.page + 1}
+      />
     </Fragment>
   );
 }

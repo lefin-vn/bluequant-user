@@ -17,6 +17,7 @@ export const useFetchTransaction = (params: GetTransactionsDto) => {
     take: params.take || 12,
     orderBy: paramsGetTransactions?.orderBy || 'createdAt',
     sortBy: Sort.DESC,
+    type: '',
     ...params,
   };
 
@@ -33,13 +34,19 @@ export const useFetchTransaction = (params: GetTransactionsDto) => {
       ...params,
     };
     requestParams = FilterUtils.cleanObject(requestParams);
+    console.log(requestParams);
     dispatch(getTransactionsStart(requestParams));
   };
 
   const handleFilter = (data: GetTransactionsDto) => {
-    fetchTransaction({ ...paramsDefault, ...data });
+    fetchTransaction({ ...paramsDefault, ...data, page: 0 });
   };
-
+  const handleChangePage = (page: number) => {
+    fetchTransaction({
+      ...paramsGetTransactions,
+      page: page - 1,
+    });
+  };
   const handleResetFilter = () => {
     fetchTransaction(
       {
@@ -49,5 +56,5 @@ export const useFetchTransaction = (params: GetTransactionsDto) => {
       true
     );
   };
-  return { handleFilter, handleResetFilter };
+  return { handleFilter, handleChangePage, handleResetFilter };
 };

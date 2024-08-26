@@ -6,6 +6,7 @@ import { GetTransactionsDto } from '@/dto/transaction-dto/transaction-dto';
 import {
   ITransactionBtn,
   NetworkTxStatus,
+  TransactionType,
 } from '@/dto/transaction-dto/transaction.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFetchTransaction } from '@/hooks/fetch/use-fetch-transaction';
@@ -87,33 +88,29 @@ type SelectState = NetworkTxStatus | 'ALL';
 
 export function UserWallet({ userInfo }: { userInfo: UserDto }) {
   const [status, setStatus] = React.useState<SelectState>('ALL');
+  const [history, setHistory] = React.useState('ALL');
   const { usdtBalance } = useAppSelector(getWalletSlice);
-  const [tab, setTab] = useState<string>(ITransactionBtn.ALL);
 
   const { transactions, paramsGetTransactions } =
     useAppSelector(getTransactionSlice);
 
-  const query: GetTransactionsDto = {
-    ...paramsGetTransactions,
-    filterType: tab === ITransactionBtn.ALL ? '' : tab,
+  const { handleFilter, handleResetFilter } = useFetchTransaction({
     userId: userInfo.id,
-  };
-
-  const { handleFilter, handleResetFilter } = useFetchTransaction(query);
+  });
 
   const t = useTranslations('index');
 
-  const handleSubmitFilter = (data: any) => {};
+  // const handleSubmitFilter = (data: any) => {};
 
-  const formik = useFormik({
-    initialValues: {
-      sFrom: '' as any,
-      sTo: '' as any,
-    },
-    validationSchema: Yup.object({}),
-    onSubmit: handleSubmitFilter,
-    onReset: handleResetFilter,
-  });
+  // const formik = useFormik({
+  //   initialValues: {
+  //     sFrom: '' as any,
+  //     sTo: '' as any,
+  //   },
+  //   validationSchema: Yup.object({}),
+  //   onSubmit: handleSubmitFilter,
+  //   onReset: handleResetFilter,
+  // });
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
@@ -128,10 +125,17 @@ export function UserWallet({ userInfo }: { userInfo: UserDto }) {
           : (event.target.value as NetworkTxStatus),
     });
   };
-
-  useEffect(() => {
-    Object.entries(transactions).length > 0 && formik.resetForm();
-  }, [tab]);
+  const handleChangeSelectHistory = (event: SelectChangeEvent) => {
+    const history = event.target.value;
+    setHistory(event.target.value);
+    handleFilter({
+      ...paramsGetTransactions,
+      type: history === 'ALL' ? '' : history,
+    });
+  };
+  // useEffect(() => {
+  //   Object.entries(transactions).length > 0 && formik.resetForm();
+  // }, [tab]);
 
   return (
     <MainUserContentTab>
@@ -215,42 +219,38 @@ export function UserWallet({ userInfo }: { userInfo: UserDto }) {
               <Typography variant={'h5' as any} component='span'>
                 {t('history')}
               </Typography>
-              <Stack justifyContent='space-between'>
-                <AppToggle
-                  width={400}
-                  onChange={setTab}
-                  defaultValue={ITransactionBtn.ALL}
-                  data={{
-                    ariaLabel: 'transaction tab toggle',
-                    options: [
-                      {
-                        value: ITransactionBtn.ALL,
-                        label: t('all'),
-                      },
-                      {
-                        value: ITransactionBtn.BUY,
-                        label: t('buy'),
-                      },
-                      {
-                        value: ITransactionBtn.SELL,
-                        label: t('sell'),
-                      },
-                      {
-                        value: ITransactionBtn.APPROVE,
-                        label: t('approve'),
-                      },
-                      {
-                        value: ITransactionBtn.INVEST,
-                        label: t('invest'),
-                      },
-                      {
-                        value: ITransactionBtn.DIVEST,
-                        label: t('divest'),
-                      },
-                    ],
+              <Stack>
+                <Select
+                  value={history || 'ALL'}
+                  onChange={handleChangeSelectHistory}
+                  defaultValue='ALL'
+                  sx={{
+                    width: 200,
                   }}
-                />
-                <Stack spacing={2}>
+                >
+                  <MenuItem value={'ALL'}>{t(`all`)}</MenuItem>
+                  <MenuItem value={TransactionType.BUY_ALPHA}>
+                    {t(`enum_${TransactionType.BUY_ALPHA}` as any)}
+                  </MenuItem>
+                  <MenuItem value={TransactionType.ERC20_APPROVE}>
+                    {' '}
+                    {t(`enum_${TransactionType.ERC20_APPROVE}` as any)}
+                  </MenuItem>
+                  <MenuItem value={TransactionType.MINT_ALPHA}>
+                    {' '}
+                    {t(`enum_${TransactionType.MINT_ALPHA}` as any)}
+                  </MenuItem>
+                  <MenuItem value={TransactionType.MINT_BOT}>
+                    {t(`enum_${TransactionType.MINT_BOT}` as any)}
+                  </MenuItem>
+                  <MenuItem value={TransactionType.TOKEN_WITHDRAW}>
+                    {t(`enum_${TransactionType.TOKEN_WITHDRAW}` as any)}
+                  </MenuItem>
+                  <MenuItem value={TransactionType.UPDATE_ALPHA}>
+                    {t(`enum_${TransactionType.UPDATE_ALPHA}` as any)}
+                  </MenuItem>
+                </Select>
+                <Stack spacing={2} ml={2}>
                   {/* <Stack spacing={1} width={230}>
                     <FormikInputDate
                       name='startDate'
@@ -284,7 +284,7 @@ export function UserWallet({ userInfo }: { userInfo: UserDto }) {
                 </Stack>
               </Stack>
             </Stack>
-            <UserWalletTable params={query} />
+            <UserWalletTable />
           </CardWhiteShadow>
         </Hidden>
         {isSmDown && <UserWalletHistoryMobile />}
