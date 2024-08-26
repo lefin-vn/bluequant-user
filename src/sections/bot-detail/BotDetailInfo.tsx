@@ -5,17 +5,19 @@ import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import { ChipBotStatus } from '@/components/chip/AppChip';
 import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { NavigationLink } from '@/components/NavigationLink';
 import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';
 import { BiggerRedHeartBorder } from '@/components/svgs/BiggerRedHeartBorder';
 import { botStatisticData } from '@/data/bot-detail-data';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { BotStatus } from '@/dto/bot-dto/bot.enum';
-import { useIntlRouter } from '@/navigation';
+import { UserDto } from '@/dto/user-dto/user-dto';
 import {
   setSnackBarMessage,
   SnackBarMessage,
 } from '@/redux/slices/layout-slice';
-import { useAppDispatch } from '@/redux/store';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
 import { GenerateUtil } from '@/utils/generate';
 import {
@@ -28,6 +30,7 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { Stack } from '@mui/system';
+import dayjs from 'dayjs';
 import { useTranslations } from 'next-intl';
 import { Fragment, useState } from 'react';
 
@@ -59,25 +62,33 @@ const BotDetailSvg = ({
   );
 };
 
-const BotCreatorInfo = ({ name }: { name: string }) => {
-  const router = useIntlRouter();
+const BotCreatorInfo = ({ botCreatorInfo }: { botCreatorInfo: UserDto }) => {
+  const { myProfile } = useAppSelector(getUserSlice);
 
   return (
-    <Fragment>
-      <img
-        src='/images/robot-avatar.png'
-        width={27}
-        height={27}
-        alt='creator avatar'
-      />
-      <Typography
-        variant={'body1Medium' as any}
-        sx={{ cursor: 'pointer' }}
-        onClick={() => router.push(`/author/example`)}
-      >
-        {name}
-      </Typography>
-    </Fragment>
+    <NavigationLink
+      href={
+        GenerateUtil.checkMyAuthor(myProfile?.id, botCreatorInfo)
+          ? `/my-profile`
+          : GenerateUtil.genUserUrl(botCreatorInfo)
+      }
+      style={{ textDecoration: 'none', color: 'unset' }}
+    >
+      <Stack alignItems='center'>
+        <img
+          src='/images/robot-avatar.png'
+          width={27}
+          height={27}
+          alt='creator avatar'
+        />
+        <Typography
+          variant={'body1Medium' as any}
+          sx={{ cursor: 'pointer', marginLeft: '10px' }}
+        >
+          {botCreatorInfo.name}
+        </Typography>
+      </Stack>
+    </NavigationLink>
   );
 };
 
@@ -137,7 +148,7 @@ export const BotDetailInfo = ({
                 {bot?.name || 'Bot name'}
               </Typography>
               <Stack direction='row' alignItems='center' spacing={1}>
-                <BotCreatorInfo name={bot?.creator?.name || 'Creator name'} />
+                <BotCreatorInfo botCreatorInfo={bot?.creator as UserDto} />
               </Stack>
               <Stack
                 flexDirection={'row'}
@@ -177,7 +188,7 @@ export const BotDetailInfo = ({
                   {bot?.name || 'Bot name'}
                 </Typography>
                 <Stack spacing={{ xs: 1 }} sx={{ mt: 1.5 }}>
-                  <BotCreatorInfo name={bot?.creator?.name || 'Creator name'} />
+                  <BotCreatorInfo botCreatorInfo={bot?.creator as UserDto} />
                 </Stack>
                 <Stack
                   flexDirection={'row'}
@@ -235,9 +246,15 @@ export const BotDetailInfo = ({
           </Fragment>
           <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
             <CardDarkGrey sx={{ padding: 2, borderRadius: 1.5 }}>
-              <Typography variant={'body2' as any}>{`DOB: TODO`}</Typography>
+              <Stack>
+                <Typography variant={'body2' as any}>{`DOB: `}</Typography>
+                <Typography
+                  variant={'body2' as any}
+                  sx={{ fontWeight: 'bold', marginLeft: '2px' }}
+                >{`${dayjs(bot?.createdAt).format('MM-DD-YYYY')}`}</Typography>
+              </Stack>
               <Typography variant={'body2' as any}>
-                {bot?.description}
+                {` ${bot?.description}`}
               </Typography>
             </CardDarkGrey>
           </AppGrid>

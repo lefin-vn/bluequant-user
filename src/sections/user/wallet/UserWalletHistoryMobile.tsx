@@ -7,6 +7,7 @@ import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import {
   ITransactionBtn,
   NetworkTxStatus,
+  TransactionType,
 } from '@/dto/transaction-dto/transaction.enum';
 import { useFetchTransaction } from '@/hooks/fetch/use-fetch-transaction';
 import { useWalletTransaction } from '@/hooks/use-wallet-transaction';
@@ -30,6 +31,7 @@ import { useTranslations } from 'next-intl';
 import React, { Fragment } from 'react';
 import * as Yup from 'yup';
 import { IThemeCustom } from '../../theme/theme';
+import { AppPagination } from '@/components/Pagination';
 
 const TitleAmount = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -48,7 +50,7 @@ const ChipStatus = styled(ChipAlphaStatus)(({ theme }) => ({
 export function UserWalletHistoryMobile() {
   const t = useTranslations('index');
   const [status, setStatus] = React.useState(NetworkTxStatus.ALL);
-  const [history, setHistory] = React.useState(ITransactionBtn.ALL);
+  const [history, setHistory] = React.useState('ALL');
   const {
     valueAmount,
     colorAmount,
@@ -60,11 +62,10 @@ export function UserWalletHistoryMobile() {
   const { transactions, paramsGetTransactions } =
     useAppSelector(getTransactionSlice);
 
-  const { handleFilter, handleResetFilter } = useFetchTransaction(
-    paramsGetTransactions
-  );
+  const { handleFilter, handleResetFilter, handleChangePage } =
+    useFetchTransaction(paramsGetTransactions);
 
-  const handleSubmitFilter = (data: any) => {};
+  // const handleSubmitFilter = (data: any) => {};
   const handleChangeSelectStatus = (event: SelectChangeEvent) => {
     setStatus(event.target.value as NetworkTxStatus);
     handleFilter({
@@ -77,40 +78,55 @@ export function UserWalletHistoryMobile() {
   };
   const handleChangeSelectHistory = (event: SelectChangeEvent) => {
     const history = event.target.value;
-    setHistory(event.target.value as ITransactionBtn);
+    setHistory(event.target.value);
     handleFilter({
       ...paramsGetTransactions,
-      filterType: history === ITransactionBtn.ALL ? '' : history,
+      type: history === 'ALL' ? '' : history,
     });
   };
-  const formik = useFormik({
-    initialValues: {
-      sFrom: '' as any,
-      sTo: '' as any,
-    },
-    validationSchema: Yup.object({}),
-    onSubmit: handleSubmitFilter,
-    onReset: handleResetFilter,
-  });
+  // const formik = useFormik({
+  //   initialValues: {
+  //     sFrom: '' as any,
+  //     sTo: '' as any,
+  //   },
+  //   validationSchema: Yup.object({}),
+  //   onSubmit: handleSubmitFilter,
+  //   onReset: handleResetFilter,
+  // });
 
   return (
     <Fragment>
-      <CardWhiteShadow mt={1} sx={{ paddingY: 3 }} borderRadius={0}>
+      <CardWhiteShadow mt={1} borderRadius={0}>
         <Typography variant={'h5' as any} component='span'>
           {t('history')}
         </Typography>
         <Stack spacing={1.5} marginTop={1.5}>
           <Select
-            value={history}
+            value={history || 'ALL'}
             onChange={handleChangeSelectHistory}
-            defaultValue='AllHistory'
+            defaultValue='ALL'
           >
-            <MenuItem value={ITransactionBtn.ALL}>{t('all_history')}</MenuItem>
-            <MenuItem value={ITransactionBtn.BUY}>{t('buy')}</MenuItem>
-            <MenuItem value={ITransactionBtn.SELL}>{t('sell')}</MenuItem>
-            <MenuItem value={ITransactionBtn.APPROVE}>{t('approve')}</MenuItem>
-            <MenuItem value={ITransactionBtn.INVEST}>{t('invest')}</MenuItem>
-            <MenuItem value={ITransactionBtn.DIVEST}>{t('divest')}</MenuItem>
+            <MenuItem value={'ALL'}>{t(`all`)}</MenuItem>
+            <MenuItem value={TransactionType.BUY_ALPHA}>
+              {t(`enum_${TransactionType.BUY_ALPHA}` as any)}
+            </MenuItem>
+            <MenuItem value={TransactionType.ERC20_APPROVE}>
+              {' '}
+              {t(`enum_${TransactionType.ERC20_APPROVE}` as any)}
+            </MenuItem>
+            <MenuItem value={TransactionType.MINT_ALPHA}>
+              {' '}
+              {t(`enum_${TransactionType.MINT_ALPHA}` as any)}
+            </MenuItem>
+            <MenuItem value={TransactionType.MINT_BOT}>
+              {t(`enum_${TransactionType.MINT_BOT}` as any)}
+            </MenuItem>
+            <MenuItem value={TransactionType.TOKEN_WITHDRAW}>
+              {t(`enum_${TransactionType.TOKEN_WITHDRAW}` as any)}
+            </MenuItem>
+            <MenuItem value={TransactionType.UPDATE_ALPHA}>
+              {t(`enum_${TransactionType.UPDATE_ALPHA}` as any)}
+            </MenuItem>
           </Select>
 
           <Select value={status} onChange={handleChangeSelectStatus}>
@@ -200,6 +216,11 @@ export function UserWalletHistoryMobile() {
           )}
         </Stack>
       </CardWhiteShadow>
+      <AppPagination
+        callbackChangePage={handleChangePage}
+        count={transactions?.meta?.pageCount}
+        page={transactions?.meta?.page + 1}
+      />
     </Fragment>
   );
 }

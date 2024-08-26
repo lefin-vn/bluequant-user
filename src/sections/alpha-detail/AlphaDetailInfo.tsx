@@ -1,6 +1,7 @@
 'use client';
 
 import { AppGrid } from '@/components/Grid';
+import { NavigationLink } from '@/components/NavigationLink';
 import { DialogChangeAlphaAvatar } from '@/components/avatar/ChangeAlphaAvatar';
 import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import { ChipAlphaMarket } from '@/components/chip/AppChip';
@@ -14,10 +15,10 @@ import { BiggerRedHeartBorder } from '@/components/svgs/BiggerRedHeartBorder';
 import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
+import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFavoriteAlpha } from '@/hooks/use-favorite-alpha';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
 import { useVisible } from '@/hooks/use-visible';
-import { useIntlRouter } from '@/navigation';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
@@ -40,7 +41,8 @@ import {
 } from '@mui/material';
 import { Box, Stack } from '@mui/system';
 import { useTranslations } from 'next-intl';
-import { useContext, useMemo } from 'react';
+import { useContext, useEffect, useMemo, useState } from 'react';
+import dayjs from 'dayjs';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit ? (
@@ -62,7 +64,7 @@ const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
       <Avatar
         alt={'alpha avatar'}
         src={
-          GenerateUtil.url(alphaDetailData.avatar) ||
+          GenerateUtil.url(alphaDetailData?.avatar) ||
           Constants.defaultAlphaImage
         }
         sx={{
@@ -92,7 +94,7 @@ const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   ) : (
     <Avatar
       src={
-        GenerateUtil.url(alphaDetailData.avatar) || Constants.defaultAlphaImage
+        GenerateUtil.url(alphaDetailData?.avatar) || Constants.defaultAlphaImage
       }
       sx={{
         width: 100,
@@ -130,7 +132,6 @@ export function AlphaDetailInfo() {
   const { myProfile } = useAppSelector(getUserSlice);
   const { alpha, setAlpha } = useContext(ServerSideContext);
   const alphaStatistic = alpha?.alphaStatistic;
-  const router = useIntlRouter();
   const { alphaFavorite } = useAppSelector(getAlphaSlice);
   const { checkLogin } = useVerifyLogin();
   const { handleFavoriteAlpha } = useFavoriteAlpha();
@@ -205,21 +206,33 @@ export function AlphaDetailInfo() {
             </AppGrid>
             <AppGrid xs={12}>
               <Typography variant={'h5' as any}>{alpha?.name}</Typography>
-              <Stack spacing={{ xs: 1 }} sx={{ mt: 0.5 }}>
-                <img
-                  src='/images/robot-avatar.png'
-                  width={27}
-                  height={27}
-                  alt='creator avatar'
-                />
-                <Typography
-                  variant={'body1Medium' as any}
-                  sx={{ cursor: 'pointer' }}
-                  onClick={() => router.push(`/author/example`)}
-                >
-                  {alpha?.creator?.name}
-                </Typography>
-              </Stack>
+
+              <NavigationLink
+                href={
+                  GenerateUtil.checkMyAuthor(
+                    myProfile?.id,
+                    alpha?.creator as UserDto
+                  )
+                    ? `/my-profile`
+                    : GenerateUtil.genUserUrl(alpha?.creator as UserDto)
+                }
+                style={{ textDecoration: 'none', color: 'unset' }}
+              >
+                <Stack spacing={{ xs: 1 }} sx={{ mt: 0.5 }}>
+                  <img
+                    src='/images/robot-avatar.png'
+                    width={27}
+                    height={27}
+                    alt='creator avatar'
+                  />
+                  <Typography
+                    variant={'body1Medium' as any}
+                    sx={{ cursor: 'pointer' }}
+                  >
+                    {alpha?.creator?.name}
+                  </Typography>
+                </Stack>
+              </NavigationLink>
             </AppGrid>
           </AppGrid>
         ) : (
@@ -239,21 +252,33 @@ export function AlphaDetailInfo() {
           <Hidden smDown>
             <AppGrid xs={4} sx={{ pl: 0 }}>
               <Typography variant={'h4' as any}>{alpha?.name}</Typography>
-              <Stack spacing={{ xs: 1 }} sx={{ mt: 1.5 }}>
-                <img
-                  src='/images/robot-avatar.png'
-                  width={27}
-                  height={27}
-                  alt='creator avatar'
-                />
-                <Typography
-                  variant={'body1Medium' as any}
-                  sx={{ cursor: 'pointer' }}
-                  onClick={() => router.push(`/author/example`)}
-                >
-                  {alpha?.creator?.name}
-                </Typography>
-              </Stack>
+
+              <NavigationLink
+                href={
+                  GenerateUtil.checkMyAuthor(
+                    myProfile?.id,
+                    alpha?.creator as UserDto
+                  )
+                    ? `/my-profile`
+                    : GenerateUtil.genUserUrl(alpha?.creator as UserDto)
+                }
+                style={{ textDecoration: 'none', color: 'unset' }}
+              >
+                <Stack spacing={{ xs: 1 }} sx={{ mt: 1.5 }}>
+                  <img
+                    src='/images/robot-avatar.png'
+                    width={27}
+                    height={27}
+                    alt='creator avatar'
+                  />
+                  <Typography
+                    variant={'body1Medium' as any}
+                    sx={{ cursor: 'pointer' }}
+                  >
+                    {alpha?.creator?.name}
+                  </Typography>
+                </Stack>
+              </NavigationLink>
               <Stack
                 flexDirection={'row'}
                 gap={1}
@@ -362,9 +387,15 @@ export function AlphaDetailInfo() {
           </Hidden>
           <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
             <CardDarkGrey sx={{ padding: 2, borderRadius: 1.5 }}>
-              <Typography variant={'body2' as any}>{`DOB: TODO`}</Typography>
+              <Stack>
+                <Typography variant={'body2' as any}>{`DOB: `}</Typography>
+                <Typography
+                  variant={'body2' as any}
+                  sx={{ fontWeight: 'bold', marginLeft: '2px' }}
+                >{`${dayjs(alpha?.alphaStatistic?.createdAt).format('MM-DD-YYYY')}`}</Typography>
+              </Stack>
               <Typography variant={'body2' as any}>
-                {alpha?.description}
+                {`${alpha?.description}`}
               </Typography>
             </CardDarkGrey>
           </AppGrid>

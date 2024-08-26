@@ -31,6 +31,9 @@ export class GenerateUtil {
       return userId === alpha?.creator?.id;
     return userId === alpha?.owner?.id;
   };
+  static checkMyAuthor = (myId: any, user: UserDto) => {
+    return myId === user?.id;
+  };
 
   static generateSkeletonArray = (n) => {
     return Array.from({ length: n }, (_, i) => i);

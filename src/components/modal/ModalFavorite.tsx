@@ -76,7 +76,7 @@ const FavoriteModal = ({
       getFavoriteList();
     }
   }, [visible]);
-  const checkMyAuthor = (user) => myProfile?.id === user?.id;
+
   const limit = 15;
   const loadMore = page * limit < itemCount;
   const handleLoadMore = async () => {
@@ -109,7 +109,7 @@ const FavoriteModal = ({
                 <Stack alignItems='center'>
                   <NavigationLink
                     href={
-                      checkMyAuthor(user)
+                      GenerateUtil.checkMyAuthor(myProfile?.id, user)
                         ? `/my-profile`
                         : `/author/${user.name}_${user.id}`
                     }
@@ -168,7 +168,7 @@ const FavoriteModal = ({
               </>
               <NavigationLink
                 href={
-                  checkMyAuthor(user)
+                  GenerateUtil.checkMyAuthor(myProfile?.id, user)
                     ? `/my-profile`
                     : `/author/${user.name}_${user.id}`
                 }

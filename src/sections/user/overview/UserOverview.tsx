@@ -43,7 +43,7 @@ export const UserOverview = ({
       <AppGrid spacing={1} container>
         <AppGrid xs={12} sm={4}>
           <ProfileStatisticShare />
-          <ProfileInfoShare />
+          <ProfileInfoShare userInfo={userInfo} />
         </AppGrid>
         <AppGrid xs={12} sm={8}>
           <Stack direction='column' spacing={1}>

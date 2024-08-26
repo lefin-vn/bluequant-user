@@ -99,11 +99,11 @@ export const ModalUpdateAlphaInfo = ({
         await alphaAuthRequest.changeAlpha(alpha.id, {
           description: values.description,
           name: values.name,
-          ...(!alpha.tokenId && {
+          ...(!alpha?.tokenId && {
             price: values.price,
             isSelling: values.isSelling,
           }),
-          ...(alpha.status !== AlphaStatus.APPROVE && {
+          ...(alpha?.status !== AlphaStatus.APPROVE && {
             codePath: values.codePath,
             configPath: values.configPath,
           }),
@@ -250,7 +250,7 @@ export const ModalUpdateAlphaInfo = ({
                           </FormHelperText>
                         )}
                     </Box>
-                    {!alpha.tokenId && (
+                    {!alpha?.tokenId && (
                       <>
                         <Grid item xs={12}>
                           <Box>
@@ -277,7 +277,7 @@ export const ModalUpdateAlphaInfo = ({
                             )}
                           </Box>
                         </Grid>
-                        {alpha.status !== AlphaStatus.APPROVE && (
+                        {alpha?.status !== AlphaStatus.APPROVE && (
                           <>
                             <Grid item xs={12}>
                               <Box>

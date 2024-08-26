@@ -14,10 +14,6 @@ class TransactionAuthAPI extends AxiosCSRequest {
   writeErrorLog = async (body: WriteErrorLogTransactionDto): Promise<any> => {
     return await this.post(`/write-error-log`, body);
   };
-
-  myTransaction = async (params: GetTransactionsDto): Promise<any> => {
-    return await this.get(`/my-transactions`, params);
-  };
 }
 
 class TransactionAPI extends AxiosCSRequest {

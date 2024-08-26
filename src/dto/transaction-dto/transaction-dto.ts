@@ -30,7 +30,7 @@ export interface TransactionDto {
 }
 
 export interface GetTransactionsDto extends QueryListDto {
-  filterType?: TransactionFilterType | string;
+  type?: TransactionFilterType | string;
   status?: NetworkTxStatus | string;
   startDate?: Date;
   endDate?: Date;

@@ -12,6 +12,7 @@ export class SSRequest {
   static storageUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/storage`;
   static uploadAuthAPIUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/upload-auth`;
   static transactionAPIUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/transaction`;
+  static transactionAuthAPIUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/transaction-auth`;
   static botAuthUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/bot-auth`;
   static algorithmUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/algorithm`;
   static apiKeyAuthUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/api_key-auth`;

@@ -34,6 +34,7 @@ import {
   Hidden,
   InputBase,
   Stack,
+  TextField,
   Typography,
   avatarClasses,
   boxClasses,
@@ -49,6 +50,7 @@ import * as Yup from 'yup';
 import { UserAvatar } from './styles/user-component-style';
 import useUserFavorite from '@/hooks/use-favorite-user';
 import FavoriteModal from '@/components/modal/ModalFavorite';
+import { text } from 'stream/consumers';
 
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -133,7 +135,10 @@ const UserChildContent = ({
   const handleUpdateProfile = async (data) => {
     try {
       setIsLoading(true);
-      await userAuthRequest.updateMyProfile(data);
+      await userAuthRequest.updateMyProfile({
+        ...data,
+        bio: cleanText(data.bio),
+      });
       await dispatch(getMyProfileStart());
       toast.success(GenerateUtil.UpdateSuccessMsg(t, 'user_information'));
       closeModalEditProflile();
@@ -151,6 +156,7 @@ const UserChildContent = ({
       xUrl: '',
       instagramUrl: '',
       linkedinUrl: '',
+      bio: '',
     },
     validationSchema: Yup.object({
       name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
@@ -181,7 +187,7 @@ const UserChildContent = ({
     }
     errorMessage && setErrorMessage('');
   }, [visibleModalEditProflile]);
-
+  const cleanText = (text) => text.trimEnd();
   return (
     <ChildPaddingContainer>
       <Stack
@@ -386,6 +392,29 @@ const UserChildContent = ({
                     {formik.touched.name && formik.errors.name && (
                       <FormHelperText error id='helper-text-name'>
                         {String(formik.errors.name)}
+                      </FormHelperText>
+                    )}
+                  </Box>
+                  <Box>
+                    <FilterLabel component='label'>{t('bio')}</FilterLabel>
+                    <Stack spacing={1}>
+                      <FormikInputField
+                        name='bio'
+                        type='text'
+                        placeholder={GenerateUtil.placeholder(t, 'bio')}
+                        formik={formik}
+                        inputField={TextField}
+                        multiline={true}
+                        rows={2}
+                        variant='standard'
+                        InputProps={{
+                          disableUnderline: true,
+                        }}
+                      />
+                    </Stack>
+                    {formik.touched.bio && formik.errors.bio && (
+                      <FormHelperText error id='helper-text-name'>
+                        {String(formik.errors.bio)}
                       </FormHelperText>
                     )}
                   </Box>
