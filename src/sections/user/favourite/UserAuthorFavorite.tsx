@@ -11,7 +11,7 @@ export const UserAuthorFavorite = () => {
 
   return (
     <ChildPaddingContainer>
-      <Card
+      {/* <Card
         sx={(theme) => ({
           boxShadow: 'none',
           background: 'none',
@@ -44,13 +44,13 @@ export const UserAuthorFavorite = () => {
           {React.Children.toArray(
             AuthorData.map((item) => (
               <Grid item xs={12} sm={3}>
-                <AuthorCard author={item as any} />
+                <AuthorCard user={item as any} />
               </Grid>
             ))
           )}
         </Grid>
         <AppPagination count={10} callbackChangePage={() => {}} />
-      </Card>
+      </Card> */}
     </ChildPaddingContainer>
   );
 };

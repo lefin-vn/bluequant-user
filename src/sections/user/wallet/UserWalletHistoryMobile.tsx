@@ -1,3 +1,4 @@
+import { AppPagination } from '@/components/Pagination';
 import { CardWhiteShadow } from '@/components/card/Card';
 import {
   ChipAlphaStatus,
@@ -5,14 +6,12 @@ import {
 } from '@/components/chip/AppChip';
 import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import {
-  ITransactionBtn,
   NetworkTxStatus,
   TransactionType,
 } from '@/dto/transaction-dto/transaction.enum';
 import { useFetchTransaction } from '@/hooks/fetch/use-fetch-transaction';
 import { useWalletTransaction } from '@/hooks/use-wallet-transaction';
 import { getTransactionSlice } from '@/redux/slices/transaction-slice';
-import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
@@ -26,12 +25,9 @@ import {
   Typography,
   styled,
 } from '@mui/material';
-import { useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
 import React, { Fragment } from 'react';
-import * as Yup from 'yup';
 import { IThemeCustom } from '../../theme/theme';
-import { AppPagination } from '@/components/Pagination';
 
 const TitleAmount = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -111,11 +107,9 @@ export function UserWalletHistoryMobile() {
               {t(`enum_${TransactionType.BUY_ALPHA}` as any)}
             </MenuItem>
             <MenuItem value={TransactionType.ERC20_APPROVE}>
-              {' '}
               {t(`enum_${TransactionType.ERC20_APPROVE}` as any)}
             </MenuItem>
             <MenuItem value={TransactionType.MINT_ALPHA}>
-              {' '}
               {t(`enum_${TransactionType.MINT_ALPHA}` as any)}
             </MenuItem>
             <MenuItem value={TransactionType.MINT_BOT}>

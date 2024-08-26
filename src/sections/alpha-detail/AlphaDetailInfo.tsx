@@ -209,7 +209,7 @@ export function AlphaDetailInfo() {
 
               <NavigationLink
                 href={
-                  GenerateUtil.checkMyAuthor(
+                  GenerateUtil.isMyProfile(
                     myProfile?.id,
                     alpha?.creator as UserDto
                   )
@@ -255,7 +255,7 @@ export function AlphaDetailInfo() {
 
               <NavigationLink
                 href={
-                  GenerateUtil.checkMyAuthor(
+                  GenerateUtil.isMyProfile(
                     myProfile?.id,
                     alpha?.creator as UserDto
                   )
