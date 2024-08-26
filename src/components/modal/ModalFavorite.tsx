@@ -109,7 +109,7 @@ const FavoriteModal = ({
                 <Stack alignItems='center'>
                   <NavigationLink
                     href={
-                      GenerateUtil.checkMyAuthor(myProfile?.id, user)
+                      GenerateUtil.isMyProfile(myProfile?.id, user)
                         ? `/my-profile`
                         : `/author/${user.name}_${user.id}`
                     }
@@ -168,7 +168,7 @@ const FavoriteModal = ({
               </>
               <NavigationLink
                 href={
-                  GenerateUtil.checkMyAuthor(myProfile?.id, user)
+                  GenerateUtil.isMyProfile(myProfile?.id, user)
                     ? `/my-profile`
                     : `/author/${user.name}_${user.id}`
                 }

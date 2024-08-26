@@ -1,15 +1,15 @@
 'use client';
 
 import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
+import { EmptyData } from '@/components/EmptyData';
+import { AppGrid } from '@/components/Grid';
+import { AppPagination } from '@/components/Pagination';
 import { AuthorCard } from '@/components/card/AuthorCard';
 import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
-import { EmptyData } from '@/components/EmptyData';
 import { FormSearchAuthor } from '@/components/form/FormSearchAuthor';
-import { AppGrid } from '@/components/Grid';
-import { AppPagination } from '@/components/Pagination';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { useFetchAuthorList } from '@/hooks/fetch/use-fetch-author-list';
 import { getUserSlice } from '@/redux/slices/user-slice';
@@ -101,7 +101,11 @@ export const AuthorListComponent = () => {
                         {React.Children.toArray(
                           authorList.data.map((item) => (
                             <Grid item xs={12} sm={4}>
-                              <AuthorCard author={item} />
+                              <AuthorCard
+                                user={item}
+                                userFavorite={item?.userFavorite}
+                                userStatistic={item?.userStatistic}
+                              />
                             </Grid>
                           ))
                         )}
