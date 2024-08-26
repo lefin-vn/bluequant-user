@@ -11,8 +11,8 @@ export class HelperUtil {
   };
 
   static isOwnerAlpha = (userId, alpha: AlphaDto) => {
-    if (!alpha.ownerId) return userId === alpha.creatorId;
-    return userId === alpha.ownerId;
+    if (!alpha?.ownerId) return userId === alpha?.creatorId;
+    return userId === alpha?.ownerId;
   };
 
   static isCreatorByYou = (userId, creatorId) => {

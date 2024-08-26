@@ -119,7 +119,7 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
   const t = useTranslations('index');
   const dispatch = useAppDispatch();
   const { myProfile } = useAppSelector(getUserSlice);
-  const checkMyAuthor = myProfile?.id === author?.id;
+
   const checkFavoriteAuthor =
     !!myProfile?.id &&
     !!author?.userFavorite?.followerIds?.includes(myProfile?.id);
@@ -177,7 +177,9 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
           <StyleBoxContentHeader>
             <NavigationLink
               href={
-                checkMyAuthor ? `/my-profile` : GenerateUtil.genUserUrl(author)
+                GenerateUtil.checkMyAuthor(myProfile?.id, author)
+                  ? `/my-profile`
+                  : GenerateUtil.genUserUrl(author)
               }
               style={{ textDecoration: 'none' }}
             >
@@ -249,7 +251,7 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
         <StyleCardActions>
           {checkFavoriteAuthor ? (
             <FavoriteButton
-              checkMyAuthor={checkMyAuthor}
+              checkMyAuthor={GenerateUtil.checkMyAuthor(myProfile?.id, author)}
               startIcon={loading ? '' : <DeleteIconSvg />}
               label={
                 loading ? <CircularProgress size={20} /> : t('remove_favorite')
@@ -258,7 +260,7 @@ export const AuthorCard = ({ author }: { author: UserDto }) => {
             />
           ) : (
             <FavoriteButton
-              checkMyAuthor={checkMyAuthor}
+              checkMyAuthor={GenerateUtil.checkMyAuthor(myProfile?.id, author)}
               startIcon={loading ? '' : <HeartFillSvg />}
               label={
                 loading ? <CircularProgress size={20} /> : t('add_to_favorite')
