@@ -246,11 +246,15 @@ export const BotDetailInfo = ({
           </Fragment>
           <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
             <CardDarkGrey sx={{ padding: 2, borderRadius: 1.5 }}>
-              <Typography
-                variant={'body2' as any}
-              >{`DOB: ${dayjs(bot?.createdAt).format('MM-DD-YYYY')}`}</Typography>
+              <Stack>
+                <Typography variant={'body2' as any}>{`DOB: `}</Typography>
+                <Typography
+                  variant={'body2' as any}
+                  sx={{ fontWeight: 'bold', marginLeft: '2px' }}
+                >{`${dayjs(bot?.createdAt).format('MM-DD-YYYY')}`}</Typography>
+              </Stack>
               <Typography variant={'body2' as any}>
-                {`Description: ${bot?.description}`}
+                {` ${bot?.description}`}
               </Typography>
             </CardDarkGrey>
           </AppGrid>

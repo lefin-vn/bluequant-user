@@ -34,6 +34,7 @@ import {
   Hidden,
   InputBase,
   Stack,
+  TextField,
   Typography,
   avatarClasses,
   boxClasses,
@@ -49,6 +50,7 @@ import * as Yup from 'yup';
 import { UserAvatar } from './styles/user-component-style';
 import useUserFavorite from '@/hooks/use-favorite-user';
 import FavoriteModal from '@/components/modal/ModalFavorite';
+import { text } from 'stream/consumers';
 
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -133,7 +135,10 @@ const UserChildContent = ({
   const handleUpdateProfile = async (data) => {
     try {
       setIsLoading(true);
-      await userAuthRequest.updateMyProfile(data);
+      await userAuthRequest.updateMyProfile({
+        ...data,
+        bio: cleanText(data.bio),
+      });
       await dispatch(getMyProfileStart());
       toast.success(GenerateUtil.UpdateSuccessMsg(t, 'user_information'));
       closeModalEditProflile();
@@ -182,7 +187,7 @@ const UserChildContent = ({
     }
     errorMessage && setErrorMessage('');
   }, [visibleModalEditProflile]);
-
+  const cleanText = (text) => text.trimEnd();
   return (
     <ChildPaddingContainer>
       <Stack
@@ -398,7 +403,13 @@ const UserChildContent = ({
                         type='text'
                         placeholder={GenerateUtil.placeholder(t, 'bio')}
                         formik={formik}
-                        inputField={InputBase}
+                        inputField={TextField}
+                        multiline={true}
+                        rows={2}
+                        variant='standard'
+                        InputProps={{
+                          disableUnderline: true,
+                        }}
                       />
                     </Stack>
                     {formik.touched.bio && formik.errors.bio && (

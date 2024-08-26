@@ -15,7 +15,7 @@ export const BuyInfoStack = ({
   const { checkLogin } = useVerifyLogin();
 
   const canBuy =
-    alpha?.status === AlphaStatus.APPROVE && alpha.tokenId && alpha.isSelling;
+    alpha?.status === AlphaStatus.APPROVE && alpha?.tokenId && alpha?.isSelling;
 
   return (
     <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>

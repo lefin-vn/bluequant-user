@@ -64,7 +64,7 @@ const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
       <Avatar
         alt={'alpha avatar'}
         src={
-          GenerateUtil.url(alphaDetailData.avatar) ||
+          GenerateUtil.url(alphaDetailData?.avatar) ||
           Constants.defaultAlphaImage
         }
         sx={{
@@ -94,7 +94,7 @@ const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   ) : (
     <Avatar
       src={
-        GenerateUtil.url(alphaDetailData.avatar) || Constants.defaultAlphaImage
+        GenerateUtil.url(alphaDetailData?.avatar) || Constants.defaultAlphaImage
       }
       sx={{
         width: 100,
@@ -216,6 +216,7 @@ export function AlphaDetailInfo() {
                     ? `/my-profile`
                     : GenerateUtil.genUserUrl(alpha?.creator as UserDto)
                 }
+                style={{ textDecoration: 'none', color: 'unset' }}
               >
                 <Stack spacing={{ xs: 1 }} sx={{ mt: 0.5 }}>
                   <img
@@ -386,11 +387,15 @@ export function AlphaDetailInfo() {
           </Hidden>
           <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
             <CardDarkGrey sx={{ padding: 2, borderRadius: 1.5 }}>
-              <Typography
-                variant={'body2' as any}
-              >{`DOB: ${dayjs(alpha?.alphaStatistic?.createdAt).format('MM-DD-YYYY')}`}</Typography>
+              <Stack>
+                <Typography variant={'body2' as any}>{`DOB: `}</Typography>
+                <Typography
+                  variant={'body2' as any}
+                  sx={{ fontWeight: 'bold', marginLeft: '2px' }}
+                >{`${dayjs(alpha?.alphaStatistic?.createdAt).format('MM-DD-YYYY')}`}</Typography>
+              </Stack>
               <Typography variant={'body2' as any}>
-                {`Description: ${alpha?.description}`}
+                {`${alpha?.description}`}
               </Typography>
             </CardDarkGrey>
           </AppGrid>
