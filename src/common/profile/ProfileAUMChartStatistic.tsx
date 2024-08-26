@@ -53,11 +53,12 @@ export function ProfileAUMChartStatistic({
         userInfo.id as number,
         requestParams
       );
-      setChartData(data);
-      const chartDataConvert = extractChartData(data, iTime);
+      const fillMissingDays = ChartUtils.fillMissingDays(data);
+      setChartData(fillMissingDays);
+      const chartDataConvert = extractChartData(fillMissingDays, iTime);
       setChartDataConvert(chartDataConvert);
     } catch (error: any) {
-      toast.error(error.data?.message);
+      toast.error(error?.data?.message);
     } finally {
       setIsLoading(false);
     }
