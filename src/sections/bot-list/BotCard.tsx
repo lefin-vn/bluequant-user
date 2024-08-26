@@ -1,11 +1,17 @@
 'use client';
 
 import { CardWhiteShadow } from '@/components/card/Card';
+import { ChipInvestmentStatus } from '@/components/chip/AppChip';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { ModalCopyBot } from '@/components/modal/ModalCopyBot';
 import { NavigationLink } from '@/components/NavigationLink';
 import { HeartBorderSvg } from '@/components/svgs/HeartBorder';
-import { BotDto, BotStatisticDto } from '@/dto/bot-dto/bot-dto';
+import {
+  BotDto,
+  BotStatisticDto,
+  BotUserStatistics,
+} from '@/dto/bot-dto/bot-dto';
+import { BotStatus, BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
 import { useVisible } from '@/hooks/use-visible';
@@ -13,15 +19,19 @@ import {
   SnackBarMessage,
   setSnackBarMessage,
 } from '@/redux/slices/layout-slice';
-import { useAppDispatch } from '@/redux/store';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
+import CheckIcon from '@mui/icons-material/Check';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import CloseIcon from '@mui/icons-material/Close';
 import {
   Avatar,
   Box,
   Button,
+  Chip,
   Stack,
   SxProps,
   Typography,
@@ -34,6 +44,7 @@ import { useState } from 'react';
 import { BotPnlChart } from '../../components/chart/BotPnlChart';
 import { AppGrid } from '../../components/Grid';
 import { IThemeCustom } from '../theme/theme';
+
 const StyleBotCard = styled(CardWhiteShadow)(({ theme }) => ({
   height: '100%',
 })) as typeof Box;
@@ -80,6 +91,10 @@ const HaveOwnerBox = styled(Box)(({ theme }) => ({
     fontSize: 16,
     color: '#0F8A6F',
   } as SxProps,
+}));
+
+const ChipStatus = styled(ChipInvestmentStatus)(({ theme }) => ({
+  borderRadius: 4,
 }));
 
 export const BotInfo = ({ bot }: { bot?: BotDto }) => {
@@ -129,12 +144,14 @@ export const BotInfo = ({ bot }: { bot?: BotDto }) => {
 
 export function BotCard({
   bot,
-  haveCopied = false,
   isOverview = false,
+  isMyProfile,
+  botUserStatistic,
 }: {
   bot: BotDto;
-  haveCopied?: boolean;
   isOverview?: boolean;
+  isMyProfile?: boolean;
+  botUserStatistic?: BotUserStatistics;
 }) {
   const t = useTranslations('index');
   const botStatistic = bot?.botStatistic as BotStatisticDto;
@@ -146,8 +163,17 @@ export function BotCard({
   const { checkLogin } = useVerifyLogin();
 
   const isRedMode = Number(botStatistic?.rOneYear) < 0;
+  const { myProfile } = useAppSelector(getUserSlice);
 
   const dispatch = useAppDispatch();
+
+  const haveCopied = !!botUserStatistic;
+
+  const haveOwned = bot?.creator?.id == myProfile?.id;
+
+  const botOwnedStatus = haveOwned
+    ? botUserStatistic?.status || BotTransactionStatus.STOPPED
+    : botUserStatistic?.status;
 
   return (
     <StyleBotCard className='cm-hv-card'>
@@ -191,10 +217,52 @@ export function BotCard({
           </BotValueDesTypography>
         </AppGrid>
       </AppGrid>
+
+      {(haveOwned || haveCopied) && isMyProfile && !isOverview && (
+        <Stack justifyContent='space-between' mb={2}>
+          <Stack direction='column' alignItems='center'>
+            <Typography sx={{ fontWeight: 400, fontSize: '12px' }}>
+              {t('status')}
+            </Typography>
+            <Chip
+              label={botOwnedStatus}
+              color={
+                botOwnedStatus === BotTransactionStatus.STOPPED
+                  ? 'error'
+                  : 'primary'
+              }
+              variant='outlined'
+              sx={{
+                cursor: 'pointer',
+                fontSize: 10,
+                height: 15,
+                marginTop: '2px',
+                borderRadius: 1,
+                '& .MuiChip-label': {
+                  padding: '0 5px',
+                },
+              }}
+            />
+          </Stack>
+
+          <Stack direction='column' alignItems='center'>
+            <Typography
+              sx={{ fontWeight: 400, fontSize: '12px', marginBottom: '2px' }}
+            >
+              {FormatUtil.capitalizeFirstLetter(t('push_for_sale'))}
+            </Typography>
+            {bot?.status === BotStatus.REGULAR ? (
+              <CheckIcon sx={{ color: '#66aee3', fontSize: '15px' }} />
+            ) : (
+              <CloseIcon sx={{ color: '#ff00009e', fontSize: '15px' }} />
+            )}
+          </Stack>
+        </Stack>
+      )}
       <BotPnlChart isRedMode={isRedMode} dataFilePath={''} />
       {!isOverview && (
         <>
-          {haveCopied ? (
+          {haveCopied && !haveOwned && (
             <HaveOwnerBox>
               <Stack alignItems='center' spacing={0.5}>
                 <CheckCircleIcon />
@@ -203,7 +271,8 @@ export function BotCard({
                 </Typography>
               </Stack>
             </HaveOwnerBox>
-          ) : (
+          )}
+          {!haveCopied && (
             <Stack justifyContent='end' sx={{ width: '100%', mt: 1.8 }}>
               {/* <Typography variant={'body' as any} component='div'>
             <span>{t('price')}: </span>

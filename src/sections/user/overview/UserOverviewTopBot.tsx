@@ -50,16 +50,7 @@ export function UserOverviewTopBot({ isMyProfile }) {
         <AppGrid container spacing={2} minWidth={600}>
           {botList?.data?.map((item, index) => (
             <AppGrid key={index} xs={6}>
-              <BotCard
-                bot={item}
-                haveCopied={
-                  isMyProfile &&
-                  item?.botUserStatistics?.some(
-                    (value) => value.userId === myProfile?.id
-                  )
-                }
-                isOverview
-              />
+              <BotCard bot={item} isMyProfile={isMyProfile} isOverview />
             </AppGrid>
           ))}
         </AppGrid>
@@ -74,16 +65,7 @@ export function UserOverviewTopBot({ isMyProfile }) {
           >
             {botList?.data?.map((item, index) => (
               <SwiperSlide key={index}>
-                <BotCard
-                  bot={item}
-                  haveCopied={
-                    isMyProfile &&
-                    item?.botUserStatistics?.some(
-                      (value) => value.userId === myProfile?.id
-                    )
-                  }
-                  isOverview
-                />
+                <BotCard bot={item} isMyProfile={isMyProfile} isOverview />
               </SwiperSlide>
             ))}
           </Swiper>

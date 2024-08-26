@@ -7,6 +7,7 @@ import {
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 
 import {
+  Alert,
   Button,
   Hidden,
   MenuItem,
@@ -16,6 +17,7 @@ import {
   Typography,
   styled,
 } from '@mui/material';
+import { useTranslations } from 'next-intl';
 
 const MainComponent = styled(Stack)(({ theme }) => ({
   position: 'fixed',
@@ -68,6 +70,7 @@ export function CreateBotSelectAlphasFooter({
   onSave: any;
   onCancel: any;
 }) {
+  const t = useTranslations('index');
   return (
     <MainComponent>
       <AppContainer maxWidth='xl'>
@@ -86,7 +89,7 @@ export function CreateBotSelectAlphasFooter({
               gap={1}
               flexDirection={{ xs: 'column', sm: 'row' }}
             >
-              <StackSelectTemporary alignItems='center'>
+              {/* <StackSelectTemporary alignItems='center'>
                 <LabelSaveTo>Save to</LabelSaveTo>
                 <SelectTemporary defaultValue={GetAlphaPStatisticsSort.all}>
                   <MenuItem value={GetAlphaPStatisticsSort.all}>
@@ -99,7 +102,18 @@ export function CreateBotSelectAlphasFooter({
                     Temporary bot #3
                   </MenuItem>
                 </SelectTemporary>
-              </StackSelectTemporary>
+              </StackSelectTemporary> */}
+              <Alert
+                variant='filled'
+                severity='info'
+                sx={{
+                  height: 40,
+                  padding: '0 20px',
+                  borderRadius: 2,
+                }}
+              >
+                {t('save_to_the_bot_as_temporary')}
+              </Alert>
               <StackBtnGroup alignItems='center' gap={1}>
                 <Hidden smUp>
                   <Button variant='outlined' onClick={onCancel}>

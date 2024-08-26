@@ -16,8 +16,10 @@ import { Fragment } from 'react';
 
 export const BotListShare = ({
   creatorId = undefined,
+  isMyProfile = false,
 }: {
   creatorId?: number;
+  isMyProfile?: boolean;
 }) => {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
@@ -57,7 +59,7 @@ export const BotListShare = ({
         </Hidden>
         {loadingGetBotList && <LinearProgress sx={{ marginBottom: 2 }} />}
         <Fragment>
-          <BotListByStatistic bots={botList.data} />
+          <BotListByStatistic bots={botList.data} isMyProfile={isMyProfile} />
           {!!botList?.meta?.itemCount && (
             <AppPagination
               callbackChangePage={handleChangePage}

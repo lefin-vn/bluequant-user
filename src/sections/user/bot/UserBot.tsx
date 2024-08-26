@@ -88,13 +88,15 @@ export const UserBot = ({ relativePathUrl }: { relativePathUrl: string }) => {
       </UserSubTabContainer>
       <MainUserContentTab>
         {botOwnerTab === IUserBotBtn.CREATED_BOT &&
-          botStatus === IUserCreatedBotBtn.REGULAR_BOT && <BotListShare />}
+          botStatus === IUserCreatedBotBtn.REGULAR_BOT && (
+            <BotListShare isMyProfile />
+          )}
 
         {botOwnerTab === IUserBotBtn.CREATED_BOT &&
           botStatus === IUserCreatedBotBtn.TEMPORARY_BOT && (
             <UserBotTemporaryList />
           )}
-        {botOwnerTab === IUserBotBtn.COPIED_BOT && <BotListShare />}
+        {botOwnerTab === IUserBotBtn.COPIED_BOT && <BotListShare isMyProfile />}
       </MainUserContentTab>
     </Fragment>
   );
