@@ -129,7 +129,7 @@ export function AlphaDetailInfo() {
   } = useVisible();
   const { myProfile } = useAppSelector(getUserSlice);
   const { alpha, setAlpha } = useContext(ServerSideContext);
-  const alphaPerformance = alpha?.alphaPerformance;
+  const alphaStatistic = alpha?.alphaStatistic;
   const router = useIntlRouter();
   const { alphaFavorite } = useAppSelector(getAlphaSlice);
   const { checkLogin } = useVerifyLogin();
@@ -273,10 +273,10 @@ export function AlphaDetailInfo() {
             <Stack direction='column' spacing={0.5}>
               <Typography variant={'body' as any}>{t('total_aum')}</Typography>
               <Typography variant={'title1Semi' as any}>
-                {alphaPerformance?.currentAum}
+                {alphaStatistic?.currentAum}
               </Typography>
-              {alphaPerformance?.aumOneMonth &&
-                alphaPerformance.aumOneMonth >= 0 && (
+              {alphaStatistic?.aumOneMonth &&
+                alphaStatistic.aumOneMonth >= 0 && (
                   <Stack alignItems='center' spacing={0.5}>
                     <ArrowUpwardIcon
                       sx={{ color: '#0F8A6F' }}
@@ -284,14 +284,14 @@ export function AlphaDetailInfo() {
                     />
                     <Typography variant={'sub' as any} align='center'>
                       <span style={{ color: '#0F8A6F' }}>
-                        {`${alphaPerformance.aumOneMonth}% `}
+                        {`${alphaStatistic.aumOneMonth}% `}
                       </span>
                       <span>{t('this_month')}</span>
                     </Typography>
                   </Stack>
                 )}
-              {alphaPerformance?.aumOneMonth &&
-                alphaPerformance.aumOneMonth < 0 && (
+              {alphaStatistic?.aumOneMonth &&
+                alphaStatistic.aumOneMonth < 0 && (
                   <Stack alignItems='center' spacing={0.5}>
                     <ArrowDownwardIcon
                       sx={{ color: '#D2311B' }}
@@ -299,7 +299,7 @@ export function AlphaDetailInfo() {
                     />
                     <Typography variant={'sub' as any} align='center'>
                       <span style={{ color: '#D2311B' }}>
-                        {`${alphaPerformance.aumOneMonth}% `}
+                        {`${alphaStatistic.aumOneMonth}% `}
                       </span>
                       <span>{t('this_month')}</span>
                     </Typography>
@@ -314,37 +314,32 @@ export function AlphaDetailInfo() {
               </Typography>
               <Typography
                 variant={'title1Semi' as any}
-              >{`${alphaPerformance?.rSinceDOB}%`}</Typography>
-              {alphaPerformance?.rOneMonth &&
-                alphaPerformance.rOneMonth >= 0 && (
-                  <Stack alignItems='center' spacing={0.5}>
-                    <ArrowUpwardIcon
-                      sx={{ color: '#0F8A6F' }}
-                      fontSize='small'
-                    />
-                    <Typography variant={'sub' as any} align='center'>
-                      <span style={{ color: '#0F8A6F' }}>
-                        {`${alphaPerformance.rOneMonth}% `}
-                      </span>
-                      <span>{t('this_month')}</span>
-                    </Typography>
-                  </Stack>
-                )}
-              {alphaPerformance?.rOneMonth &&
-                alphaPerformance.rOneMonth < 0 && (
-                  <Stack alignItems='center' spacing={0.5}>
-                    <ArrowDownwardIcon
-                      sx={{ color: '#D2311B' }}
-                      fontSize='small'
-                    />
-                    <Typography variant={'sub' as any} align='center'>
-                      <span style={{ color: '#D2311B' }}>
-                        {`${alphaPerformance.rOneMonth}% `}
-                      </span>
-                      <span>{t('this_month')}</span>
-                    </Typography>
-                  </Stack>
-                )}
+              >{`${alphaStatistic?.rSinceDOB}%`}</Typography>
+              {alphaStatistic?.rOneMonth && alphaStatistic.rOneMonth >= 0 && (
+                <Stack alignItems='center' spacing={0.5}>
+                  <ArrowUpwardIcon sx={{ color: '#0F8A6F' }} fontSize='small' />
+                  <Typography variant={'sub' as any} align='center'>
+                    <span style={{ color: '#0F8A6F' }}>
+                      {`${alphaStatistic.rOneMonth}% `}
+                    </span>
+                    <span>{t('this_month')}</span>
+                  </Typography>
+                </Stack>
+              )}
+              {alphaStatistic?.rOneMonth && alphaStatistic.rOneMonth < 0 && (
+                <Stack alignItems='center' spacing={0.5}>
+                  <ArrowDownwardIcon
+                    sx={{ color: '#D2311B' }}
+                    fontSize='small'
+                  />
+                  <Typography variant={'sub' as any} align='center'>
+                    <span style={{ color: '#D2311B' }}>
+                      {`${alphaStatistic.rOneMonth}% `}
+                    </span>
+                    <span>{t('this_month')}</span>
+                  </Typography>
+                </Stack>
+              )}
             </Stack>
           </AppGrid>
           <Hidden smDown>

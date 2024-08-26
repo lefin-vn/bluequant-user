@@ -1,7 +1,7 @@
 'use client';
 
 import { AppGrid } from '@/components/Grid';
-import { getBotPStatsStart, getBotSlice } from '@/redux/slices/bot-slice';
+import { getBotListStart, getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
 import { BotCard } from '@/sections/bot-list/BotCard';
 import {
@@ -22,7 +22,7 @@ import { useDispatch } from 'react-redux';
 import 'swiper/css';
 
 export function UserOverviewTopBot({ isMyProfile }) {
-  const { botPStatsList } = useAppSelector(getBotSlice);
+  const { botList } = useAppSelector(getBotSlice);
   const { myProfile } = useAppSelector(getUserSlice);
   const dispatch = useDispatch();
 
@@ -48,7 +48,7 @@ export function UserOverviewTopBot({ isMyProfile }) {
       <Typography variant={'title1Semi' as any}>{t('top_bot')}</Typography>
       <Hidden smDown>
         <AppGrid container spacing={2} minWidth={600}>
-          {botPStatsList?.data?.map((item, index) => (
+          {botList?.data?.map((item, index) => (
             <AppGrid key={index} xs={6}>
               <BotCard
                 bot={item}
@@ -72,7 +72,7 @@ export function UserOverviewTopBot({ isMyProfile }) {
             slidesOffsetBefore={16}
             spaceBetween={16}
           >
-            {botPStatsList?.data?.map((item, index) => (
+            {botList?.data?.map((item, index) => (
               <SwiperSlide key={index}>
                 <BotCard
                   bot={item}
@@ -89,14 +89,14 @@ export function UserOverviewTopBot({ isMyProfile }) {
           </Swiper>
         </BoxSwiperHorizontal>
       </Hidden>
-      {botPStatsList?.meta?.hasNextPage && (
+      {botList?.meta?.hasNextPage && (
         <Box textAlign='center'>
           <Button
             sx={{ mt: 1.5, width: isSmDown ? '100%' : '100px' }}
             variant='outlined'
             onClick={() =>
               dispatch(
-                getBotPStatsStart({
+                getBotListStart({
                   take: 1000,
                   creatorId: myProfile?.id,
                 })

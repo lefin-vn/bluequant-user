@@ -55,7 +55,7 @@ export const UserOverviewTopAlpha = () => {
           {alphaMarketplace?.data?.map((item, index) => (
             <AppGrid key={index} xs={6}>
               <AlphaCard
-                alphaPerformance={(item as AlphaDto)?.alphaPerformance}
+                alphaStatistic={(item as AlphaDto)?.alphaStatistic}
                 alpha={item}
                 isOverview
               />

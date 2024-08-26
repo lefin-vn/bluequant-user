@@ -68,7 +68,7 @@ export function CreateBotSelectAlphas({
   handleSelectAll: IAlphaListTopWarp['callBackSelect'];
   onCheckSelect: IAlphaCardProps['onCheckSelect'];
 }) {
-  const { alphaMarketplace, loadingGetAlphaPStatsList } =
+  const { alphaMarketplace, loadingGetAlphaList } =
     useAppSelector(getAlphaSlice);
 
   const { paramsGetAlphaMarketplace } = useAppSelector(getAlphaSlice);
@@ -131,7 +131,7 @@ export function CreateBotSelectAlphas({
                   isChecked={isChecked()}
                 />
               </Hidden>
-              {loadingGetAlphaPStatsList && (
+              {loadingGetAlphaList && (
                 <LinearProgress sx={{ marginBottom: 2 }} />
               )}
               <CardAlphaGridShare

@@ -1,9 +1,9 @@
 export enum GetAlphaPStatisticsSort {
   all = 'all',
-  topReturns = 'alphaPerformance.cumulativeReturn',
-  topAum = 'alphaPerformance.currentAum',
+  topReturns = 'alphaStatistic.cumulativeReturn',
+  topAum = 'alphaStatistic.currentAum',
   topPrice = 'price',
-  topGeneratedFee = 'alphaPerformance.cumulativeGeneratedFee',
+  topGeneratedFee = 'alphaStatistic.cumulativeGeneratedFee',
   topReturnMonth = 'alphaStatistic.rOneMonth',
 }
 

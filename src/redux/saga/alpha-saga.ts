@@ -7,11 +7,11 @@ import {
   getAlphaFavoriteError,
   getAlphaFavoriteStart,
   getAlphaFavoriteSuccess,
-  getAlphaPStatsError,
-  getAlphaPStatsSuccess,
+  getAlphaListError,
+  getAlphaListSuccess,
 } from '../slices/alpha-slice';
 
-function* watchGetAlphaPStats({
+function* watchGetAlphaList({
   payload,
 }: {
   payload: { params: GetAlphaListDto; apiType: ALPHA_LIST_TYPE };
@@ -23,9 +23,9 @@ function* watchGetAlphaPStats({
     } else {
       response = yield alphaRequest.marketplace(payload.params);
     }
-    yield put(getAlphaPStatsSuccess(response));
+    yield put(getAlphaListSuccess(response));
   } catch (error: any) {
-    yield put(getAlphaPStatsError(error));
+    yield put(getAlphaListError(error));
   }
 }
 
@@ -39,6 +39,6 @@ function* watchGetFavoriteAlpha() {
 }
 
 export default function* alphaSaga() {
-  yield takeLatest(getAllAlphaStart, watchGetAlphaPStats);
+  yield takeLatest(getAllAlphaStart, watchGetAlphaList);
   yield takeLatest(getAlphaFavoriteStart, watchGetFavoriteAlpha);
 }

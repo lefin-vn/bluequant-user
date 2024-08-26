@@ -7,7 +7,7 @@ import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';
 import { BiggerRedHeartBorder } from '@/components/svgs/BiggerRedHeartBorder';
-import { botPStatsData } from '@/data/bot-detail-data';
+import { botStatisticData } from '@/data/bot-detail-data';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { BotStatus } from '@/dto/bot-dto/bot.enum';
 import { useIntlRouter } from '@/navigation';
@@ -200,11 +200,11 @@ export const BotDetailInfo = ({
                   {t('total_aum')}
                 </Typography>
                 <Typography variant={'title1Semi' as any}>
-                  {bot?.botPerformance?.currentAum}
+                  {bot?.botStatistic?.currentAum}
                 </Typography>
-                {botPStatsData?.aumOneMonth && (
+                {botStatisticData?.aumOneMonth && (
                   <ValueDirectionMonthLabelShare
-                    percentage={Number(bot?.botPerformance?.aumOneMonth)}
+                    percentage={Number(bot?.botStatistic?.aumOneMonth)}
                   />
                 )}
               </Stack>
@@ -216,10 +216,10 @@ export const BotDetailInfo = ({
                 </Typography>
                 <Typography
                   variant={'title1Semi' as any}
-                >{`${bot?.botPerformance?.rSinceDOB}%`}</Typography>
-                {bot?.botPerformance?.rOneMonth && (
+                >{`${bot?.botStatistic?.rSinceDOB}%`}</Typography>
+                {bot?.botStatistic?.rOneMonth && (
                   <ValueDirectionMonthLabelShare
-                    percentage={bot?.botPerformance?.rOneMonth}
+                    percentage={bot?.botStatistic?.rOneMonth}
                   />
                 )}
               </Stack>

@@ -2,7 +2,7 @@
 
 import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
-import { botPStatsByRangeData } from '@/data/bot-detail-data';
+import { botStatistic } from '@/data/bot-detail-data';
 import { Box, SxProps, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -128,7 +128,7 @@ export function BotDetailStats() {
         <AppGrid xs={6}>
           <Typography
             sx={{ textAlign: 'end' }}
-          >{`${botPStatsByRangeData[rangeStats].return}%`}</Typography>
+          >{`${botStatistic[rangeStats].return}%`}</Typography>
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
@@ -138,7 +138,7 @@ export function BotDetailStats() {
         <AppGrid xs={6}>
           <Typography
             sx={{ textAlign: 'end' }}
-          >{`${botPStatsByRangeData[rangeStats].sharpe}%`}</Typography>
+          >{`${botStatistic[rangeStats].sharpe}%`}</Typography>
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
@@ -148,7 +148,7 @@ export function BotDetailStats() {
         <AppGrid xs={6}>
           <Typography
             sx={{ textAlign: 'end' }}
-          >{`${botPStatsByRangeData[rangeStats].turnover}%`}</Typography>
+          >{`${botStatistic[rangeStats].turnover}%`}</Typography>
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
@@ -158,7 +158,7 @@ export function BotDetailStats() {
         <AppGrid xs={6}>
           <Typography
             sx={{ textAlign: 'end' }}
-          >{`${botPStatsByRangeData[rangeStats].dd}%`}</Typography>
+          >{`${botStatistic[rangeStats].dd}%`}</Typography>
         </AppGrid>
       </AppGrid>
     </CardWhiteShadow>

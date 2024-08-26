@@ -55,11 +55,8 @@ export function UpdateBotAddMoreAlphaComponent({
   alphasChecked?: AlphaDto[];
   setAlphasChecked?: (alphas: AlphaDto[]) => void;
 }) {
-  const {
-    alphaMarketplace,
-    loadingGetAlphaPStatsList,
-    paramsGetAlphaMarketplace,
-  } = useAppSelector(getAlphaSlice);
+  const { alphaMarketplace, loadingGetAlphaList, paramsGetAlphaMarketplace } =
+    useAppSelector(getAlphaSlice);
 
   const [alphasCheckedTemporary, setAlphasCheckedTemporary] = useState<
     AlphaDto[]
@@ -138,7 +135,7 @@ export function UpdateBotAddMoreAlphaComponent({
                   enableCheckSelectAlpha
                 />
               </Hidden>
-              {loadingGetAlphaPStatsList && (
+              {loadingGetAlphaList && (
                 <LinearProgress sx={{ marginBottom: 2 }} />
               )}
               <CardAlphaGridShare

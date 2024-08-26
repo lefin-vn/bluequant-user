@@ -21,7 +21,7 @@ export function AlphaDetailPrice() {
 
   const { alpha } = useContext(ServerSideContext);
   const { myProfile } = useAppSelector(getUserSlice);
-  const alphaPerformance = alpha?.alphaPerformance;
+  const alphaStatistic = alpha?.alphaStatistic;
   const showBtnBuy = () => {
     if (!alpha?.owner && alpha?.isSelling) {
       return !HelperUtil.isOwnerAlpha(myProfile?.id, alpha as any);

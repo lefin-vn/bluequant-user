@@ -31,11 +31,8 @@ export const AlphaListShare = ({
   isOnProfile?: boolean;
   apiType?: ALPHA_LIST_TYPE;
 }) => {
-  const {
-    alphaMarketplace,
-    loadingGetAlphaPStatsList,
-    paramsGetAlphaMarketplace,
-  } = useAppSelector(getAlphaSlice);
+  const { alphaMarketplace, loadingGetAlphaList, paramsGetAlphaMarketplace } =
+    useAppSelector(getAlphaSlice);
 
   const { handleChangePage, handleChangeSort, formik, handleChangeStatus } =
     useFetchAlphaList(params, apiType);
@@ -66,9 +63,7 @@ export const AlphaListShare = ({
             enableCheckSelectAlpha={false}
           />
         </Hidden>
-        {loadingGetAlphaPStatsList && (
-          <LinearProgress sx={{ marginBottom: 2 }} />
-        )}
+        {loadingGetAlphaList && <LinearProgress sx={{ marginBottom: 2 }} />}
         <CardAlphaGridShare
           applyDefault
           alphas={alphaMarketplace?.data}

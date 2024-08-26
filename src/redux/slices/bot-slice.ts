@@ -29,9 +29,9 @@ export enum UpdateBotState {
 }
 
 export type IBotSlice = {
-  paramsGetBotPStatsList: GetBotPStatisticsDto;
-  botPStatsList: PageDto<BotDto>;
-  loadingGetBotPStatsList: boolean;
+  paramsGetBotList: GetBotPStatisticsDto;
+  botList: PageDto<BotDto>;
+  loadingGetBotList: boolean;
   createBotState: CreateBotState;
   updateBotState: UpdateBotState;
   algorithms: BotAlgorithm[];
@@ -40,9 +40,9 @@ export type IBotSlice = {
 };
 
 const initialState: IBotSlice = {
-  paramsGetBotPStatsList: {},
-  loadingGetBotPStatsList: false,
-  botPStatsList: {} as any,
+  paramsGetBotList: {},
+  loadingGetBotList: false,
+  botList: {} as any,
   createBotState: CreateBotState.SELECT_ALPHAS,
   updateBotState: UpdateBotState.UPDATE_LIST_ALPHAS,
   algorithms: [],
@@ -56,22 +56,22 @@ const botSlice = createSlice({
   name: sliceName,
   initialState,
   reducers: {
-    getBotPStatsStart: (
+    getBotListStart: (
       state: IBotSlice,
       { payload }: GetBotPStatisticsStart
     ) => {
-      state.paramsGetBotPStatsList = payload;
-      state.loadingGetBotPStatsList = true;
+      state.paramsGetBotList = payload;
+      state.loadingGetBotList = true;
     },
-    getBotPStatsSuccess: (
+    getBotListSuccess: (
       state: IBotSlice,
       { payload }: GetBotPStatisticsSuccess
     ) => {
-      state.botPStatsList = payload;
-      state.loadingGetBotPStatsList = false;
+      state.botList = payload;
+      state.loadingGetBotList = false;
     },
-    getBotPStatsError: (state: IBotSlice, { payload }: ErrorAction) => {
-      state.loadingGetBotPStatsList = false;
+    getBotListError: (state: IBotSlice, { payload }: ErrorAction) => {
+      state.loadingGetBotList = false;
     },
     updateCreateBotState: (
       state: IBotSlice,
@@ -92,14 +92,14 @@ const botSlice = createSlice({
       state: IBotSlice,
       { payload }: GetBotTransactionStart
     ) => {
-      state.loadingGetBotPStatsList = true;
+      state.loadingGetBotList = true;
       state.paramsGetBotTransaction = payload;
     },
     getBotTransactionSuccess: (
       state: IBotSlice,
       { payload }: GetBotTransactionSuccess
     ) => {
-      state.loadingGetBotPStatsList = false;
+      state.loadingGetBotList = false;
       state.botTransactions = payload;
     },
   },
@@ -108,9 +108,9 @@ const botSlice = createSlice({
 export const getBotSlice = (state: RootState): IBotSlice => state[sliceName];
 
 export const {
-  getBotPStatsStart,
-  getBotPStatsSuccess,
-  getBotPStatsError,
+  getBotListStart,
+  getBotListSuccess,
+  getBotListError,
   updateCreateBotState,
   changeUpdateBotState,
   getAlgorithms,

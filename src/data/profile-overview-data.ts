@@ -1,4 +1,4 @@
-export const profilePerformanceData = [
+export const profileStatisticData = [
   {
     aum: 10000,
     oneDayReturn: 20.38,
@@ -36,7 +36,7 @@ export const profileOverviewData = {
     "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.",
 };
 
-export const pStatsData = {
+export const statisticData = {
   aum: 10000,
   pMonthAum: 40.58,
   return: 60.74,

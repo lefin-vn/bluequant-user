@@ -8,7 +8,7 @@ import { PnlChartInterface } from '@/dto/chart';
 import { useState } from 'react';
 import { ChartUtils } from '@/utils/chart';
 import { useTranslations } from 'next-intl';
-import { botPStatsData, pnlBotDetailData } from '@/data/bot-detail-data';
+import { botStatisticData, pnlBotDetailData } from '@/data/bot-detail-data';
 import { BtnTime } from '@/components/button/BtnTime';
 import { ITime } from '@/dto/storage-dto/storage.enum';
 import { ValueDirectionChartShare } from '@/common/value-direction/ValueDirectionChart';
@@ -62,7 +62,7 @@ export const LivePnlChart = () => {
         </AppGrid>
       </AppGrid>
       <Box sx={{ mt: 2 }}>
-        <ValueDirectionChartShare percentage={botPStatsData.rOneMonth} />
+        <ValueDirectionChartShare percentage={botStatisticData.rOneMonth} />
         <Typography variant={'body' as any}>
           {t('return_from_trading')}
         </Typography>

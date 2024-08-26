@@ -1,4 +1,4 @@
-import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaDto, AlphaStatisticDto } from '@/dto/alpha-dto/alpha-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
 
 export interface IAlphaCardProps {
@@ -8,7 +8,7 @@ export interface IAlphaCardProps {
   unCheckedRed?: boolean;
   showBtnBuy?: boolean;
   isOnProfile?: boolean;
-  alphaPerformance?: AlphaPerformanceDto;
+  alphaStatistic?: AlphaStatisticDto;
   alpha: AlphaDto;
   openModalBuyAlpha?: () => void;
   handleBuyAlpha?: (alpha: AlphaDto) => void;

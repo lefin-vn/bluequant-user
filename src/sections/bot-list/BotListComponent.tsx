@@ -26,7 +26,7 @@ import { useEffect } from 'react';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { IThemeCustom } from '../theme/theme';
 import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
-import { BotListByPStatistics } from './BotListByPerformanceStatistics';
+import { BotListByStatistic } from './BotListByPerformanceStatistics';
 import { BotListMobileHeader } from './BotListMobileHeader';
 import { BotListTopWrap } from './BotListTopWrap';
 
@@ -44,7 +44,7 @@ export const BotListComponent = () => {
     theme.breakpoints.down('sm')
   );
   const t = useTranslations('index');
-  const { botPStatsList, loadingGetBotPStatsList, paramsGetBotPStatsList } =
+  const { botList, loadingGetBotList, paramsGetBotList } =
     useAppSelector(getBotSlice);
   const { handleChangePage, handleChangeSort, formik } = useFetchBotList({
     take: 12,
@@ -72,10 +72,8 @@ export const BotListComponent = () => {
           <AppGrid container spacing={2.5}>
             {isSmDown ? (
               <BotListMobileHeader
-                sortValue={
-                  paramsGetBotPStatsList.orderBy as GetBotPStatisticsSort
-                }
-                totalBot={botPStatsList?.meta?.itemCount || 0}
+                sortValue={paramsGetBotList.orderBy as GetBotPStatisticsSort}
+                totalBot={botList?.meta?.itemCount || 0}
                 callBackSortSelect={handleChangeSort}
                 formik={formik}
               />
@@ -88,22 +86,18 @@ export const BotListComponent = () => {
             <AppGrid xs={12} sm={9}>
               <Hidden smDown>
                 <BotListTopWrap
-                  sortValue={
-                    paramsGetBotPStatsList.orderBy as GetBotPStatisticsSort
-                  }
-                  totalBot={botPStatsList?.meta?.itemCount || 0}
+                  sortValue={paramsGetBotList.orderBy as GetBotPStatisticsSort}
+                  totalBot={botList?.meta?.itemCount || 0}
                   callBackSortSelect={handleChangeSort}
                 />
               </Hidden>
-              {loadingGetBotPStatsList && (
-                <LinearProgress sx={{ marginBottom: 2 }} />
-              )}
-              <BotListByPStatistics bots={botPStatsList.data} />
-              {!!botPStatsList?.meta?.itemCount && (
+              {loadingGetBotList && <LinearProgress sx={{ marginBottom: 2 }} />}
+              <BotListByStatistic bots={botList.data} />
+              {!!botList?.meta?.itemCount && (
                 <AppPagination
                   callbackChangePage={handleChangePage}
-                  count={botPStatsList.meta.pageCount}
-                  page={botPStatsList.meta.page + 1}
+                  count={botList.meta.pageCount}
+                  page={botList.meta.page + 1}
                 />
               )}
             </AppGrid>

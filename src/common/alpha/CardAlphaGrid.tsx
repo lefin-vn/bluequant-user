@@ -4,7 +4,7 @@ import { AlphaCard } from '@/components/card/AlphaCard';
 import { EmptyData } from '@/components/EmptyData';
 import { AppGrid } from '@/components/Grid';
 import { ModalBuyAlpha } from '@/components/modal/ModalBuyAlpha';
-import { AlphaDto, AlphaPerformanceDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaDto, AlphaStatisticDto } from '@/dto/alpha-dto/alpha-dto';
 import { useVisible } from '@/hooks/use-visible';
 import { Grid2Props } from '@mui/material';
 import React, { useState } from 'react';
@@ -19,8 +19,8 @@ export interface AlphaCardProps {
   isOnProfile?: boolean;
   unCheckedRed?: boolean;
   openModalBuyAlpha?: () => void;
-  handleBuyAlpha?: (alpha: AlphaPerformanceDto) => void;
-  onCheckSelect?: (alphas: AlphaPerformanceDto, checked: boolean) => void;
+  handleBuyAlpha?: (alpha: AlphaStatisticDto) => void;
+  onCheckSelect?: (alphas: AlphaStatisticDto, checked: boolean) => void;
 }
 
 const CardAlphaGridShareLazy = ({
@@ -73,9 +73,7 @@ const CardAlphaGridShareLazy = ({
               >
                 <AlphaCard
                   alpha={alpha}
-                  alphaPerformance={
-                    alpha?.alphaPerformance as AlphaPerformanceDto
-                  }
+                  alphaStatistic={alpha?.alphaStatistic as AlphaStatisticDto}
                   openModalBuyAlpha={openModalBuyAlpha}
                   handleBuyAlpha={(alpha) => {
                     setChooseBuyAlpha(alpha);

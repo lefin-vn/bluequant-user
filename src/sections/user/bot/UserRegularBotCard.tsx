@@ -6,7 +6,7 @@ import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { HeartBorderSvg } from '@/components/svgs/HeartBorder';
 import { IThemeCustom } from '@/sections/theme/theme';
-import { BotDto, BotPStatisticDto } from '@/dto/bot-dto/bot-dto';
+import { BotDto, BotStatisticDto } from '@/dto/bot-dto/bot-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import {
   setSnackBarMessage,
@@ -87,8 +87,8 @@ export const BotInfo = ({ bot }: { bot: BotDto }) => {
 
 export function UserRegularBotCard({ bot }: { bot: BotDto }) {
   const t = useTranslations('index');
-  const botPStatistic = bot.botPerformance as BotPStatisticDto;
-  const isRedMode = Number(botPStatistic?.rOneYear) < 0;
+  const botStatistic = bot.botStatistic as BotStatisticDto;
+  const isRedMode = Number(botStatistic?.rOneYear) < 0;
   const dispatch = useAppDispatch();
 
   return (
@@ -116,7 +116,7 @@ export function UserRegularBotCard({ bot }: { bot: BotDto }) {
             className={isRedMode ? 'red' : 'green'}
             component='div'
           >
-            {botPStatistic.rOneYear}%
+            {botStatistic.rOneYear}%
           </BotValueTypography>
           <BotValueDesTypography component='label'>
             Monthly returns
@@ -124,7 +124,7 @@ export function UserRegularBotCard({ bot }: { bot: BotDto }) {
         </AppGrid>
         <AppGrid xs={6}>
           <BotValueTypography component='div'>
-            {FormatUtil.formatCurrency(botPStatistic.currentAum)} USDT
+            {FormatUtil.formatCurrency(botStatistic.currentAum)} USDT
           </BotValueTypography>
           <BotValueDesTypography component='label'>
             {t('estimated_monthly_earnings')}

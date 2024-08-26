@@ -3,7 +3,7 @@
 import { CardWhiteShadow } from '@/components/card/Card';
 import { BarChart } from '@/components/chart/BarChart';
 import { AppGrid } from '@/components/Grid';
-import { botPStatsData, feesBotDetailData } from '@/data/bot-detail-data';
+import { botStatisticData, feesBotDetailData } from '@/data/bot-detail-data';
 import { FeeChartInterface } from '@/dto/chart';
 import { ChartUtils } from '@/utils/chart';
 import { StorageUtils } from '@/utils/storage';
@@ -59,7 +59,7 @@ export function BotDetailFeesChart() {
       </AppGrid>
       <Box sx={{ mt: isSmDown ? 3 : 4 }}>
         <Typography variant='h4'>
-          {t('amount_usdt_value', { value: botPStatsData.rOneMonth })}
+          {t('amount_usdt_value', { value: botStatisticData.rOneMonth })}
         </Typography>
       </Box>
       <Box

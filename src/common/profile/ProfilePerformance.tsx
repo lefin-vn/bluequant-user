@@ -10,7 +10,7 @@ import { Stack } from '@mui/system';
 import { useTranslations } from 'next-intl';
 import { ReturnDirectionShare } from './ReturnDirection';
 
-export function ProfilePerformanceShare() {
+export function ProfileStatisticShare() {
   const t = useTranslations('index');
   const { statistic } = useAppSelector(getUserSlice);
 

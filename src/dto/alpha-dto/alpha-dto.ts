@@ -25,10 +25,10 @@ export interface AlphaDto extends AbstractTimeEntityDto {
   slug?: string;
   tokenId?: number;
   // relationship
-  alphaPerformance?: AlphaPerformanceDto;
+  alphaStatistic?: AlphaStatisticDto;
 }
 
-export interface AlphaPerformanceDto extends AbstractTimeEntityDto {
+export interface AlphaStatisticDto extends AbstractTimeEntityDto {
   rSinceDOB?: number;
   rOneWeek?: number;
   rOneMonth?: number;

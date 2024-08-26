@@ -31,10 +31,7 @@ export const SwiperAlphaCardMobile = ({
         {React.Children.toArray(
           alphas?.map((item, index) => (
             <SwiperSlide>
-              <AlphaCard
-                alphaPerformance={item?.alphaPerformance}
-                alpha={item}
-              />
+              <AlphaCard alphaStatistic={item?.alphaStatistic} alpha={item} />
             </SwiperSlide>
           ))
         )}
