@@ -8,6 +8,7 @@ export interface UserDto extends AbstractTimeEntityDto {
   degree?: string;
   region?: string;
   description?: string;
+  bio?: string;
   xUrl?: string;
   instagramUrl?: string;
   facebookUrl?: string;

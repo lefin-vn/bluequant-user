@@ -151,6 +151,7 @@ const UserChildContent = ({
       xUrl: '',
       instagramUrl: '',
       linkedinUrl: '',
+      bio: '',
     },
     validationSchema: Yup.object({
       name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
@@ -386,6 +387,23 @@ const UserChildContent = ({
                     {formik.touched.name && formik.errors.name && (
                       <FormHelperText error id='helper-text-name'>
                         {String(formik.errors.name)}
+                      </FormHelperText>
+                    )}
+                  </Box>
+                  <Box>
+                    <FilterLabel component='label'>{t('bio')}</FilterLabel>
+                    <Stack spacing={1}>
+                      <FormikInputField
+                        name='bio'
+                        type='text'
+                        placeholder={GenerateUtil.placeholder(t, 'bio')}
+                        formik={formik}
+                        inputField={InputBase}
+                      />
+                    </Stack>
+                    {formik.touched.bio && formik.errors.bio && (
+                      <FormHelperText error id='helper-text-name'>
+                        {String(formik.errors.bio)}
                       </FormHelperText>
                     )}
                   </Box>
