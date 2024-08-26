@@ -30,6 +30,9 @@ class BotRequest extends AxiosCSRequest {
   getBotTransaction = async (params: GetBotTransactionDto): Promise<any> => {
     return await this.get(`/bot-transaction/search`, params);
   };
+  getBotComposition = async (id: number): Promise<any> => {
+    return await this.get(`/${id}/composition`);
+  };
 }
 
 class BotAuthRequest extends AxiosCSRequest {

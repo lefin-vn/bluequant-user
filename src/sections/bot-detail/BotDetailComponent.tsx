@@ -128,14 +128,12 @@ export const BotDetailComponent = () => {
                       <BotDetailAumChart bot={bot as BotDto} />
                     </Fragment>
                   )}
-                  {tab === BotTabName.BOT_STRUCTURE && isBotTemporary && (
-                    <BotTemporaryDetailStructure
+                  {tab === BotTabName.BOT_STRUCTURE && (
+                    <BotDetailStructure
                       bot={bot}
+                      isBotTemporary={isBotTemporary}
                       isCreatedBot={isCreatedBot}
                     />
-                  )}
-                  {tab === BotTabName.BOT_STRUCTURE && !isBotTemporary && (
-                    <BotDetailStructure bot={bot} />
                   )}
                 </Box>
               </AppGrid>
