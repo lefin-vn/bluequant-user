@@ -3,7 +3,10 @@ import { toast } from 'react-toastify';
 export const CopyIcon = ({ CopyValue }) => {
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(CopyValue);
+      const type = 'text/plain';
+      const blob = new Blob([CopyValue], { type });
+      const data = [new ClipboardItem({ [type]: blob })];
+      await navigator.clipboard.write(data);
       toast.success('Copied to the clipboard succesfully!');
     } catch {
       toast.error('Failed to copy!');
