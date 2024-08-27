@@ -55,6 +55,12 @@ export class ChartUtils {
         };
 
       case ITime.ONE_MONTH:
+        if (xData.length == 0 || yData.length == 0) {
+          return {
+            xAxisData: xData,
+            yAxisData: yData,
+          };
+        }
         const date = new Date(xData[xData.length - 1]);
 
         // Get the same day of the previous month
@@ -114,7 +120,6 @@ export class ChartUtils {
       // Tính số ngày giữa hai ngày
       const diffDays = nextDate.diff(currentDate, 'day');
 
-      console.log('diffDays', currentItem);
       // Thêm các ngày bị thiếu với value từ currentItem
       for (let j = 1; j < diffDays; j++) {
         const missingDate = currentDate.add(j, 'day').toISOString();

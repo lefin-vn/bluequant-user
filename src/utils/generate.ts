@@ -53,8 +53,6 @@ export class GenerateUtil {
         return dayjs(date).subtract(1, 'month').format('YYYY-MM-DD');
       case ITime.ONE_YEAR:
         return dayjs(date).subtract(1, 'year').format('YYYY-MM-DD');
-      case ITime.ALL:
-        return '';
       default:
         return dayjs(date).format('YYYY-MM-DD');
     }

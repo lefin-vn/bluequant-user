@@ -26,15 +26,19 @@ export function BotDetailAumChart({ bot }: Props) {
   const [isLoading, setIsLoading] = useState(false);
 
   const extractChartData = (data, iTime) => {
-    const oXAxisData = data?.map((item) => item.timestamp);
-    const oYAxisData = data?.map((item) => item.totalDeposit);
+    const oXAxisData = data?.map((item) => item?.timestamp);
+    const oYAxisData = data?.map((item) => item?.totalDeposit);
     const chartData = ChartUtils.getChartData(iTime, oXAxisData, oYAxisData);
     return chartData;
   };
 
   const fetchChartData = async (iTime = ITime.ONE_MONTH) => {
+    let startDate;
+    if (iTime === ITime.SINCE_DOB) {
+      startDate = bot?.dob;
+    }
     const query = {
-      startDate: GenerateUtil.getTimeBefore(iTime, new Date()),
+      startDate: GenerateUtil.getTimeBefore(iTime, startDate || new Date()),
     };
     const requestParams = FilterUtils.cleanObject(query);
     try {
@@ -48,7 +52,7 @@ export function BotDetailAumChart({ bot }: Props) {
       const chartDataConvert = extractChartData(fillMissingDays, iTime);
       setChartDataConvert(chartDataConvert);
     } catch (error: any) {
-      toast.error(error?.data?.message);
+      toast.error(error.data.message);
     } finally {
       setIsLoading(false);
     }
@@ -85,7 +89,6 @@ export function BotDetailAumChart({ bot }: Props) {
               updateTime={(cTime) => updateChartData(cTime)}
               isShowOneWeek
               isShowOneYear
-              isShowAll
               isShowSinceDOB
               width={800}
             />
