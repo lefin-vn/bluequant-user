@@ -18,6 +18,8 @@ import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
 import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 import { useAppDispatch } from '@/redux/store';
 import { ServerSideContext } from '@/context/ServerSideContext';
+import { useVisible } from '@/hooks/use-visible';
+import { ModalSetBotComposition } from '@/components/modal/ModalSetBotComposition';
 
 type IBotDetailStructure = {
   bot?: BotDto;
@@ -54,6 +56,12 @@ export const BotDetailStructure = ({
     }
   }, [bot]);
 
+  const {
+    open: visibleSetComposition,
+    handleOpen: openSetComposition,
+    handleClose: closeSetComposition,
+  } = useVisible();
+
   return (
     <CardTopItem
       sx={(theme) => ({
@@ -73,31 +81,40 @@ export const BotDetailStructure = ({
         <Typography variant={'body2' as any}>
           {t('total_alphas_val', { value: bot?.botCompositions?.length })}
         </Typography>
-        {isCreatedBot && isBotTemporary && (
+        <Stack spacing={2}>
           <Button
-            startIcon={<BlackEditIconSvg />}
-            variant='outlined'
-            sx={{
-              px: 2,
-              py: 1.5,
-              color: '#000000 ',
-              background: '#FFFFFF',
-              '&:hover': {
-                background: '#FFFFFF',
-              },
-            }}
-            onClick={() =>
-              dispatch(
-                setModalFullLayout({
-                  visible: true,
-                  modalLayout: ModalLayout.UPDATE_BOT,
-                })
-              )
-            }
+            variant='contained'
+            className='custom'
+            onClick={openSetComposition}
           >
-            {t('edit')}
+            {t('setting_composition')}
           </Button>
-        )}
+          {isCreatedBot && isBotTemporary && (
+            <Button
+              startIcon={<BlackEditIconSvg />}
+              variant='outlined'
+              sx={{
+                px: 2,
+                py: 1.5,
+                color: '#000000 ',
+                background: '#FFFFFF',
+                '&:hover': {
+                  background: '#FFFFFF',
+                },
+              }}
+              onClick={() =>
+                dispatch(
+                  setModalFullLayout({
+                    visible: true,
+                    modalLayout: ModalLayout.UPDATE_BOT,
+                  })
+                )
+              }
+            >
+              {t('edit')}
+            </Button>
+          )}
+        </Stack>
       </Stack>
       <Box
         sx={(theme) => ({ pt: 3, [theme.breakpoints.down('sm')]: { pt: 1.5 } })}
@@ -123,6 +140,11 @@ export const BotDetailStructure = ({
           )}
         </AppGrid>
       </Box>
+      <ModalSetBotComposition
+        open={visibleSetComposition}
+        onClose={closeSetComposition}
+        botCompositions={bot?.botCompositions as BotCompositions[]}
+      />
     </CardTopItem>
   );
 };

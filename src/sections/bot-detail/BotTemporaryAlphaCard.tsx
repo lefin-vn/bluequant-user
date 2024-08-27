@@ -8,25 +8,54 @@ import { CardWhiteShadow } from '@/components/card/Card';
 import { AlphaPnlChart } from '@/components/chart/AlphaPnlChart';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
-import { Box, Divider, Stack, Typography, styled } from '@mui/material';
+import { CompositionState } from '@/utils/composition';
+import {
+  Box,
+  Button,
+  Divider,
+  InputBase,
+  Stack,
+  Typography,
+  styled,
+} from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useEffect, useState } from 'react';
 
 const StyleAlphaCard = styled(CardWhiteShadow)(
   ({ theme }) => ({})
 ) as typeof Box;
 
+type ICompositionProps = {
+  structureVal?: number;
+  showInputSetComposition?: boolean;
+  recalculatePercentages?: (newItem: CompositionState) => void;
+};
 export function BotTemporaryAlphaCard({
   alphaStatistic,
   alpha,
   enableFollowHeart = true,
   unCheckedRed = false,
   structureVal,
-}: IAlphaCardProps & { structureVal?: number }) {
+  showInputSetComposition,
+  recalculatePercentages,
+}: IAlphaCardProps & ICompositionProps) {
+  const [compositionVal, setCompositionVal] = useState(structureVal || 0);
   const isRedMode = (alphaStatistic?.rOneYear as number) < 0;
   const t = useTranslations('index');
 
   const { myProfile } = useAppSelector(getUserSlice);
 
+  const calculate = () => {
+    recalculatePercentages &&
+      recalculatePercentages({
+        id: alpha?.id as number,
+        percent: compositionVal,
+      });
+  };
+
+  useEffect(() => {
+    setCompositionVal(structureVal || 0);
+  }, [structureVal]);
   return (
     <StyleAlphaCard className='alpha-card cm-hv-card'>
       <AlphaTopInfo
@@ -50,6 +79,19 @@ export function BotTemporaryAlphaCard({
           {t('structure_val', { value: structureVal })}
         </Typography>
       </Stack>
+      {showInputSetComposition && (
+        <Stack spacing={2} mt={2}>
+          <InputBase
+            fullWidth
+            onChange={(e: any) => setCompositionVal(e.target.value)}
+            value={compositionVal}
+            type='number'
+          />
+          <Button variant='contained' className='custom' onClick={calculate}>
+            {t('priority')}
+          </Button>
+        </Stack>
+      )}
     </StyleAlphaCard>
   );
 }
