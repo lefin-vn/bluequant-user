@@ -99,7 +99,7 @@ export const UserFormCreateBot = ({
                   },
                 ]}
               />
-              <Grid item xs={6}>
+              {/* <Grid item xs={6}>
                 <FilterLabel component='label'>Algorithm</FilterLabel>
                 <FormControl fullWidth>
                   <Select
@@ -115,7 +115,7 @@ export const UserFormCreateBot = ({
                     )}
                   </Select>
                 </FormControl>
-              </Grid>
+              </Grid> */}
             </Grid>
             {errorMessage && (
               <Alert variant='filled' severity='error' sx={{ mt: 2 }}>

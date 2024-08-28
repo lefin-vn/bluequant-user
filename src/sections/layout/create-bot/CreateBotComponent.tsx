@@ -20,6 +20,7 @@ import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { CreateBotSelectAlphas } from './CreateBotSelectAlphas';
 import { useIntlRouter } from '@/navigation';
+import { CreateBotSetComposition } from './CreateBotSetComposition';
 
 export function CreateBotComponent({ onClose }: { onClose: any }) {
   useFetchAlgorithm();
@@ -85,6 +86,10 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
 
   const handleNext = (value?: any) => {
     if (createBotState === CreateBotState.SELECT_ALPHAS) {
+      setCreateBotState(CreateBotState.SET_COMPOSITION);
+      return;
+    }
+    if (createBotState === CreateBotState.SET_COMPOSITION) {
       setCreateBotState(CreateBotState.FORM_INPUT);
       return;
     }
@@ -151,6 +156,14 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
             formik={formikUseFetch}
             onCheckSelect={onCheckSelect}
             handleSelectAll={handleSelectAll}
+          />
+        );
+      case CreateBotState.SET_COMPOSITION:
+        return (
+          <CreateBotSetComposition
+            handleCancel={() => handleCancel(CreateBotState.SELECT_ALPHAS)}
+            handleUpdateState={handleNext}
+            alphasChecked={alphasChecked}
           />
         );
       case CreateBotState.FORM_INPUT:

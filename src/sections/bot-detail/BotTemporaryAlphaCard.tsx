@@ -28,7 +28,7 @@ const StyleAlphaCard = styled(CardWhiteShadow)(
 type ICompositionProps = {
   structureVal?: number;
   showInputSetComposition?: boolean;
-  recalculatePercentages?: (newItem: CompositionState) => void;
+  handleChangeComposition?: (newItem: CompositionState) => void;
 };
 export function BotTemporaryAlphaCard({
   alphaStatistic,
@@ -37,7 +37,7 @@ export function BotTemporaryAlphaCard({
   unCheckedRed = false,
   structureVal,
   showInputSetComposition,
-  recalculatePercentages,
+  handleChangeComposition,
 }: IAlphaCardProps & ICompositionProps) {
   const [compositionVal, setCompositionVal] = useState(structureVal || 0);
   const isRedMode = (alphaStatistic?.rOneYear as number) < 0;
@@ -46,8 +46,8 @@ export function BotTemporaryAlphaCard({
   const { myProfile } = useAppSelector(getUserSlice);
 
   const calculate = () => {
-    recalculatePercentages &&
-      recalculatePercentages({
+    handleChangeComposition &&
+      handleChangeComposition({
         id: alpha?.id as number,
         percent: compositionVal,
       });
@@ -71,25 +71,27 @@ export function BotTemporaryAlphaCard({
       <AlphaPnlChart isRedMode={isRedMode} dataFilePath={alpha?.pnlUrl} />
       <BottomStatus status={alpha?.status} />
       <Divider sx={{ my: 1.5 }} />
-      <Stack>
-        <Box
-          sx={{ width: '6px', borderRadius: '2px', background: '#B1BCFF' }}
-        />
-        <Typography variant={'body' as any} sx={{ pl: 1 }}>
-          {t('structure_val', { value: structureVal })}
-        </Typography>
-      </Stack>
+      {!!structureVal && (
+        <Stack>
+          <Box
+            sx={{ width: '6px', borderRadius: '2px', background: '#B1BCFF' }}
+          />
+          <Typography variant={'body' as any} sx={{ pl: 1 }}>
+            {t('structure_val', {
+              value: Number(structureVal || 0).toFixed(2),
+            })}
+          </Typography>
+        </Stack>
+      )}
       {showInputSetComposition && (
         <Stack spacing={2} mt={2}>
           <InputBase
             fullWidth
-            onChange={(e: any) => setCompositionVal(e.target.value)}
+            onChange={(e: any) => setCompositionVal(e.target.value as number)}
             value={compositionVal}
             type='number'
+            onBlur={calculate}
           />
-          <Button variant='contained' className='custom' onClick={calculate}>
-            {t('priority')}
-          </Button>
         </Stack>
       )}
     </StyleAlphaCard>

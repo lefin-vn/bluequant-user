@@ -1,7 +1,15 @@
 import { AppModal } from '@/components/modal/AppModal';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { IThemeCustom } from '@/sections/theme/theme';
-import { Box, Button, Stack, SxProps, Typography, styled } from '@mui/material';
+import {
+  Alert,
+  Box,
+  Button,
+  Stack,
+  SxProps,
+  Typography,
+  styled,
+} from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { CloseSquareSvg } from '../svgs/CloseFilter';
@@ -10,6 +18,7 @@ import { AppGrid } from '../Grid';
 import React, { useState, useEffect } from 'react';
 import { BotTemporaryAlphaCard } from '@/sections/bot-detail/BotTemporaryAlphaCard';
 import { CompositionState, CompositionUtil } from '@/utils/composition';
+import { BotSetComposition } from '@/sections/layout/create-bot/BotSetComposition';
 
 const CloseBtn = styled(Button)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -44,26 +53,28 @@ export function ModalSetBotComposition({
   }));
   const [stateComposition, setStateComposition] =
     useState<CompositionState[]>(defaultComposition);
+  const [isOverComposition, setIsOverComposition] = useState(false);
 
-  const recalculatePercentages = (newItem: CompositionState) => {
-    const newState = stateComposition.map((item) => {
-      if (item.id === newItem.id) {
-        return newItem;
-      }
-      return item;
-    });
-    const newComposition = CompositionUtil.recalculatePercentages(newState);
+  const recalculatePercentages = () => {
+    const newComposition =
+      CompositionUtil.recalculatePercentages(stateComposition);
 
     setStateComposition(newComposition);
   };
 
-  const handleCalculateEqual = () => {
-    const newComposition = CompositionUtil.equalWeight(stateComposition);
-    setStateComposition(newComposition);
+  const confirmChangeComposition = () => {
+    const totalValue = CompositionUtil.sumPercentages(stateComposition);
+    if (totalValue !== 100) {
+      setIsOverComposition(true);
+      return;
+    } else {
+      onClose();
+    }
   };
 
   useEffect(() => {
     open && setStateComposition(defaultComposition);
+    isOverComposition && setIsOverComposition(false);
   }, [open]);
 
   return (
@@ -88,50 +99,32 @@ export function ModalSetBotComposition({
           </CloseBtn>
         </BoxNav>
 
-        <Box
-          sx={(theme) => ({
-            pt: 3,
-            px: 3,
-            [theme.breakpoints.down('sm')]: { pt: 1.5 },
-            overflowY: 'scroll',
-            maxHeight: 'calc(100vh - 200px)',
-          })}
-        >
-          <AppGrid
-            container
-            sx={(theme) => ({
-              pt: 3,
-              [theme.breakpoints.down('sm')]: { pt: 1.5 },
-            })}
-            spacing={1}
-          >
-            {React.Children.toArray(
-              botCompositions?.map((item, index) => (
-                <AppGrid key={index} xs={12} sm={6}>
-                  <BotTemporaryAlphaCard
-                    alphaStatistic={item.alpha.alphaStatistic}
-                    alpha={item.alpha}
-                    structureVal={stateComposition[index]?.percent}
-                    showInputSetComposition
-                    recalculatePercentages={recalculatePercentages}
-                  />
-                </AppGrid>
-              ))
-            )}
-          </AppGrid>
-        </Box>
+        <BotSetComposition
+          alphas={botCompositions.map((item) => item.alpha)}
+          stateComposition={stateComposition}
+          setStateComposition={setStateComposition}
+        />
 
         <BoxNav height={64} bottom={0} justifyContent='space-between'>
           <Stack spacing={2}>
             <Button
-              variant='outlined'
+              variant='contained'
               className='custom'
-              onClick={handleCalculateEqual}
+              onClick={recalculatePercentages}
             >
-              {t('equal_weigh')}
+              {t('priority')}
             </Button>
           </Stack>
           <Stack spacing={2}>
+            {isOverComposition && (
+              <Alert
+                variant='filled'
+                severity='error'
+                sx={{ mt: 2, padding: '0 20px' }}
+              >
+                {t('total_composition_over_val', { value: '100%' })}
+              </Alert>
+            )}
             <Button
               variant='outlined'
               onClick={onClose}
@@ -147,9 +140,7 @@ export function ModalSetBotComposition({
               sx={{
                 width: '80px',
               }}
-              onClick={() => {
-                onClose();
-              }}
+              onClick={confirmChangeComposition}
             >
               {t('save')}
             </Button>

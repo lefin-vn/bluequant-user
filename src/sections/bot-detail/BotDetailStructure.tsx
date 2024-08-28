@@ -89,31 +89,6 @@ export const BotDetailStructure = ({
           >
             {t('setting_composition')}
           </Button>
-          {isCreatedBot && isBotTemporary && (
-            <Button
-              startIcon={<BlackEditIconSvg />}
-              variant='outlined'
-              sx={{
-                px: 2,
-                py: 1.5,
-                color: '#000000 ',
-                background: '#FFFFFF',
-                '&:hover': {
-                  background: '#FFFFFF',
-                },
-              }}
-              onClick={() =>
-                dispatch(
-                  setModalFullLayout({
-                    visible: true,
-                    modalLayout: ModalLayout.UPDATE_BOT,
-                  })
-                )
-              }
-            >
-              {t('edit')}
-            </Button>
-          )}
         </Stack>
       </Stack>
       <Box
