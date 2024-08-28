@@ -32,8 +32,8 @@ export class GenerateUtil {
     return userId === alpha?.owner?.id;
   };
 
-  static isMyProfile = (myId: any, user?: UserDto) => {
-    return myId === user?.id;
+  static isMyProfile = (myId: any, userId?: number) => {
+    return myId === userId;
   };
 
   static generateSkeletonArray = (n) => {

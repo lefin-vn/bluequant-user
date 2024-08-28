@@ -74,7 +74,9 @@ export const UserComponent = ({
           {tab === IUserPageTab.WALLET && <UserWallet userInfo={userInfo} />}
           {tab === IUserPageTab.INVESTMENT &&
             (isSmDown ? <UserInvestmentMobile /> : <UserInvestment />)}
-          {tab === IUserPageTab.ALPHA && <UserAlpha />}
+          {tab === IUserPageTab.ALPHA && (
+            <UserAlpha userInfo={userInfo} relativePathUrl={relativePathUrl} />
+          )}
           {tab === IUserPageTab.API && <UserApi />}
           {tab === IUserPageTab.FAVORITE && <UserFavorite />}
         </UserContent>

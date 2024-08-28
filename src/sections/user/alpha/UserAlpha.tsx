@@ -14,9 +14,9 @@ import { useAppSelector } from '@/redux/store';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useSearchParams } from 'next/navigation';
 import { IUserAlphaBtn } from '@/dto/user-dto/user.enum';
-import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
+import { AlphaHistory } from './AlphaHistory';
 
-export const UserAlpha = () => {
+export const UserAlpha = ({ userInfo, relativePathUrl }) => {
   const t = useTranslations('index');
   const { myProfile } = useAppSelector(getUserSlice);
 
@@ -30,10 +30,9 @@ export const UserAlpha = () => {
 
   const query: GetAlphaListDto = {
     status: undefined,
-    ownerId: isOwnerFilter ? myProfile?.id : undefined,
-    creatorId: isOwnerFilter ? undefined : myProfile?.id,
+    ownerId: isOwnerFilter ? userInfo?.id : undefined,
+    creatorId: isOwnerFilter ? undefined : userInfo.id,
   };
-
   const {
     open: isOpenCreateAlpha,
     handleOpen: openCreateAlpha,
@@ -41,14 +40,14 @@ export const UserAlpha = () => {
   } = useVisible();
 
   const onChangeAlphaOwnerTab = (valueParam) => {
-    window.location.href = `/my-profile?tab=ALPHA&alphaOwnerTab=${valueParam}`;
+    window.location.href = `${relativePathUrl}?tab=ALPHA&alphaOwnerTab=${valueParam}`;
   };
 
   return (
     <Fragment>
       <UserSubTabContainer gap={2}>
         <AppToggle
-          width={300}
+          width={450}
           onChange={onChangeAlphaOwnerTab}
           defaultValue={alphaOwnertab}
           data={{
@@ -56,6 +55,7 @@ export const UserAlpha = () => {
             options: [
               { value: IUserAlphaBtn.CREATED_ALPHA, label: t('created_alpha') },
               { value: IUserAlphaBtn.OWNED_ALPHA, label: t('owned_alpha') },
+              { value: IUserAlphaBtn.HISTORY_ALPHA, label: t('history_alpha') },
             ],
           }}
         />
@@ -64,7 +64,13 @@ export const UserAlpha = () => {
         </Button>
       </UserSubTabContainer>
       <MainUserContentTab>
-        <AlphaListShare params={query} tab={alphaOwnertab} isOnProfile />
+        {(alphaOwnertab === IUserAlphaBtn.CREATED_ALPHA ||
+          alphaOwnertab === IUserAlphaBtn.OWNED_ALPHA) && (
+          <AlphaListShare params={query} tab={alphaOwnertab} isOnProfile />
+        )}
+        {alphaOwnertab === IUserAlphaBtn.HISTORY_ALPHA && (
+          <AlphaHistory userInfo={userInfo} />
+        )}
       </MainUserContentTab>
       <CreateAlphaModal
         open={isOpenCreateAlpha}

@@ -5,6 +5,7 @@ import {
   TransactionFilterType,
   TransactionType,
 } from './transaction.enum';
+import { AlphaDto } from '../alpha-dto/alpha-dto';
 
 export interface NetworkTransactionDto {
   txHash?: string;
@@ -27,6 +28,7 @@ export interface TransactionDto {
   networkTransaction?: NetworkTransactionDto;
   sender?: UserDto;
   receiver?: UserDto;
+  alpha?: AlphaDto;
 }
 
 export interface GetTransactionsDto extends QueryListDto {
