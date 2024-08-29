@@ -34,7 +34,7 @@ export const BotTemporaryDetailStructure = ({ bot, isCreatedBot }: Props) => {
     >
       <Stack justifyContent='space-between' alignItems='center'>
         <Typography variant={'body2' as any}>
-          {t('total_alphas_val', { value: bot?.botCompositions?.length })}
+          {t('total_alphas_val', { value: bot?.compositions?.length })}
         </Typography>
         {isCreatedBot && (
           <Button
@@ -68,7 +68,7 @@ export const BotTemporaryDetailStructure = ({ bot, isCreatedBot }: Props) => {
         spacing={1}
       >
         {React.Children.toArray(
-          bot?.botCompositions?.map((item, index) => (
+          bot?.compositions?.map((item, index) => (
             <AppGrid key={index} xs={12} sm={6}>
               <BotTemporaryAlphaCard
                 alphaStatistic={item.alpha.alphaStatistic}

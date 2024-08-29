@@ -12,16 +12,21 @@ import { useContext, useEffect, useState } from 'react';
 import { UpdateBotAddMoreAlphaComponent } from './UpdateBotAddAlphas';
 import { UpdateBotEditAlphasComponent } from './UpdateBotEditAlphas';
 import { useFetchAlgorithm } from '@/hooks/fetch/use-fetch-algorithm';
+import { UpdateBotSetComposition } from './UpdateBotSetComposition';
+import { AppBackdrop } from '@/components/AppBackdrop';
+import { toast } from 'react-toastify';
+import { botRequest } from '@/request/bot.request';
 
 export function UpdateBotComponent({ onClose }: { onClose: any }) {
   const { updateBotState } = useAppSelector(getBotSlice);
   const { bot, setBot } = useContext(ServerSideContext);
   useFetchAlgorithm();
   const [alphasChecked, setAlphasChecked] = useState<AlphaDto[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {
     if (bot) {
-      const alphas = (bot?.botCompositions?.map((i) => i?.alpha) ||
+      const alphas = (bot?.compositions?.map((i) => i?.alpha) ||
         []) as AlphaDto[];
       setAlphasChecked(alphas);
     }
@@ -44,6 +49,24 @@ export function UpdateBotComponent({ onClose }: { onClose: any }) {
     // todo
   };
 
+  const fetchBotCompositions = async () => {
+    try {
+      setIsLoading(true);
+      const compositions = await botRequest.getBotComposition(bot?.id || 0);
+      setBot((prev) => ({ ...prev, compositions }));
+    } catch (error: any) {
+      toast.error(error.data.message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!bot?.compositions) {
+      fetchBotCompositions();
+    }
+  }, [bot]);
+
   const renderMainContent = () => {
     switch (updateBotState) {
       case UpdateBotState.UPDATE_LIST_ALPHAS:
@@ -55,6 +78,17 @@ export function UpdateBotComponent({ onClose }: { onClose: any }) {
             setAlphasChecked={setAlphasChecked}
             bot={bot}
             setBot={setBot}
+          />
+        );
+      case UpdateBotState.SET_COMPOSITION:
+        return (
+          <UpdateBotSetComposition
+            handleCancel={handleCancel}
+            handleUpdateState={handleUpdateState}
+            alphasChecked={alphasChecked}
+            bot={bot}
+            setBot={setBot}
+            setIsLoading={setIsLoading}
           />
         );
       case UpdateBotState.ADD_MORE_ALPHA:
@@ -71,5 +105,10 @@ export function UpdateBotComponent({ onClose }: { onClose: any }) {
     }
   };
 
-  return renderMainContent();
+  return (
+    <>
+      <AppBackdrop isLoading={isLoading} />
+      {renderMainContent()}
+    </>
+  );
 }

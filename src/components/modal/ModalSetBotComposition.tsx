@@ -1,6 +1,8 @@
 import { AppModal } from '@/components/modal/AppModal';
-import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
+import { BotCompositions, BotDto } from '@/dto/bot-dto/bot-dto';
+import { BotSetComposition } from '@/sections/layout/create-bot/BotSetComposition';
 import { IThemeCustom } from '@/sections/theme/theme';
+import { CompositionState, CompositionUtil } from '@/utils/composition';
 import {
   Alert,
   Box,
@@ -11,14 +13,9 @@ import {
   styled,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useEffect, useState } from 'react';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { CloseSquareSvg } from '../svgs/CloseFilter';
-import { BotCompositions } from '@/dto/bot-dto/bot-dto';
-import { AppGrid } from '../Grid';
-import React, { useState, useEffect } from 'react';
-import { BotTemporaryAlphaCard } from '@/sections/bot-detail/BotTemporaryAlphaCard';
-import { CompositionState, CompositionUtil } from '@/utils/composition';
-import { BotSetComposition } from '@/sections/layout/create-bot/BotSetComposition';
 
 const CloseBtn = styled(Button)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -41,10 +38,12 @@ export function ModalSetBotComposition({
   open,
   onClose,
   botCompositions = [],
+  bot,
 }: {
   open: boolean;
   onClose?: any;
   botCompositions: BotCompositions[];
+  bot?: BotDto;
 }) {
   const t = useTranslations('index');
   const defaultComposition = botCompositions.map((item) => ({
@@ -54,6 +53,7 @@ export function ModalSetBotComposition({
   const [stateComposition, setStateComposition] =
     useState<CompositionState[]>(defaultComposition);
   const [isOverComposition, setIsOverComposition] = useState(false);
+  const [algorithm, setAlgorithm] = useState(bot?.algorithmId || 0);
 
   const recalculatePercentages = () => {
     const newComposition =
@@ -103,6 +103,8 @@ export function ModalSetBotComposition({
           alphas={botCompositions.map((item) => item.alpha)}
           stateComposition={stateComposition}
           setStateComposition={setStateComposition}
+          setAlgorithm={setAlgorithm}
+          algorithm={algorithm}
         />
 
         <BoxNav height={64} bottom={0} justifyContent='space-between'>

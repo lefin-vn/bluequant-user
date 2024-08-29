@@ -20,17 +20,12 @@ import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { useVisible } from '@/hooks/use-visible';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { UpdateBotState } from '@/redux/slices/bot-slice';
-import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
-import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { botAuthRequest, botRequest } from '@/request/bot.request';
+import { useAppSelector } from '@/redux/store';
 import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
-import { GenerateUtil } from '@/utils/generate';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import {
-  Backdrop,
   Button,
   buttonBaseClasses,
-  CircularProgress,
   Hidden,
   LinearProgress,
   Stack,
@@ -40,7 +35,6 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
-import { toast } from 'react-toastify';
 import { UpdateBotSelectAlphasFooter } from './UpdateBotSelectAlphasFooter';
 import { UpdateBotSelectAlphasHeader } from './UpdateBotSelectAlphasHeader';
 
@@ -86,12 +80,6 @@ export function UpdateBotEditAlphasComponent({
     useAppSelector(getAlphaSlice);
 
   const [alphasOld, setAlphasOld] = useState<AlphaDto[]>([]);
-  const [algorithm, setAlgorithm] = useState<number | undefined>(
-    bot?.algorithmId
-  );
-  const [isLoading, setIsLoading] = useState(false);
-
-  const dispatch = useAppDispatch();
   const t = useTranslations('index');
 
   const { handleChangeSort, formik } = useFetchAlphaList({
@@ -122,30 +110,7 @@ export function UpdateBotEditAlphasComponent({
           alphasChecked.filter((a) => a.id !== alpha.id)
         );
   };
-  const handleUpdateBot = async () => {
-    try {
-      setIsLoading(true);
-      const postData = {
-        ...bot,
-        algorithmId: algorithm,
-        alphaIds: alphasChecked.map((i) => i.id),
-      };
-      await botAuthRequest.update(bot?.id, postData);
-      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'temporary_bot'));
-      dispatch(
-        setModalFullLayout({
-          visible: false,
-          modalLayout: ModalLayout.UPDATE_BOT,
-        })
-      );
-      const response = await botRequest.getDetail(bot?.id as number);
-      setBot && setBot(response);
-      setIsLoading(false);
-    } catch (error: any) {
-      setIsLoading(false);
-      toast.error(error.data.message);
-    }
-  };
+
   const handleDeleteBot = () => {
     console.log('botID', bot?.id);
   };
@@ -174,11 +139,6 @@ export function UpdateBotEditAlphasComponent({
   };
   return (
     <MainComponent sx={{ position: 'relative' }}>
-      <Backdrop sx={{ color: '#fff', zIndex: 9999 }} open={isLoading}>
-        <Stack justifyContent='center' alignItems='center' height='100vh'>
-          <CircularProgress />
-        </Stack>
-      </Backdrop>
       <MainContainer maxWidth='xl'>
         <ChildPaddingContainer>
           <Hidden smDown>
@@ -268,18 +228,15 @@ export function UpdateBotEditAlphasComponent({
       <UpdateBotSelectAlphasFooter
         onReview={openModalReviewSelectAlpha}
         onCancel={handleCancel}
-        onConfirm={handleUpdateBot}
+        onConfirm={() => handleUpdateState(UpdateBotState.SET_COMPOSITION)}
         onDelete={handleDeleteBot}
       />
+
       <ModalReviewSelectAlpha
         open={visibleModalReviewSelectAlpha}
         onClose={closeModalReviewSelectAlpha}
         alphas={alphasChecked}
         handleSaveChange={setAlphasChecked}
-        setIsLoading={setIsLoading}
-        isRunBacktest
-        algorithm={algorithm}
-        setAlgorithm={setAlgorithm}
       />
 
       <ModalUpdateInformationAlpha

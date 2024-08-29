@@ -13,14 +13,17 @@ type BotCompositionProps = {
   alphas: AlphaDto[];
   stateComposition: CompositionState[];
   setStateComposition?: (state: CompositionState[]) => void;
+  algorithm: number;
+  setAlgorithm: (value: number) => void;
 };
 
 export const BotSetComposition = ({
   alphas,
   stateComposition,
   setStateComposition,
+  algorithm,
+  setAlgorithm,
 }: BotCompositionProps) => {
-  const [algorithm, setAlgorithm] = useState('custom');
   const { algorithms } = useAppSelector(getBotSlice);
   const t = useTranslations('index');
 
@@ -31,80 +34,66 @@ export const BotSetComposition = ({
       }
       return item;
     });
-    console.log('newState', newItem);
     setStateComposition && setStateComposition(newState);
   };
 
   const handleSelect = (e: any) => {
-    if (e.target.value === 'equal') {
-      handleCalculateEqual();
-    }
-    setAlgorithm(e.target.value);
-  };
-
-  const handleCalculateEqual = () => {
-    const newComposition = CompositionUtil.equalWeight(stateComposition);
-    setStateComposition && setStateComposition(newComposition);
+    setAlgorithm(e.target.value as number);
   };
   return (
-    <CardWhiteShadow sx={{ marginBottom: 2.5, p: 2 }}>
-      <Box
-        sx={(theme) => ({
-          pt: 2,
-          px: 3,
-          [theme.breakpoints.down('sm')]: { pt: 1.5 },
-        })}
-      >
-        <Box>
-          <Typography mb={1} component='p'>
-            {t('algorithm')}
-          </Typography>
-          <FormControl fullWidth>
-            <Select
-              value={algorithm}
-              onChange={handleSelect}
-              MenuProps={{
-                className: 'over-header app-select',
-              }}
-            >
-              <MenuItem value='equal'>{t('equal_weigh')}</MenuItem>
-              <MenuItem value='custom'>
-                {t('custom_val', { value: '' })}
-              </MenuItem>
-              {React.Children.toArray(
-                algorithms.map((item) => (
-                  <MenuItem value={item.id}>{item.name}</MenuItem>
-                ))
-              )}
-            </Select>
-          </FormControl>
-        </Box>
-        <Box mt={2}>
-          <Typography>{t('alpha')}</Typography>
-          <AppGrid
-            container
-            sx={(theme) => ({
-              pt: 2,
-              [theme.breakpoints.down('sm')]: { pt: 1.5 },
-            })}
-            spacing={1}
+    <Box
+      sx={(theme) => ({
+        pt: 2,
+        px: 3,
+        [theme.breakpoints.down('sm')]: { pt: 1.5 },
+        background: '#fff',
+      })}
+    >
+      <Box>
+        <Typography mb={1} component='p'>
+          {t('algorithm')}
+        </Typography>
+        <FormControl fullWidth>
+          <Select
+            value={algorithm}
+            onChange={handleSelect}
+            MenuProps={{
+              className: 'over-header app-select',
+            }}
           >
             {React.Children.toArray(
-              alphas?.map((item, index) => (
-                <AppGrid key={index} xs={12} sm={6}>
-                  <BotTemporaryAlphaCard
-                    alphaStatistic={item.alphaStatistic}
-                    alpha={item}
-                    structureVal={stateComposition[index]?.percent}
-                    showInputSetComposition
-                    handleChangeComposition={handleChangeComposition}
-                  />
-                </AppGrid>
+              algorithms.map((item) => (
+                <MenuItem value={item.id}>{item.name}</MenuItem>
               ))
             )}
-          </AppGrid>
-        </Box>
+          </Select>
+        </FormControl>
       </Box>
-    </CardWhiteShadow>
+      <Box mt={2}>
+        <Typography>{t('alpha')}</Typography>
+        <AppGrid
+          container
+          sx={(theme) => ({
+            pt: 2,
+            [theme.breakpoints.down('sm')]: { pt: 1.5 },
+          })}
+          spacing={1}
+        >
+          {React.Children.toArray(
+            alphas?.map((item, index) => (
+              <AppGrid key={index} xs={12} sm={4}>
+                <BotTemporaryAlphaCard
+                  alphaStatistic={item.alphaStatistic}
+                  alpha={item}
+                  structureVal={stateComposition[index]?.percent}
+                  showInputSetComposition
+                  handleChangeComposition={handleChangeComposition}
+                />
+              </AppGrid>
+            ))
+          )}
+        </AppGrid>
+      </Box>
+    </Box>
   );
 };

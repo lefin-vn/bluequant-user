@@ -41,8 +41,8 @@ export const BotDetailStructure = ({
   const fetchBotCompositions = async () => {
     try {
       setIsLoading(true);
-      const botCompositions = await botRequest.getBotComposition(bot?.id || 0);
-      setBot((prev) => ({ ...prev, botCompositions }));
+      const compositions = await botRequest.getBotComposition(bot?.id || 0);
+      setBot((prev) => ({ ...prev, compositions }));
     } catch (error: any) {
       toast.error(error.data.message);
     } finally {
@@ -51,7 +51,7 @@ export const BotDetailStructure = ({
   };
 
   useEffect(() => {
-    if (!bot?.botCompositions) {
+    if (!bot?.compositions) {
       fetchBotCompositions();
     }
   }, [bot]);
@@ -79,9 +79,9 @@ export const BotDetailStructure = ({
         sx={(theme) => ({ [theme.breakpoints.down('sm')]: { mt: 2 } })}
       >
         <Typography variant={'body2' as any}>
-          {t('total_alphas_val', { value: bot?.botCompositions?.length })}
+          {t('total_alphas_val', { value: bot?.compositions?.length })}
         </Typography>
-        <Stack spacing={2}>
+        {/* <Stack spacing={2}>
           <Button
             variant='contained'
             className='custom'
@@ -89,7 +89,7 @@ export const BotDetailStructure = ({
           >
             {t('setting_composition')}
           </Button>
-        </Stack>
+        </Stack> */}
       </Stack>
       <Box
         sx={(theme) => ({ pt: 3, [theme.breakpoints.down('sm')]: { pt: 1.5 } })}
@@ -103,7 +103,7 @@ export const BotDetailStructure = ({
           spacing={1}
         >
           {React.Children.toArray(
-            bot?.botCompositions?.map((item, index) => (
+            bot?.compositions?.map((item, index) => (
               <AppGrid key={index} xs={12} sm={6}>
                 <BotTemporaryAlphaCard
                   alphaStatistic={item.alpha.alphaStatistic}
@@ -118,7 +118,8 @@ export const BotDetailStructure = ({
       <ModalSetBotComposition
         open={visibleSetComposition}
         onClose={closeSetComposition}
-        botCompositions={bot?.botCompositions as BotCompositions[]}
+        botCompositions={bot?.compositions as BotCompositions[]}
+        bot={bot}
       />
     </CardTopItem>
   );

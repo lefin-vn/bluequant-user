@@ -108,7 +108,7 @@ export class ChartUtils {
     const filledData: any[] = [];
 
     // Duyệt qua mảng gốc và push đầy các ngày bị thiếu
-    for (let i = 0; i < data.length - 1; i++) {
+    for (let i = 0; i < data?.length - 1; i++) {
       const currentItem = data[i];
       const nextItem = data[i + 1];
 
@@ -131,7 +131,7 @@ export class ChartUtils {
     }
 
     // Thêm phần tử cuối cùng
-    filledData.push(data[data.length - 1]);
+    filledData.push(data[data?.length - 1]);
 
     return filledData;
   };

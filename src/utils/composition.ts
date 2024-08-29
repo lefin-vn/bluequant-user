@@ -10,7 +10,7 @@ export class CompositionUtil {
     const percent = 100 / state.length;
     return state.map((item) => ({
       id: item.id,
-      percent,
+      percent: Number(percent),
     }));
   };
 
@@ -25,7 +25,7 @@ export class CompositionUtil {
 
     return state.map((item, index) => ({
       id: item.id,
-      percent: percentages[index],
+      percent: Number(percentages[index]),
     }));
   };
   static sumPercentages = (state: CompositionState[]): number => {

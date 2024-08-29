@@ -27,6 +27,7 @@ export enum CreateBotState {
 export enum UpdateBotState {
   UPDATE_LIST_ALPHAS = 'UPDATE_LIST_ALPHAS',
   ADD_MORE_ALPHA = 'ADD_MORE_ALPHA',
+  SET_COMPOSITION = 'SET_COMPOSITION',
 }
 
 export type IBotSlice = {

@@ -79,7 +79,7 @@ export function TemporaryBotCard({ bot }: { bot: BotDto }) {
         </Typography>
         <Typography
           variant={'body' as any}
-        >{`${bot?.botCompositions?.length} ${t('alpha')}`}</Typography>
+        >{`${bot?.compositions?.length} ${t('alpha')}`}</Typography>
       </Stack>
       <BotPnlChart isRedMode={isRedMode} dataFilePath={''} />
     </StyleBotCard>

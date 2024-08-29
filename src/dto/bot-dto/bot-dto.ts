@@ -20,7 +20,7 @@ export interface BotDto {
   creator?: UserDto;
   botStatistic?: BotStatisticDto;
   createdAt?: string;
-  botCompositions?: BotCompositions[];
+  compositions?: BotCompositions[];
   botUserStatistics?: BotUserStatistics[];
 }
 

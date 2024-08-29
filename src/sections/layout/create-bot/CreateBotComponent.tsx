@@ -21,6 +21,7 @@ import * as Yup from 'yup';
 import { CreateBotSelectAlphas } from './CreateBotSelectAlphas';
 import { useIntlRouter } from '@/navigation';
 import { CreateBotSetComposition } from './CreateBotSetComposition';
+import { CompositionState } from '@/utils/composition';
 
 export function CreateBotComponent({ onClose }: { onClose: any }) {
   useFetchAlgorithm();
@@ -28,6 +29,10 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
   const [isLoading, setIsLoading] = useState(false);
   const [isShowChart, setIsShowChart] = useState(false);
   const router = useIntlRouter();
+
+  const [stateComposition, setStateComposition] = useState<CompositionState[]>(
+    []
+  );
 
   const [alphasChecked, setAlphasChecked] = useState<AlphaDto[]>([]);
   const t = useTranslations('index');
@@ -86,6 +91,13 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
 
   const handleNext = (value?: any) => {
     if (createBotState === CreateBotState.SELECT_ALPHAS) {
+      const defaultStateComposition: CompositionState[] = alphasChecked.map(
+        (item) => ({
+          id: item.id as number,
+          percent: 100 / alphasChecked.length,
+        })
+      );
+      setStateComposition(defaultStateComposition);
       setCreateBotState(CreateBotState.SET_COMPOSITION);
       return;
     }
@@ -94,9 +106,12 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
       return;
     }
     if (createBotState === CreateBotState.FORM_INPUT) {
+      const alphaIds = alphasChecked.map((i) => i.id);
+      const compositions = stateComposition.map((i) => i.percent);
       const dataPost = {
         ...value,
-        alphaIds: alphasChecked.map((i) => i.id),
+        alphaIds,
+        compositions,
       };
       handleCreateBot(dataPost);
     }
@@ -164,6 +179,8 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
             handleCancel={() => handleCancel(CreateBotState.SELECT_ALPHAS)}
             handleUpdateState={handleNext}
             alphasChecked={alphasChecked}
+            stateComposition={stateComposition}
+            setStateComposition={setStateComposition}
           />
         );
       case CreateBotState.FORM_INPUT:

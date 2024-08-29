@@ -16,6 +16,7 @@ import {
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { BotSetComposition } from './BotSetComposition';
+import { CardWhiteShadow } from '@/components/card/Card';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',
@@ -35,26 +36,27 @@ type CreateBotSetCompositionProps = {
   handleCancel: () => void;
   handleUpdateState: () => void;
   alphasChecked: AlphaDto[];
+  stateComposition: CompositionState[];
+  setStateComposition: (state: CompositionState[]) => void;
 };
 export const CreateBotSetComposition = ({
   handleCancel,
   handleUpdateState,
   alphasChecked,
+  stateComposition,
+  setStateComposition,
 }: CreateBotSetCompositionProps) => {
   const t = useTranslations('index');
-  const defaultStateComposition: CompositionState[] = alphasChecked.map(
-    (item) => ({ id: item.id as number, percent: 100 / alphasChecked.length })
-  );
-  const [stateComposition, setStateComposition] = useState<CompositionState[]>(
-    defaultStateComposition
-  );
+
   const [isOverComposition, setIsOverComposition] = useState(false);
+  const [algorithm, setAlgorithm] = useState(1);
 
   const recalculatePercentages = () => {
     const newComposition =
       CompositionUtil.recalculatePercentages(stateComposition);
 
     setStateComposition(newComposition);
+    isOverComposition && setIsOverComposition(false);
   };
 
   const confirmChangeComposition = () => {
@@ -76,11 +78,15 @@ export const CreateBotSetComposition = ({
               {t('setting_composition')}
             </Typography>
           </Stack>
-          <BotSetComposition
-            alphas={alphasChecked}
-            stateComposition={stateComposition}
-            setStateComposition={setStateComposition}
-          />
+          <CardWhiteShadow sx={{ marginBottom: 2.5, p: 2 }}>
+            <BotSetComposition
+              alphas={alphasChecked}
+              stateComposition={stateComposition}
+              setStateComposition={setStateComposition}
+              algorithm={algorithm}
+              setAlgorithm={setAlgorithm}
+            />
+          </CardWhiteShadow>
           <Stack
             justifyContent='space-around'
             alignItems='center'

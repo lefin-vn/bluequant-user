@@ -53,9 +53,7 @@ export function ModalUpdateInformationAlpha({
     try {
       setIsLoading(true);
       const postData = {
-        ...bot,
         ...value,
-        alphaIds: bot?.botCompositions?.map((i) => i.alphaId),
       };
       await botAuthRequest.update(bot?.id, postData);
       toast.success(GenerateUtil.UpdateSuccessMsg(t, 'temporary_bot'));
