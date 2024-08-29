@@ -57,7 +57,7 @@
     "aum_usdt": "AUM (USDT)",
     "usage": "Usage",
     "btn_seeall": "See all",
-    "alpha_history": "Alpha History ",
+    "alpha_history": "Alpha History",
     "buyer_name": "Buyer name",
     "date": "Date",
     "total_aum": "Total AUM",
@@ -363,6 +363,7 @@
     "priority": "Priority",
     "total_composition_over_val": "Total composition over {value}",
     "custom_val": "Custom {value}",
-    "change_avatar_val": "Change avatar {value}"
+    "change_avatar_val": "Change avatar {value}",
+    "copy_bot_successfully": "Copy bot successfully"
   }
 }

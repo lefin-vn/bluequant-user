@@ -25,6 +25,10 @@ import { FormatUtil } from '@/utils/format';
 import { useContext, useState } from 'react';
 import { toast } from 'react-toastify';
 import { NavigationLink } from '../NavigationLink';
+import {
+  setSnackBarMessage,
+  SnackBarMessage,
+} from '@/redux/slices/layout-slice';
 const LabelRental = styled('div')(({ theme }) => ({
   fontSize: 14,
   marginTop: 26,
@@ -124,13 +128,18 @@ export function ModalCopyBot({
     try {
       setIsLoading(true);
       await botAuthRequest.deposit(bot?.id, { amount });
-      toast.success(t('deposit_successfully'));
       if (isOnDetail) {
         const res = await botRequest.getDetail(bot?.id as number);
         setBot && setBot(res);
       } else {
         dispatch(getBotTransactionStart(paramsGetBotTransaction));
       }
+      dispatch(
+        setSnackBarMessage({
+          visible: true,
+          snackbarMessage: SnackBarMessage.COPY_BOT_SUCCESS,
+        })
+      );
       setIsLoading(false);
       handleClose();
     } catch (e: any) {
