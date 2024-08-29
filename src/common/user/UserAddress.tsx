@@ -7,14 +7,22 @@ export const UserAddress = ({
   showTooltip = false,
   evmAddress,
   url,
+  evmAddresscolor = '',
+  fontSizeAddress,
 }: {
   showTooltip?: boolean;
   evmAddress: string;
   url: string;
+  evmAddresscolor?: string;
+  fontSizeAddress?: number;
 }) => {
   return (
     <Stack alignItems='center'>
-      <Typography variant={'body2Semi' as any} color='text.primary'>
+      <Typography
+        variant={'body2Semi' as any}
+        color='text.primary'
+        fontSize={fontSizeAddress || 14}
+      >
         {showTooltip ? (
           <AppTooltip className='primary' title={evmAddress} arrow>
             <a
@@ -22,7 +30,10 @@ export const UserAddress = ({
               target='_blank'
               rel='noopener noreferrer'
               className='hover'
-              style={{ textDecoration: 'none', color: 'black' }}
+              style={{
+                textDecoration: 'none',
+                color: evmAddresscolor ? evmAddresscolor : '#000000d9',
+              }}
             >
               {FormatUtil.ellipsisAddress(evmAddress as any)}
             </a>
@@ -33,7 +44,10 @@ export const UserAddress = ({
             target='_blank'
             rel='noopener noreferrer'
             className='hover'
-            style={{ textDecoration: 'none', color: '#000000ad' }}
+            style={{
+              textDecoration: 'none',
+              color: evmAddresscolor ? evmAddresscolor : '#000000d9',
+            }}
           >
             {FormatUtil.ellipsisAddress(evmAddress as any)}
           </a>

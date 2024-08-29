@@ -12,12 +12,18 @@ export const UserAvatarAddress = ({
   userId,
   avatar,
   takeAll = false,
+  sizeAvatar,
+  fontSizeName,
+  fontSizeAddress,
 }: {
   evmAddress?: string;
   name?: string;
   userId?: number;
   avatar?: string;
   takeAll?: boolean;
+  sizeAvatar?: number;
+  fontSizeName?: number;
+  fontSizeAddress?: number;
 }) => {
   const { myProfile } = useAppSelector(getUserSlice);
   return (
@@ -26,7 +32,7 @@ export const UserAvatarAddress = ({
         href={
           GenerateUtil.isMyProfile(myProfile?.id, userId)
             ? `/my-profile`
-            : `/author/${name}_${userId}`
+            : GenerateUtil.genUserUrl({ name, evmAddress, id: userId })
         }
         style={{
           textDecoration: 'none',
@@ -35,7 +41,10 @@ export const UserAvatarAddress = ({
       >
         <Stack alignItems='center'>
           <Avatar
-            sx={{ width: takeAll ? '40' : 30, height: takeAll ? '40' : 30 }}
+            sx={{
+              width: sizeAvatar ? sizeAvatar : takeAll ? '40' : 30,
+              height: sizeAvatar ? sizeAvatar : takeAll ? '40' : 30,
+            }}
             alt={'user avatar'}
             src={GenerateUtil.url(avatar) || Constants.defaultUserImage}
           />
@@ -44,8 +53,9 @@ export const UserAvatarAddress = ({
               sx={{
                 fontWeight: 600,
                 marginLeft: takeAll ? '10px' : '6px',
-                fontSize: '16px',
+                fontSize: fontSizeName ? fontSizeName : '16px',
                 maxWidth: takeAll ? '180px' : '120px',
+                color: '#000000d9',
               }}
               className='ellipsis'
             >
@@ -59,14 +69,15 @@ export const UserAvatarAddress = ({
           variant={'body2Semi' as any}
           color='text.primary'
           sx={{
-            fontSize: '13px',
             marginTop: takeAll ? '1px' : '0',
-            marginLeft: name ? '8px' : '10px',
+            marginLeft: takeAll ? '10px' : '6px',
           }}
         >
           <UserAddress
             evmAddress={evmAddress as string}
             url={`${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${evmAddress}`}
+            evmAddresscolor={takeAll ? '#000000ad' : ''}
+            fontSizeAddress={fontSizeAddress}
           />
         </Typography>
       )}

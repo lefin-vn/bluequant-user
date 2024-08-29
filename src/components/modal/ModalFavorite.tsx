@@ -20,7 +20,7 @@ import { NavigationLink } from '../NavigationLink';
 import { AppScroll } from '../Scroll';
 import { AppModal } from './AppModal';
 
-const SkeletonComponent = () => {
+export const SkeletonComponent = () => {
   const skeletonItems = GenerateUtil.generateSkeletonArray(4);
 
   return (
