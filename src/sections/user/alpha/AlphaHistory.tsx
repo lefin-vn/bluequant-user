@@ -155,9 +155,9 @@ export function AlphaHistory({ userInfo }) {
                         <TableCell sx={{ textAlign: 'center' }}>
                           <Stack direction='column'>
                             {filterType === TransactionTableType.SELL_ALPHA && (
-                              <Stack alignItems='center' mt={1}>
+                              <Stack alignItems='center'>
                                 <Chip
-                                  label='Buyer:'
+                                  label='Buyer'
                                   sx={{
                                     fontWeight: '600',
                                     height: 'unset',
@@ -178,7 +178,7 @@ export function AlphaHistory({ userInfo }) {
                             {filterType === TransactionTableType.BUY_ALPHA && (
                               <Stack alignItems='center'>
                                 <Chip
-                                  label='Seller:'
+                                  label='Seller'
                                   sx={{
                                     fontWeight: '600',
                                     height: 'unset',

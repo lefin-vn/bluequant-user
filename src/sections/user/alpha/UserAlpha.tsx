@@ -55,7 +55,7 @@ export const UserAlpha = ({ userInfo, relativePathUrl }) => {
             options: [
               { value: IUserAlphaBtn.CREATED_ALPHA, label: t('created_alpha') },
               { value: IUserAlphaBtn.OWNED_ALPHA, label: t('owned_alpha') },
-              { value: IUserAlphaBtn.HISTORY_ALPHA, label: t('history_alpha') },
+              { value: IUserAlphaBtn.ALPHA_HISTORY, label: t('alpha_history') },
             ],
           }}
         />
@@ -68,7 +68,7 @@ export const UserAlpha = ({ userInfo, relativePathUrl }) => {
           alphaOwnertab === IUserAlphaBtn.OWNED_ALPHA) && (
           <AlphaListShare params={query} tab={alphaOwnertab} isOnProfile />
         )}
-        {alphaOwnertab === IUserAlphaBtn.HISTORY_ALPHA && (
+        {alphaOwnertab === IUserAlphaBtn.ALPHA_HISTORY && (
           <AlphaHistory userInfo={userInfo} />
         )}
       </MainUserContentTab>
