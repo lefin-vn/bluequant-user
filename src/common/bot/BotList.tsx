@@ -3,37 +3,34 @@
 import { FormSearchBots } from '@/components/form/FormSearchBot';
 import { AppGrid } from '@/components/Grid';
 import { AppPagination } from '@/components/Pagination';
-import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotStatus, GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
+import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
 import { getBotSlice } from '@/redux/slices/bot-slice';
-import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import { BotListByStatistic } from '@/sections/bot-list/BotListByPerformanceStatistics';
 import { BotListMobileHeader } from '@/sections/bot-list/BotListMobileHeader';
 import { BotListTopWrap } from '@/sections/bot-list/BotListTopWrap';
 import { Hidden, LinearProgress, Theme, useMediaQuery } from '@mui/material';
-import { Fragment, useContext } from 'react';
+import { Fragment } from 'react';
 
 export const BotListShare = ({
+  userInfo,
   isMyProfile = false,
 }: {
+  userInfo?: UserDto;
   isMyProfile?: boolean;
 }) => {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
 
-  const { user } = useContext(ServerSideContext);
-  const { myProfile } = useAppSelector(getUserSlice);
-  const creatorId = isMyProfile ? myProfile?.id : user?.id;
-
   const { botList, loadingGetBotList, paramsGetBotList } =
     useAppSelector(getBotSlice);
 
   const { handleChangePage, handleChangeSort, formik } = useFetchBotList({
     status: BotStatus.REGULAR,
-    creatorId,
+    creatorId: userInfo?.id,
   });
 
   return (
@@ -63,7 +60,7 @@ export const BotListShare = ({
           <BotListByStatistic
             bots={botList.data}
             isMyProfile={isMyProfile}
-            creatorId={creatorId}
+            creatorId={userInfo?.id}
           />
           {!!botList?.meta?.itemCount && (
             <AppPagination

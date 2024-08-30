@@ -12,11 +12,14 @@ import {
   UserSubTabContainer,
 } from '../styles/user-component-style';
 import { UserBotTemporaryList } from './UserBotTemporaryList';
+import { UserDto } from '@/dto/user-dto/user-dto';
 
 export const UserBot = ({
+  userInfo,
   relativePathUrl,
   isMyProfile,
 }: {
+  userInfo: UserDto;
   relativePathUrl: string;
   isMyProfile?: boolean;
 }) => {
@@ -97,15 +100,18 @@ export const UserBot = ({
       <MainUserContentTab>
         {botOwnerTab === IUserBotBtn.CREATED_BOT &&
           botStatus === IUserCreatedBotBtn.REGULAR_BOT && (
-            <BotListShare isMyProfile={isMyProfile} />
+            <BotListShare isMyProfile={isMyProfile} userInfo={userInfo} />
           )}
 
         {botOwnerTab === IUserBotBtn.CREATED_BOT &&
           botStatus === IUserCreatedBotBtn.TEMPORARY_BOT && (
-            <UserBotTemporaryList isMyProfile={isMyProfile} />
+            <UserBotTemporaryList
+              isMyProfile={isMyProfile}
+              userInfo={userInfo}
+            />
           )}
         {botOwnerTab === IUserBotBtn.COPIED_BOT && (
-          <BotListShare isMyProfile={isMyProfile} />
+          <BotListShare isMyProfile={isMyProfile} userInfo={userInfo} />
         )}
       </MainUserContentTab>
     </Fragment>

@@ -70,6 +70,7 @@ export const UserComponent = ({
             <UserBot
               relativePathUrl={relativePathUrl}
               isMyProfile={isMyProfile}
+              userInfo={userInfo}
             />
           )}
           {tab === IUserPageTab.WALLET && (

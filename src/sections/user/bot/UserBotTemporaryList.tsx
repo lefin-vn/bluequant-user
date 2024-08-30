@@ -2,31 +2,28 @@ import { CardWhiteShadow } from '@/components/card/Card';
 import { EmptyCard } from '@/components/card/EmptyCard';
 import { EmptyData } from '@/components/EmptyData';
 import { AppGrid } from '@/components/Grid';
-import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotStatus } from '@/dto/bot-dto/bot.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
 import { getBotSlice } from '@/redux/slices/bot-slice';
 import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
-import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { BotCard } from '@/sections/bot-list/BotCard';
 import { Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React, { useContext } from 'react';
+import React from 'react';
 
 export function UserBotTemporaryList({
+  userInfo,
   isMyProfile = false,
 }: {
+  userInfo: UserDto;
   isMyProfile?: boolean;
 }) {
   const { botList } = useAppSelector(getBotSlice);
-  const { myProfile } = useAppSelector(getUserSlice);
-  const { user } = useContext(ServerSideContext);
-  const creatorId = isMyProfile ? myProfile?.id : user?.id;
   useFetchBotList({
     status: BotStatus.TEMPORARY,
-    creatorId,
+    creatorId: userInfo.id,
   });
   const t = useTranslations('index');
   const dispatch = useAppDispatch();
@@ -56,7 +53,7 @@ export function UserBotTemporaryList({
                   bot={item}
                   isMyProfile={isMyProfile}
                   botUserStatistic={item?.botUserStatistics?.find(
-                    (value) => value.userId === creatorId
+                    (value) => value.userId === userInfo.id
                   )}
                 />
               </AppGrid>

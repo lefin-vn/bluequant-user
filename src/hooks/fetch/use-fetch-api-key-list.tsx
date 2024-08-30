@@ -3,7 +3,7 @@ import {
   AlphaStatus,
   GetAlphaPStatisticsSort,
 } from '@/dto/alpha-dto/alpha.enum';
-import { SearchApiKeyDto } from '@/dto/api-key/api-key-dto';
+import { SearchApiKeyDto } from '@/dto/api-key/search-api-key.dto';
 import { Sort } from '@/dto/common.dto';
 import { getApiKeySlice, getApiKeyStart } from '@/redux/slices/api-key-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';

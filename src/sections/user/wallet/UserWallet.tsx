@@ -8,8 +8,9 @@ import {
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFetchTransaction } from '@/hooks/fetch/use-fetch-transaction';
 import { getTransactionSlice } from '@/redux/slices/transaction-slice';
+import { getUserSlice, getUserStatisticStart } from '@/redux/slices/user-slice';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
-import { useAppSelector } from '@/redux/store';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { FormatUtil } from '@/utils/format';
 import {
   Box,
@@ -27,13 +28,12 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { IThemeCustom } from '../../theme/theme';
 import { MainUserContentTab } from '../styles/user-component-style';
 import { UserWalletHistoryMobile } from './UserWalletHistoryMobile';
 import { UserWalletTable } from './UserWalletTable';
 import { InvestmentPopover } from './WalletInvestmentsPopover';
-import { botRequest } from '@/request/bot.request';
 
 const LabelItemTop = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -91,17 +91,9 @@ export function UserWallet({
 }) {
   const [status, setStatus] = React.useState<SelectState>('ALL');
   const [history, setHistory] = React.useState('ALL');
-  const [totalInvest, setTotalInvest] = useState<number>(0);
   const { usdtBalance } = useAppSelector(getWalletSlice);
-
-  const getTotalInvest = useCallback(async () => {
-    const result = await botRequest.getTotalInvestUser(userInfo.id);
-    setTotalInvest(result);
-  }, [userInfo.id]);
-
-  useEffect(() => {
-    getTotalInvest();
-  }, [getTotalInvest]);
+  const { statistic } = useAppSelector(getUserSlice);
+  const dispatch = useAppDispatch();
 
   const { transactions, paramsGetTransactions } =
     useAppSelector(getTransactionSlice);
@@ -111,6 +103,12 @@ export function UserWallet({
   });
 
   const t = useTranslations('index');
+
+  useEffect(() => {
+    !statistic?.id &&
+      userInfo.id &&
+      dispatch(getUserStatisticStart({ id: userInfo.id }));
+  }, [statistic?.id, userInfo.id]);
 
   // const handleSubmitFilter = (data: any) => {};
 
@@ -197,7 +195,7 @@ export function UserWallet({
                       color={'#1976d2'}
                       component='span'
                     >
-                      {FormatUtil.formatCurrency(usdtBalance || 0, 0)}
+                      {FormatUtil.formatCurrency(statistic?.currentAum, 0)}
                     </Typography>
                   </Stack>
                   {isMyProfile && (
@@ -218,7 +216,7 @@ export function UserWallet({
                       component='span'
                       color={'#1976d2'}
                     >
-                      {FormatUtil.formatCurrency(totalInvest)}
+                      {FormatUtil.formatCurrency(statistic?.depositAmount, 0)}
                     </Typography>
                   </Stack>
                   <InvestmentPopover />

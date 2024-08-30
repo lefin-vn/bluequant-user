@@ -1,4 +1,3 @@
-import { SearchApiKeyDto } from '@/dto/api-key/api-key-dto';
 import { apiKeyRequest } from '@/request/apiKey.request';
 import { put, takeLatest } from 'redux-saga/effects';
 import {
@@ -6,6 +5,7 @@ import {
   getApiKeyStart,
   getApiKeySuccess,
 } from '../slices/api-key-slice';
+import { SearchApiKeyDto } from '@/dto/api-key/search-api-key.dto';
 
 function* watchGetApiKeyList({ payload }: { payload: SearchApiKeyDto }) {
   try {
