@@ -5,7 +5,7 @@ import { useAppSnackbar } from '@/hooks/use-app-snackbar';
 import { SnackBarMessage } from '@/redux/slices/layout-slice';
 import { AddToFavoriteSuccessSnackbar } from './AddToFavoriteSuccessSnackbar';
 import { RemoveFavoriteSuccessSnackbar } from './RemoveFavoriteSuccessSnackbar';
-import { CopyBotSuccessfullySnackbar } from './CopyBotSuccessfullySnackbar';
+import { CopyToClipboardSuccessfullySnackbar } from './CopyToClipboardSuccessfullySnackbar';
 
 export function AppSnackbar() {
   const { snackbarMessage, visibleSnackBarMess, handleClose } =
@@ -27,11 +27,11 @@ export function AppSnackbar() {
         />
       );
 
-    case SnackBarMessage.COPY_BOT_SUCCESS:
+    case SnackBarMessage.COPY_SUCCESS:
       return (
-        <CopyBotSuccessfullySnackbar
+        <CopyToClipboardSuccessfullySnackbar
           open={visibleSnackBarMess}
-          handleClose={handleClose(SnackBarMessage.COPY_BOT_SUCCESS)}
+          handleClose={handleClose(SnackBarMessage.COPY_SUCCESS)}
         />
       );
     default:

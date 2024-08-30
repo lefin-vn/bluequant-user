@@ -1,13 +1,24 @@
+import {
+  setSnackBarMessage,
+  SnackBarMessage,
+} from '@/redux/slices/layout-slice';
+import { useAppDispatch } from '@/redux/store';
 import { ContentCopy } from '@mui/icons-material';
 import { toast } from 'react-toastify';
 export const CopyIcon = ({ CopyValue }) => {
+  const dispatch = useAppDispatch();
   const handleCopy = async () => {
     try {
       const type = 'text/plain';
       const blob = new Blob([CopyValue], { type });
       const data = [new ClipboardItem({ [type]: blob })];
       await navigator.clipboard.write(data);
-      toast.success('Copied to the clipboard succesfully!');
+      dispatch(
+        setSnackBarMessage({
+          visible: true,
+          snackbarMessage: SnackBarMessage.COPY_SUCCESS,
+        })
+      );
     } catch {
       toast.error('Failed to copy!');
     }

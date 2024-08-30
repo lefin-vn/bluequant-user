@@ -1,7 +1,7 @@
 import { Alert, Snackbar } from '@mui/material';
 import { useTranslations } from 'next-intl';
 
-export const CopyBotSuccessfullySnackbar = ({ handleClose, open }) => {
+export const CopyToClipboardSuccessfullySnackbar = ({ handleClose, open }) => {
   const t = useTranslations('index');
   return (
     <Snackbar
@@ -11,7 +11,7 @@ export const CopyBotSuccessfullySnackbar = ({ handleClose, open }) => {
       onClose={handleClose}
     >
       <Alert severity='success' onClose={handleClose}>
-        {t('copy_bot_successfully')}
+        {t('copy_successfully')}
       </Alert>
     </Snackbar>
   );
