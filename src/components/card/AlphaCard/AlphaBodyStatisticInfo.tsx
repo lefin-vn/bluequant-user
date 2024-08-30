@@ -3,6 +3,8 @@ import { AlphaStatisticDto } from '@/dto/alpha-dto/alpha-dto';
 import { FormatUtil } from '@/utils/format';
 import { useTranslations } from 'next-intl';
 import { AlphaValueDesText, AlphaValueText } from './style';
+import { Stack } from '@mui/material';
+import { AppTooltip } from '@/components/tooltip/AppTooltip';
 
 export const AlphaBodyStatisticInfo = ({
   alphaStatistic,
@@ -23,9 +25,28 @@ export const AlphaBodyStatisticInfo = ({
         </AlphaValueDesText>
       </AppGrid>
       <AppGrid xs={6}>
-        <AlphaValueText component='div'>
-          {FormatUtil.formatCurrency(alphaStatistic?.currentAum)} USDT
-        </AlphaValueText>
+        <AppTooltip
+          title={`${FormatUtil.formatCurrency(alphaStatistic?.currentAum)} USDT`}
+          arrow
+          className='primary'
+        >
+          <Stack alignItems='center' justifyContent='center'>
+            <AlphaValueText component='div' className='ellipsis'>
+              {FormatUtil.formatCurrency(alphaStatistic?.currentAum)}
+            </AlphaValueText>
+            <AlphaValueText
+              component='div'
+              style={{
+                color: 'rgb(0 0 0 / 77%)',
+                fontWeight: 'bold',
+                marginLeft: '5px',
+              }}
+            >
+              $
+            </AlphaValueText>
+          </Stack>
+        </AppTooltip>
+
         <AlphaValueDesText component='label'>
           {t('estimated_monthly_earnings')}
         </AlphaValueDesText>

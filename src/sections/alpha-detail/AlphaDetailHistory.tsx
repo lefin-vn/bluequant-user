@@ -23,6 +23,7 @@ import Constants from '@/utils/constant';
 import { useWalletTransaction } from '@/hooks/use-wallet-transaction';
 import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import { AlphaHistoryModal } from '@/components/modal/ModalAlphaHistory';
+import { EmptyData } from '@/components/EmptyData';
 
 const TableMain = styled(TableContainer)(({ theme }) => ({
   '& th': {
@@ -126,6 +127,7 @@ export const AlphaDetailHistory = () => {
           </TableBody>
         </Table>
       </TableMain>
+      {!itemCountAlphaHistory && <EmptyData />}
       <Button
         fullWidth
         variant='outlined'

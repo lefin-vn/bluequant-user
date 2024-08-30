@@ -74,7 +74,7 @@ export const AlphaHistoryModal = ({
           </TableHead>
           <TableBody>
             {React.Children.toArray(
-              data.map((row, index) => (
+              data?.map((row, index) => (
                 <TableRow>
                   <TableCell sx={{ borderBottom: 'none' }}>
                     <Stack alignItems='flex-start'>

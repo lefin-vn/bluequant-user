@@ -10,6 +10,9 @@ class AlphaRequest extends AxiosCSRequest {
   alphaDetail = async (id): Promise<any> => {
     return await this.get(`/${id}`);
   };
+  alphaUsage = async (id, params): Promise<any> => {
+    return await this.get(`/${id}/usage`, params);
+  };
 }
 
 class AlphaAuth extends AxiosCSRequest {

@@ -99,6 +99,7 @@ const ChipStatus = styled(ChipInvestmentStatus)(({ theme }) => ({
 
 export const BotInfo = ({ bot }: { bot?: BotDto }) => {
   const [owner, setOwner] = useState<UserDto>();
+  const { myProfile } = useAppSelector(getUserSlice);
 
   // const getOwner = async (ownerId: number) => {
   //   const user = await userRequest.getInfoById(ownerId);
@@ -114,6 +115,7 @@ export const BotInfo = ({ bot }: { bot?: BotDto }) => {
   const linkToDetail = bot?.slug
     ? `/bot/${bot?.slug}_${bot?.id}`
     : `/bot/${bot?.id}`;
+  console.log(bot);
   return (
     <Stack alignItems='center' spacing={1}>
       <Avatar
@@ -134,9 +136,24 @@ export const BotInfo = ({ bot }: { bot?: BotDto }) => {
             {bot?.name || 'Bot Name'}
           </BotNameTypography>
         </NavigationLink>
-        <OwnerNameTypography component='h3'>
-          {bot?.owner?.name || bot?.creator?.name || 'Owner name'}
-        </OwnerNameTypography>
+        <NavigationLink
+          href={
+            GenerateUtil.isMyProfile(
+              myProfile?.id,
+              bot?.owner?.id || bot?.creator?.id
+            )
+              ? `/my-profile`
+              : GenerateUtil.genUserUrl(bot?.owner || bot?.creator)
+          }
+          style={{
+            textDecoration: 'none',
+            color: 'unset',
+          }}
+        >
+          <OwnerNameTypography component='h3'>
+            {bot?.owner?.name || bot?.creator?.name || 'Owner name'}
+          </OwnerNameTypography>
+        </NavigationLink>
       </Box>
     </Stack>
   );

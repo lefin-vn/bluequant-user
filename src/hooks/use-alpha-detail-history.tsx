@@ -7,7 +7,7 @@ import { TransactionType } from '@/dto/transaction-dto/transaction.enum';
 
 const useAlphaDetailHistory = (alphaId: number) => {
   const [data, setData] = useState<TransactionDto[]>([]);
-  const [itemCount, setItemCount] = useState<Number>();
+  const [itemCount, setItemCount] = useState<Number>(0);
   const [loading, setLoading] = useState(false);
   const { handleClose, open, handleOpen } = useVisible();
   const paramsDefault = {
@@ -23,8 +23,8 @@ const useAlphaDetailHistory = (alphaId: number) => {
       const response = await transactionAPI.searchTransaction({
         ...paramsDefault,
       });
-      setData(response.data as TransactionDto[]);
-      setItemCount(response.meta.itemCount);
+      setData(response?.data as TransactionDto[]);
+      setItemCount(response?.meta?.itemCount);
     };
     fetchData();
   }, []);
