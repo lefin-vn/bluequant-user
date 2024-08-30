@@ -359,11 +359,11 @@
     "save_to_the_bot_as_temporary": "Save to the bot as temporary",
     "bio": "Bio",
     "setting_composition": "Setting composition",
-    "equal_weigh": "Equal weigh",
+    "equal_weight": "Equal weight",
     "priority": "Priority",
     "total_composition_over_val": "Total composition over {value}",
     "custom_val": "Custom {value}",
     "change_avatar_val": "Change avatar {value}",
-    "copy_bot_successfully": "Copy bot successfully"
+    "copy_successfully": "Copy successfully"
   }
 }
