@@ -30,6 +30,7 @@ import { useTranslations } from 'next-intl';
 import React, { Fragment } from 'react';
 import { IThemeCustom } from '../../theme/theme';
 import { BtnEdit } from '../styles/user-investment-status-content-style';
+import { UserAddress } from '@/common/user/UserAddress';
 
 const TitleTableCell = styled(TableCell)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2,
@@ -104,37 +105,12 @@ export function UserWalletTable() {
                         </TableCell>
                         <TableCell>
                           <Stack spacing={1} alignItems='center'>
-                            <Typography
-                              variant={'body2Semi' as any}
-                              color='text.primary'
-                            >
-                              <AppTooltip
-                                className='primary'
-                                title={row.networkTransaction?.txHash}
-                                arrow
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  e.preventDefault();
-                                }}
-                              >
-                                <Box
-                                  onClick={() =>
-                                    window.open(
-                                      `${urlTransactionHash}${row.networkTransaction?.txHash}`,
-                                      '_blank',
-                                      'noopener,noreferrer'
-                                    )
-                                  }
-                                  className='hover'
-                                >
-                                  {FormatUtil.ellipsisAddress(
-                                    row.networkTransaction?.txHash as any
-                                  )}
-                                </Box>
-                              </AppTooltip>
-                            </Typography>
-                            <CopyIcon
-                              CopyValue={row.networkTransaction?.txHash}
+                            <UserAddress
+                              evmAddress={
+                                row?.networkTransaction?.txHash as string
+                              }
+                              url={`${urlTransactionHash}${row.networkTransaction?.txHash}`}
+                              showTooltip
                             />
                             {row.networkTransaction?.status ===
                               NetworkTxStatus.PENDING && (
@@ -160,38 +136,15 @@ export function UserWalletTable() {
                         <TableCell sx={{ textAlign: 'center' }}>
                           {FormatUtil.formatDate(
                             row.createdAt,
-                            Constants.formatOnlyFullDate
+                            Constants.formatDateTime
                           )}
                         </TableCell>
                         <TableCell>
-                          <Stack alignItems='center'>
-                            <Typography
-                              variant={'body2Semi' as any}
-                              color='text.primary'
-                            >
-                              <AppTooltip
-                                className='primary'
-                                title={getToAddress(row)}
-                                arrow
-                              >
-                                <Box
-                                  onClick={() =>
-                                    window.open(
-                                      `${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${getToAddress(row)}`,
-                                      '_blank',
-                                      'noopener,noreferrer'
-                                    )
-                                  }
-                                  className='hover'
-                                >
-                                  {FormatUtil.ellipsisAddress(
-                                    getToAddress(row) as string
-                                  )}
-                                </Box>
-                              </AppTooltip>
-                            </Typography>
-                            <CopyIcon CopyValue={getToAddress(row)} />
-                          </Stack>
+                          <UserAddress
+                            evmAddress={getToAddress(row)}
+                            url={`${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${getToAddress(row)}`}
+                            showTooltip
+                          />
                         </TableCell>
                         <TableCell>
                           {`${valueFee(row.networkTransaction)}`}

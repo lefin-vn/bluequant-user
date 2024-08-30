@@ -209,10 +209,7 @@ export function AlphaDetailInfo() {
 
               <NavigationLink
                 href={
-                  GenerateUtil.isMyProfile(
-                    myProfile?.id,
-                    alpha?.creator as UserDto
-                  )
+                  GenerateUtil.isMyProfile(myProfile?.id, alpha?.creator?.id)
                     ? `/my-profile`
                     : GenerateUtil.genUserUrl(alpha?.creator as UserDto)
                 }
@@ -255,10 +252,7 @@ export function AlphaDetailInfo() {
 
               <NavigationLink
                 href={
-                  GenerateUtil.isMyProfile(
-                    myProfile?.id,
-                    alpha?.creator as UserDto
-                  )
+                  GenerateUtil.isMyProfile(myProfile?.id, alpha?.creator?.id)
                     ? `/my-profile`
                     : GenerateUtil.genUserUrl(alpha?.creator as UserDto)
                 }

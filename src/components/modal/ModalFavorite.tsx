@@ -1,29 +1,26 @@
-import React, { useEffect, useState } from 'react';
-import {
-  Avatar,
-  List,
-  ListItem,
-  ListItemAvatar,
-  Typography,
-  DialogTitle,
-  Box,
-  Button,
-  Stack,
-  Skeleton,
-} from '@mui/material';
+import { UserAvatarAddress } from '@/common/user/UserAvatarAddress';
 import { UserDto } from '@/dto/user-dto/user-dto';
-import { AppModal } from './AppModal';
-import { GenerateUtil } from '@/utils/generate';
-import Constants from '@/utils/constant';
-import { AppScroll } from '../Scroll';
-import { useTranslations } from 'next-intl';
-import { NavigationLink } from '../NavigationLink';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
-import { FormatUtil } from '@/utils/format';
-import { CopyIcon } from '../icon/CopyIcon';
+import { GenerateUtil } from '@/utils/generate';
+import {
+  Avatar,
+  Box,
+  Button,
+  DialogTitle,
+  List,
+  ListItem,
+  Skeleton,
+  Stack,
+  Typography,
+} from '@mui/material';
+import { useTranslations } from 'next-intl';
+import { useEffect, useState } from 'react';
+import { NavigationLink } from '../NavigationLink';
+import { AppScroll } from '../Scroll';
+import { AppModal } from './AppModal';
 
-const SkeletonComponent = () => {
+export const SkeletonComponent = () => {
   const skeletonItems = GenerateUtil.generateSkeletonArray(4);
 
   return (
@@ -105,70 +102,16 @@ const FavoriteModal = ({
               key={index}
               sx={{ display: 'flex', justifyContent: 'space-between' }}
             >
-              <>
-                <Stack alignItems='center'>
-                  <NavigationLink
-                    href={
-                      GenerateUtil.isMyProfile(myProfile?.id, user)
-                        ? `/my-profile`
-                        : `/author/${user.name}_${user.id}`
-                    }
-                    style={{
-                      textDecoration: 'none',
-                      color: 'unset',
-                    }}
-                  >
-                    <Stack alignItems='center'>
-                      <Avatar
-                        alt={'alpha avatar'}
-                        src={
-                          GenerateUtil.url(user?.avatar) ||
-                          Constants.defaultAlphaImage
-                        }
-                      />
-                      <Typography
-                        sx={{
-                          fontWeight: 600,
-                          marginLeft: '13px',
-                          fontSize: '16px',
-                          maxWidth: '180px',
-                        }}
-                      >
-                        {user.name}
-                      </Typography>
-                    </Stack>
-                  </NavigationLink>
-
-                  <Stack
-                    alignItems='center'
-                    sx={{
-                      marginTop: '5px',
-                      marginLeft: user?.name ? '8px' : '0',
-                    }}
-                  >
-                    <Typography
-                      variant={'body2Semi' as any}
-                      sx={{
-                        fontSize: '13px',
-                      }}
-                    >
-                      <a
-                        href={`${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${user?.evmAddress}`}
-                        target='_blank'
-                        rel='noopener noreferrer'
-                        className='hover'
-                        style={{ textDecoration: 'none', color: '#000000ad' }}
-                      >
-                        {FormatUtil.ellipsisAddress(user?.evmAddress as any)}
-                      </a>
-                    </Typography>
-                    <CopyIcon CopyValue={user?.evmAddress} />
-                  </Stack>
-                </Stack>
-              </>
+              <UserAvatarAddress
+                evmAddress={user?.evmAddress}
+                name={user?.name}
+                userId={user?.id}
+                avatar={user.avatar}
+                takeAll
+              />
               <NavigationLink
                 href={
-                  GenerateUtil.isMyProfile(myProfile?.id, user)
+                  GenerateUtil.isMyProfile(myProfile?.id, user?.id)
                     ? `/my-profile`
                     : `/author/${user.name}_${user.id}`
                 }

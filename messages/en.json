@@ -57,7 +57,7 @@
     "aum_usdt": "AUM (USDT)",
     "usage": "Usage",
     "btn_seeall": "See all",
-    "alpha_history": "Alpha history",
+    "alpha_history": "Alpha History",
     "buyer_name": "Buyer name",
     "date": "Date",
     "total_aum": "Total AUM",
@@ -357,6 +357,13 @@
     "go_to_login": "Go to login page",
     "please_wait_a_moment": "Please wait a moment",
     "save_to_the_bot_as_temporary": "Save to the bot as temporary",
-    "bio": "Bio"
+    "bio": "Bio",
+    "setting_composition": "Setting composition",
+    "equal_weigh": "Equal weigh",
+    "priority": "Priority",
+    "total_composition_over_val": "Total composition over {value}",
+    "custom_val": "Custom {value}",
+    "change_avatar_val": "Change avatar {value}",
+    "copy_bot_successfully": "Copy bot successfully"
   }
 }

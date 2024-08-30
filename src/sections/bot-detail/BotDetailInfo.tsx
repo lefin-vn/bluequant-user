@@ -68,7 +68,7 @@ const BotCreatorInfo = ({ botCreatorInfo }: { botCreatorInfo: UserDto }) => {
   return (
     <NavigationLink
       href={
-        GenerateUtil.isMyProfile(myProfile?.id, botCreatorInfo)
+        GenerateUtil.isMyProfile(myProfile?.id, botCreatorInfo.id)
           ? `/my-profile`
           : GenerateUtil.genUserUrl(botCreatorInfo)
       }

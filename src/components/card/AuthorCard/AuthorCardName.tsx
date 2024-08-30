@@ -13,7 +13,7 @@ export const AuthorCardName = ({ user }: { user?: UserDto }) => {
     <StyleCardAuthorName>
       <NavigationLink
         href={
-          GenerateUtil.isMyProfile(myProfile?.id, user)
+          GenerateUtil.isMyProfile(myProfile?.id, user?.id)
             ? `/my-profile`
             : GenerateUtil.genUserUrl(user)
         }

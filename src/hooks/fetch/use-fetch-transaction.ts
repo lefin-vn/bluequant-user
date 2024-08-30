@@ -34,7 +34,6 @@ export const useFetchTransaction = (params: GetTransactionsDto) => {
       ...params,
     };
     requestParams = FilterUtils.cleanObject(requestParams);
-    console.log(requestParams);
     dispatch(getTransactionsStart(requestParams));
   };
 

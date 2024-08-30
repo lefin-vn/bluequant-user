@@ -1,9 +1,9 @@
 'use client';
-import { dataHistory } from '@/data/alpha-detail-data';
 import { FormatUtil } from '@/utils/format';
 import {
   Button,
   Paper,
+  Stack,
   Table,
   TableBody,
   TableCell,
@@ -14,8 +14,15 @@ import {
   styled,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React, { useState } from 'react';
+import React, { useContext } from 'react';
 import { CardWhiteShadow } from '@/components/card/Card';
+import useAlphaDetailHistory from '@/hooks/use-alpha-detail-history';
+import { ServerSideContext } from '@/context/ServerSideContext';
+import { UserAvatarAddress } from '@/common/user/UserAvatarAddress';
+import Constants from '@/utils/constant';
+import { useWalletTransaction } from '@/hooks/use-wallet-transaction';
+import { AppTooltip } from '@/components/tooltip/AppTooltip';
+import { AlphaHistoryModal } from '@/components/modal/ModalAlphaHistory';
 
 const TableMain = styled(TableContainer)(({ theme }) => ({
   '& th': {
@@ -33,6 +40,18 @@ const TableMain = styled(TableContainer)(({ theme }) => ({
 
 export const AlphaDetailHistory = () => {
   const t = useTranslations('index');
+  const { alpha } = useContext(ServerSideContext);
+  const { calculateAmount } = useWalletTransaction();
+  const {
+    handleClose: closeAlphaHistory,
+    handleOpen: openAlphaHistory,
+    open: visibleAlphaHistory,
+    data: dataAlphaHistory,
+    itemCount: itemCountAlphaHistory,
+    onLoadMore,
+    setLoading: setLoadingAlphaHistory,
+    loading: loadingAlphaHistory,
+  } = useAlphaDetailHistory(alpha?.id as number);
   return (
     <CardWhiteShadow sx={{ padding: 2 }} mt={2}>
       <Typography variant={'body' as any}>{t('alpha_history')}</Typography>
@@ -40,18 +59,67 @@ export const AlphaDetailHistory = () => {
         <Table aria-label='simple table'>
           <TableHead sx={{ marginBottom: '16px !important' }}>
             <TableRow>
-              <TableCell width={'40%'}>{t('buyer_name')}</TableCell>
-              <TableCell>{`${t('amount')} (USDT)`}</TableCell>
-              <TableCell>{t('date')}</TableCell>
+              <TableCell width={'50%'}>{t('buyer_name')}</TableCell>
+              <TableCell
+                sx={{ textAlign: 'center' }}
+              >{`${t('amount')} (USDT)`}</TableCell>
+              <TableCell sx={{ textAlign: 'center' }}>{t('date')}</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {React.Children.toArray(
-              dataHistory.map((row, index) => (
-                <TableRow className={index === 0 ? 'first-child' : ''}>
-                  <TableCell>{row.name}</TableCell>
-                  <TableCell>{FormatUtil.formatCurrency(row.AUM)}</TableCell>
-                  <TableCell>{`${row.Usage}`}</TableCell>
+              dataAlphaHistory.slice(0, 5).map((row, index) => (
+                <TableRow>
+                  <TableCell>
+                    <Stack alignItems='flex-start'>
+                      <UserAvatarAddress
+                        evmAddress={row?.sender?.evmAddress}
+                        name={row?.sender?.name}
+                        userId={row?.sender?.id}
+                        avatar={row?.sender?.avatar}
+                        sizeAvatar={20}
+                        fontSizeName={13}
+                        fontSizeAddress={12}
+                      />
+                    </Stack>
+                  </TableCell>
+                  <AppTooltip
+                    title={FormatUtil.formatCurrency(calculateAmount(row))}
+                    arrow
+                    className='primary'
+                  >
+                    <TableCell>
+                      <Stack alignItems='center' justifyContent='center'>
+                        <Typography
+                          sx={{
+                            textAlign: 'center',
+                            fontSize: '13px',
+                            fontWeight: '600 !important',
+                            maxWidth: '40px',
+                            cursor: 'pointer',
+                          }}
+                          className='ellipsis'
+                        >
+                          {`${FormatUtil.formatCurrency(calculateAmount(row))}`}
+                        </Typography>
+                        <span
+                          style={{
+                            color: 'rgb(0 0 0 / 77%)',
+                            fontWeight: 'normal',
+                            marginLeft: '3px',
+                          }}
+                        >
+                          $
+                        </span>
+                      </Stack>
+                    </TableCell>
+                  </AppTooltip>
+                  <TableCell>
+                    {FormatUtil.formatDate(
+                      row.createdAt,
+                      Constants.formatOnlyFullDate
+                    )}
+                  </TableCell>
                 </TableRow>
               ))
             )}
@@ -63,9 +131,19 @@ export const AlphaDetailHistory = () => {
         variant='outlined'
         color='inherit'
         sx={{ marginTop: 2 }}
+        onClick={openAlphaHistory}
       >
         {t('btn_seeall')}
       </Button>
+      <AlphaHistoryModal
+        visible={visibleAlphaHistory}
+        data={dataAlphaHistory}
+        onLoadMore={onLoadMore}
+        onClose={closeAlphaHistory}
+        itemCount={itemCountAlphaHistory as number}
+        setLoading={setLoadingAlphaHistory}
+        loading={loadingAlphaHistory}
+      />
     </CardWhiteShadow>
   );
 };

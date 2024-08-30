@@ -58,7 +58,7 @@ export const AuthorCardActionBottom = ({ author }: { author: UserDto }) => {
     <StyleCardActions>
       {isFavorite ? (
         <FavoriteButton
-          isMyProfile={GenerateUtil.isMyProfile(myProfile?.id, author)}
+          isMyProfile={GenerateUtil.isMyProfile(myProfile?.id, author?.id)}
           startIcon={loading ? '' : <DeleteIconSvg />}
           label={
             loading ? <CircularProgress size={20} /> : t('remove_favorite')
@@ -67,7 +67,7 @@ export const AuthorCardActionBottom = ({ author }: { author: UserDto }) => {
         />
       ) : (
         <FavoriteButton
-          isMyProfile={GenerateUtil.isMyProfile(myProfile?.id, author)}
+          isMyProfile={GenerateUtil.isMyProfile(myProfile?.id, author?.id)}
           startIcon={loading ? '' : <HeartFillSvg />}
           label={
             loading ? <CircularProgress size={20} /> : t('add_to_favorite')
