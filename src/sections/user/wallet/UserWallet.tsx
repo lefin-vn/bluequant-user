@@ -1,18 +1,16 @@
 import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { UserWalletMetamask } from '@/components/svgs/MypageWalletMetamask';
-import { AppToggle } from '@/components/toggle/AppToggle';
-import { GetTransactionsDto } from '@/dto/transaction-dto/transaction-dto';
 import {
-  ITransactionBtn,
   NetworkTxStatus,
   TransactionType,
 } from '@/dto/transaction-dto/transaction.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFetchTransaction } from '@/hooks/fetch/use-fetch-transaction';
 import { getTransactionSlice } from '@/redux/slices/transaction-slice';
+import { getUserSlice, getUserStatisticStart } from '@/redux/slices/user-slice';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
-import { useAppSelector } from '@/redux/store';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { FormatUtil } from '@/utils/format';
 import {
   Box,
@@ -29,10 +27,8 @@ import {
   styled,
   useMediaQuery,
 } from '@mui/material';
-import { useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
-import React, { useEffect, useState } from 'react';
-import * as Yup from 'yup';
+import React, { useEffect } from 'react';
 import { IThemeCustom } from '../../theme/theme';
 import { MainUserContentTab } from '../styles/user-component-style';
 import { UserWalletHistoryMobile } from './UserWalletHistoryMobile';
@@ -86,10 +82,18 @@ const CardWhiteShadow = styled(Box)(({ theme }) => ({
 
 type SelectState = NetworkTxStatus | 'ALL';
 
-export function UserWallet({ userInfo }: { userInfo: UserDto }) {
+export function UserWallet({
+  userInfo,
+  isMyProfile,
+}: {
+  userInfo: UserDto;
+  isMyProfile?: boolean;
+}) {
   const [status, setStatus] = React.useState<SelectState>('ALL');
   const [history, setHistory] = React.useState('ALL');
   const { usdtBalance } = useAppSelector(getWalletSlice);
+  const { statistic } = useAppSelector(getUserSlice);
+  const dispatch = useAppDispatch();
 
   const { transactions, paramsGetTransactions } =
     useAppSelector(getTransactionSlice);
@@ -99,6 +103,12 @@ export function UserWallet({ userInfo }: { userInfo: UserDto }) {
   });
 
   const t = useTranslations('index');
+
+  useEffect(() => {
+    !statistic?.id &&
+      userInfo.id &&
+      dispatch(getUserStatisticStart({ id: userInfo.id }));
+  }, [statistic?.id, userInfo.id]);
 
   // const handleSubmitFilter = (data: any) => {};
 
@@ -185,12 +195,14 @@ export function UserWallet({ userInfo }: { userInfo: UserDto }) {
                       color={'#1976d2'}
                       component='span'
                     >
-                      50,000
+                      {FormatUtil.formatCurrency(statistic?.currentAum, 0)}
                     </Typography>
                   </Stack>
-                  <Button className='custom' variant='contained'>
-                    {t('withdraw')}
-                  </Button>
+                  {isMyProfile && (
+                    <Button className='custom' variant='contained'>
+                      {t('withdraw')}
+                    </Button>
+                  )}
                 </Stack>
               </CardWhiteShadow>
               <CardWhiteShadow>
@@ -204,7 +216,7 @@ export function UserWallet({ userInfo }: { userInfo: UserDto }) {
                       component='span'
                       color={'#1976d2'}
                     >
-                      50,000
+                      {FormatUtil.formatCurrency(statistic?.depositAmount, 0)}
                     </Typography>
                   </Stack>
                   <InvestmentPopover />

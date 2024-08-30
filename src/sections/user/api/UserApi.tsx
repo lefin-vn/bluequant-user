@@ -2,11 +2,16 @@ import React, { Fragment } from 'react';
 
 import { CardWhiteShadow } from '@/components/card/Card';
 import { EmptyData } from '@/components/EmptyData';
-import { AppPagination } from '@/components/Pagination';
 import { FormikInputDate } from '@/components/formik/FormikInputDate';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { ModalCreateApi } from '@/components/modal/ModalCreateApi';
+import { AppPagination } from '@/components/Pagination';
 import { DeleteIconSvg } from '@/components/svgs/DeleteIcon';
 import { TopAuthorData } from '@/data/top-author-data';
+import { UserDto } from '@/dto/user-dto/user-dto';
+import { useFetchApiKeyList } from '@/hooks/fetch/use-fetch-api-key-list';
+import { getApiKeySlice } from '@/redux/slices/api-key-slice';
+import { useAppSelector } from '@/redux/store';
 import {
   Box,
   Button,
@@ -27,13 +32,31 @@ import {
 import { useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
 import { MainUserContentTab } from '../styles/user-component-style';
-import { ModalCreateApi } from '@/components/modal/ModalCreateApi';
+import { RegexUtils } from '@/utils/regex';
 
-export const UserApi = () => {
+export const UserApi = ({
+  userInfo,
+  isMyProfile = false,
+}: {
+  userInfo: UserDto;
+  isMyProfile?: boolean;
+}) => {
   const t = useTranslations('index');
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
+
+  const { paramsGetApiKeyList, apiKeyList } = useAppSelector(getApiKeySlice);
+
+  const {
+    handleChangePage,
+    handleChangeSort,
+    handleFilter,
+    handleChangeStatus,
+  } = useFetchApiKeyList({
+    ...paramsGetApiKeyList,
+    userId: userInfo.id,
+  });
 
   const alginNumber = isSmDown ? 'left' : 'right';
   const formik = useFormik({
@@ -44,14 +67,18 @@ export const UserApi = () => {
   return (
     <MainUserContentTab>
       <CardWhiteShadow>
-        <Stack
-          justifyContent='space-between'
-          alignItems={'center'}
-          sx={{ mb: 1 }}
-        >
-          <Typography variant={'title1Semi' as any}>{t('api_list')}</Typography>
-          <ModalCreateApi />
-        </Stack>
+        {isMyProfile && (
+          <Stack
+            justifyContent='space-between'
+            alignItems={'center'}
+            sx={{ mb: 1 }}
+          >
+            <Typography variant={'title1Semi' as any}>
+              {t('api_list')}
+            </Typography>
+            <ModalCreateApi />
+          </Stack>
+        )}
         <Box sx={{ display: 'flex', marginBottom: '16px' }}>
           <Box sx={{ flex: '0 1 500px' }}>
             <Stack spacing={{ xs: 1 }} useFlexGap flexWrap={'wrap-reverse'}>
@@ -80,7 +107,7 @@ export const UserApi = () => {
 
         <TableContainer className='app-table' component={Paper}>
           <Table sx={{ minWidth: 900 }} aria-label='simple table'>
-            {TopAuthorData && TopAuthorData?.length > 0 ? (
+            {apiKeyList && apiKeyList?.data?.length > 0 ? (
               <>
                 <TableHead>
                   <TableRow>
@@ -108,7 +135,7 @@ export const UserApi = () => {
                 </TableHead>
                 <TableBody>
                   {React.Children.toArray(
-                    TopAuthorData.map((row, index) => (
+                    apiKeyList?.data.map((row, index) => (
                       <TableRow
                         sx={{
                           borderBottom: '1px solid #DCDCDC',
@@ -121,7 +148,7 @@ export const UserApi = () => {
                         >
                           <Box style={{ paddingBottom: '20px' }}>
                             <Typography variant={'body2Semi' as any}>
-                              Name
+                              {row.name || ''}
                             </Typography>
                           </Box>
                         </TableCell>
@@ -132,7 +159,7 @@ export const UserApi = () => {
                         >
                           <Box style={{ paddingBottom: '20px' }}>
                             <Typography variant={'body2Semi' as any}>
-                              8237f4...as1
+                              {RegexUtils.hiddenString(row.apiKey)}
                             </Typography>
                           </Box>
                         </TableCell>
@@ -143,7 +170,7 @@ export const UserApi = () => {
                         >
                           <Box style={{ paddingBottom: '20px' }}>
                             <Typography variant={'body2Semi' as any}>
-                              823******************as1
+                              {RegexUtils.hiddenString(row.secretKey)}
                             </Typography>
                           </Box>
                         </TableCell>
@@ -154,7 +181,7 @@ export const UserApi = () => {
                         >
                           <Box style={{ paddingBottom: '20px' }}>
                             <Typography variant={'body2Semi' as any}>
-                              823******************as1
+                              {RegexUtils.hiddenString(row.passphrase)}
                             </Typography>
                           </Box>
                         </TableCell>
@@ -178,13 +205,15 @@ export const UserApi = () => {
                             </Button>
                           </Box>
                         </TableCell>
-                        <TableCell align={alginNumber} sx={{ width: '5%' }}>
-                          <AppSvgIcon
-                            width={24}
-                            height={24}
-                            icon={DeleteIconSvg()}
-                          />
-                        </TableCell>
+                        {isMyProfile && (
+                          <TableCell align={alginNumber} sx={{ width: '5%' }}>
+                            <AppSvgIcon
+                              width={24}
+                              height={24}
+                              icon={DeleteIconSvg()}
+                            />
+                          </TableCell>
+                        )}
                       </TableRow>
                     ))
                   )}
@@ -195,9 +224,15 @@ export const UserApi = () => {
             )}
           </Table>
         </TableContainer>
-        <Fragment>
-          <AppPagination callbackChangePage={() => {}} count={10} page={1} />
-        </Fragment>
+        {!!apiKeyList?.meta?.itemCount && (
+          <Fragment>
+            <AppPagination
+              callbackChangePage={handleChangePage}
+              count={apiKeyList.meta.pageCount}
+              page={apiKeyList.meta.page + 1}
+            />
+          </Fragment>
+        )}
       </CardWhiteShadow>
     </MainUserContentTab>
   );

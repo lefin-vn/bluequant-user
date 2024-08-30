@@ -16,6 +16,7 @@ export class SSRequest {
   static botAuthUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/bot-auth`;
   static algorithmUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/algorithm`;
   static apiKeyAuthUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/api_key-auth`;
+  static apiKeyUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/api_key`;
 
   // revalidate
   static reRenderExample = Number(process.env.REVALIDATE_ALPHA_LIST);

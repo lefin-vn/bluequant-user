@@ -12,8 +12,17 @@ import {
   UserSubTabContainer,
 } from '../styles/user-component-style';
 import { UserBotTemporaryList } from './UserBotTemporaryList';
+import { UserDto } from '@/dto/user-dto/user-dto';
 
-export const UserBot = ({ relativePathUrl }: { relativePathUrl: string }) => {
+export const UserBot = ({
+  userInfo,
+  relativePathUrl,
+  isMyProfile,
+}: {
+  userInfo: UserDto;
+  relativePathUrl: string;
+  isMyProfile?: boolean;
+}) => {
   const t = useTranslations('index');
   const searchParams = useSearchParams();
 
@@ -70,33 +79,40 @@ export const UserBot = ({ relativePathUrl }: { relativePathUrl: string }) => {
               }}
             />
           )}
-          <Button
-            className='custom'
-            variant='outlined'
-            onClick={() =>
-              dispatch(
-                setModalFullLayout({
-                  visible: true,
-                  modalLayout: ModalLayout.CREATE_BOT,
-                })
-              )
-            }
-          >
-            {t('create_bot')}
-          </Button>
+          {isMyProfile && (
+            <Button
+              className='custom'
+              variant='outlined'
+              onClick={() =>
+                dispatch(
+                  setModalFullLayout({
+                    visible: true,
+                    modalLayout: ModalLayout.CREATE_BOT,
+                  })
+                )
+              }
+            >
+              {t('create_bot')}
+            </Button>
+          )}
         </Stack>
       </UserSubTabContainer>
       <MainUserContentTab>
         {botOwnerTab === IUserBotBtn.CREATED_BOT &&
           botStatus === IUserCreatedBotBtn.REGULAR_BOT && (
-            <BotListShare isMyProfile />
+            <BotListShare isMyProfile={isMyProfile} userInfo={userInfo} />
           )}
 
         {botOwnerTab === IUserBotBtn.CREATED_BOT &&
           botStatus === IUserCreatedBotBtn.TEMPORARY_BOT && (
-            <UserBotTemporaryList />
+            <UserBotTemporaryList
+              isMyProfile={isMyProfile}
+              userInfo={userInfo}
+            />
           )}
-        {botOwnerTab === IUserBotBtn.COPIED_BOT && <BotListShare isMyProfile />}
+        {botOwnerTab === IUserBotBtn.COPIED_BOT && (
+          <BotListShare isMyProfile={isMyProfile} userInfo={userInfo} />
+        )}
       </MainUserContentTab>
     </Fragment>
   );

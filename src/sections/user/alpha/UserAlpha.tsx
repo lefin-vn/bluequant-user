@@ -1,32 +1,37 @@
 import { AlphaListShare } from '@/common/alpha/AlphaListShare';
 import { AppToggle } from '@/components/toggle/AppToggle';
+import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
+import { UserDto } from '@/dto/user-dto/user-dto';
+import { IUserAlphaBtn } from '@/dto/user-dto/user.enum';
 import { useVisible } from '@/hooks/use-visible';
 import { Button } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { Fragment, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { Fragment } from 'react';
 import { CreateAlphaModal } from '../modal-create-alpha/CreateAlphaModal';
 import {
   MainUserContentTab,
   UserSubTabContainer,
 } from '../styles/user-component-style';
-import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
-import { useAppSelector } from '@/redux/store';
-import { getUserSlice } from '@/redux/slices/user-slice';
-import { useSearchParams } from 'next/navigation';
-import { IUserAlphaBtn } from '@/dto/user-dto/user.enum';
 import { AlphaHistory } from './AlphaHistory';
 
-export const UserAlpha = ({ userInfo, relativePathUrl }) => {
+export const UserAlpha = ({
+  userInfo,
+  relativePathUrl,
+  isMyProfile = false,
+}: {
+  userInfo: UserDto;
+  relativePathUrl: string;
+  isMyProfile?: boolean;
+}) => {
   const t = useTranslations('index');
-  const { myProfile } = useAppSelector(getUserSlice);
-
   const searchParams = useSearchParams();
 
   const alphaOwnerTabParams = searchParams?.get('alphaOwnerTab');
 
-  const alphaOwnertab = alphaOwnerTabParams || IUserAlphaBtn.CREATED_ALPHA;
+  const alphaOwnerTab = alphaOwnerTabParams || IUserAlphaBtn.CREATED_ALPHA;
 
-  const isOwnerFilter = alphaOwnertab === IUserAlphaBtn.OWNED_ALPHA;
+  const isOwnerFilter = alphaOwnerTab === IUserAlphaBtn.OWNED_ALPHA;
 
   const query: GetAlphaListDto = {
     status: undefined,
@@ -49,7 +54,7 @@ export const UserAlpha = ({ userInfo, relativePathUrl }) => {
         <AppToggle
           width={450}
           onChange={onChangeAlphaOwnerTab}
-          defaultValue={alphaOwnertab}
+          defaultValue={alphaOwnerTab}
           data={{
             ariaLabel: 'user alpha tab toggle',
             options: [
@@ -59,16 +64,22 @@ export const UserAlpha = ({ userInfo, relativePathUrl }) => {
             ],
           }}
         />
-        <Button onClick={openCreateAlpha} className='custom' variant='outlined'>
-          {t('create_new_alpha')}
-        </Button>
+        {!!isMyProfile && (
+          <Button
+            onClick={openCreateAlpha}
+            className='custom'
+            variant='outlined'
+          >
+            {t('create_new_alpha')}
+          </Button>
+        )}
       </UserSubTabContainer>
       <MainUserContentTab>
-        {(alphaOwnertab === IUserAlphaBtn.CREATED_ALPHA ||
-          alphaOwnertab === IUserAlphaBtn.OWNED_ALPHA) && (
-          <AlphaListShare params={query} tab={alphaOwnertab} isOnProfile />
+        {(alphaOwnerTab === IUserAlphaBtn.CREATED_ALPHA ||
+          alphaOwnerTab === IUserAlphaBtn.OWNED_ALPHA) && (
+          <AlphaListShare params={query} tab={alphaOwnerTab} isOnProfile />
         )}
-        {alphaOwnertab === IUserAlphaBtn.ALPHA_HISTORY && (
+        {alphaOwnerTab === IUserAlphaBtn.ALPHA_HISTORY && (
           <AlphaHistory userInfo={userInfo} />
         )}
       </MainUserContentTab>
