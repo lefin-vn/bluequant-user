@@ -1,7 +1,8 @@
-import { ApiKeyDto, SearchApiKeyDto } from '@/dto/api-key/api-key-dto';
+import { ApiKeyDto } from '@/dto/api-key/api-key-dto';
 import { ErrorAction, PageDto } from '@/dto/common.dto';
 import { createSlice } from '@reduxjs/toolkit';
 import { RootState } from '../store';
+import { SearchApiKeyDto } from '@/dto/api-key/search-api-key.dto';
 
 export type IApiKeySlice = {
   paramsGetApiKeyList: SearchApiKeyDto;
