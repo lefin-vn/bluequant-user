@@ -1,3 +1,4 @@
+import { BalanceLabelValue } from '@/common/info/BalanceLabelValue';
 import { AppBackdrop } from '@/components/AppBackdrop';
 import { EmptyData } from '@/components/EmptyData';
 import { NavigationLink } from '@/components/NavigationLink';
@@ -35,7 +36,6 @@ import {
   BtnModalSave,
   CapitalModalInput,
   ChipStatus,
-  LabelBalance,
   LabelModalInput,
   LabelMount,
   LabelNameBot,
@@ -43,9 +43,14 @@ import {
   TitleTableCell,
 } from '../styles/user-investment-table-style';
 import { RenderStatusContent } from './UserInvestmentStatusContent';
-import { BalanceLabelValue } from '@/common/info/BalanceLabelValue';
 
-export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
+export function UserInvestmentTable({
+  data,
+  isMyProfile = false,
+}: {
+  data: BotUserStatistics[];
+  isMyProfile?: boolean;
+}) {
   const [inputValueCapital, setInputValueCapital] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { usdtBalance } = useAppSelector(getWalletSlice);
@@ -197,20 +202,22 @@ export function UserInvestmentTable({ data }: { data: BotUserStatistics[] }) {
                             : `+${Math.abs(Number(row?.lastSevenDays)) || 0}%`}
                         </Typography>
                       </TitleAmount>
-                      <TableCell>
-                        <Stack gap={2}>
-                          <RenderStatusContent
-                            status={row.status}
-                            handleOpenAjustInvestment={() =>
-                              handleOpenAjustInvestment(row)
-                            }
-                            handleUpdateStatus={(value) =>
-                              handleUpdateStatus(row, value)
-                            }
-                            t={t}
-                          />
-                        </Stack>
-                      </TableCell>
+                      {isMyProfile && (
+                        <TableCell>
+                          <Stack gap={2}>
+                            <RenderStatusContent
+                              status={row.status}
+                              handleOpenAjustInvestment={() =>
+                                handleOpenAjustInvestment(row)
+                              }
+                              handleUpdateStatus={(value) =>
+                                handleUpdateStatus(row, value)
+                              }
+                              t={t}
+                            />
+                          </Stack>
+                        </TableCell>
+                      )}
                     </TableRow>
                   ))
                 )}

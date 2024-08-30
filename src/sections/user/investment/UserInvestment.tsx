@@ -1,4 +1,11 @@
 import { CardWhiteShadow } from '@/components/card/Card';
+import { AppPagination } from '@/components/Pagination';
+import { BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
+import { UserDto } from '@/dto/user-dto/user-dto';
+import { useFetchBotTransaction } from '@/hooks/fetch/use-fetch-bot-transaction';
+import { getBotSlice } from '@/redux/slices/bot-slice';
+import { useAppSelector } from '@/redux/store';
+import { FormatUtil } from '@/utils/format';
 import {
   MenuItem,
   Select,
@@ -10,14 +17,8 @@ import {
 import { useTranslations } from 'next-intl';
 import React from 'react';
 import { IThemeCustom } from '../../theme/theme';
-import { UserInvestmentTable } from './UserInvestmentTable';
 import { MainUserContentTab } from '../styles/user-component-style';
-import { useFetchBotTransaction } from '@/hooks/fetch/use-fetch-bot-transaction';
-import { useAppSelector } from '@/redux/store';
-import { getBotSlice } from '@/redux/slices/bot-slice';
-import { BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
-import { FormatUtil } from '@/utils/format';
-import { AppPagination } from '@/components/Pagination';
+import { UserInvestmentTable } from './UserInvestmentTable';
 
 const TitleTotal = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -34,7 +35,13 @@ const InvestmentCardWhiteShadow = styled(CardWhiteShadow)(() => ({
   borderRadius: 8,
 })) as typeof CardWhiteShadow;
 
-export function UserInvestment() {
+export function UserInvestment({
+  userInfo,
+  isMyProfile = false,
+}: {
+  userInfo: UserDto;
+  isMyProfile?: boolean;
+}) {
   const [status, setStatus] = React.useState<BotTransactionStatus | 'all'>(
     'all'
   );
@@ -42,9 +49,10 @@ export function UserInvestment() {
   const t = useTranslations('index');
   const { botTransactions, paramsGetBotTransaction } =
     useAppSelector(getBotSlice);
-  const { handleFilter, handleChangePage } = useFetchBotTransaction(
-    paramsGetBotTransaction
-  );
+  const { handleFilter, handleChangePage } = useFetchBotTransaction({
+    ...paramsGetBotTransaction,
+    userId: userInfo.id,
+  });
 
   const handleChangeSelectStatus = (event: SelectChangeEvent) => {
     setStatus(event.target.value as any);
@@ -88,12 +96,15 @@ export function UserInvestment() {
           <Stack flexDirection='column' gap={0.5}>
             <TitleTotal component='span'>{t('total_investment')}</TitleTotal>
             <LabelAmount>
-              {`${FormatUtil.formatCurrency(totalInvest)} `}
+              {`${FormatUtil.formatCurrency(totalInvest, 0)} `}
               <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
             </LabelAmount>
           </Stack>
         </Stack>
-        <UserInvestmentTable data={botTransactions.data} />
+        <UserInvestmentTable
+          data={botTransactions.data}
+          isMyProfile={isMyProfile}
+        />
         {!!botTransactions?.meta?.itemCount && (
           <AppPagination
             callbackChangePage={handleChangePage}

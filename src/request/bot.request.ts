@@ -22,6 +22,14 @@ class BotRequest extends AxiosCSRequest {
   getAumHistories = async (id: number, params: any): Promise<any> => {
     return await this.get(`/${id}/aum-histories`, params);
   };
+
+  getTotalInvestUser = async (id?: number): Promise<number> => {
+    return await this.get(`/${id}/total-invest`);
+  };
+
+  getBotTransaction = async (params: GetBotTransactionDto): Promise<any> => {
+    return await this.get(`/bot-transaction/search`, params);
+  };
 }
 
 class BotAuthRequest extends AxiosCSRequest {
@@ -39,10 +47,6 @@ class BotAuthRequest extends AxiosCSRequest {
 
   withdraw = async (id, data): Promise<any> => {
     return await this.post(`/${id}/withdraw`, data);
-  };
-
-  getBotTransaction = async (params: GetBotTransactionDto): Promise<any> => {
-    return await this.get(`/bot-transaction/search`, params);
   };
 
   updateBotTransaction = async (id, data): Promise<any> => {

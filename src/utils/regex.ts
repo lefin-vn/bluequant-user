@@ -14,4 +14,17 @@ export class RegexUtils {
     ); // validate fragment locator
     return !!urlPattern.test(urlString);
   };
+
+  static hiddenString = (inputString: string) => {
+    if (!inputString) return '';
+    const totalLength = inputString.length;
+    if (totalLength < 12) return inputString;
+    const visibleStart = 4; // Số ký tự đầu cần giữ lại
+    const visibleEnd = 4; // Số ký tự cuối cần giữ lại
+    const hiddenString =
+      inputString.substring(0, visibleStart) +
+      '*'.repeat(totalLength - visibleStart - visibleEnd) +
+      inputString.substring(totalLength - visibleEnd);
+    return hiddenString;
+  };
 }

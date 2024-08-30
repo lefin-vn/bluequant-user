@@ -1,4 +1,5 @@
-import { AlphaDto, GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
+import { SearchApiKeyDto } from '@/dto/api-key/api-key-dto';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { PageDto } from '@/dto/common.dto';
 import { AxiosCSRequest } from './base/axios';
 import { SSRequest } from './base/server-side';
@@ -9,4 +10,11 @@ class ApiKeyAuth extends AxiosCSRequest {
   };
 }
 
+class ApiKeyRequest extends AxiosCSRequest {
+  search = async (params: SearchApiKeyDto): Promise<PageDto<BotDto>> => {
+    return await this.get('/search', params);
+  };
+}
+
 export const apiKeyAuthRequest = new ApiKeyAuth(SSRequest.apiKeyAuthUrl);
+export const apiKeyRequest = new ApiKeyRequest(SSRequest.apiKeyUrl);

@@ -67,7 +67,9 @@ function AlphaCardComponent({
         buyAlpha={buyAlpha}
         showBtnBuy={showBtnBuy}
       />
-      {isShowBottomStatus && <BottomStatus status={alpha?.status} />}
+      {isShowBottomStatus && isOnProfile && (
+        <BottomStatus status={alpha?.status} />
+      )}
     </StyleAlphaCard>
   );
 }

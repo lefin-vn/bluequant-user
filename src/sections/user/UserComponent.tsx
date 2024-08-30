@@ -10,7 +10,6 @@ import { GenerateUtil } from '@/utils/generate';
 import { Theme, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
-import { useDispatch } from 'react-redux';
 import { UserContent } from './UserContent';
 import { UserTab } from './UserTab';
 import { UserAlpha } from './alpha/UserAlpha';
@@ -33,8 +32,6 @@ export const UserComponent = ({
 }) => {
   // #toDo: call api user information and get
   const t = useTranslations('index');
-
-  const dispatch = useDispatch();
 
   const searchParams = useSearchParams();
   const router = useIntlRouter();
@@ -63,21 +60,37 @@ export const UserComponent = ({
                 ? router.push(relativePathUrl)
                 : router.push(`${relativePathUrl}?tab=${tab}`);
             }}
+            isMyProfile={isMyProfile}
           />
 
           {tab === IUserPageTab.OVERVIEW && (
             <UserOverview userInfo={userInfo} />
           )}
           {tab === IUserPageTab.BOT && (
-            <UserBot relativePathUrl={relativePathUrl} />
+            <UserBot
+              relativePathUrl={relativePathUrl}
+              isMyProfile={isMyProfile}
+            />
           )}
-          {tab === IUserPageTab.WALLET && <UserWallet userInfo={userInfo} />}
+          {tab === IUserPageTab.WALLET && (
+            <UserWallet userInfo={userInfo} isMyProfile={isMyProfile} />
+          )}
           {tab === IUserPageTab.INVESTMENT &&
-            (isSmDown ? <UserInvestmentMobile /> : <UserInvestment />)}
+            (isSmDown ? (
+              <UserInvestmentMobile userInfo={userInfo} />
+            ) : (
+              <UserInvestment userInfo={userInfo} isMyProfile={isMyProfile} />
+            ))}
           {tab === IUserPageTab.ALPHA && (
-            <UserAlpha userInfo={userInfo} relativePathUrl={relativePathUrl} />
+            <UserAlpha
+              isMyProfile={isMyProfile}
+              userInfo={userInfo}
+              relativePathUrl={relativePathUrl}
+            />
           )}
-          {tab === IUserPageTab.API && <UserApi />}
+          {tab === IUserPageTab.API && (
+            <UserApi userInfo={userInfo} isMyProfile={isMyProfile} />
+          )}
           {tab === IUserPageTab.FAVORITE && <UserFavorite />}
         </UserContent>
       </DefaultLayout>

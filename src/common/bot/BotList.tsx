@@ -3,6 +3,7 @@
 import { FormSearchBots } from '@/components/form/FormSearchBot';
 import { AppGrid } from '@/components/Grid';
 import { AppPagination } from '@/components/Pagination';
+import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotStatus, GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
 import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
 import { getBotSlice } from '@/redux/slices/bot-slice';
@@ -12,27 +13,27 @@ import { BotListByStatistic } from '@/sections/bot-list/BotListByPerformanceStat
 import { BotListMobileHeader } from '@/sections/bot-list/BotListMobileHeader';
 import { BotListTopWrap } from '@/sections/bot-list/BotListTopWrap';
 import { Hidden, LinearProgress, Theme, useMediaQuery } from '@mui/material';
-import { Fragment } from 'react';
+import { Fragment, useContext } from 'react';
 
 export const BotListShare = ({
-  creatorId = undefined,
   isMyProfile = false,
 }: {
-  creatorId?: number;
   isMyProfile?: boolean;
 }) => {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
 
+  const { user } = useContext(ServerSideContext);
   const { myProfile } = useAppSelector(getUserSlice);
+  const creatorId = isMyProfile ? myProfile?.id : user?.id;
 
   const { botList, loadingGetBotList, paramsGetBotList } =
     useAppSelector(getBotSlice);
 
   const { handleChangePage, handleChangeSort, formik } = useFetchBotList({
     status: BotStatus.REGULAR,
-    creatorId: creatorId || myProfile?.id,
+    creatorId,
   });
 
   return (
@@ -59,7 +60,11 @@ export const BotListShare = ({
         </Hidden>
         {loadingGetBotList && <LinearProgress sx={{ marginBottom: 2 }} />}
         <Fragment>
-          <BotListByStatistic bots={botList.data} isMyProfile={isMyProfile} />
+          <BotListByStatistic
+            bots={botList.data}
+            isMyProfile={isMyProfile}
+            creatorId={creatorId}
+          />
           {!!botList?.meta?.itemCount && (
             <AppPagination
               callbackChangePage={handleChangePage}

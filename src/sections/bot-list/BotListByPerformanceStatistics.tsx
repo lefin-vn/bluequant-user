@@ -3,21 +3,21 @@
 import { EmptyData } from '@/components/EmptyData';
 import { AppGrid } from '@/components/Grid';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
-import { PageDto } from '@/dto/common.dto';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppSelector } from '@/redux/store';
 import { Box } from '@mui/material';
-import { useSearchParams } from 'next/navigation';
 import React, { memo } from 'react';
 import LazyLoad from 'react-lazyload';
 import { BotCard } from './BotCard';
-import { useAppSelector } from '@/redux/store';
-import { getUserSlice } from '@/redux/slices/user-slice';
 
 const BotListByStatisticBase = ({
   bots,
   isMyProfile,
+  creatorId = undefined,
 }: {
   bots: BotDto[];
   isMyProfile?: boolean;
+  creatorId?: number;
 }) => {
   const { myProfile } = useAppSelector(getUserSlice);
 
@@ -37,7 +37,7 @@ const BotListByStatisticBase = ({
                     bot={item}
                     isMyProfile={isMyProfile}
                     botUserStatistic={item?.botUserStatistics?.find(
-                      (value) => value.userId === myProfile?.id
+                      (value) => value.userId === creatorId || myProfile?.id
                     )}
                   />
                 </LazyLoad>

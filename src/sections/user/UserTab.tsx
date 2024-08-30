@@ -21,9 +21,11 @@ import {
 export const UserTab = ({
   changeTab,
   tab,
+  isMyProfile,
 }: {
   tab: IUserPageTab;
   changeTab: (tab: IUserPageTab) => void;
+  isMyProfile?: boolean;
 }) => {
   const t = useTranslations('index');
   const theme = useTheme();
@@ -48,7 +50,9 @@ export const UserTab = ({
             <TabElement label={t('overview')} value={IUserPageTab.OVERVIEW} />
             <TabElement label={t('bot')} value={IUserPageTab.BOT} />
             <TabElement label={t('alpha')} value={IUserPageTab.ALPHA} />
-            <TabElement label={t('favorite')} value={IUserPageTab.FAVORITE} />
+            {!!isMyProfile && (
+              <TabElement label={t('favorite')} value={IUserPageTab.FAVORITE} />
+            )}
             <TabElement label={t('wallet')} value={IUserPageTab.WALLET} />
             <TabElement
               label={t('investment')}

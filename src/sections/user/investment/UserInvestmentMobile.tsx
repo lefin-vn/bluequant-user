@@ -39,21 +39,23 @@ import { RenderStatusContent } from './UserInvestmentStatusContent';
 import { AppPagination } from '@/components/Pagination';
 import { AppBackdrop } from '@/components/AppBackdrop';
 import { BotTransactionAction } from '@/dto/bot-dto/bot.enum';
+import { UserDto } from '@/dto/user-dto/user-dto';
 
 const LabelLastSevenDay = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.title2Semi,
   marginTop: 12,
   marginBottom: 24,
 })) as typeof Typography;
-export function UserInvestmentMobile() {
+export function UserInvestmentMobile({ userInfo }: { userInfo: UserDto }) {
   const t = useTranslations('index');
   const [status, setStatus] = React.useState('all');
   const [inputValueCapital, setInputValueCapital] = useState('');
   const { botTransactions, paramsGetBotTransaction } =
     useAppSelector(getBotSlice);
-  const { handleFilter, handleChangePage } = useFetchBotTransaction(
-    paramsGetBotTransaction
-  );
+  const { handleFilter, handleChangePage } = useFetchBotTransaction({
+    ...paramsGetBotTransaction,
+    userId: userInfo.id,
+  });
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useAppDispatch();
 
@@ -129,7 +131,7 @@ export function UserInvestmentMobile() {
         <Stack flexDirection='column' gap={3}>
           <TitleTotal component='span'>{t('total_invest')}</TitleTotal>
           <LabelAmount>
-            {FormatUtil.convertCurrency(totalInvest)} USDT
+            {FormatUtil.convertCurrency(totalInvest) || 0} USDT
           </LabelAmount>
         </Stack>
       </CardWhiteShadow>
