@@ -137,9 +137,11 @@ export function UserInvestmentTable({
                   <TitleTableCell sx={{ width: '15%' }}>
                     {t('last_7_days')}
                   </TitleTableCell>
-                  <TitleTableCell sx={{ width: '30%' }}>
-                    {t('actions')}
-                  </TitleTableCell>
+                  {isMyProfile && (
+                    <TitleTableCell sx={{ width: '30%' }}>
+                      {t('actions')}
+                    </TitleTableCell>
+                  )}
                 </TableRow>
               </TableHead>
               <TableBody>

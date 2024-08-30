@@ -52,7 +52,7 @@ export const UserComponent = ({
       <DefaultLayout background={isSmDown ? '#FCFCFC' : '#F4F4F4'}>
         <BreadCrumbsNav />
         <ProfileBannerShare isMyProfile={isMyProfile} user={userInfo} />
-        <UserContent userInfo={userInfo}>
+        <UserContent userInfo={userInfo} isMyProfile={isMyProfile}>
           <UserTab
             tab={tab}
             changeTab={(tab: IUserPageTab) => {

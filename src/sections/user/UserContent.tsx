@@ -5,22 +5,22 @@ import {
 } from '@/components/card/Container';
 import { FormikInputField } from '@/components/formik/FormikInputField';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import FavoriteModal from '@/components/modal/ModalFavorite';
 import { BadgeCameraSvg } from '@/components/svgs/BadgeCamera';
 import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
 import { FacebookSvg } from '@/components/svgs/Facebook';
 import { InstagramSvg } from '@/components/svgs/Instagram';
 import { LinkedinSvg } from '@/components/svgs/Linkedin';
 import { TwitterSvg } from '@/components/svgs/Twitter';
-import { UserDto } from '@/dto/user-dto/user-dto';
+import useUserFavorite from '@/hooks/use-favorite-user';
 import { useVisible } from '@/hooks/use-visible';
-import { getMyProfileStart, getUserSlice } from '@/redux/slices/user-slice';
-import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { getMyProfileStart } from '@/redux/slices/user-slice';
+import { useAppDispatch } from '@/redux/store';
 import { userAuthRequest } from '@/request/user.request';
 import { IThemeCustom } from '@/sections/theme/theme';
 import Constants from '@/utils/constant';
 import { GenerateUtil } from '@/utils/generate';
 import {
-  Alert,
   Badge,
   Box,
   Button,
@@ -48,9 +48,6 @@ import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { UserAvatar } from './styles/user-component-style';
-import useUserFavorite from '@/hooks/use-favorite-user';
-import FavoriteModal from '@/components/modal/ModalFavorite';
-import { text } from 'stream/consumers';
 
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -90,7 +87,7 @@ const UserAvatarInfo = ({
         onClick={() => handleOpen()}
         className='hover'
       >
-        {`${totalFavourite} favourites` || '0 favourites'}
+        {`${totalFavourite || 0} favorites`}
       </Typography>
     </Stack>
   );
@@ -100,10 +97,12 @@ const UserChildContent = ({
   children,
   userInfo,
   isSmDown,
+  isMyProfile,
 }: {
   children: any;
   userInfo: any;
   isSmDown: boolean;
+  isMyProfile?: boolean;
 }) => {
   const {
     open: visibleModalEditProflile,
@@ -129,7 +128,6 @@ const UserChildContent = ({
   const dispatch = useAppDispatch();
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const { myProfile } = useAppSelector(getUserSlice);
   const t = useTranslations('index');
 
   const handleUpdateProfile = async (data) => {
@@ -206,15 +204,14 @@ const UserChildContent = ({
           <Badge
             overlap='circular'
             anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-            badgeContent={<BadgeCameraSvg />}
-            onClick={openChangeAvatar}
+            badgeContent={isMyProfile ? <BadgeCameraSvg /> : <></>}
+            onClick={() => isMyProfile && openChangeAvatar()}
             sx={{ cursor: 'pointer' }}
           >
             <UserAvatar
               alt={'user avatar'}
               src={
-                GenerateUtil.url(myProfile?.avatar) ||
-                Constants.defaultUserImage
+                GenerateUtil.url(userInfo?.avatar) || Constants.defaultUserImage
               }
               sx={{
                 width: '100px !important',
@@ -232,46 +229,48 @@ const UserChildContent = ({
                 cursor: 'pointer',
                 width: 150,
                 [`&:hover .${boxClasses.root}`]: {
-                  opacity: 1,
+                  opacity: isMyProfile ? 1 : 0,
                 },
                 [`&:hover .${avatarClasses.root}`]: {
-                  filter: 'brightness(50%)',
+                  filter: isMyProfile ? 'brightness(50%)' : '',
                 },
               }}
-              onClick={openChangeAvatar}
+              onClick={() => isMyProfile && openChangeAvatar()}
             >
               <UserAvatar
                 className='user-avatar'
                 alt={'user avatar'}
                 src={
-                  GenerateUtil.url(myProfile?.avatar) ||
+                  GenerateUtil.url(userInfo?.avatar) ||
                   Constants.defaultUserImage
                 }
                 sx={{ width: 150, height: 150, border: '2px solid #ffffff' }}
               />
-              <Box
-                sx={{
-                  position: 'absolute',
-                  top: '50%',
-                  left: '50%',
-                  transform: 'translate(-50%, -50%)',
-                  zIndex: 1,
-                  opacity: 0,
-                }}
-              >
-                <img
-                  src='/images/camera.png'
-                  width={36}
-                  height={36}
-                  alt='camera icon'
-                />
-              </Box>
+              {isMyProfile && (
+                <Box
+                  sx={{
+                    position: 'absolute',
+                    top: '50%',
+                    left: '50%',
+                    transform: 'translate(-50%, -50%)',
+                    zIndex: 1,
+                    opacity: 0,
+                  }}
+                >
+                  <img
+                    src='/images/camera.png'
+                    width={36}
+                    height={36}
+                    alt='camera icon'
+                  />
+                </Box>
+              )}
             </Box>
             <UserAvatarInfo
               userInfo={userInfo}
               isSmDown={isSmDown}
               handleOpen={openUserFavorite}
-              totalFavourite={myProfile?.userFavorite?.followerIds?.length}
+              totalFavourite={userInfo?.userFavorite?.followerIds?.length}
             />
           </Stack>
         )}
@@ -280,7 +279,7 @@ const UserChildContent = ({
             userInfo={userInfo}
             isSmDown={isSmDown}
             handleOpen={openUserFavorite}
-            totalFavourite={myProfile?.userFavorite?.followerIds?.length}
+            totalFavourite={userInfo?.userFavorite?.followerIds?.length}
           />
         </Hidden>
         <Stack
@@ -304,40 +303,42 @@ const UserChildContent = ({
               width={27}
               height={27}
               icon={<FacebookSvg />}
-              socialLink={myProfile?.facebookUrl}
+              socialLink={userInfo?.facebookUrl}
             />
             <AppSvgIcon
               width={27}
               height={27}
               icon={<LinkedinSvg />}
-              socialLink={myProfile?.linkedinUrl}
+              socialLink={userInfo?.linkedinUrl}
             />
             <AppSvgIcon
               width={27}
               height={27}
               icon={<TwitterSvg />}
-              socialLink={myProfile?.xUrl}
+              socialLink={userInfo?.xUrl}
             />
             <AppSvgIcon
               width={27}
               height={27}
               icon={<InstagramSvg />}
-              socialLink={myProfile?.instagramUrl}
+              socialLink={userInfo?.instagramUrl}
             />
-            <Button
-              variant='outlined'
-              startIcon={<BlackEditIconSvg />}
-              sx={{
-                px: 2,
-                py: 1.5,
-                color: '#000',
-                background: '#FFFFFF',
-              }}
-              color='inherit'
-              onClick={openModalEditProflile}
-            >
-              {t('edit_profile')}
-            </Button>
+            {isMyProfile && (
+              <Button
+                variant='outlined'
+                startIcon={<BlackEditIconSvg />}
+                sx={{
+                  px: 2,
+                  py: 1.5,
+                  color: '#000',
+                  background: '#FFFFFF',
+                }}
+                color='inherit'
+                onClick={openModalEditProflile}
+              >
+                {t('edit_profile')}
+              </Button>
+            )}
           </Stack>
         </Stack>
       </Stack>
@@ -548,7 +549,7 @@ const UserChildContent = ({
       <DialogChangeUserAvatar
         open={visibleChangeAvatar}
         onClose={closeChangeAvatar}
-        userName={myProfile?.name}
+        userName={userInfo?.name}
       />
       <FavoriteModal
         visible={visibleUserFavorite}
@@ -567,9 +568,11 @@ const UserChildContent = ({
 export const UserContent = ({
   children,
   userInfo,
+  isMyProfile,
 }: {
   children: any;
   userInfo: any;
+  isMyProfile?: boolean;
 }) => {
   const theme = useTheme();
 
@@ -580,7 +583,11 @@ export const UserContent = ({
       maxWidth='xl'
       sx={{ [`${theme.breakpoints.down('sm')}`]: { padding: 0 } }}
     >
-      <UserChildContent userInfo={userInfo} isSmDown={isSmDown}>
+      <UserChildContent
+        userInfo={userInfo}
+        isSmDown={isSmDown}
+        isMyProfile={isMyProfile}
+      >
         {children}
       </UserChildContent>
     </AppContainer>
