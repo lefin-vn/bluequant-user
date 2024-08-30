@@ -68,6 +68,12 @@ export const CreateBotSetComposition = ({
       handleUpdateState();
     }
   };
+
+  const handleCalculateEqual = () => {
+    const newComposition = CompositionUtil.equalWeight(stateComposition);
+    setStateComposition && setStateComposition(newComposition);
+    isOverComposition && setIsOverComposition(false);
+  };
   return (
     <MainComponent sx={{ position: 'relative' }}>
       <MainContainer maxWidth='xl'>
@@ -103,20 +109,18 @@ export const CreateBotSetComposition = ({
             <Stack spacing={2}>
               <Button
                 variant='contained'
+                className='custom'
+                onClick={handleCalculateEqual}
+              >
+                {t('equal_weight')}
+              </Button>
+              <Button
+                variant='contained'
                 color='secondary'
                 onClick={recalculatePercentages}
               >
                 {t('priority')}
               </Button>
-              {isOverComposition && (
-                <Alert
-                  variant='filled'
-                  severity='error'
-                  sx={{ mt: 2, padding: '0 20px' }}
-                >
-                  {t('total_composition_over_val', { value: '100%' })}
-                </Alert>
-              )}
             </Stack>
             <Stack spacing={2}>
               <Button
@@ -130,6 +134,15 @@ export const CreateBotSetComposition = ({
               >
                 {t('back')}
               </Button>
+              {isOverComposition && (
+                <Alert
+                  variant='filled'
+                  severity='error'
+                  sx={{ mt: 2, padding: '0 20px' }}
+                >
+                  {t('total_composition_over_val', { value: '100%' })}
+                </Alert>
+              )}
               <Button
                 className='custom'
                 variant='contained'

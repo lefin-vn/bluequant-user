@@ -92,6 +92,7 @@ export const UpdateBotSetComposition = ({
   const handleCalculateEqual = () => {
     const newComposition = CompositionUtil.equalWeight(stateComposition);
     setStateComposition && setStateComposition(newComposition);
+    isOverComposition && setIsOverComposition(false);
   };
 
   const handleUpdateBot = async () => {

@@ -186,13 +186,14 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
       case CreateBotState.FORM_INPUT:
         return (
           <UserFormCreateBot
-            handleBack={() => handleCancel(CreateBotState.SELECT_ALPHAS)}
+            handleBack={() => handleCancel(CreateBotState.SET_COMPOSITION)}
             handleSubmit={(value) => handleNext(value)}
             errorMessage={errorMessage}
             formik={formik}
             alphasChecked={alphasChecked}
             handleRunBacktest={handleRunBacktest}
             isShowChart={isShowChart}
+            stateComposition={stateComposition}
           />
         );
       default:
