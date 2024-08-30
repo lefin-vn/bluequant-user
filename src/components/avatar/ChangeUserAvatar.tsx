@@ -14,6 +14,7 @@ import { useTranslations } from 'next-intl';
 import { getMyProfileStart } from '@/redux/slices/user-slice';
 import { AvatarType } from '@/dto/avatar';
 import { userAuthRequest } from '@/request/user.request';
+import { GenerateUtil } from '@/utils/generate';
 
 const debounce = require('lodash.debounce');
 
@@ -83,16 +84,9 @@ export const DialogChangeUserAvatar = ({
       const path = await uploadAuthAPI.image(formData);
       await userAuthRequest.updateMyProfile({
         avatar: path,
-        name: userName as string,
-        email: '',
-        phoneNumber: '',
-        degree: '',
-        region: '',
-        description: '',
-        instagramUrl: '',
-        evmAddress: '',
       });
       await dispatch(getMyProfileStart());
+      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'user'));
       onClose();
     } catch (err: any) {
       const data = err?.data;

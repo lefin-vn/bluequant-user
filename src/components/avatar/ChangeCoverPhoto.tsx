@@ -13,6 +13,7 @@ import { useDropzone } from 'react-dropzone';
 import { toast } from 'react-toastify';
 import { AppDialog } from '../dialog/Dialog';
 import UploadPlaceholder from './UploadPlaceholder';
+import { GenerateUtil } from '@/utils/generate';
 
 const debounce = require('lodash.debounce');
 
@@ -108,6 +109,7 @@ export const DialogChangeCoverPhoto = ({
         coverPhoto: path,
       });
       await dispatch(getMyProfileStart());
+      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'user'));
       onClose();
     } catch (err: any) {
       const data = err?.data;

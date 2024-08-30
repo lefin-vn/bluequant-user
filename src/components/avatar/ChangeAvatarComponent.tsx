@@ -67,7 +67,7 @@ export const ChangeAvatarComponent = ({
       return;
     }
     setIsLoading(true);
-    handleConfirm(avatarRef);
+    await handleConfirm(avatarRef);
     setIsLoading(false);
   }, 300);
 

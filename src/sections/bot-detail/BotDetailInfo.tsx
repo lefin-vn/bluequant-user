@@ -209,6 +209,8 @@ export const BotDetailInfo = ({
       await botAuthRequest.update(bot?.id, { avatar: path });
       const res = await botRequest.getDetail(bot?.id as number);
       setBot(res);
+      closeChangeAvatar();
+      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'bot'));
     } catch (err: any) {
       toast.error(err?.data?.message);
     }
