@@ -29,6 +29,9 @@ export interface BotCompositions extends AbstractTimeEntityDto {
   value?: number;
   alpha: AlphaDto;
   alphaStatistic?: AlphaStatisticDto;
+  bot?: BotDto;
+  aum?: string;
+  createdAt?: string;
 }
 
 export interface BotStatisticDto extends AbstractTimeEntityDto {

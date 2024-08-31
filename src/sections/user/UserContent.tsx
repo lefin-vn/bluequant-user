@@ -68,6 +68,7 @@ const UserAvatarInfo = ({
   handleOpen: () => void;
   totalFavourite: any;
 }) => {
+  const t = useTranslations('index');
   return (
     <Stack
       direction='column'
@@ -87,7 +88,9 @@ const UserAvatarInfo = ({
         onClick={() => handleOpen()}
         className='hover'
       >
-        {`${totalFavourite || 0} favorites`}
+        {t('favorites_val', {
+          value: totalFavourite || 0,
+        })}
       </Typography>
     </Stack>
   );

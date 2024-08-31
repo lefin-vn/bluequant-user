@@ -53,9 +53,22 @@ export const AlphaTopInfo = ({
             </AlphaNameText>
           </NavigationLink>
           <Stack>
-            <CreatorNameText component='h3'>
-              {ownerAlpha?.name || ''}
-            </CreatorNameText>
+            <NavigationLink
+              href={
+                GenerateUtil.isMyProfile(myProfile?.id, alpha?.owner?.id)
+                  ? `/my-profile`
+                  : GenerateUtil.genUserUrl(alpha?.owner)
+              }
+              style={{
+                textDecoration: 'none',
+                color: 'unset',
+              }}
+            >
+              <CreatorNameText component='h3'>
+                {ownerAlpha?.name || ''}
+              </CreatorNameText>
+            </NavigationLink>
+
             {HelperUtil.isCreatorByYou(myProfile?.id, alpha?.creator?.id) && (
               <IconCreated />
             )}
