@@ -26,13 +26,13 @@ export const AlphaBodyStatisticInfo = ({
       </AppGrid>
       <AppGrid xs={6}>
         <AppTooltip
-          title={`${FormatUtil.formatCurrency(alphaStatistic?.currentAum)} USDT`}
+          title={`${FormatUtil.formatCurrency(alphaStatistic?.currentAum) || 0} USDT`}
           arrow
           className='primary'
         >
           <Stack alignItems='center' justifyContent='center'>
             <AlphaValueText component='div' className='ellipsis'>
-              {FormatUtil.formatCurrency(alphaStatistic?.currentAum)}
+              {FormatUtil.formatCurrency(alphaStatistic?.currentAum) || 0}
             </AlphaValueText>
             <AlphaValueText
               component='div'

@@ -60,7 +60,7 @@ export const AlphaDetailHistory = () => {
         <Table aria-label='simple table'>
           <TableHead sx={{ marginBottom: '16px !important' }}>
             <TableRow>
-              <TableCell width={'50%'}>{t('buyer_name')}</TableCell>
+              <TableCell width={'40%'}>{t('buyer_name')}</TableCell>
               <TableCell
                 sx={{ textAlign: 'center' }}
               >{`${t('amount')} (USDT)`}</TableCell>
@@ -85,7 +85,7 @@ export const AlphaDetailHistory = () => {
                     </Stack>
                   </TableCell>
                   <AppTooltip
-                    title={FormatUtil.formatCurrency(calculateAmount(row))}
+                    title={`${FormatUtil.formatCurrency(calculateAmount(row)) || 0} USDT`}
                     arrow
                     className='primary'
                   >
@@ -101,7 +101,8 @@ export const AlphaDetailHistory = () => {
                           }}
                           className='ellipsis'
                         >
-                          {`${FormatUtil.formatCurrency(calculateAmount(row))}`}
+                          {`${FormatUtil.formatCurrency(calculateAmount(row))}` ||
+                            0}
                         </Typography>
                         <span
                           style={{

@@ -10,6 +10,7 @@ export const BotAvatarName = ({
   avatar,
   sizeAvatar,
   fontSizeName,
+  maxWidthName,
 }: {
   slug?: string;
   name?: string;
@@ -17,6 +18,7 @@ export const BotAvatarName = ({
   avatar?: string;
   sizeAvatar?: number;
   fontSizeName?: number;
+  maxWidthName?: number;
 }) => {
   const linkToDetail = slug ? `/bot/${slug}_${botId}` : `/bot/${botId}`;
   return (
@@ -42,7 +44,7 @@ export const BotAvatarName = ({
               fontWeight: 600,
               marginLeft: '6px',
               fontSize: fontSizeName ? fontSizeName : '16px',
-              maxWidth: '120px',
+              maxWidth: maxWidthName ? maxWidthName : '120px',
               color: '#000000d9',
             }}
             className='ellipsis'
