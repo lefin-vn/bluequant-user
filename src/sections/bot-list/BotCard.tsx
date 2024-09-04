@@ -236,45 +236,55 @@ export function BotCard({
       </AppGrid>
 
       {(haveOwned || haveCopied) && isMyProfile && !isOverview && (
-        <Stack justifyContent='space-between' mb={2}>
-          <Stack direction='column' alignItems='center'>
-            <Typography sx={{ fontWeight: 400, fontSize: '12px' }}>
-              {t('status')}
-            </Typography>
-            <Chip
-              label={botOwnedStatus}
-              color={
-                botOwnedStatus === BotTransactionStatus.STOPPED
-                  ? 'error'
-                  : 'primary'
-              }
-              variant='outlined'
-              sx={{
-                cursor: 'pointer',
-                fontSize: 10,
-                height: 15,
-                marginTop: '2px',
-                borderRadius: 1,
-                '& .MuiChip-label': {
-                  padding: '0 5px',
-                },
-              }}
-            />
-          </Stack>
+        <AppGrid mb={2} container>
+          <AppGrid sm={6}>
+            <Box>
+              <Typography sx={{ fontWeight: 400, fontSize: '12px' }}>
+                {t('status')}
+              </Typography>
+              <Chip
+                label={botOwnedStatus}
+                color={
+                  botOwnedStatus === BotTransactionStatus.STOPPED
+                    ? 'error'
+                    : 'primary'
+                }
+                variant='outlined'
+                sx={{
+                  cursor: 'pointer',
+                  fontSize: 10,
+                  height: 15,
+                  marginTop: '2px',
+                  borderRadius: 1,
+                  '& .MuiChip-label': {
+                    padding: '0 5px',
+                  },
+                }}
+              />
+            </Box>
+          </AppGrid>
 
-          <Stack direction='column' alignItems='center'>
-            <Typography
-              sx={{ fontWeight: 400, fontSize: '12px', marginBottom: '2px' }}
+          <AppGrid sm={6}>
+            <Box
+              sx={{
+                display: 'inline-block',
+              }}
             >
-              {FormatUtil.capitalizeFirstLetter(t('push_for_sale'))}
-            </Typography>
-            {bot?.status === BotStatus.REGULAR ? (
-              <CheckIcon sx={{ color: '#66aee3', fontSize: '15px' }} />
-            ) : (
-              <CloseIcon sx={{ color: '#ff00009e', fontSize: '15px' }} />
-            )}
-          </Stack>
-        </Stack>
+              <Typography
+                sx={{ fontWeight: 400, fontSize: '12px', marginBottom: '2px' }}
+              >
+                {FormatUtil.capitalizeFirstLetter(t('push_for_sale'))}
+              </Typography>
+              <Stack justifyContent={'center'}>
+                {bot?.status === BotStatus.REGULAR ? (
+                  <CheckIcon sx={{ color: '#66aee3', fontSize: '15px' }} />
+                ) : (
+                  <CloseIcon sx={{ color: '#ff00009e', fontSize: '15px' }} />
+                )}
+              </Stack>
+            </Box>
+          </AppGrid>
+        </AppGrid>
       )}
       <BotPnlChart isRedMode={isRedMode} dataFilePath={''} />
       {!isOverview && (

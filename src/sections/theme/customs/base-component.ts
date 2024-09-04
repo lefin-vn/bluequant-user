@@ -107,6 +107,16 @@ const baseComponents: Components<Omit<Theme, 'components'>> = {
         ['& textarea']: {
           paddingTop: 6,
         } as SxProps,
+        [`&.input-adornment`]: {
+          backgroundColor: '#F4F4F4',
+          borderRadius: 8,
+          border: 'solid 1px #E2E8F0',
+          padding: '0px 12px',
+        },
+        [`&.input-adornment .${inputBaseClasses.input}`]: {
+          border: 'none',
+          padding: 0,
+        },
       },
       input: {
         borderRadius: 8,

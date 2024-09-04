@@ -1,5 +1,6 @@
 import { CardWhiteShadow } from '@/components/card/Card';
 import { EmptyCard } from '@/components/card/EmptyCard';
+import { TemporaryBotCard } from '@/components/card/TemporaryBotCard';
 import { EmptyData } from '@/components/EmptyData';
 import { AppGrid } from '@/components/Grid';
 import { BotStatus } from '@/dto/bot-dto/bot.enum';
@@ -49,13 +50,7 @@ export function UserBotTemporaryList({
           {React.Children.toArray(
             botList.data?.map((item: any) => (
               <AppGrid xs={12} sm={3}>
-                <BotCard
-                  bot={item}
-                  isMyProfile={isMyProfile}
-                  botUserStatistic={item?.botUserStatistics?.find(
-                    (value) => value.userId === userInfo.id
-                  )}
-                />
+                <TemporaryBotCard bot={item} />
               </AppGrid>
             ))
           )}

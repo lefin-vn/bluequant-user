@@ -12,6 +12,7 @@ export interface BotDto {
   owner?: UserDto;
   status?: BotStatus;
   price?: number;
+  dob?: Date;
   alphaIds?: number[];
   slug?: string;
   avatar?: string;
@@ -19,7 +20,7 @@ export interface BotDto {
   creator?: UserDto;
   botStatistic?: BotStatisticDto;
   createdAt?: string;
-  botCompositions?: BotCompositions[];
+  compositions?: BotCompositions[];
   botUserStatistics?: BotUserStatistics[];
 }
 

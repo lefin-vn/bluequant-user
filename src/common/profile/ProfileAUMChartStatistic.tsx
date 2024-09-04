@@ -35,10 +35,9 @@ export function ProfileAUMChartStatistic({
   const [isLoading, setIsLoading] = useState(false);
 
   const extractChartData = (data, iTime) => {
-    const oXAxisData = data?.map((item) => item.timestamp);
-    const oYAxisData = data?.map((item) => item.totalDeposit);
+    const oXAxisData = data?.map((item) => item?.timestamp);
+    const oYAxisData = data?.map((item) => item?.totalDeposit);
     const chartData = ChartUtils.getChartData(iTime, oXAxisData, oYAxisData);
-    console.log(chartData);
     return chartData;
   };
 
@@ -53,11 +52,12 @@ export function ProfileAUMChartStatistic({
         userInfo.id as number,
         requestParams
       );
-      setChartData(data);
-      const chartDataConvert = extractChartData(data, iTime);
+      const fillMissingDays = ChartUtils.fillMissingDays(data);
+      setChartData(fillMissingDays);
+      const chartDataConvert = extractChartData(fillMissingDays, iTime);
       setChartDataConvert(chartDataConvert);
     } catch (error: any) {
-      toast.error(error.data?.message);
+      toast.error(error.data.message);
     } finally {
       setIsLoading(false);
     }

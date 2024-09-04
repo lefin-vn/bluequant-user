@@ -29,6 +29,9 @@ import { useAppSelector } from '@/redux/store';
 import { BotDetailPnlChart } from '@/sections/bot-detail/BotDetailPnlChart';
 import React from 'react';
 import { BotDetailStats } from '@/sections/bot-detail/BotDetailStats';
+import { AppGrid } from '@/components/Grid';
+import { BotTemporaryAlphaCard } from '@/sections/bot-detail/BotTemporaryAlphaCard';
+import { CompositionState } from '@/utils/composition';
 
 interface ICreateBot {
   handleBack: () => void;
@@ -38,6 +41,7 @@ interface ICreateBot {
   alphasChecked: AlphaDto[];
   handleRunBacktest: () => void;
   isShowChart: boolean;
+  stateComposition: CompositionState[];
 }
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -55,9 +59,9 @@ export const UserFormCreateBot = ({
   alphasChecked,
   handleRunBacktest,
   isShowChart,
+  stateComposition,
 }: ICreateBot) => {
   const t = useTranslations('index');
-  const { algorithms } = useAppSelector(getBotSlice);
   const handleCreateAlpha = () => {
     handleSubmit(formik.values);
   };
@@ -99,7 +103,7 @@ export const UserFormCreateBot = ({
                   },
                 ]}
               />
-              <Grid item xs={6}>
+              {/* <Grid item xs={6}>
                 <FilterLabel component='label'>Algorithm</FilterLabel>
                 <FormControl fullWidth>
                   <Select
@@ -115,7 +119,7 @@ export const UserFormCreateBot = ({
                     )}
                   </Select>
                 </FormControl>
-              </Grid>
+              </Grid> */}
             </Grid>
             {errorMessage && (
               <Alert variant='filled' severity='error' sx={{ mt: 2 }}>
@@ -137,16 +141,25 @@ export const UserFormCreateBot = ({
             )}
             <Box mt={3}>
               <FilterLabel>{t('alpha')}</FilterLabel>
-              <CardAlphaGridShare
-                itemProps={{ xs: 12, sm: 4 }}
-                alphas={alphasChecked}
-                alphaCardProps={{
-                  enableCheckBox: true,
-                  isChecked: true,
-                  enableFollowHeart: false,
-                  showBtnBuy: false,
-                }}
-              />
+              <AppGrid
+                container
+                sx={(theme) => ({
+                  [theme.breakpoints.down('sm')]: { pt: 1.5 },
+                })}
+                spacing={1}
+              >
+                {React.Children.toArray(
+                  alphasChecked?.map((item, index) => (
+                    <AppGrid key={index} xs={12} sm={4}>
+                      <BotTemporaryAlphaCard
+                        alphaStatistic={item.alphaStatistic}
+                        alpha={item}
+                        structureVal={stateComposition[index]?.percent}
+                      />
+                    </AppGrid>
+                  ))
+                )}
+              </AppGrid>
             </Box>
 
             <Stack
@@ -190,6 +203,7 @@ export const UserFormCreateBot = ({
                     width: '150px',
                   }}
                   onClick={handleCreateAlpha}
+                  disabled={!isShowChart}
                 >
                   {t('submit')}
                 </Button>

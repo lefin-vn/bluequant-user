@@ -7,6 +7,7 @@ import {
   ChartInterface,
 } from '@/dto/chart';
 import { ITime } from '@/dto/storage-dto/storage.enum';
+import dayjs from 'dayjs';
 
 export class ChartUtils {
   static getChosenChartData(
@@ -54,6 +55,12 @@ export class ChartUtils {
         };
 
       case ITime.ONE_MONTH:
+        if (xData.length == 0 || yData.length == 0) {
+          return {
+            xAxisData: xData,
+            yAxisData: yData,
+          };
+        }
         const date = new Date(xData[xData.length - 1]);
 
         // Get the same day of the previous month
@@ -96,4 +103,36 @@ export class ChartUtils {
 
   static pnlChartLineColor = (isRedMode) =>
     isRedMode ? 'rgba(210, 49, 27, 1)' : 'rgba(15, 138, 111, 1)';
+
+  static fillMissingDays = (data) => {
+    const filledData: any[] = [];
+
+    // Duyệt qua mảng gốc và push đầy các ngày bị thiếu
+    for (let i = 0; i < data?.length - 1; i++) {
+      const currentItem = data[i];
+      const nextItem = data[i + 1];
+
+      filledData.push(currentItem);
+
+      const currentDate = dayjs(currentItem?.timestamp);
+      const nextDate = dayjs(nextItem?.timestamp);
+
+      // Tính số ngày giữa hai ngày
+      const diffDays = nextDate.diff(currentDate, 'day');
+
+      // Thêm các ngày bị thiếu với value từ currentItem
+      for (let j = 1; j < diffDays; j++) {
+        const missingDate = currentDate.add(j, 'day').toISOString();
+        filledData.push({
+          timestamp: missingDate,
+          totalDeposit: currentItem?.totalDeposit,
+        });
+      }
+    }
+
+    // Thêm phần tử cuối cùng
+    filledData.push(data[data?.length - 1]);
+
+    return filledData;
+  };
 }

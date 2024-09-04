@@ -21,11 +21,13 @@ import { BotUserStatistics } from './../../dto/bot-dto/bot-dto';
 export enum CreateBotState {
   SELECT_ALPHAS = 'SELECT_ALPHAS',
   FORM_INPUT = 'FORM_INPUT',
+  SET_COMPOSITION = 'SET_COMPOSITION',
 }
 
 export enum UpdateBotState {
   UPDATE_LIST_ALPHAS = 'UPDATE_LIST_ALPHAS',
   ADD_MORE_ALPHA = 'ADD_MORE_ALPHA',
+  SET_COMPOSITION = 'SET_COMPOSITION',
 }
 
 export type IBotSlice = {

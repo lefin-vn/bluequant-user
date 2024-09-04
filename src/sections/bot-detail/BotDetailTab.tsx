@@ -48,7 +48,7 @@ export function BotDetailTab() {
           >
             <TabElement label={t('chart')} value={BotTabName.CHART} />
             <TabElement
-              label={t('bot_structure')}
+              label={t('bot_composition')}
               value={BotTabName.BOT_STRUCTURE}
             />
           </TabsList>

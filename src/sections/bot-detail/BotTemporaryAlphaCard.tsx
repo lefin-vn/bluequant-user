@@ -1,30 +1,20 @@
 'use client';
 
-import { AppGrid } from '@/components/Grid';
-import { NavigationLink } from '@/components/NavigationLink';
+import { AlphaBodyStatisticInfo } from '@/components/card/AlphaCard/AlphaBodyStatisticInfo';
+import { AlphaTopInfo } from '@/components/card/AlphaCard/AlphaTopInfo';
+import { BottomStatus } from '@/components/card/AlphaCard/BottomStatus';
 import { IAlphaCardProps } from '@/components/card/AlphaCard/interface';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { AlphaPnlChart } from '@/components/chart/AlphaPnlChart';
-import { AppSvgIcon } from '@/components/icon/SvgIcon';
-import { AppCheckbox } from '@/components/input/Checkbox';
-import { HeartBorderSvg } from '@/components/svgs/HeartBorder';
-import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
-import { UserDto } from '@/dto/user-dto/user-dto';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppSelector } from '@/redux/store';
+import { CompositionState } from '@/utils/composition';
 import {
-  SnackBarMessage,
-  setSnackBarMessage,
-} from '@/redux/slices/layout-slice';
-import { useAppDispatch } from '@/redux/store';
-import { userRequest } from '@/request/user.request';
-import { IThemeCustom } from '@/sections/theme/theme';
-import Constants from '@/utils/constant';
-import { FormatUtil } from '@/utils/format';
-import { GenerateUtil } from '@/utils/generate';
-import {
-  Avatar,
   Box,
   Button,
   Divider,
+  InputAdornment,
+  InputBase,
   Stack,
   Typography,
   styled,
@@ -36,163 +26,76 @@ const StyleAlphaCard = styled(CardWhiteShadow)(
   ({ theme }) => ({})
 ) as typeof Box;
 
-const AlphaNameTypography = styled(Typography)(({ theme }) => ({
-  ...(theme as IThemeCustom).typography.body2Semi,
-  color: (theme as IThemeCustom).palette.body,
-  maxWidth: 150,
-})) as typeof Typography;
-
-const CreatorNameTypography = styled(Typography)(({ theme }) => ({
-  ...(theme as IThemeCustom).typography.sub,
-  color: (theme as IThemeCustom).palette.neutral[400],
-})) as typeof Typography;
-
-const AlphaValueTypography = styled(Typography)(({ theme }) => ({
-  ...(theme as IThemeCustom).typography.title1Semi,
-  letterSpacing: '-0.5px',
-  color: (theme as IThemeCustom).palette.body,
-  '&.green': {
-    color: (theme as IThemeCustom).palette.green,
-  },
-  '&.red': {
-    color: (theme as IThemeCustom).palette.error.main,
-  },
-})) as typeof Typography;
-
-const AlphaValueDesTypography = styled(Typography)(({ theme }) => ({
-  fontWeight: 400,
-  fontSize: 10,
-  color: (theme as IThemeCustom).palette.neutral[400],
-  display: 'block',
-})) as typeof Typography;
-
-const AlphaInfo = ({ alpha }: { alpha: AlphaDto }) => {
-  const [creator, setCreator] = useState<UserDto>();
-
-  const getCreator = async (creatorId: number) => {
-    const user = await userRequest.getInfoById(creatorId);
-    setCreator(user);
-  };
-
-  useEffect(() => {
-    if (alpha.creatorId) {
-      getCreator(alpha.creatorId);
-    }
-  }, [alpha.creatorId]);
-
-  return (
-    <Stack alignItems='center' spacing={1}>
-      <Avatar
-        src={GenerateUtil.url(alpha?.avatar) || Constants.defaultAlphaImage}
-        sx={{
-          width: 38,
-          height: 38,
-        }}
-        alt='robot avatar'
-      />
-      <Box>
-        <NavigationLink
-          href={`/alpha/${alpha.slug + '_' + alpha.id}`}
-          style={{
-            textDecoration: 'none',
-          }}
-        >
-          <AlphaNameTypography
-            title={alpha.name}
-            className='ellipsis'
-            component='h2'
-          >
-            {alpha.name}
-          </AlphaNameTypography>
-        </NavigationLink>
-        <CreatorNameTypography component='h3'>
-          {creator?.name}
-        </CreatorNameTypography>
-      </Box>
-    </Stack>
-  );
+type ICompositionProps = {
+  structureVal?: number;
+  showInputSetComposition?: boolean;
+  handleChangeComposition?: (newItem: CompositionState) => void;
 };
-
 export function BotTemporaryAlphaCard({
   alphaStatistic,
   alpha,
-  enableCheckBox = false,
   enableFollowHeart = true,
-  showBtnBuy = true,
-  isChecked,
+  unCheckedRed = false,
   structureVal,
-}: IAlphaCardProps & { structureVal?: number }) {
+  showInputSetComposition,
+  handleChangeComposition,
+}: IAlphaCardProps & ICompositionProps) {
+  const [compositionVal, setCompositionVal] = useState(structureVal || 0);
   const isRedMode = (alphaStatistic?.rOneYear as number) < 0;
   const t = useTranslations('index');
 
-  const dispatch = useAppDispatch();
+  const { myProfile } = useAppSelector(getUserSlice);
 
+  const calculate = () => {
+    handleChangeComposition &&
+      handleChangeComposition({
+        id: alpha?.id as number,
+        percent: compositionVal,
+      });
+  };
+
+  useEffect(() => {
+    setCompositionVal(structureVal || 0);
+  }, [structureVal]);
   return (
-    <StyleAlphaCard>
-      <Stack justifyContent='space-between'>
-        {alpha && <AlphaInfo alpha={alpha} />}
-        {enableCheckBox && <AppCheckbox noMarginRight isChecked={isChecked} />}
-        {enableFollowHeart && (
-          <AppSvgIcon
-            height={24}
-            width={24}
-            icon={<HeartBorderSvg />}
-            onClick={() => {
-              dispatch(
-                setSnackBarMessage({
-                  visible: true,
-                  snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
-                })
-              );
-            }}
-          />
-        )}
-        {/* <AppSvgIcon height={24} width={24} icon={<HeartFillSvg />} /> */}
-      </Stack>
-      <AppGrid mt={2} mb={1} container>
-        <AppGrid xs={6}>
-          <AlphaValueTypography
-            className={isRedMode ? 'red' : 'green'}
-            component='div'
-          >
-            {alphaStatistic?.rOneYear}%
-          </AlphaValueTypography>
-          <AlphaValueDesTypography component='label'>
-            {t('monthly_returns')}
-          </AlphaValueDesTypography>
-        </AppGrid>
-        <AppGrid xs={6}>
-          <AlphaValueTypography component='div'>
-            {FormatUtil.formatCurrency(alphaStatistic?.currentAum)} USDT
-          </AlphaValueTypography>
-          <AlphaValueDesTypography component='label'>
-            {t('estimated_monthly_earnings')}
-          </AlphaValueDesTypography>
-        </AppGrid>
-      </AppGrid>
-      <AlphaPnlChart isRedMode={true} dataFilePath={alpha?.pnlUrl} />
-      <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
-        <Typography variant={'body' as any} component='div'>
-          <span>{t('price')}: </span>
-          {FormatUtil.formatCurrency(alpha?.price)} USDT
-        </Typography>
-        {showBtnBuy && (
-          <NavigationLink href={`/alpha/${alpha?.slug}_${alpha?.id}`}>
-            <Button sx={{ height: 30 }} className='custom' variant='contained'>
-              {t('buy')}
-            </Button>
-          </NavigationLink>
-        )}
-      </Stack>
+    <StyleAlphaCard className='alpha-card cm-hv-card'>
+      <AlphaTopInfo
+        alpha={alpha}
+        myProfile={myProfile}
+        unCheckedRed={unCheckedRed}
+        enableFollowHeart={enableFollowHeart}
+      />
+      <AlphaBodyStatisticInfo
+        isRedMode={isRedMode}
+        alphaStatistic={alphaStatistic}
+      />
+      <AlphaPnlChart isRedMode={isRedMode} dataFilePath={alpha?.pnlUrl} />
+      <BottomStatus status={alpha?.status} />
       <Divider sx={{ my: 1.5 }} />
-      <Stack>
-        <Box
-          sx={{ width: '6px', borderRadius: '2px', background: '#B1BCFF' }}
-        />
-        <Typography variant={'body' as any} sx={{ pl: 1 }}>
-          {t('structure_val', { value: structureVal })}
-        </Typography>
-      </Stack>
+      {!!structureVal && (
+        <Stack>
+          <Box
+            sx={{ width: '6px', borderRadius: '2px', background: '#B1BCFF' }}
+          />
+          <Typography variant={'body' as any} sx={{ pl: 1 }}>
+            {`${t('composition_val', {
+              value: Number(structureVal || 0).toFixed(2),
+            })} %`}
+          </Typography>
+        </Stack>
+      )}
+      {showInputSetComposition && (
+        <Stack spacing={2} mt={2}>
+          <InputBase
+            fullWidth
+            onChange={(e: any) => setCompositionVal(e.target.value as number)}
+            value={compositionVal}
+            onBlur={calculate}
+            endAdornment={<InputAdornment position='end'>%</InputAdornment>}
+            className='input-adornment'
+          />
+        </Stack>
+      )}
     </StyleAlphaCard>
   );
 }

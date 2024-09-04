@@ -75,11 +75,11 @@ export function TemporaryBotCard({ bot }: { bot: BotDto }) {
             lineHeight: '11.73px',
           }}
         >
-          {t('structure_val', { value: 50 })}
+          {t('composition_val', { value: 50 })}
         </Typography>
         <Typography
           variant={'body' as any}
-        >{`${bot?.botCompositions?.length} ${t('alpha')}`}</Typography>
+        >{`${bot?.compositions?.length} ${t('alpha')}`}</Typography>
       </Stack>
       <BotPnlChart isRedMode={isRedMode} dataFilePath={''} />
     </StyleBotCard>

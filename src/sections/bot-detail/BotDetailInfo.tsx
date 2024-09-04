@@ -8,11 +8,14 @@ import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { NavigationLink } from '@/components/NavigationLink';
 import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';
 import { BiggerRedHeartBorder } from '@/components/svgs/BiggerRedHeartBorder';
+import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
 import { botStatisticData } from '@/data/bot-detail-data';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { BotStatus } from '@/dto/bot-dto/bot.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import {
+  ModalLayout,
+  setModalFullLayout,
   setSnackBarMessage,
   SnackBarMessage,
 } from '@/redux/slices/layout-slice';
@@ -33,6 +36,7 @@ import { Stack } from '@mui/system';
 import dayjs from 'dayjs';
 import { useTranslations } from 'next-intl';
 import { Fragment, useState } from 'react';
+import { useVerifyLogin } from '@/hooks/use-verify-login';
 
 const BotDetailSvg = ({
   isRedHeart,
@@ -106,6 +110,8 @@ export const BotDetailInfo = ({
 }: IBotDetailInfo) => {
   const t = useTranslations('index');
   const [isRedHeart, setIsRedHeart] = useState<boolean>(false);
+  const dispatch = useAppDispatch();
+  const { checkLogin } = useVerifyLogin();
 
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
@@ -272,6 +278,30 @@ export const BotDetailInfo = ({
                 }}
               >
                 {t('push_on_market')}
+              </Button>
+              <Button
+                startIcon={<BlackEditIconSvg />}
+                variant='outlined'
+                sx={{
+                  px: 2,
+                  py: 1.5,
+                  ml: 2,
+                  color: '#000000 ',
+                  background: '#FFFFFF',
+                  '&:hover': {
+                    background: '#FFFFFF',
+                  },
+                }}
+                onClick={checkLogin(() =>
+                  dispatch(
+                    setModalFullLayout({
+                      visible: true,
+                      modalLayout: ModalLayout.UPDATE_BOT,
+                    })
+                  )
+                )}
+              >
+                {t('edit')}
               </Button>
             </AppGrid>
           )}

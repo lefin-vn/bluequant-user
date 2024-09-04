@@ -364,6 +364,8 @@
     "total_composition_over_val": "Total composition over {value}",
     "custom_val": "Custom {value}",
     "change_avatar_val": "Change avatar {value}",
-    "copy_successfully": "Copy successfully"
+    "copy_successfully": "Copy successfully",
+    "composition_val": "Composition {value}",
+    "bot_composition": "Bot composition"
   }
 }
