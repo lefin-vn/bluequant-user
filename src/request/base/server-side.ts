@@ -62,9 +62,7 @@ export class SSRequest {
     return await this.get(
       `${this.botUrl}/${id}`,
       {},
-      {
-        next: { revalidate: 1 },
-      }
+      { cache: 'no-cache' }
       // {
       //   next: { revalidate: this.reRenderExample },
       // }

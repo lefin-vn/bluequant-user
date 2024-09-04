@@ -1,13 +1,13 @@
-import { CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
 import { BotTemporaryAlphaCard } from '@/sections/bot-detail/BotTemporaryAlphaCard';
-import { CompositionState, CompositionUtil } from '@/utils/composition';
+import { CompositionState } from '@/utils/composition';
 import { Box, FormControl, MenuItem, Select, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React, { useState } from 'react';
+import React from 'react';
+import LazyLoad from 'react-lazyload';
 
 type BotCompositionProps = {
   alphas: AlphaDto[];
@@ -82,13 +82,15 @@ export const BotSetComposition = ({
           {React.Children.toArray(
             alphas?.map((item, index) => (
               <AppGrid key={index} xs={12} sm={4}>
-                <BotTemporaryAlphaCard
-                  alphaStatistic={item.alphaStatistic}
-                  alpha={item}
-                  structureVal={stateComposition[index]?.percent}
-                  showInputSetComposition
-                  handleChangeComposition={handleChangeComposition}
-                />
+                <LazyLoad style={{ height: '100%' }} height={200} offset={200}>
+                  <BotTemporaryAlphaCard
+                    alphaStatistic={item.alphaStatistic}
+                    alpha={item}
+                    structureVal={stateComposition[index]?.percent}
+                    showInputSetComposition
+                    handleChangeComposition={handleChangeComposition}
+                  />
+                </LazyLoad>
               </AppGrid>
             ))
           )}

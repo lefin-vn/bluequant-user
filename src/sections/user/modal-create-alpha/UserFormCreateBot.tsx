@@ -5,10 +5,7 @@ import {
   Alert,
   Box,
   Button,
-  FormControl,
   Grid,
-  MenuItem,
-  Select,
   Stack,
   Theme,
   Typography,
@@ -18,20 +15,18 @@ import {
 import { useTranslations } from 'next-intl';
 import { IThemeCustom } from '../../theme/theme';
 
-import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
 import { FormGroup } from '@/components/form/FormGroup';
-import { getBotSlice } from '@/redux/slices/bot-slice';
-import { useAppSelector } from '@/redux/store';
-import { BotDetailPnlChart } from '@/sections/bot-detail/BotDetailPnlChart';
-import React from 'react';
-import { BotDetailStats } from '@/sections/bot-detail/BotDetailStats';
 import { AppGrid } from '@/components/Grid';
+import { BotDetailPnlChart } from '@/sections/bot-detail/BotDetailPnlChart';
+import { BotDetailStats } from '@/sections/bot-detail/BotDetailStats';
 import { BotTemporaryAlphaCard } from '@/sections/bot-detail/BotTemporaryAlphaCard';
 import { CompositionState } from '@/utils/composition';
+import React from 'react';
+import LazyLoad from 'react-lazyload';
 
 interface ICreateBot {
   handleBack: () => void;
@@ -151,11 +146,17 @@ export const UserFormCreateBot = ({
                 {React.Children.toArray(
                   alphasChecked?.map((item, index) => (
                     <AppGrid key={index} xs={12} sm={4}>
-                      <BotTemporaryAlphaCard
-                        alphaStatistic={item.alphaStatistic}
-                        alpha={item}
-                        structureVal={stateComposition[index]?.percent}
-                      />
+                      <LazyLoad
+                        style={{ height: '100%' }}
+                        height={200}
+                        offset={200}
+                      >
+                        <BotTemporaryAlphaCard
+                          alphaStatistic={item.alphaStatistic}
+                          alpha={item}
+                          structureVal={stateComposition[index]?.percent}
+                        />
+                      </LazyLoad>
                     </AppGrid>
                   ))
                 )}
