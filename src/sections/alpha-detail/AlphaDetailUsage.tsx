@@ -5,6 +5,7 @@ import { CardWhiteShadow } from '@/components/card/Card';
 import { EmptyData } from '@/components/EmptyData';
 import { AlphaUsageModal } from '@/components/modal/ModalAlphaUsage';
 import { SwapArrow } from '@/components/svgs/SwapArrow';
+import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import useAlphaUsage from '@/hooks/use-alpha-usage';
 import { FormatUtil } from '@/utils/format';
@@ -58,9 +59,9 @@ export const AlphaDetailUsage = () => {
         <Table aria-label='simple table'>
           <TableHead sx={{ marginBottom: '16px !important' }}>
             <TableRow>
-              <TableCell width={'40%'}>{t('bot_name')}</TableCell>
+              <TableCell width='90px'>{t('bot_name')}</TableCell>
               <TableCell>
-                <Stack>
+                <Stack justifyContent='center'>
                   <Typography variant={'sub' as any} component='span'>
                     {t('aum_usdt')}
                   </Typography>
@@ -83,33 +84,44 @@ export const AlphaDetailUsage = () => {
                         botId={row.bot?.id}
                         sizeAvatar={20}
                         fontSizeName={13}
+                        maxWidthName={70}
                       />
                     </Stack>
                   </TableCell>
 
                   <TableCell>
                     <Stack alignItems='center' justifyContent='center'>
-                      <Typography
-                        sx={{
-                          textAlign: 'center',
-                          fontSize: '13px',
-                          fontWeight: '600 !important',
-                          maxWidth: '60px',
-                          cursor: 'pointer',
-                        }}
-                        className='ellipsis'
+                      <AppTooltip
+                        title={`${FormatUtil.formatCurrency(row.aum) || 0} USDT`}
+                        arrow
+                        className='primary'
                       >
-                        {row?.aum ? `${FormatUtil.formatCurrency(row.aum)}` : 0}
-                      </Typography>
-                      <span
-                        style={{
-                          color: 'rgb(0 0 0 / 77%)',
-                          fontWeight: 'normal',
-                          marginLeft: '3px',
-                        }}
-                      >
-                        $
-                      </span>
+                        <Stack alignItems='center' justifyContent='center'>
+                          <Typography
+                            sx={{
+                              textAlign: 'center',
+                              fontSize: '13px',
+                              fontWeight: '600 !important',
+                              maxWidth: '80px',
+                              cursor: 'pointer',
+                            }}
+                            className='ellipsis'
+                          >
+                            {row?.aum
+                              ? `${FormatUtil.formatCurrency(row.aum)}`
+                              : 0}
+                          </Typography>
+                          <span
+                            style={{
+                              color: 'rgb(0 0 0 / 77%)',
+                              fontWeight: 'normal',
+                              marginLeft: '3px',
+                            }}
+                          >
+                            $
+                          </span>
+                        </Stack>
+                      </AppTooltip>
                     </Stack>
                   </TableCell>
 

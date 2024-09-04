@@ -31,6 +31,7 @@ import {
   Avatar,
   Badge,
   Button,
+  Chip,
   Divider,
   Hidden,
   Theme,
@@ -43,6 +44,7 @@ import { Box, Stack } from '@mui/system';
 import { useTranslations } from 'next-intl';
 import { useContext, useEffect, useMemo, useState } from 'react';
 import dayjs from 'dayjs';
+import { UserAddress } from '@/common/user/UserAddress';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit ? (
@@ -101,6 +103,43 @@ const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
         height: 100,
       }}
     />
+  );
+};
+const UserAvatar = ({ alpha, myProfileId, name, nameId, isOwner = false }) => {
+  const evmAddress = isOwner
+    ? alpha?.owner?.evmAddress
+    : (alpha?.creator?.evmAddress as UserDto);
+  return (
+    <NavigationLink
+      href={
+        GenerateUtil.isMyProfile(myProfileId, nameId)
+          ? `/my-profile`
+          : GenerateUtil.genUserUrl(
+              isOwner ? alpha?.owner : (alpha?.creator as UserDto)
+            )
+      }
+      style={{ textDecoration: 'none', color: 'unset' }}
+    >
+      <Stack spacing={{ xs: 1 }} mr={1} alignItems='center'>
+        <img
+          src='/images/robot-avatar.png'
+          width={27}
+          height={27}
+          alt='creator avatar'
+        />
+        {name ? (
+          <Typography variant={'body1Medium' as any} sx={{ cursor: 'pointer' }}>
+            {name}
+          </Typography>
+        ) : (
+          <UserAddress
+            evmAddress={evmAddress}
+            url={`${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${evmAddress}`}
+            fontWeightAddress={400}
+          />
+        )}
+      </Stack>
+    </NavigationLink>
   );
 };
 
@@ -207,29 +246,51 @@ export function AlphaDetailInfo() {
             <AppGrid xs={12}>
               <Typography variant={'h5' as any}>{alpha?.name}</Typography>
 
-              <NavigationLink
-                href={
-                  GenerateUtil.isMyProfile(myProfile?.id, alpha?.creator?.id)
-                    ? `/my-profile`
-                    : GenerateUtil.genUserUrl(alpha?.creator as UserDto)
-                }
-                style={{ textDecoration: 'none', color: 'unset' }}
-              >
-                <Stack spacing={{ xs: 1 }} sx={{ mt: 0.5 }}>
-                  <img
-                    src='/images/robot-avatar.png'
-                    width={27}
-                    height={27}
-                    alt='creator avatar'
+              <Stack direction='column'>
+                <Stack alignItems='center' mt={1.5}>
+                  <Chip
+                    label='Creator'
+                    color='primary'
+                    sx={{
+                      '& .MuiChip-label': {
+                        padding: '0 8px',
+                      },
+                      height: '20px',
+                      fontSize: '12px',
+                      marginRight: '5px',
+                    }}
                   />
-                  <Typography
-                    variant={'body1Medium' as any}
-                    sx={{ cursor: 'pointer' }}
-                  >
-                    {alpha?.creator?.name}
-                  </Typography>
+                  <UserAvatar
+                    alpha={alpha}
+                    myProfileId={myProfile?.id}
+                    name={alpha?.creator?.name}
+                    nameId={alpha?.creator?.id}
+                  />
                 </Stack>
-              </NavigationLink>
+                {alpha?.owner && (
+                  <Stack alignItems='center' mt={1.5}>
+                    <Chip
+                      label='Owner'
+                      color='warning'
+                      sx={{
+                        '& .MuiChip-label': {
+                          padding: '0 11px',
+                        },
+                        height: '20px',
+                        fontSize: '12px',
+                        marginRight: '5px',
+                      }}
+                    />
+                    <UserAvatar
+                      alpha={alpha}
+                      myProfileId={myProfile?.id}
+                      name={alpha?.owner?.name}
+                      nameId={alpha?.owner?.id}
+                      isOwner={true}
+                    />
+                  </Stack>
+                )}
+              </Stack>
             </AppGrid>
           </AppGrid>
         ) : (
@@ -249,30 +310,51 @@ export function AlphaDetailInfo() {
           <Hidden smDown>
             <AppGrid xs={4} sx={{ pl: 0 }}>
               <Typography variant={'h4' as any}>{alpha?.name}</Typography>
-
-              <NavigationLink
-                href={
-                  GenerateUtil.isMyProfile(myProfile?.id, alpha?.creator?.id)
-                    ? `/my-profile`
-                    : GenerateUtil.genUserUrl(alpha?.creator as UserDto)
-                }
-                style={{ textDecoration: 'none', color: 'unset' }}
-              >
-                <Stack spacing={{ xs: 1 }} sx={{ mt: 1.5 }}>
-                  <img
-                    src='/images/robot-avatar.png'
-                    width={27}
-                    height={27}
-                    alt='creator avatar'
+              <Stack direction='column'>
+                <Stack alignItems='center' mt={1.5}>
+                  <Chip
+                    label='Creator'
+                    color='primary'
+                    sx={{
+                      '& .MuiChip-label': {
+                        padding: '0 8px',
+                      },
+                      height: '20px',
+                      fontSize: '12px',
+                      marginRight: '5px',
+                    }}
                   />
-                  <Typography
-                    variant={'body1Medium' as any}
-                    sx={{ cursor: 'pointer' }}
-                  >
-                    {alpha?.creator?.name}
-                  </Typography>
+                  <UserAvatar
+                    alpha={alpha}
+                    myProfileId={myProfile?.id}
+                    name={alpha?.creator?.name}
+                    nameId={alpha?.creator?.id}
+                  />
                 </Stack>
-              </NavigationLink>
+                {alpha?.owner && (
+                  <Stack alignItems='center' mt={1.5}>
+                    <Chip
+                      label='Owner'
+                      color='warning'
+                      sx={{
+                        '& .MuiChip-label': {
+                          padding: '0 11px',
+                        },
+                        height: '20px',
+                        fontSize: '12px',
+                        marginRight: '5px',
+                      }}
+                    />
+                    <UserAvatar
+                      alpha={alpha}
+                      myProfileId={myProfile?.id}
+                      name={alpha?.owner?.name}
+                      nameId={alpha?.owner?.id}
+                      isOwner={true}
+                    />
+                  </Stack>
+                )}
+              </Stack>
               <Stack
                 flexDirection={'row'}
                 gap={1}
