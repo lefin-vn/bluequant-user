@@ -19,7 +19,7 @@ export enum GetBotPStatisticsSort {
 
 export enum ActiveState {
   Running = 'Running',
-  Stoped = 'Stoped',
+  Stopped = 'Stopped',
 }
 
 export enum BotStatus {

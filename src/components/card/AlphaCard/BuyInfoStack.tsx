@@ -1,15 +1,69 @@
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
 import { FormatUtil } from '@/utils/format';
-import { Button, Stack, Typography } from '@mui/material';
+import { Button, Chip, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { BuyInfoStackProps } from './interface';
+import { AppTooltip } from '@/components/tooltip/AppTooltip';
+const AlphaChip = ({ title, background, label }) => {
+  return (
+    <AppTooltip
+      title={title}
+      arrow
+      sx={{
+        '& .MuiTooltip-tooltip': {
+          background: background,
+          color: 'white',
+        },
+        '& .MuiTooltip-arrow': {
+          color: background,
+        },
+      }}
+    >
+      <Chip
+        label={label}
+        sx={{
+          '& .MuiChip-label': {
+            padding: '2px 8px',
+          },
+          height: '22px',
+          fontSize: '13px',
+          background: background,
+          color: 'white',
+          minWidth: '60px',
+        }}
+      />
+    </AppTooltip>
+  );
+};
+const AlphaChipStatus = (status) => {
+  const t = useTranslations('index');
 
+  switch (status) {
+    case AlphaStatus.PENDING:
+      return (
+        <AlphaChip
+          title={t('alpha_is_awaiting_approval')}
+          label={'Pending'}
+          background={'#e45f35e6'}
+        />
+      );
+    case AlphaStatus.REJECT:
+      return (
+        <AlphaChip
+          title={t('alpha_is_rejected')}
+          label={'Reject'}
+          background={'#D2311B'}
+        />
+      );
+  }
+};
 export const BuyInfoStack = ({
   alpha,
   showBtnBuy,
   isOwner,
   buyAlpha,
+  isOnProfile,
 }: BuyInfoStackProps) => {
   const t = useTranslations('index');
   const { checkLogin } = useVerifyLogin();
@@ -18,7 +72,11 @@ export const BuyInfoStack = ({
     alpha?.status === AlphaStatus.APPROVE && alpha?.tokenId && alpha?.isSelling;
 
   return (
-    <Stack justifyContent='space-between' sx={{ width: '100%', mt: 1.8 }}>
+    <Stack
+      justifyContent='space-between'
+      sx={{ width: '100%', mt: 1.8 }}
+      alignItems='center'
+    >
       <Typography variant={'body' as any} component='div'>
         <span>{t('price')}: </span>
         {FormatUtil.formatCurrency(alpha?.price)} USDT
@@ -34,6 +92,7 @@ export const BuyInfoStack = ({
           {t('buy')}
         </Button>
       )}
+      {!canBuy && !isOnProfile && <>{AlphaChipStatus(alpha?.status)}</>}
     </Stack>
   );
 };
