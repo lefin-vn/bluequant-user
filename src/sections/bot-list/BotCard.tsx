@@ -299,7 +299,7 @@ export function BotCard({
               </Stack>
             </HaveOwnerBox>
           )}
-          {!haveCopied && (
+          {!haveCopied && !haveOwned && (
             <Stack justifyContent='end' sx={{ width: '100%', mt: 1.8 }}>
               {/* <Typography variant={'body' as any} component='div'>
             <span>{t('price')}: </span>

@@ -17,7 +17,7 @@ import { IconArrowRightSvg } from '../svgs/IconArrowRight';
 
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
-import { getBotSlice, getBotTransactionStart } from '@/redux/slices/bot-slice';
+import { getBotListStart, getBotSlice } from '@/redux/slices/bot-slice';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
@@ -25,10 +25,7 @@ import { FormatUtil } from '@/utils/format';
 import { useContext, useState } from 'react';
 import { toast } from 'react-toastify';
 import { NavigationLink } from '../NavigationLink';
-import {
-  setSnackBarMessage,
-  SnackBarMessage,
-} from '@/redux/slices/layout-slice';
+import { useIntlRouter } from '@/navigation';
 const LabelRental = styled('div')(({ theme }) => ({
   fontSize: 14,
   marginTop: 26,
@@ -119,9 +116,10 @@ export function ModalCopyBot({
   const [isLoading, setIsLoading] = useState(false);
   const [amount, setAmount] = useState<number>();
   const { usdtBalance } = useAppSelector(getWalletSlice);
-  const { paramsGetBotTransaction } = useAppSelector(getBotSlice);
+  const { paramsGetBotList } = useAppSelector(getBotSlice);
   const { setBot } = useContext(ServerSideContext);
   const [checked, setChecked] = useState(false);
+  const router = useIntlRouter();
 
   const dispatch = useAppDispatch();
   const handleRental = async () => {
@@ -133,7 +131,7 @@ export function ModalCopyBot({
         const res = await botRequest.getDetail(bot?.id as number);
         setBot && setBot(res);
       } else {
-        dispatch(getBotTransactionStart(paramsGetBotTransaction));
+        router.push(`/bot/${bot?.slug}_${bot?.id}`);
       }
       setIsLoading(false);
       handleClose();

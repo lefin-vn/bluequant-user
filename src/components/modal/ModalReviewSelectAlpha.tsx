@@ -111,7 +111,7 @@ export function ModalReviewSelectAlpha({
           justifyContent={'space-between'}
           top={0}
         >
-          <Typography>Total {alphas.length} alphas selected</Typography>
+          <Typography>Total {alphasChecked.length} alphas selected</Typography>
           <CloseBtn onClick={onClose}>
             <AppSvgIcon width={24} height={24} icon={<CloseSquareSvg />} />
             {t('close')}

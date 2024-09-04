@@ -12,6 +12,7 @@ import { AppDialog } from '../dialog/Dialog';
 import UploadPlaceholder from './UploadPlaceholder';
 import { useTranslations } from 'next-intl';
 import { AvatarType } from '@/dto/avatar';
+import { GenerateUtil } from '@/utils/generate';
 
 const debounce = require('lodash.debounce');
 
@@ -86,6 +87,7 @@ export const DialogChangeAlphaAvatar = ({
       await alphaAuthRequest.changeAlpha(id, { avatar: path });
       const res = await alphaRequest.alphaDetail(id);
       setAlpha(res);
+      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'alpha'));
       onClose();
     } catch (err: any) {
       const data = err?.data;

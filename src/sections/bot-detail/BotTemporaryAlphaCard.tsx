@@ -20,6 +20,7 @@ import {
   styled,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import React from 'react';
 import { useEffect, useState } from 'react';
 
 const StyleAlphaCard = styled(CardWhiteShadow)(
@@ -31,7 +32,7 @@ type ICompositionProps = {
   showInputSetComposition?: boolean;
   handleChangeComposition?: (newItem: CompositionState) => void;
 };
-export function BotTemporaryAlphaCard({
+export function BotTemporaryAlphaCardComponent({
   alphaStatistic,
   alpha,
   enableFollowHeart = true,
@@ -99,3 +100,11 @@ export function BotTemporaryAlphaCard({
     </StyleAlphaCard>
   );
 }
+
+const areEqual = (prevProps, nextProps) => {
+  return prevProps.structureVal === nextProps.structureVal;
+};
+export const BotTemporaryAlphaCard = React.memo(
+  BotTemporaryAlphaCardComponent,
+  areEqual
+);

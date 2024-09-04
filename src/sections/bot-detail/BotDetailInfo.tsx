@@ -1,18 +1,24 @@
 'use client';
 
 import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDirectionMonthLabel';
+import { ChangeAvatarComponent } from '@/components/avatar/ChangeAvatarComponent';
 import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import { ChipBotStatus } from '@/components/chip/AppChip';
 import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { NavigationLink } from '@/components/NavigationLink';
+import { BadgeCameraSvg } from '@/components/svgs/BadgeCamera';
 import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';
 import { BiggerRedHeartBorder } from '@/components/svgs/BiggerRedHeartBorder';
 import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
+import { ServerSideContext } from '@/context/ServerSideContext';
 import { botStatisticData } from '@/data/bot-detail-data';
+import { AvatarType } from '@/dto/avatar';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { BotStatus } from '@/dto/bot-dto/bot.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
+import { useVerifyLogin } from '@/hooks/use-verify-login';
+import { useVisible } from '@/hooks/use-visible';
 import {
   ModalLayout,
   setModalFullLayout,
@@ -21,10 +27,17 @@ import {
 } from '@/redux/slices/layout-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { botAuthRequest, botRequest } from '@/request/bot.request';
+import { uploadAuthAPI } from '@/request/upload.request';
 import Constants from '@/utils/constant';
+import { fileUtil } from '@/utils/file';
 import { GenerateUtil } from '@/utils/generate';
 import {
   Avatar,
+  avatarClasses,
+  Badge,
+  Box,
+  boxClasses,
   Button,
   Divider,
   Hidden,
@@ -35,8 +48,8 @@ import {
 import { Stack } from '@mui/system';
 import dayjs from 'dayjs';
 import { useTranslations } from 'next-intl';
-import { Fragment, useState } from 'react';
-import { useVerifyLogin } from '@/hooks/use-verify-login';
+import { Fragment, useContext, useState } from 'react';
+import { toast } from 'react-toastify';
 
 const BotDetailSvg = ({
   isRedHeart,
@@ -72,7 +85,7 @@ const BotCreatorInfo = ({ botCreatorInfo }: { botCreatorInfo: UserDto }) => {
   return (
     <NavigationLink
       href={
-        GenerateUtil.isMyProfile(myProfile?.id, botCreatorInfo.id)
+        GenerateUtil.isMyProfile(myProfile?.id, botCreatorInfo?.id)
           ? `/my-profile`
           : GenerateUtil.genUserUrl(botCreatorInfo)
       }
@@ -89,10 +102,69 @@ const BotCreatorInfo = ({ botCreatorInfo }: { botCreatorInfo: UserDto }) => {
           variant={'body1Medium' as any}
           sx={{ cursor: 'pointer', marginLeft: '10px' }}
         >
-          {botCreatorInfo.name}
+          {botCreatorInfo?.name}
         </Typography>
       </Stack>
     </NavigationLink>
+  );
+};
+
+const BotImage = ({ botDetailData, openChangeAvatar, canEdit }) => {
+  return canEdit ? (
+    <Box
+      sx={{
+        position: 'relative',
+        display: 'inline-block',
+        height: 100,
+        cursor: 'pointer',
+        [`&:hover .${boxClasses.root}`]: {
+          opacity: 1,
+        },
+        [`&:hover .${avatarClasses.root}`]: {
+          filter: 'brightness(50%)',
+        },
+      }}
+      onClick={openChangeAvatar}
+    >
+      <Avatar
+        alt={'alpha avatar'}
+        src={
+          GenerateUtil.url(botDetailData?.avatar) || Constants.defaultAlphaImage
+        }
+        sx={{
+          width: 100,
+          height: 100,
+        }}
+      />
+      <Box
+        sx={{
+          position: 'absolute',
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+          zIndex: 1,
+          opacity: 0,
+          transition: 'opacity 0.2s ease-in-out',
+        }}
+      >
+        <img
+          src='/images/camera.png'
+          width={25}
+          height={25}
+          alt='camera icon'
+        />
+      </Box>
+    </Box>
+  ) : (
+    <Avatar
+      src={
+        GenerateUtil.url(botDetailData?.avatar) || Constants.defaultAlphaImage
+      }
+      sx={{
+        width: 100,
+        height: 100,
+      }}
+    />
   );
 };
 
@@ -109,13 +181,40 @@ export const BotDetailInfo = ({
   isCreatedBot,
 }: IBotDetailInfo) => {
   const t = useTranslations('index');
+  const { myProfile } = useAppSelector(getUserSlice);
   const [isRedHeart, setIsRedHeart] = useState<boolean>(false);
   const dispatch = useAppDispatch();
   const { checkLogin } = useVerifyLogin();
-
+  const canEdit = bot?.creator?.id === myProfile?.id;
+  const { setBot } = useContext(ServerSideContext);
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
+
+  const {
+    open: visibleChangeAvatar,
+    handleClose: closeChangeAvatar,
+    handleOpen: openChangeAvatar,
+  } = useVisible();
+
+  const handleConfirmChangeAvatar = async (avatarRef: any) => {
+    try {
+      const canvasScaled = avatarRef.current.getImageScaledToCanvas();
+      const base64 = canvasScaled.toDataURL();
+      const file = fileUtil.dataURLtoFile(base64, `${bot?.name}.png`);
+      const formData = new FormData();
+      formData.append('uploadFiles', file);
+      formData.append('type', AvatarType.BOT_AVATAR);
+      const path = await uploadAuthAPI.image(formData);
+      await botAuthRequest.update(bot?.id, { avatar: path });
+      const res = await botRequest.getDetail(bot?.id as number);
+      setBot(res);
+      closeChangeAvatar();
+      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'bot'));
+    } catch (err: any) {
+      toast.error(err?.data?.message);
+    }
+  };
 
   return (
     <CardWhiteShadow sx={{ padding: 3 }}>
@@ -132,16 +231,38 @@ export const BotDetailInfo = ({
         {isSmDown ? (
           <AppGrid container rowGap={3}>
             <AppGrid xs={6}>
-              <Avatar
-                src={
-                  GenerateUtil.url(bot?.avatar) || Constants.defaultAlphaImage
-                }
-                sx={{
-                  width: 80,
-                  height: 80,
-                }}
-                alt='bot detail avatar'
-              />
+              {canEdit ? (
+                <Badge
+                  overlap='circular'
+                  anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+                  badgeContent={<BadgeCameraSvg />}
+                  onClick={openChangeAvatar}
+                  sx={{ cursor: 'pointer' }}
+                >
+                  <Avatar
+                    src={
+                      GenerateUtil.url(bot?.avatar) ||
+                      Constants.defaultAlphaImage
+                    }
+                    sx={{
+                      width: 80,
+                      height: 80,
+                    }}
+                    alt='bot detail avatar'
+                  />
+                </Badge>
+              ) : (
+                <Avatar
+                  src={
+                    GenerateUtil.url(bot?.avatar) || Constants.defaultAlphaImage
+                  }
+                  sx={{
+                    width: 80,
+                    height: 80,
+                  }}
+                  alt='bot detail avatar'
+                />
+              )}
             </AppGrid>
             <AppGrid xs={6} sx={{ pr: 0, textAlign: 'end' }}>
               <BotDetailSvg
@@ -172,13 +293,10 @@ export const BotDetailInfo = ({
             </AppGrid>
           </AppGrid>
         ) : (
-          <Avatar
-            src={GenerateUtil.url(bot?.avatar) || Constants.defaultAlphaImage}
-            sx={{
-              width: 80,
-              height: 80,
-            }}
-            alt='bot detail avatar'
+          <BotImage
+            botDetailData={bot}
+            openChangeAvatar={openChangeAvatar}
+            canEdit={canEdit}
           />
         )}
         <AppGrid
@@ -307,6 +425,12 @@ export const BotDetailInfo = ({
           )}
         </AppGrid>
       </Stack>
+      <ChangeAvatarComponent
+        open={visibleChangeAvatar}
+        onClose={closeChangeAvatar}
+        handleConfirm={handleConfirmChangeAvatar}
+        title={t('change_avatar_val', { value: 'bot' })}
+      />
     </CardWhiteShadow>
   );
 };
