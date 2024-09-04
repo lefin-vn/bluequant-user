@@ -25,6 +25,7 @@ import { FormatUtil } from '@/utils/format';
 import { useContext, useState } from 'react';
 import { toast } from 'react-toastify';
 import { NavigationLink } from '../NavigationLink';
+import { useIntlRouter } from '@/navigation';
 const LabelRental = styled('div')(({ theme }) => ({
   fontSize: 14,
   marginTop: 26,
@@ -118,6 +119,7 @@ export function ModalCopyBot({
   const { paramsGetBotList } = useAppSelector(getBotSlice);
   const { setBot } = useContext(ServerSideContext);
   const [checked, setChecked] = useState(false);
+  const router = useIntlRouter();
 
   const dispatch = useAppDispatch();
   const handleRental = async () => {
@@ -129,7 +131,7 @@ export function ModalCopyBot({
         const res = await botRequest.getDetail(bot?.id as number);
         setBot && setBot(res);
       } else {
-        dispatch(getBotListStart(paramsGetBotList));
+        router.push(`/bot/${bot?.slug}_${bot?.id}`);
       }
       setIsLoading(false);
       handleClose();
