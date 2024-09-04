@@ -1,10 +1,12 @@
 import { AppModal } from '@/components/modal/AppModal';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { useVisible } from '@/hooks/use-visible';
+import { getApiKeySlice, getApiKeyStart } from '@/redux/slices/api-key-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { apiKeyAuthRequest } from '@/request/apiKey.request';
+import { GenerateUtil } from '@/utils/generate';
 import {
   Box,
   FormHelperText,
-  IconButton,
   InputBase,
   InputLabel,
   MenuItem,
@@ -14,16 +16,11 @@ import {
   Typography,
 } from '@mui/material';
 import Button from '@mui/material/Button';
-import * as Yup from 'yup';
-import { useTranslations } from 'next-intl';
-import { AppSvgIcon } from '../icon/SvgIcon';
-import { IconCopySvg } from '../svgs/IconCopy';
 import { Formik } from 'formik';
-import { GenerateUtil } from '@/utils/generate';
-import { AppTooltip } from '../tooltip/AppTooltip';
-import { apiKeyAuthRequest } from '@/request/apiKey.request';
-import { AppScroll } from '../Scroll';
+import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
+import * as Yup from 'yup';
+import { AppScroll } from '../Scroll';
 
 const TitleCreateApi = styled('h1')(({ theme }) => ({
   fontSize: 24,
@@ -75,6 +72,8 @@ export function ModalCreateApi() {
     handleOpen: openModalCreateApi,
     handleClose: closeModalCreateApi,
   } = useVisible();
+  const { paramsGetApiKeyList } = useAppSelector(getApiKeySlice);
+  const dispatch = useAppDispatch();
 
   return (
     <div>
@@ -121,10 +120,11 @@ export function ModalCreateApi() {
                 GenerateUtil.requireMsg(t, 'passphrase')
               ),
             })}
-            onSubmit={(values) => {
+            onSubmit={async (values) => {
               try {
-                apiKeyAuthRequest.createApiKey(values);
+                await apiKeyAuthRequest.createApiKey(values);
                 toast.success('Create api key successfully');
+                await dispatch(getApiKeyStart({ ...paramsGetApiKeyList }));
                 closeModalCreateApi();
               } catch (error) {}
               closeModalCreateApi();

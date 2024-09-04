@@ -9,12 +9,14 @@ export const UserAddress = ({
   url,
   evmAddresscolor = '',
   fontSizeAddress,
+  fontWeightAddress,
 }: {
   showTooltip?: boolean;
   evmAddress: string;
   url: string;
   evmAddresscolor?: string;
   fontSizeAddress?: number;
+  fontWeightAddress?: number;
 }) => {
   return (
     <Stack alignItems='center'>
@@ -22,6 +24,7 @@ export const UserAddress = ({
         variant={'body2Semi' as any}
         color='text.primary'
         fontSize={fontSizeAddress || 14}
+        fontWeight={fontWeightAddress ? fontWeightAddress : 600}
       >
         {showTooltip ? (
           <AppTooltip className='primary' title={evmAddress} arrow>

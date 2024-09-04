@@ -44,6 +44,7 @@ import { Box, Stack } from '@mui/system';
 import { useTranslations } from 'next-intl';
 import { useContext, useEffect, useMemo, useState } from 'react';
 import dayjs from 'dayjs';
+import { UserAddress } from '@/common/user/UserAddress';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit ? (
@@ -104,26 +105,39 @@ const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
     />
   );
 };
-const UserAvatar = ({ alpha, myProfileId, name, nameId }) => {
+const UserAvatar = ({ alpha, myProfileId, name, nameId, isOwner = false }) => {
+  const evmAddress = isOwner
+    ? alpha?.owner?.evmAddress
+    : (alpha?.creator?.evmAddress as UserDto);
   return (
     <NavigationLink
       href={
         GenerateUtil.isMyProfile(myProfileId, nameId)
           ? `/my-profile`
-          : GenerateUtil.genUserUrl(alpha?.creator as UserDto)
+          : GenerateUtil.genUserUrl(
+              isOwner ? alpha?.owner : (alpha?.creator as UserDto)
+            )
       }
       style={{ textDecoration: 'none', color: 'unset' }}
     >
-      <Stack spacing={{ xs: 1 }} mr={1}>
+      <Stack spacing={{ xs: 1 }} mr={1} alignItems='center'>
         <img
           src='/images/robot-avatar.png'
           width={27}
           height={27}
           alt='creator avatar'
         />
-        <Typography variant={'body1Medium' as any} sx={{ cursor: 'pointer' }}>
-          {name}
-        </Typography>
+        {name ? (
+          <Typography variant={'body1Medium' as any} sx={{ cursor: 'pointer' }}>
+            {name}
+          </Typography>
+        ) : (
+          <UserAddress
+            evmAddress={evmAddress}
+            url={`${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${evmAddress}`}
+            fontWeightAddress={400}
+          />
+        )}
       </Stack>
     </NavigationLink>
   );
@@ -272,6 +286,7 @@ export function AlphaDetailInfo() {
                       myProfileId={myProfile?.id}
                       name={alpha?.owner?.name}
                       nameId={alpha?.owner?.id}
+                      isOwner={true}
                     />
                   </Stack>
                 )}
@@ -335,6 +350,7 @@ export function AlphaDetailInfo() {
                       myProfileId={myProfile?.id}
                       name={alpha?.owner?.name}
                       nameId={alpha?.owner?.id}
+                      isOwner={true}
                     />
                   </Stack>
                 )}
