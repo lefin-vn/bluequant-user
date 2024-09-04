@@ -13,6 +13,7 @@ import {
   Box,
   Button,
   Divider,
+  InputAdornment,
   InputBase,
   Stack,
   Typography,
@@ -77,9 +78,9 @@ export function BotTemporaryAlphaCard({
             sx={{ width: '6px', borderRadius: '2px', background: '#B1BCFF' }}
           />
           <Typography variant={'body' as any} sx={{ pl: 1 }}>
-            {t('structure_val', {
+            {`${t('composition_val', {
               value: Number(structureVal || 0).toFixed(2),
-            })}
+            })} %`}
           </Typography>
         </Stack>
       )}
@@ -89,8 +90,9 @@ export function BotTemporaryAlphaCard({
             fullWidth
             onChange={(e: any) => setCompositionVal(e.target.value as number)}
             value={compositionVal}
-            type='number'
             onBlur={calculate}
+            endAdornment={<InputAdornment position='end'>%</InputAdornment>}
+            className='input-adornment'
           />
         </Stack>
       )}

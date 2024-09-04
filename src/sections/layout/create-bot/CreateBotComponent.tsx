@@ -45,7 +45,6 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
   } = useFetchAlphaList({
     take: 1000,
     status: AlphaStatus.APPROVE,
-    isSelling: true,
   });
 
   const [createBotState, setCreateBotState] = useState<CreateBotState>(
