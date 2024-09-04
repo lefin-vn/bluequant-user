@@ -131,7 +131,7 @@ export class ChartUtils {
     }
 
     // Thêm phần tử cuối cùng
-    filledData.push(data[data?.length - 1]);
+    data?.length > 0 && filledData.push(data[data?.length - 1]);
 
     return filledData;
   };
