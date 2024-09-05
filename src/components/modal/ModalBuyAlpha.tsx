@@ -1,3 +1,4 @@
+'use client';
 import { AppModal } from '@/components/modal/AppModal';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { TransactionType } from '@/dto/transaction-dto/transaction.enum';
@@ -24,7 +25,7 @@ import {
 } from '@mui/material';
 import { MaxUint256, ethers, parseUnits } from 'ethers';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { UserWalletMetamask } from '../svgs/MypageWalletMetamask';
 import { ModalAlphaSuccessfully } from './ModalAlphaSuccessfully';
@@ -86,7 +87,8 @@ export function ModalBuyAlpha({
 }) {
   const { wallet, usdtBalance } = useAppSelector(getWalletSlice);
   const [loadingBuyAlpha, setLoadingBuyAlpha] = useState(false);
-
+  const [loading, setLoading] = useState(false);
+  const [totalPrice, setTotalPrice] = useState<number>();
   const t = useTranslations('index');
   const [statusProcess, setStatusProcess] = useState<String>(
     GenerateUtil.pleaseMsg(t, BuyAlphaStatus.WAIT_ACCEPT_TRANSACTION)
@@ -116,6 +118,24 @@ export function ModalBuyAlpha({
     }
     return true;
   };
+  useEffect(() => {
+    const caculateFee = async () => {
+      setLoading(true);
+      const bqMarketContract = new BQMarketContract(
+        new ethers.BrowserProvider(window.ethereum) as any,
+        buyNFTAddress
+      );
+      const feePercentage = await bqMarketContract.getFeePercentage();
+      const price = alpha?.price ?? 0;
+      const priceInWei = ethers.parseUnits(price.toString(), 18);
+      const fee = (feePercentage * priceInWei) / BigInt(1e18);
+      const etherValue = Number(fee) / 1e18;
+      setTotalPrice(etherValue);
+      setLoading(false);
+      return etherValue.toString();
+    };
+    caculateFee();
+  }, []);
 
   const handleBuyAlpha = async () => {
     try {
@@ -170,7 +190,7 @@ export function ModalBuyAlpha({
         }}
       ></Box>
       <AppModal open={open} onClose={handleClose}>
-        {loadingBuyAlpha ? (
+        {loading ? (
           <Stack
             justifyContent='center'
             alignItems='center'
@@ -179,105 +199,115 @@ export function ModalBuyAlpha({
             flexDirection={'column'}
           >
             <CircularProgress />
-            <Typography variant='h6' sx={{ marginTop: 1 }}>
-              {statusProcess}
-            </Typography>
           </Stack>
         ) : (
           <>
-            <TitleCreateApi>{t('buy_alpha')}</TitleCreateApi>
-            <BodyName>
-              <LabelAlphaName>
-                <b>{alpha?.name}</b>
-              </LabelAlphaName>
-              <Stack alignItems='center' spacing={1}>
-                <img src='/images/background/avatar-default2.png' alt='' />
-                <LabelCreatorName>{alpha?.creator?.name}</LabelCreatorName>
-              </Stack>
-            </BodyName>
-            <Box sx={{ width: '100%', marginTop: '35px' }}>
+            {loadingBuyAlpha ? (
               <Stack
-                justifyContent={'space-between'}
-                style={{ fontSize: '14px' }}
+                justifyContent='center'
+                alignItems='center'
+                height='100%'
+                minHeight={580}
+                flexDirection={'column'}
               >
-                <div>
-                  <b>{t('price')}</b>
-                </div>
-                <div style={{ marginTop: '12px' }}>
-                  <b>{`${alpha?.price} USDT`}</b>
-                </div>
+                <CircularProgress />
+                <Typography variant='h6' sx={{ marginTop: 1 }}>
+                  {statusProcess}
+                </Typography>
               </Stack>
-              <Stack
-                justifyContent={'space-between'}
-                style={{ fontSize: '14px' }}
-              >
-                <div>
-                  <b>{t('service_fee')}</b>
-                </div>
-                <div>
-                  <b>0.00</b>
-                </div>
-              </Stack>
-              <Divider sx={{ marginY: '12px', borderColor: '#EFEFEF' }} />
-              <Stack
-                justifyContent={'space-between'}
-                style={{ fontSize: '18px' }}
-              >
-                <div>
-                  <b>{t('total')}</b>
-                </div>
-                <div>
-                  <b>{`${alpha?.price} USDT`}</b>
-                </div>
-              </Stack>
-            </Box>
-            <BodyMetamask>
-              <Stack alignItems={'center'} spacing={2}>
-                <MetamaskBodyIcon>
-                  <AppSvgIcon
-                    width={20}
-                    height={17}
-                    icon={<UserWalletMetamask />}
-                  />
-                </MetamaskBodyIcon>
-                <div>{t('metamask')}</div>
-                <div> {FormatUtil.ellipsisCenter(wallet as string, 6, 6)}</div>
-              </Stack>
-              <Divider sx={{ marginY: '12px', borderColor: '#EFEFEF' }} />
-              <div style={{ textAlign: 'right' }}>
-                <b>{`${usdtBalance} USDT`}</b>
-              </div>
-            </BodyMetamask>
-            <FormControlLabel
-              style={{
-                marginTop: 25.5,
-              }}
-              control={<Checkbox defaultChecked />}
-              label={
-                <span>
-                  <span style={{ fontWeight: 'bold' }}>
-                    {t('i_agree_with')}
-                  </span>
-                  <span style={{ fontWeight: 'bold', color: '#336AEA' }}>
-                    {t('term_&_policy')}
-                  </span>
-                </span>
-              }
-            ></FormControlLabel>
-            <Stack
-              justifyContent={'center'}
-              spacing={2}
-              style={{ marginTop: '24px' }}
-            >
-              <ButtonCancel onClick={handleClose}>{t('cancel')}</ButtonCancel>
-              <ButtonCreateApi
-                className='custom'
-                variant='contained'
-                onClick={handleBuyAlpha}
-              >
-                {t('buy_alpha')}
-              </ButtonCreateApi>
-            </Stack>
+            ) : (
+              <>
+                <TitleCreateApi>{t('buy_alpha')}</TitleCreateApi>
+                <BodyName>
+                  <LabelAlphaName>
+                    <b>{alpha?.name}</b>
+                  </LabelAlphaName>
+                  <Stack alignItems='center' spacing={1}>
+                    <img src='/images/background/avatar-default2.png' alt='' />
+                    <LabelCreatorName>{alpha?.creator?.name}</LabelCreatorName>
+                  </Stack>
+                </BodyName>
+                <Box sx={{ width: '100%', marginTop: '35px' }}>
+                  <Stack
+                    justifyContent={'space-between'}
+                    style={{ fontSize: '14px', marginTop: '12px' }}
+                    alignItems='center'
+                  >
+                    <b>{t('price')}</b>
+                    <b>{`${alpha?.price} USDT`}</b>
+                  </Stack>
+                  <Stack
+                    mt={1}
+                    justifyContent={'space-between'}
+                    style={{ fontSize: '14px' }}
+                  >
+                    <b>{`${t('service_fee')}`}</b>
+                    <b>{`${totalPrice} USDT`}</b>
+                  </Stack>
+                  <Divider sx={{ marginY: '12px', borderColor: '#EFEFEF' }} />
+                  <Stack
+                    justifyContent={'space-between'}
+                    style={{ fontSize: '18px' }}
+                  >
+                    <b>{t('total')}</b>
+                    <b>
+                      {`${(totalPrice as number) + (alpha?.price as number)} USDT`}
+                    </b>
+                  </Stack>
+                </Box>
+                <BodyMetamask>
+                  <Stack alignItems={'center'} spacing={2}>
+                    <MetamaskBodyIcon>
+                      <AppSvgIcon
+                        width={20}
+                        height={17}
+                        icon={<UserWalletMetamask />}
+                      />
+                    </MetamaskBodyIcon>
+                    <div>{t('metamask')}</div>
+                    <div>
+                      {FormatUtil.ellipsisCenter(wallet as string, 6, 6)}
+                    </div>
+                  </Stack>
+                  <Divider sx={{ marginY: '12px', borderColor: '#EFEFEF' }} />
+                  <div style={{ textAlign: 'right' }}>
+                    <b>{`${usdtBalance} USDT`}</b>
+                  </div>
+                </BodyMetamask>
+                <FormControlLabel
+                  style={{
+                    marginTop: 25.5,
+                  }}
+                  control={<Checkbox defaultChecked />}
+                  label={
+                    <span>
+                      <span style={{ fontWeight: 'bold' }}>
+                        {t('i_agree_with')}
+                      </span>
+                      <span style={{ fontWeight: 'bold', color: '#336AEA' }}>
+                        {t('term_&_policy')}
+                      </span>
+                    </span>
+                  }
+                ></FormControlLabel>
+                <Stack
+                  justifyContent={'center'}
+                  spacing={2}
+                  style={{ marginTop: '24px' }}
+                >
+                  <ButtonCancel onClick={handleClose}>
+                    {t('cancel')}
+                  </ButtonCancel>
+                  <ButtonCreateApi
+                    className='custom'
+                    variant='contained'
+                    onClick={handleBuyAlpha}
+                  >
+                    {t('buy_alpha')}
+                  </ButtonCreateApi>
+                </Stack>
+              </>
+            )}
           </>
         )}
       </AppModal>

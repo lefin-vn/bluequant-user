@@ -49,4 +49,13 @@ export class BQMarketContract extends ContractService {
       throw error;
     }
   };
+  public getFeePercentage = async () => {
+    try {
+      await this.readyCall();
+      const feePercentage = await this.instance.feePercentage();
+      return feePercentage;
+    } catch (error: any) {
+      console.log(error);
+    }
+  };
 }
