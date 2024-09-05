@@ -5,7 +5,6 @@ import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import { GenerateUtil } from '@/utils/generate';
-import React from 'react';
 import { AlphaBodyStatisticInfo } from './AlphaBodyStatisticInfo';
 import { AlphaStateInfoStack } from './AlphaStateInfoStack';
 import { AlphaTopInfo } from './AlphaTopInfo';
@@ -14,7 +13,7 @@ import { BuyInfoStack } from './BuyInfoStack';
 import { IAlphaCardProps } from './interface';
 import { StyleAlphaCard } from './style';
 
-function AlphaCardComponent({
+export function AlphaCard({
   alphaStatistic,
   alpha,
   enableCheckBox = false,
@@ -73,8 +72,3 @@ function AlphaCardComponent({
     </StyleAlphaCard>
   );
 }
-const areEqual = (prevProps: IAlphaCardProps, nextProps: IAlphaCardProps) => {
-  return prevProps.isChecked === nextProps.isChecked;
-};
-
-export const AlphaCard = React.memo(AlphaCardComponent, areEqual);

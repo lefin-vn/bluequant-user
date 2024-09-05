@@ -23,7 +23,7 @@ export interface AlphaCardProps {
   onCheckSelect?: (alphas: AlphaStatisticDto, checked: boolean) => void;
 }
 
-const CardAlphaGridShareLazy = ({
+export const CardAlphaGridShare = ({
   alphas,
   itemProps,
   applyDefault = false,
@@ -42,7 +42,7 @@ const CardAlphaGridShareLazy = ({
   isOnProfile?: boolean;
   alphasChecked?: AlphaDto[];
 } & Grid2Props) => {
-  console.log('Re-render: ');
+  console.log('Re-render: ', alphas);
   const defaultXs = applyDefault ? 12 : undefined;
   const defaultSm = applyDefault ? 4 : undefined;
 
@@ -60,7 +60,7 @@ const CardAlphaGridShareLazy = ({
         <EmptyData />
       ) : (
         React.Children.toArray(
-          alphas?.map((alpha, index) => (
+          alphas?.map((alpha) => (
             <AppGrid
               xs={itemProps?.xs || defaultXs}
               sm={itemProps?.sm || defaultSm}
@@ -98,10 +98,11 @@ const CardAlphaGridShareLazy = ({
   );
 };
 
-const areEqual = (prevProps, nextProps) => {
-  return (
-    prevProps.alphas === nextProps.alphas &&
-    prevProps.alphasChecked === nextProps.alphasChecked
-  );
-};
-export const CardAlphaGridShare = React.memo(CardAlphaGridShareLazy, areEqual);
+// const areEqual = (prevProps, nextProps) => {
+//   return (
+//     prevProps.alphas === nextProps.alphas &&
+//     prevProps.alphasChecked === nextProps.alphasChecked
+//   );
+// };
+
+// export const CardAlphaGridShare = React.memo(CardAlphaGridShareLazy);
