@@ -8,20 +8,20 @@ import { toast } from 'react-toastify';
 export const CopyIcon = ({ CopyValue }) => {
   const dispatch = useAppDispatch();
   const handleCopy = async () => {
-    try {
-      const type = 'text/plain';
-      const blob = new Blob([CopyValue], { type });
-      const data = [new ClipboardItem({ [type]: blob })];
-      await navigator.clipboard.write(data);
-      dispatch(
-        setSnackBarMessage({
-          visible: true,
-          snackbarMessage: SnackBarMessage.COPY_SUCCESS,
-        })
-      );
-    } catch {
-      toast.error('Failed to copy!');
-    }
+    navigator.clipboard.writeText(CopyValue).then(
+      () => {
+        dispatch(
+          setSnackBarMessage({
+            visible: true,
+            snackbarMessage: SnackBarMessage.COPY_SUCCESS,
+          })
+        );
+        console.log('Text copied to clipboard!');
+      },
+      (err) => {
+        console.error('Failed to copy text: ', err);
+      }
+    );
   };
 
   return (
