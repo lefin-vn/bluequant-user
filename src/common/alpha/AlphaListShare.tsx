@@ -5,7 +5,7 @@ import { AppPagination } from '@/components/Pagination';
 import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
 import {
-  ALPHA_LIST_TYPE,
+  AlphaListType,
   AlphaStatus,
   GetAlphaPStatisticsSort,
 } from '@/dto/alpha-dto/alpha.enum';
@@ -24,12 +24,12 @@ export const AlphaListShare = ({
   params = {},
   tab,
   isOnProfile,
-  apiType = ALPHA_LIST_TYPE.SEARCH,
+  apiType = AlphaListType.SEARCH,
 }: {
   params?: GetAlphaListDto;
   tab?: string;
   isOnProfile?: boolean;
-  apiType?: ALPHA_LIST_TYPE;
+  apiType?: AlphaListType;
 }) => {
   const { alphaMarketplace, loadingGetAlphaList, paramsGetAlphaMarketplace } =
     useAppSelector(getAlphaSlice);

@@ -10,7 +10,7 @@ import {
 import { UserAuthorFavorite } from './UserAuthorFavorite';
 import { useSearchParams } from 'next/navigation';
 import { IUserFavoriteBtn } from '@/dto/user-dto/user.enum';
-import { ALPHA_LIST_TYPE } from '@/dto/alpha-dto/alpha.enum';
+import { AlphaListType } from '@/dto/alpha-dto/alpha.enum';
 
 export const UserFavorite = () => {
   const t = useTranslations('index');
@@ -47,7 +47,7 @@ export const UserFavorite = () => {
         )}
         {favoriteOwnertab === IUserFavoriteBtn.BOT_FAVORITE && <BotListShare />}
         {favoriteOwnertab === IUserFavoriteBtn.ALPHA_FAVORITE && (
-          <AlphaListShare apiType={ALPHA_LIST_TYPE.FAVORITE} />
+          <AlphaListShare apiType={AlphaListType.FAVORITE} />
         )}
       </MainUserContentTab>
     </Fragment>

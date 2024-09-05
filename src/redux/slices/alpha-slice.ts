@@ -1,5 +1,5 @@
 import { AlphaDto, GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
-import { ALPHA_LIST_TYPE } from '@/dto/alpha-dto/alpha.enum';
+import { AlphaListScreen, AlphaListType } from '@/dto/alpha-dto/alpha.enum';
 import { ErrorAction, PageDto } from '@/dto/common.dto';
 import { createSlice } from '@reduxjs/toolkit';
 import {
@@ -16,6 +16,7 @@ export type IAlphaSlice = {
   loadingGetAlphaFavorite: boolean;
   errorMessage?: string;
   updateSuccess?: boolean;
+  screen?: AlphaListScreen;
 };
 
 const initialState: IAlphaSlice = {
@@ -36,19 +37,29 @@ const alphaSlice = createSlice({
       state: IAlphaSlice,
       {
         payload,
-      }: { payload: { params: GetAlphaListDto; apiType: ALPHA_LIST_TYPE } }
+      }: {
+        payload: {
+          params: GetAlphaListDto;
+          apiType: AlphaListType;
+          screen?: AlphaListScreen;
+        };
+      }
     ) => {
+      if (payload.screen && state?.screen !== payload.screen) {
+        state.alphaMarketplace = {} as any;
+        state.screen = payload.screen;
+      }
       state.paramsGetAlphaMarketplace = payload.params;
       state.loadingGetAlphaList = true;
     },
-    getAlphaListSuccess: (
+    getAllAlphaSuccess: (
       state: IAlphaSlice,
       { payload }: GetAlphaPStatisticsSuccess
     ) => {
       state.alphaMarketplace = payload;
       state.loadingGetAlphaList = false;
     },
-    getAlphaListError: (state: IAlphaSlice, { payload }: ErrorAction) => {
+    getAllAlphaError: (state: IAlphaSlice, { payload }: ErrorAction) => {
       state.loadingGetAlphaList = false;
     },
     createAlpha: (state: IAlphaSlice, { payload }: CreateAlphaAction) => {
@@ -81,8 +92,8 @@ export const getAlphaSlice = (state: RootState): IAlphaSlice =>
 
 export const {
   getAllAlphaStart,
-  getAlphaListSuccess,
-  getAlphaListError,
+  getAllAlphaSuccess,
+  getAllAlphaError,
   createAlpha,
   createAlphaSuccess,
   getAlphaFavoriteStart,

@@ -5,7 +5,7 @@ import { AlphaCard } from '@/components/card/AlphaCard';
 import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import {
-  ALPHA_LIST_TYPE,
+  AlphaListType,
   GetAlphaPStatisticsSort,
 } from '@/dto/alpha-dto/alpha.enum';
 import { Sort } from '@/dto/common.dto';
@@ -81,7 +81,7 @@ export const UserOverviewTopAlpha = () => {
                     orderBy: GetAlphaPStatisticsSort.topReturnMonth,
                     sortBy: Sort.DESC,
                   },
-                  apiType: ALPHA_LIST_TYPE.SEARCH,
+                  apiType: AlphaListType.SEARCH,
                 })
               )
             }

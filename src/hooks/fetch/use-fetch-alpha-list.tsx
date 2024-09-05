@@ -1,6 +1,6 @@
 import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
 import {
-  ALPHA_LIST_TYPE,
+  AlphaListType,
   AlphaStatus,
   GetAlphaPStatisticsSort,
 } from '@/dto/alpha-dto/alpha.enum';
@@ -14,7 +14,7 @@ import * as Yup from 'yup';
 
 export function useFetchAlphaList(
   params: GetAlphaListDto,
-  apiType: ALPHA_LIST_TYPE = ALPHA_LIST_TYPE.SEARCH,
+  apiType: AlphaListType = AlphaListType.SEARCH,
   isFirstGetData: boolean = true
 ) {
   const dispatch = useAppDispatch();
@@ -34,7 +34,7 @@ export function useFetchAlphaList(
 
   const fetchAlphaList = (
     params: GetAlphaListDto,
-    apiType = ALPHA_LIST_TYPE.SEARCH,
+    apiType = AlphaListType.SEARCH,
     filterReset = false
   ) => {
     let requestParams: GetAlphaListDto = {

@@ -21,7 +21,11 @@ export enum BuyAlphaStatus {
   UPDATE_ALPHA = 'wait_update_alpha',
 }
 
-export enum ALPHA_LIST_TYPE {
+export enum AlphaListType {
   SEARCH,
   FAVORITE,
+}
+
+export enum AlphaListScreen {
+  MARKETPLACE,
 }

@@ -35,7 +35,7 @@ import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { IThemeCustom } from '../../theme/theme';
 import { useIntlRouter } from '@/navigation';
-import { ALPHA_LIST_TYPE } from '@/dto/alpha-dto/alpha.enum';
+import { AlphaListType } from '@/dto/alpha-dto/alpha.enum';
 import React from 'react';
 import { fileUtil } from '@/utils/file';
 
@@ -70,7 +70,7 @@ export const CreateAlphaModal = ({ open, handleClose, url }: ICreateAlpha) => {
       await dispatch(
         getAllAlphaStart({
           params: paramsGetAlphaMarketplace,
-          apiType: ALPHA_LIST_TYPE.SEARCH,
+          apiType: AlphaListType.SEARCH,
         })
       );
       toast.success(GenerateUtil.CreateSuccessMsg(t, 'alpha'));
