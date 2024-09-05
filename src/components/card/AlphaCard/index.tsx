@@ -65,6 +65,7 @@ export function AlphaCard({
         isOwner={isOwner}
         buyAlpha={buyAlpha}
         showBtnBuy={showBtnBuy}
+        isOnProfile={isOnProfile}
       />
       {isShowBottomStatus && isOnProfile && (
         <BottomStatus status={alpha?.status} />

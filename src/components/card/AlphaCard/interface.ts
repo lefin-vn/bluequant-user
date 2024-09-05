@@ -31,4 +31,5 @@ export interface BuyInfoStackProps {
   showBtnBuy?: boolean;
   buyAlpha: () => void;
   isOwner?: boolean;
+  isOnProfile?: boolean;
 }
