@@ -1,10 +1,11 @@
+import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
 import { FormatUtil } from '@/utils/format';
 import { Button, Chip, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { BuyInfoStackProps } from './interface';
-import { AppTooltip } from '@/components/tooltip/AppTooltip';
+
 const AlphaChip = ({ title, background, label }) => {
   return (
     <AppTooltip
@@ -36,7 +37,8 @@ const AlphaChip = ({ title, background, label }) => {
     </AppTooltip>
   );
 };
-const AlphaChipStatus = (status) => {
+
+const AlphaChipStatus = ({ status }) => {
   const t = useTranslations('index');
 
   switch (status) {
@@ -56,8 +58,11 @@ const AlphaChipStatus = (status) => {
           background={'#D2311B'}
         />
       );
+    default:
+      return <></>;
   }
 };
+
 export const BuyInfoStack = ({
   alpha,
   showBtnBuy,
@@ -92,7 +97,7 @@ export const BuyInfoStack = ({
           {t('buy')}
         </Button>
       )}
-      {!canBuy && !isOnProfile && <>{AlphaChipStatus(alpha?.status)}</>}
+      {!canBuy && !isOnProfile && <AlphaChipStatus status={alpha?.status} />}
     </Stack>
   );
 };
