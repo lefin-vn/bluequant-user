@@ -30,7 +30,9 @@ export const BotListShare = ({
 
   const { handleChangePage, handleChangeSort, formik } = useFetchBotList({
     status: BotStatus.REGULAR,
-    creatorId: userInfo?.id,
+    ...(isMyProfile
+      ? { botIds: userInfo?.userFavorite?.botIds || [] }
+      : { creatorId: userInfo?.id }),
   });
 
   return (

@@ -65,6 +65,9 @@ export interface GetBotPStatisticsDto extends QueryListDto {
   botName?: string;
   status?: BotStatus;
   creatorId?: number;
+
+  botIds?: number[];
+
   // AUM
   fromAum?: number;
   toAum?: number;

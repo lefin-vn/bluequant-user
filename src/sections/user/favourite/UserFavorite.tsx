@@ -11,8 +11,15 @@ import { UserAuthorFavorite } from './UserAuthorFavorite';
 import { useSearchParams } from 'next/navigation';
 import { IUserFavoriteBtn } from '@/dto/user-dto/user.enum';
 import { ALPHA_LIST_TYPE } from '@/dto/alpha-dto/alpha.enum';
+import { UserDto } from '@/dto/user-dto/user-dto';
 
-export const UserFavorite = () => {
+export const UserFavorite = ({
+  userInfo,
+  isMyProfile = false,
+}: {
+  userInfo: UserDto;
+  isMyProfile?: boolean;
+}) => {
   const t = useTranslations('index');
   const searchParams = useSearchParams();
 
@@ -45,7 +52,9 @@ export const UserFavorite = () => {
         {favoriteOwnertab === IUserFavoriteBtn.AUTHOR_FAVORITE && (
           <UserAuthorFavorite />
         )}
-        {favoriteOwnertab === IUserFavoriteBtn.BOT_FAVORITE && <BotListShare />}
+        {favoriteOwnertab === IUserFavoriteBtn.BOT_FAVORITE && (
+          <BotListShare isMyProfile={isMyProfile} userInfo={userInfo} />
+        )}
         {favoriteOwnertab === IUserFavoriteBtn.ALPHA_FAVORITE && (
           <AlphaListShare apiType={ALPHA_LIST_TYPE.FAVORITE} />
         )}

@@ -23,6 +23,8 @@ export interface UserDto extends AbstractTimeEntityDto {
 export interface GetAuthorListDto extends QueryListDto {
   name?: string;
 
+  userIds?: number[];
+
   // AUM
   cAumFrom?: number;
   cAumTo?: number;
@@ -115,4 +117,8 @@ export interface UserFavoriteDto extends AbstractTimeEntityDto {
 
   /**ids mà userId follow (chủ động của user ID) */
   userFollowerIds?: number[];
+
+  alphaIds?: number[];
+
+  botIds?: number[];
 }

@@ -3,21 +3,28 @@ import { HeartBorderSvg } from '@/components/svgs/HeartBorder';
 import { HeartFillSvg } from '@/components/svgs/HeartFill';
 import { useFavoriteAlpha } from '@/hooks/use-favorite-alpha';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
-import { getAlphaSlice } from '@/redux/slices/alpha-slice';
+import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 
 export const IconFavoriteAlpha = ({ id }) => {
   const { handleFavoriteAlpha } = useFavoriteAlpha();
   const { checkLogin } = useVerifyLogin();
-
-  const { alphaFavorite } = useAppSelector(getAlphaSlice);
+  const { myProfile } = useAppSelector(getUserSlice);
 
   return (
     <AppSvgIcon
       height={24}
       width={24}
-      icon={alphaFavorite.includes(id) ? <HeartFillSvg /> : <HeartBorderSvg />}
-      onClick={checkLogin(() => handleFavoriteAlpha(alphaFavorite, id))}
+      icon={
+        (myProfile?.userFavorite?.alphaIds || []).includes(id) ? (
+          <HeartFillSvg />
+        ) : (
+          <HeartBorderSvg />
+        )
+      }
+      onClick={checkLogin(() =>
+        handleFavoriteAlpha(myProfile?.userFavorite?.alphaIds || [], id)
+      )}
     />
   );
 };
