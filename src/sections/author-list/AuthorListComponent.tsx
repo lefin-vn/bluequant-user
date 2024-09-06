@@ -39,7 +39,7 @@ const Title = styled('div')(({ theme }) => ({
   } as SxProps,
 }));
 
-const BoxTwo = styled('div')(({ theme }) => ({
+export const BoxTwo = styled('div')(({ theme }) => ({
   borderRadius: '6px',
   width: '100%',
   background: '#FFFFFF',

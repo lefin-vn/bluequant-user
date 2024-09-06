@@ -1,23 +1,33 @@
-import { getAlphaFavoriteSuccess } from '@/redux/slices/alpha-slice';
 import {
   setSnackBarMessage,
   SnackBarMessage,
 } from '@/redux/slices/layout-slice';
-import { useAppDispatch } from '@/redux/store';
-import { alphaAuthRequest } from '@/request/alpha.request';
+import { getMyProfileSuccess, getUserSlice } from '@/redux/slices/user-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { userAuthRequest } from '@/request/user.request';
+import { cloneDeep } from 'lodash';
 import { useCallback } from 'react';
 
 export const useFavoriteAlpha = () => {
   const dispatch = useAppDispatch();
+  const { myProfile } = useAppSelector(getUserSlice);
 
   const handleFavoriteAlpha = useCallback(
     async (alphaFavorite: number[], alphaId?: number) => {
       if (!alphaId) return;
-      const newAlphaIds = await alphaAuthRequest.changeFavoriteAlpha(
+      const newAlphaIds = await userAuthRequest.changeFavoriteAlpha(
         alphaId,
         alphaFavorite.includes(alphaId)
       );
-      dispatch(getAlphaFavoriteSuccess(newAlphaIds));
+      if (myProfile) {
+        const newMyProfile = cloneDeep(myProfile);
+        if (!newMyProfile.userFavorite) {
+          newMyProfile.userFavorite = { alphaIds: newAlphaIds };
+        } else {
+          newMyProfile.userFavorite.alphaIds = newAlphaIds;
+        }
+        dispatch(getMyProfileSuccess(newMyProfile));
+      }
       dispatch(
         setSnackBarMessage({
           visible: true,
@@ -27,7 +37,7 @@ export const useFavoriteAlpha = () => {
         })
       );
     },
-    [dispatch]
+    [dispatch, myProfile]
   );
 
   return {

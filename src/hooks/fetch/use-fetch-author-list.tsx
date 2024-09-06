@@ -5,7 +5,6 @@ import {
 } from '@/dto/alpha-dto/alpha.enum';
 import { Sort } from '@/dto/common.dto';
 import { GetAuthorListDto } from '@/dto/user-dto/user-dto';
-import { getAllAlphaStart } from '@/redux/slices/alpha-slice';
 import { getAuthorListStart, getUserSlice } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { FilterUtils } from '@/utils/filter';

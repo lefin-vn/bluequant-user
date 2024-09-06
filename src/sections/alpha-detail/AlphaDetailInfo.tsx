@@ -1,5 +1,6 @@
 'use client';
 
+import { UserAddress } from '@/common/user/UserAddress';
 import { AppGrid } from '@/components/Grid';
 import { NavigationLink } from '@/components/NavigationLink';
 import { DialogChangeAlphaAvatar } from '@/components/avatar/ChangeAlphaAvatar';
@@ -19,7 +20,6 @@ import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFavoriteAlpha } from '@/hooks/use-favorite-alpha';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
 import { useVisible } from '@/hooks/use-visible';
-import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
@@ -41,10 +41,9 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { Box, Stack } from '@mui/system';
-import { useTranslations } from 'next-intl';
-import { useContext, useEffect, useMemo, useState } from 'react';
 import dayjs from 'dayjs';
-import { UserAddress } from '@/common/user/UserAddress';
+import { useTranslations } from 'next-intl';
+import { useContext, useMemo } from 'react';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit ? (
@@ -171,13 +170,14 @@ export function AlphaDetailInfo() {
   const { myProfile } = useAppSelector(getUserSlice);
   const { alpha, setAlpha } = useContext(ServerSideContext);
   const alphaStatistic = alpha?.alphaStatistic;
-  const { alphaFavorite } = useAppSelector(getAlphaSlice);
   const { checkLogin } = useVerifyLogin();
   const { handleFavoriteAlpha } = useFavoriteAlpha();
   const canEdit = HelperUtil.isOwnerAlpha(myProfile?.id, alpha as any);
   const isFavorite = useMemo(() => {
-    return !alpha?.id ? false : alphaFavorite.includes(alpha?.id);
-  }, [alpha?.id, alphaFavorite]);
+    return !alpha?.id
+      ? false
+      : (myProfile?.userFavorite?.alphaIds || []).includes(alpha?.id);
+  }, [alpha?.id, myProfile?.userFavorite?.alphaIds]);
 
   return (
     <CardWhiteShadow sx={{ padding: 3 }}>
@@ -232,7 +232,10 @@ export function AlphaDetailInfo() {
                 height={40}
                 width={40}
                 onClick={checkLogin(() =>
-                  handleFavoriteAlpha(alphaFavorite, alpha?.id)
+                  handleFavoriteAlpha(
+                    myProfile?.userFavorite?.alphaIds || [],
+                    alpha?.id
+                  )
                 )}
                 icon={
                   isFavorite ? (
@@ -449,7 +452,10 @@ export function AlphaDetailInfo() {
                 height={40}
                 width={40}
                 onClick={checkLogin(() =>
-                  handleFavoriteAlpha(alphaFavorite, alpha?.id)
+                  handleFavoriteAlpha(
+                    myProfile?.userFavorite?.alphaIds || [],
+                    alpha?.id
+                  )
                 )}
                 icon={
                   isFavorite ? (

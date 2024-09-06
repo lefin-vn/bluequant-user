@@ -1,4 +1,3 @@
-import { getAlphaFavoriteStart } from '@/redux/slices/alpha-slice';
 import { getAuthSlice } from '@/redux/slices/auth-slice';
 import { getMyProfileStart } from '@/redux/slices/user-slice';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
@@ -16,14 +15,10 @@ export function useFetchMyProfile() {
   useEffect(() => {
     if (wallet && isConnectWallet && token) {
       getMyProfile();
-      getMyAlphaFavorite();
     }
   }, [wallet, token, isConnectWallet]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const getMyProfile = () => {
     dispatch(getMyProfileStart());
-  };
-  const getMyAlphaFavorite = () => {
-    dispatch(getAlphaFavoriteStart());
   };
 }

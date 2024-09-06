@@ -43,7 +43,23 @@ class UserAuthRequest extends AxiosCSRequest {
     /**current favorite status of author */
     status: boolean
   ): Promise<number[]> => {
-    return await this.post(`/${authorId}/favorite/${status}`);
+    return await this.post(`/${authorId}/favorite-user/${status}`);
+  };
+
+  changeFavoriteBot = async (
+    botId: number,
+    /**current favorite status of bot */
+    status: boolean
+  ): Promise<number[]> => {
+    return await this.post(`/${botId}/favorite-bot/${status}`);
+  };
+
+  changeFavoriteAlpha = async (
+    alphaId: number,
+    /**current favorite status of alpha */
+    status: boolean
+  ): Promise<number[]> => {
+    return await this.post(`/${alphaId}/favorite-alpha/${status}`);
   };
 }
 

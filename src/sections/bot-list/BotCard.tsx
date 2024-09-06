@@ -44,6 +44,7 @@ import { useState } from 'react';
 import { BotPnlChart } from '../../components/chart/BotPnlChart';
 import { AppGrid } from '../../components/Grid';
 import { IThemeCustom } from '../theme/theme';
+import { IconFavoriteBot } from './IconFarvoiteBot';
 
 const StyleBotCard = styled(CardWhiteShadow)(({ theme }) => ({
   height: '100%',
@@ -115,7 +116,6 @@ export const BotInfo = ({ bot }: { bot?: BotDto }) => {
   const linkToDetail = bot?.slug
     ? `/bot/${bot?.slug}_${bot?.id}`
     : `/bot/${bot?.id}`;
-  console.log(bot);
   return (
     <Stack alignItems='center' spacing={1}>
       <Avatar
@@ -196,22 +196,7 @@ export function BotCard({
     <StyleBotCard className='cm-hv-card'>
       <Stack justifyContent='space-between'>
         <BotInfo bot={bot} />
-        {!isOverview && (
-          <AppSvgIcon
-            width={24}
-            height={24}
-            icon={<HeartBorderSvg />}
-            onClick={checkLogin(() => {
-              dispatch(
-                setSnackBarMessage({
-                  visible: true,
-                  snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
-                })
-              );
-            })}
-          />
-        )}
-        {/* <AppSvgIcon width={24} height={24} icon={<HeartFillSvg />} /> */}
+        {!isOverview && <IconFavoriteBot id={bot.id} />}
       </Stack>
       <AppGrid mt={2} mb={1} container>
         <AppGrid xs={6}>

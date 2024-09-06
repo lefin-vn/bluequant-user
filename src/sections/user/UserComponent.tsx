@@ -92,7 +92,9 @@ export const UserComponent = ({
           {tab === IUserPageTab.API && (
             <UserApi userInfo={userInfo} isMyProfile={isMyProfile} />
           )}
-          {tab === IUserPageTab.FAVORITE && <UserFavorite />}
+          {tab === IUserPageTab.FAVORITE && (
+            <UserFavorite isMyProfile={isMyProfile} userInfo={userInfo} />
+          )}
         </UserContent>
       </DefaultLayout>
     )

@@ -17,14 +17,10 @@ import { AvatarType } from '@/dto/avatar';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { BotStatus } from '@/dto/bot-dto/bot.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
+import { useFavoriteBot } from '@/hooks/use-favorite-bot';
 import { useVerifyLogin } from '@/hooks/use-verify-login';
 import { useVisible } from '@/hooks/use-visible';
-import {
-  ModalLayout,
-  setModalFullLayout,
-  setSnackBarMessage,
-  SnackBarMessage,
-} from '@/redux/slices/layout-slice';
+import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
@@ -48,32 +44,33 @@ import {
 import { Stack } from '@mui/system';
 import dayjs from 'dayjs';
 import { useTranslations } from 'next-intl';
-import { Fragment, useContext, useState } from 'react';
+import { Fragment, useContext } from 'react';
 import { toast } from 'react-toastify';
 
 const BotDetailSvg = ({
-  isRedHeart,
-  setIsRedHeart,
+  id,
+  myProfile,
 }: {
-  isRedHeart: boolean;
-  setIsRedHeart: any;
+  id?: number;
+  myProfile?: UserDto;
 }) => {
-  const dispatch = useAppDispatch();
+  const { handleFavoriteBot } = useFavoriteBot();
+  const { checkLogin } = useVerifyLogin();
 
   return (
     <AppSvgIcon
       height={40}
       width={40}
-      onClick={() => {
-        setIsRedHeart(!isRedHeart);
-        dispatch(
-          setSnackBarMessage({
-            visible: true,
-            snackbarMessage: SnackBarMessage.ADD_TO_FAVORITE_SUCCESS,
-          })
-        );
-      }}
-      icon={isRedHeart ? <BiggerRedHeartBorder /> : <BiggerHeartBorderSvg />}
+      onClick={checkLogin(() =>
+        handleFavoriteBot(myProfile?.userFavorite?.botIds || [], id)
+      )}
+      icon={
+        !!id && (myProfile?.userFavorite?.botIds || []).includes(id) ? (
+          <BiggerRedHeartBorder />
+        ) : (
+          <BiggerHeartBorderSvg />
+        )
+      }
       sx={{ cursor: 'pointer' }}
     />
   );
@@ -182,7 +179,6 @@ export const BotDetailInfo = ({
 }: IBotDetailInfo) => {
   const t = useTranslations('index');
   const { myProfile } = useAppSelector(getUserSlice);
-  const [isRedHeart, setIsRedHeart] = useState<boolean>(false);
   const dispatch = useAppDispatch();
   const { checkLogin } = useVerifyLogin();
   const canEdit = bot?.creator?.id === myProfile?.id;
@@ -265,10 +261,7 @@ export const BotDetailInfo = ({
               )}
             </AppGrid>
             <AppGrid xs={6} sx={{ pr: 0, textAlign: 'end' }}>
-              <BotDetailSvg
-                isRedHeart={isRedHeart}
-                setIsRedHeart={setIsRedHeart}
-              />
+              <BotDetailSvg id={bot?.id} myProfile={myProfile} />
             </AppGrid>
             <AppGrid xs={12}>
               <Typography variant={'h4' as any}>
@@ -361,10 +354,7 @@ export const BotDetailInfo = ({
             </AppGrid>
             <Hidden smDown>
               <AppGrid xs={1} sx={{ pr: 0, textAlign: 'end' }}>
-                <BotDetailSvg
-                  isRedHeart={isRedHeart}
-                  setIsRedHeart={setIsRedHeart}
-                />
+                <BotDetailSvg id={bot?.id} myProfile={myProfile} />
               </AppGrid>
             </Hidden>
           </Fragment>
