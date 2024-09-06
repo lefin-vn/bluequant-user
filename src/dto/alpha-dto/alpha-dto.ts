@@ -10,6 +10,7 @@ export interface AlphaDto extends AbstractTimeEntityDto {
   codePath?: File;
   price?: number;
   url?: string;
+  dob?: Date;
   pnlUrl?: string;
   feeUrl?: string;
   aumUrl?: string;
