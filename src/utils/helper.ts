@@ -1,7 +1,8 @@
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
+import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 import { WalletStatus } from '@/redux/slices/wallet-slice';
-
+import { store } from '@/redux/store';
 export class HelperUtil {
   static delay = async (ms: number) =>
     await new Promise((r) => setTimeout(r, ms));
@@ -36,5 +37,20 @@ export class HelperUtil {
     if (!owner && userId === creator?.id) return undefined;
     if (owner) return owner;
     return creator;
+  };
+
+  static checkLogin = (callback) => {
+    const { wallet } = store.getState().walletSlice;
+    if (!wallet) {
+      store.dispatch(
+        setModalFullLayout({
+          visible: true,
+          modalLayout: ModalLayout.SUGGEST_LOGIN,
+          isHideMainContent: false,
+        })
+      );
+    } else {
+      callback();
+    }
   };
 }

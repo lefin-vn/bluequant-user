@@ -18,7 +18,6 @@ import { ServerSideContext } from '@/context/ServerSideContext';
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFavoriteAlpha } from '@/hooks/use-favorite-alpha';
-import { useVerifyLogin } from '@/hooks/use-verify-login';
 import { useVisible } from '@/hooks/use-visible';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
@@ -170,7 +169,6 @@ export function AlphaDetailInfo() {
   const { myProfile } = useAppSelector(getUserSlice);
   const { alpha, setAlpha } = useContext(ServerSideContext);
   const alphaStatistic = alpha?.alphaStatistic;
-  const { checkLogin } = useVerifyLogin();
   const { handleFavoriteAlpha } = useFavoriteAlpha();
   const canEdit = HelperUtil.isOwnerAlpha(myProfile?.id, alpha as any);
   const isFavorite = useMemo(() => {
@@ -231,12 +229,14 @@ export function AlphaDetailInfo() {
               <AppSvgIcon
                 height={40}
                 width={40}
-                onClick={checkLogin(() =>
-                  handleFavoriteAlpha(
-                    myProfile?.userFavorite?.alphaIds || [],
-                    alpha?.id
+                onClick={() =>
+                  HelperUtil.checkLogin(() =>
+                    handleFavoriteAlpha(
+                      myProfile?.userFavorite?.alphaIds || [],
+                      alpha?.id
+                    )
                   )
-                )}
+                }
                 icon={
                   isFavorite ? (
                     <BiggerRedHeartBorder />
@@ -451,12 +451,14 @@ export function AlphaDetailInfo() {
               <AppSvgIcon
                 height={40}
                 width={40}
-                onClick={checkLogin(() =>
-                  handleFavoriteAlpha(
-                    myProfile?.userFavorite?.alphaIds || [],
-                    alpha?.id
+                onClick={() =>
+                  HelperUtil.checkLogin(() =>
+                    handleFavoriteAlpha(
+                      myProfile?.userFavorite?.alphaIds || [],
+                      alpha?.id
+                    )
                   )
-                )}
+                }
                 icon={
                   isFavorite ? (
                     <BiggerRedHeartBorder />

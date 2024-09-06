@@ -10,7 +10,6 @@ import {
   TransactionType,
 } from '@/dto/transaction-dto/transaction.enum';
 import { useFetchTransaction } from '@/hooks/fetch/use-fetch-transaction';
-import { useWalletTransaction } from '@/hooks/use-wallet-transaction';
 import { getTransactionSlice } from '@/redux/slices/transaction-slice';
 import { useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
@@ -28,6 +27,7 @@ import {
 import { useTranslations } from 'next-intl';
 import React, { Fragment } from 'react';
 import { IThemeCustom } from '../../theme/theme';
+import { WalletTransactionUtil } from '@/utils/walletTransaction';
 
 const TitleAmount = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -47,14 +47,6 @@ export function UserWalletHistoryMobile() {
   const t = useTranslations('index');
   const [status, setStatus] = React.useState(NetworkTxStatus.ALL);
   const [history, setHistory] = React.useState('ALL');
-  const {
-    valueAmount,
-    colorAmount,
-    valueFee,
-    getToAddress,
-    generateFilterType,
-    senderOrReceiver,
-  } = useWalletTransaction();
   const { transactions, paramsGetTransactions } =
     useAppSelector(getTransactionSlice);
 
@@ -141,7 +133,7 @@ export function UserWalletHistoryMobile() {
         <Stack flexDirection='column' marginTop={3}>
           {React.Children.toArray(
             transactions.data?.map((item) => {
-              const filterType = generateFilterType(item);
+              const filterType = WalletTransactionUtil.generateFilterType(item);
 
               return (
                 <Box>
@@ -159,7 +151,7 @@ export function UserWalletHistoryMobile() {
                         color='text.primary'
                         onClick={() =>
                           window.open(
-                            `${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${getToAddress(item)}`,
+                            `${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${WalletTransactionUtil.getToAddress(item)}`,
                             '_blank',
                             'noopener,noreferrer'
                           )
@@ -167,12 +159,16 @@ export function UserWalletHistoryMobile() {
                       >
                         <AppTooltip
                           className='primary'
-                          title={senderOrReceiver(item)?.evmAddress}
+                          title={
+                            WalletTransactionUtil.senderOrReceiver(item)
+                              ?.evmAddress
+                          }
                           arrow
                         >
                           <span>
                             {FormatUtil.ellipsisAddress(
-                              senderOrReceiver(item)?.evmAddress as any
+                              WalletTransactionUtil.senderOrReceiver(item)
+                                ?.evmAddress as any
                             )}
                           </span>
                         </AppTooltip>
@@ -185,15 +181,15 @@ export function UserWalletHistoryMobile() {
                       </Typography>
 
                       <Typography variant={'body2' as any} component='span'>
-                        {`Fee - ${valueFee(item.networkTransaction)}`}
+                        {`Fee - ${WalletTransactionUtil.valueFee(item.networkTransaction)}`}
                       </Typography>
                     </Stack>
                     <Stack gap={1} flexDirection='column'>
                       <Typography
                         variant={'body2Semi' as any}
-                        color={colorAmount(item)}
+                        color={WalletTransactionUtil.colorAmount(item)}
                       >
-                        {valueAmount(item)}
+                        {WalletTransactionUtil.valueAmount(item)}
                       </Typography>
                       <Box>
                         <ChipStatus

@@ -2,7 +2,6 @@ import FavoriteButton from '@/components/button/FavoriteButton';
 import { DeleteIconSvg } from '@/components/svgs/DeleteIcon';
 import { HeartFillSvg } from '@/components/svgs/HeartFill';
 import { UserDto } from '@/dto/user-dto/user-dto';
-import { useVerifyLogin } from '@/hooks/use-verify-login';
 import {
   setSnackBarMessage,
   SnackBarMessage,
@@ -11,6 +10,7 @@ import { getUserSlice, updateAuthorList } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { userAuthRequest } from '@/request/user.request';
 import { GenerateUtil } from '@/utils/generate';
+import { HelperUtil } from '@/utils/helper';
 import { CircularProgress } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useCallback, useState } from 'react';
@@ -19,7 +19,6 @@ import { StyleCardActions } from './style';
 export const AuthorCardActionBottom = ({ author }: { author: UserDto }) => {
   const t = useTranslations('index');
   const [loading, setLoading] = useState(false);
-  const { checkLogin } = useVerifyLogin();
   const { myProfile } = useAppSelector(getUserSlice);
   const dispatch = useAppDispatch();
 
@@ -63,7 +62,7 @@ export const AuthorCardActionBottom = ({ author }: { author: UserDto }) => {
           label={
             loading ? <CircularProgress size={20} /> : t('remove_favorite')
           }
-          onClick={checkLogin(handleFavoriteAlpha)}
+          onClick={() => HelperUtil.checkLogin(handleFavoriteAlpha)}
         />
       ) : (
         <FavoriteButton
@@ -72,7 +71,7 @@ export const AuthorCardActionBottom = ({ author }: { author: UserDto }) => {
           label={
             loading ? <CircularProgress size={20} /> : t('add_to_favorite')
           }
-          onClick={checkLogin(handleFavoriteAlpha)}
+          onClick={() => HelperUtil.checkLogin(handleFavoriteAlpha)}
         />
       )}
     </StyleCardActions>

@@ -13,7 +13,6 @@ import {
 } from '@/dto/bot-dto/bot-dto';
 import { BotStatus, BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
-import { useVerifyLogin } from '@/hooks/use-verify-login';
 import { useVisible } from '@/hooks/use-visible';
 import {
   SnackBarMessage,
@@ -24,6 +23,7 @@ import { useAppDispatch, useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
+import { HelperUtil } from '@/utils/helper';
 import CheckIcon from '@mui/icons-material/Check';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CloseIcon from '@mui/icons-material/Close';
@@ -177,7 +177,6 @@ export function BotCard({
     handleOpen: openModalCopyBot,
     handleClose: closeModalCopyBot,
   } = useVisible();
-  const { checkLogin } = useVerifyLogin();
 
   const isRedMode = Number(botStatistic?.rOneYear) < 0;
   const { myProfile } = useAppSelector(getUserSlice);
@@ -295,7 +294,7 @@ export function BotCard({
                 sx={{ height: 30 }}
                 className='custom'
                 variant='contained'
-                onClick={checkLogin(openModalCopyBot)}
+                onClick={() => HelperUtil.checkLogin(openModalCopyBot)}
               >
                 {t('copy')}
               </Button>

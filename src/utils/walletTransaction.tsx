@@ -4,15 +4,13 @@ import {
   TransactionTableType,
   TransactionType,
 } from '@/dto/transaction-dto/transaction.enum';
-import { getUserSlice } from '@/redux/slices/user-slice';
-import { useAppSelector } from '@/redux/store';
+import { store } from '@/redux/store';
 import { FormatUtil } from '@/utils/format';
 import { HelperUtil } from '@/utils/helper';
 import { Chip } from '@mui/material';
 
-export function useWalletTransaction() {
-  const { myProfile } = useAppSelector(getUserSlice);
-  const calculateAmount = (transaction) => {
+export class WalletTransactionUtil {
+  static calculateAmount = (transaction) => {
     switch (transaction.type) {
       case TransactionType.BUY_ALPHA:
         const price = JSON.parse(
@@ -28,18 +26,19 @@ export function useWalletTransaction() {
         return converttokenId;
     }
   };
-  const valueAmount = (transaction) => {
+  static valueAmount = (transaction) => {
+    const { myProfile } = store.getState().userSlice;
     const isReceiver = transaction.receiverId === myProfile?.id;
     switch (transaction.type) {
       case TransactionType.BUY_ALPHA:
         return isReceiver
-          ? `+ ${calculateAmount(transaction)}$ `
-          : `- ${calculateAmount(transaction)}$ `;
+          ? `+ ${this.calculateAmount(transaction)}$ `
+          : `- ${this.calculateAmount(transaction)}$ `;
       case TransactionType.ERC20_APPROVE:
         return (
           <AppTooltip
             className='primary'
-            title={<>{`${calculateAmount(transaction)}$`}</>}
+            title={<>{`${this.calculateAmount(transaction)}$`}</>}
             arrow
           >
             <Chip
@@ -58,19 +57,21 @@ export function useWalletTransaction() {
         return <></>;
     }
   };
-  const colorAmount = (transaction) => {
+  static colorAmount = (transaction) => {
+    const { myProfile } = store.getState().userSlice;
     const isReceiver = transaction.receiverId === myProfile?.id;
     switch (transaction.type) {
       case TransactionType.BUY_ALPHA:
         return isReceiver ? '#0F8A6F' : '#D2311B';
     }
   };
-  const valueFee = (transaction) => {
+  static valueFee = (transaction) => {
     const fee = (Number(transaction.gasPrice) * transaction.gas) / 1e18;
     return FormatUtil.convertCurrency(fee);
   };
 
-  const generateFilterType = (transaction: TransactionDto) => {
+  static generateFilterType = (transaction: TransactionDto) => {
+    const { myProfile } = store.getState().userSlice;
     const isReceiver = transaction.receiverId === myProfile?.id;
     switch (transaction.type) {
       case TransactionType.BUY_ALPHA:
@@ -83,7 +84,8 @@ export function useWalletTransaction() {
         return transaction.type;
     }
   };
-  const senderOrReceiver = (transaction) => {
+  static senderOrReceiver = (transaction) => {
+    const { myProfile } = store.getState().userSlice;
     return HelperUtil.getSenderOrReceiver(
       myProfile?.id as any,
       transaction.senderId as any,
@@ -92,21 +94,12 @@ export function useWalletTransaction() {
     );
   };
 
-  const getToAddress = (transaction) => {
+  static getToAddress = (transaction) => {
     switch (transaction.type) {
       case TransactionType.BUY_ALPHA:
-        return senderOrReceiver(transaction)?.evmAddress;
+        return this.senderOrReceiver(transaction)?.evmAddress;
       default:
         return transaction?.networkTransaction?.to;
     }
-  };
-  return {
-    calculateAmount,
-    valueAmount,
-    colorAmount,
-    valueFee,
-    getToAddress,
-    generateFilterType,
-    senderOrReceiver,
   };
 }

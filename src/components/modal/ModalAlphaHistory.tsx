@@ -1,6 +1,5 @@
 import { UserAvatarAddress } from '@/common/user/UserAvatarAddress';
 import { TransactionDto } from '@/dto/transaction-dto/transaction-dto';
-import { useWalletTransaction } from '@/hooks/use-wallet-transaction';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import {
@@ -19,6 +18,7 @@ import React, { useState } from 'react';
 import { AppScroll } from '../Scroll';
 import { AppModal } from './AppModal';
 import { SkeletonComponent } from './ModalFavorite';
+import { WalletTransactionUtil } from '@/utils/walletTransaction';
 
 export const AlphaHistoryModal = ({
   visible,
@@ -47,7 +47,6 @@ export const AlphaHistoryModal = ({
     setPage(page + 1);
     setLoading(false);
   };
-  const { calculateAmount } = useWalletTransaction();
 
   return (
     <AppModal onClose={onClose} open={visible} width={600}>
@@ -102,7 +101,7 @@ export const AlphaHistoryModal = ({
                         }}
                         className='ellipsis'
                       >
-                        {`${FormatUtil.formatCurrency(calculateAmount(row))}`}
+                        {`${FormatUtil.formatCurrency(WalletTransactionUtil.calculateAmount(row))}`}
                       </Typography>
                       <span
                         style={{
