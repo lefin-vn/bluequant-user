@@ -10,7 +10,6 @@ import {
   TransactionType,
 } from '@/dto/transaction-dto/transaction.enum';
 import { useFetchTransaction } from '@/hooks/fetch/use-fetch-transaction';
-import { useWalletTransaction } from '@/hooks/use-wallet-transaction';
 import { getTransactionSlice } from '@/redux/slices/transaction-slice';
 import { useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
@@ -35,6 +34,7 @@ import { useTranslations } from 'next-intl';
 import React, { Fragment } from 'react';
 import { IThemeCustom } from '../../theme/theme';
 import { BtnEdit } from '../styles/user-investment-status-content-style';
+import { WalletTransactionUtil } from '@/utils/walletTransaction';
 
 const TitleTableCell = styled(TableCell)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2,
@@ -60,14 +60,6 @@ export function AlphaHistory({ userInfo }) {
     type: TransactionType.BUY_ALPHA,
     userId: userInfo?.id,
   });
-  const {
-    valueAmount,
-    colorAmount,
-    valueFee,
-    getToAddress,
-    generateFilterType,
-    senderOrReceiver,
-  } = useWalletTransaction();
 
   return (
     <Fragment>
@@ -95,7 +87,8 @@ export function AlphaHistory({ userInfo }) {
               <TableBody>
                 {React.Children.toArray(
                   transactions?.data?.map((row, index) => {
-                    const filterType = generateFilterType(row);
+                    const filterType =
+                      WalletTransactionUtil.generateFilterType(row);
                     console.log(filterType);
                     return (
                       <TableRow>
@@ -206,7 +199,7 @@ export function AlphaHistory({ userInfo }) {
                         </TableCell>
 
                         <TableCell>
-                          {`${valueFee(row.networkTransaction)}`}
+                          {`${WalletTransactionUtil.valueFee(row.networkTransaction)}`}
                         </TableCell>
                         <TableCell sx={{ textAlign: 'center' }}>
                           <ChipStatus
@@ -217,9 +210,9 @@ export function AlphaHistory({ userInfo }) {
                         <TitleAmount>
                           <Typography
                             variant={'body2Semi' as any}
-                            color={colorAmount(row)}
+                            color={WalletTransactionUtil.colorAmount(row)}
                           >
-                            {valueAmount(row)}
+                            {WalletTransactionUtil.valueAmount(row)}
                           </Typography>
                         </TitleAmount>
                       </TableRow>

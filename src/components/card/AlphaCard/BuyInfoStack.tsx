@@ -1,7 +1,7 @@
 import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
-import { useVerifyLogin } from '@/hooks/use-verify-login';
 import { FormatUtil } from '@/utils/format';
+import { HelperUtil } from '@/utils/helper';
 import { Button, Chip, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { BuyInfoStackProps } from './interface';
@@ -71,7 +71,6 @@ export const BuyInfoStack = ({
   isOnProfile,
 }: BuyInfoStackProps) => {
   const t = useTranslations('index');
-  const { checkLogin } = useVerifyLogin();
 
   const canBuy =
     alpha?.status === AlphaStatus.APPROVE && alpha?.tokenId && alpha?.isSelling;
@@ -92,7 +91,7 @@ export const BuyInfoStack = ({
           disabled={isOwner}
           className='custom'
           variant='contained'
-          onClick={checkLogin(() => buyAlpha())}
+          onClick={() => HelperUtil.checkLogin(() => buyAlpha())}
         >
           {t('buy')}
         </Button>

@@ -18,14 +18,20 @@ import { SearchSvg } from '@/components/svgs/Search';
 import { SettingSvg } from '@/components/svgs/Setting';
 import { useVisible } from '@/hooks/use-visible';
 import { IntLink } from '@/navigation';
+import { getUserSlice } from '@/redux/slices/user-slice';
 import {
   disconnectWallet,
   getWalletSlice,
   WalletStatus,
 } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
+import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
+import { GenerateUtil } from '@/utils/generate';
 import { HelperUtil } from '@/utils/helper';
+import InsertChartIcon from '@mui/icons-material/InsertChart';
+import SmartToyIcon from '@mui/icons-material/SmartToy';
+import WalletIcon from '@mui/icons-material/Wallet';
 import {
   Badge,
   badgeClasses,
@@ -49,16 +55,9 @@ import {
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { IThemeCustom } from '../theme/theme';
-import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
-import WalletIcon from '@mui/icons-material/Wallet';
-import SmartToyIcon from '@mui/icons-material/SmartToy';
-import InsertChartIcon from '@mui/icons-material/InsertChart';
 import { CreateAlphaModal } from '../user/modal-create-alpha/CreateAlphaModal';
-import { useVerifyLogin } from '@/hooks/use-verify-login';
-import { GenerateUtil } from '@/utils/generate';
-import Constants from '@/utils/constant';
-import { getUserSlice } from '@/redux/slices/user-slice';
 import { UserAvatar } from '../user/styles/user-component-style';
+import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
 
 const NavLinkTopTypography = styled(NavigationLink)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -135,8 +134,6 @@ export function Header({ height }) {
   const [openAccountMenu, setOpenDrawer] = useState<HTMLButtonElement | null>(
     null
   );
-
-  const { checkLogin } = useVerifyLogin();
 
   const {
     open: visibleExpandMenuMobile,
@@ -235,7 +232,7 @@ export function Header({ height }) {
                   </Hidden> */}
                   <Hidden smDown>
                     <Button
-                      onClick={checkLogin(openCreateAlpha)}
+                      onClick={() => HelperUtil.checkLogin(openCreateAlpha)}
                       className='custom'
                       variant='outlined'
                     >

@@ -20,10 +20,10 @@ import useAlphaDetailHistory from '@/hooks/use-alpha-detail-history';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { UserAvatarAddress } from '@/common/user/UserAvatarAddress';
 import Constants from '@/utils/constant';
-import { useWalletTransaction } from '@/hooks/use-wallet-transaction';
 import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import { AlphaHistoryModal } from '@/components/modal/ModalAlphaHistory';
 import { EmptyData } from '@/components/EmptyData';
+import { WalletTransactionUtil } from '@/utils/walletTransaction';
 
 const TableMain = styled(TableContainer)(({ theme }) => ({
   '& th': {
@@ -42,7 +42,6 @@ const TableMain = styled(TableContainer)(({ theme }) => ({
 export const AlphaDetailHistory = () => {
   const t = useTranslations('index');
   const { alpha } = useContext(ServerSideContext);
-  const { calculateAmount } = useWalletTransaction();
   const {
     handleClose: closeAlphaHistory,
     handleOpen: openAlphaHistory,
@@ -85,7 +84,7 @@ export const AlphaDetailHistory = () => {
                     </Stack>
                   </TableCell>
                   <AppTooltip
-                    title={`${FormatUtil.formatCurrency(calculateAmount(row)) || 0} USDT`}
+                    title={`${FormatUtil.formatCurrency(WalletTransactionUtil.calculateAmount(row)) || 0} USDT`}
                     arrow
                     className='primary'
                   >
@@ -101,7 +100,7 @@ export const AlphaDetailHistory = () => {
                           }}
                           className='ellipsis'
                         >
-                          {`${FormatUtil.formatCurrency(calculateAmount(row))}` ||
+                          {`${FormatUtil.formatCurrency(WalletTransactionUtil.calculateAmount(row))}` ||
                             0}
                         </Typography>
                         <span

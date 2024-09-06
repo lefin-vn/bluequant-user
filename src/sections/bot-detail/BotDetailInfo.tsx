@@ -18,7 +18,6 @@ import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { BotStatus } from '@/dto/bot-dto/bot.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFavoriteBot } from '@/hooks/use-favorite-bot';
-import { useVerifyLogin } from '@/hooks/use-verify-login';
 import { useVisible } from '@/hooks/use-visible';
 import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
@@ -28,6 +27,7 @@ import { uploadAuthAPI } from '@/request/upload.request';
 import Constants from '@/utils/constant';
 import { fileUtil } from '@/utils/file';
 import { GenerateUtil } from '@/utils/generate';
+import { HelperUtil } from '@/utils/helper';
 import {
   Avatar,
   avatarClasses,
@@ -55,15 +55,16 @@ const BotDetailSvg = ({
   myProfile?: UserDto;
 }) => {
   const { handleFavoriteBot } = useFavoriteBot();
-  const { checkLogin } = useVerifyLogin();
 
   return (
     <AppSvgIcon
       height={40}
       width={40}
-      onClick={checkLogin(() =>
-        handleFavoriteBot(myProfile?.userFavorite?.botIds || [], id)
-      )}
+      onClick={() =>
+        HelperUtil.checkLogin(() =>
+          handleFavoriteBot(myProfile?.userFavorite?.botIds || [], id)
+        )
+      }
       icon={
         !!id && (myProfile?.userFavorite?.botIds || []).includes(id) ? (
           <BiggerRedHeartBorder />
@@ -180,7 +181,6 @@ export const BotDetailInfo = ({
   const t = useTranslations('index');
   const { myProfile } = useAppSelector(getUserSlice);
   const dispatch = useAppDispatch();
-  const { checkLogin } = useVerifyLogin();
   const canEdit = bot?.creator?.id === myProfile?.id;
   const { setBot } = useContext(ServerSideContext);
   const isSmDown = useMediaQuery((theme: Theme) =>
@@ -400,14 +400,16 @@ export const BotDetailInfo = ({
                     background: '#FFFFFF',
                   },
                 }}
-                onClick={checkLogin(() =>
-                  dispatch(
-                    setModalFullLayout({
-                      visible: true,
-                      modalLayout: ModalLayout.UPDATE_BOT,
-                    })
+                onClick={() =>
+                  HelperUtil.checkLogin(() =>
+                    dispatch(
+                      setModalFullLayout({
+                        visible: true,
+                        modalLayout: ModalLayout.UPDATE_BOT,
+                      })
+                    )
                   )
-                )}
+                }
               >
                 {t('edit')}
               </Button>

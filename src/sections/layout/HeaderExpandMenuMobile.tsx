@@ -1,16 +1,15 @@
 'use client';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { NavigationLink } from '@/components/NavigationLink';
-import { IconAddSvg } from '@/components/svgs/IconAdd';
 import { Metamask20Svg } from '@/components/svgs/Metamask-20';
 import { useVisible } from '@/hooks/use-visible';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppSelector } from '@/redux/store';
 import { FormatUtil } from '@/utils/format';
+import { HelperUtil } from '@/utils/helper';
 import CloseIcon from '@mui/icons-material/Close';
 import {
   Badge,
-  Box,
   Button,
   Drawer,
   Stack,
@@ -18,9 +17,8 @@ import {
   drawerClasses,
   styled,
 } from '@mui/material';
-import { CreateAlphaModal } from '../user/modal-create-alpha/CreateAlphaModal';
 import { useTranslations } from 'next-intl';
-import { useVerifyLogin } from '@/hooks/use-verify-login';
+import { CreateAlphaModal } from '../user/modal-create-alpha/CreateAlphaModal';
 
 const BoxFour = styled('div')(({ theme }) => ({
   borderRadius: 16,
@@ -82,7 +80,6 @@ const ExpandMenuMobile = styled(Drawer)(({ theme }) => ({
 }));
 export function HeaderExpandMenu({ visible, onClose }) {
   const t = useTranslations('index');
-  const { checkLogin } = useVerifyLogin();
 
   const {
     handleOpen: openExpandMenuMobile,
@@ -200,7 +197,7 @@ export function HeaderExpandMenu({ visible, onClose }) {
         </Stack>
         <Stack justifyContent='center' alignItems='center'>
           <Button
-            onClick={checkLogin(openCreateAlpha)}
+            onClick={() => HelperUtil.checkLogin(openCreateAlpha)}
             className='custom'
             variant='outlined'
             sx={{
