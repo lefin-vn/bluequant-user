@@ -1,10 +1,7 @@
 import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { UserWalletMetamask } from '@/components/svgs/MypageWalletMetamask';
-import {
-  NetworkTxStatus,
-  TransactionType,
-} from '@/dto/transaction-dto/transaction.enum';
+import { NetworkTxStatus } from '@/dto/transaction-dto/transaction.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFetchTransaction } from '@/hooks/fetch/use-fetch-transaction';
 import { getTransactionSlice } from '@/redux/slices/transaction-slice';
@@ -14,11 +11,8 @@ import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { FormatUtil } from '@/utils/format';
 import {
   Box,
-  Button,
   Divider,
   Hidden,
-  MenuItem,
-  Select,
   SelectChangeEvent,
   Stack,
   SxProps,
@@ -31,9 +25,10 @@ import { useTranslations } from 'next-intl';
 import React, { useEffect } from 'react';
 import { IThemeCustom } from '../../theme/theme';
 import { MainUserContentTab } from '../styles/user-component-style';
+import { TransactionSelectStatus } from './TransactionSelectStatus';
+import { TransactionSelectType } from './TransactionSelectType';
 import { UserWalletHistoryMobile } from './UserWalletHistoryMobile';
 import { UserWalletTable } from './UserWalletTable';
-import { InvestmentPopover } from './WalletInvestmentsPopover';
 
 const LabelItemTop = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -89,16 +84,13 @@ export function UserWallet({
   userInfo: UserDto;
   isMyProfile?: boolean;
 }) {
-  const [status, setStatus] = React.useState<SelectState>('ALL');
-  const [history, setHistory] = React.useState('ALL');
   const { usdtBalance } = useAppSelector(getWalletSlice);
   const { statistic } = useAppSelector(getUserSlice);
   const dispatch = useAppDispatch();
 
-  const { transactions, paramsGetTransactions } =
-    useAppSelector(getTransactionSlice);
+  const { paramsGetTransactions } = useAppSelector(getTransactionSlice);
 
-  const { handleFilter, handleResetFilter } = useFetchTransaction({
+  const { handleFilter } = useFetchTransaction({
     userId: userInfo.id,
   });
 
@@ -110,23 +102,12 @@ export function UserWallet({
       dispatch(getUserStatisticStart({ id: userInfo.id }));
   }, [statistic?.id, userInfo.id]);
 
-  // const handleSubmitFilter = (data: any) => {};
-
-  // const formik = useFormik({
-  //   initialValues: {
-  //     sFrom: '' as any,
-  //     sTo: '' as any,
-  //   },
-  //   validationSchema: Yup.object({}),
-  //   onSubmit: handleSubmitFilter,
-  //   onReset: handleResetFilter,
-  // });
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
 
-  const handleChangeSelect = (event: SelectChangeEvent) => {
-    setStatus(event.target.value as SelectState);
+  const handleChangeStatus = (event: SelectChangeEvent) => {
+    // setStatus(event.target.value as SelectState);
     handleFilter({
       ...paramsGetTransactions,
       status:
@@ -135,94 +116,44 @@ export function UserWallet({
           : (event.target.value as NetworkTxStatus),
     });
   };
-  const handleChangeSelectHistory = (event: SelectChangeEvent) => {
+  const handleChangeType = (event: SelectChangeEvent) => {
     const history = event.target.value;
-    setHistory(event.target.value);
+    // setHistory(event.target.value);
     handleFilter({
       ...paramsGetTransactions,
       type: history === 'ALL' ? '' : history,
     });
   };
-  // useEffect(() => {
-  //   Object.entries(transactions).length > 0 && formik.resetForm();
-  // }, [tab]);
 
   return (
     <MainUserContentTab>
       <WalletContainer maxWidth='xl'>
         <AppGrid container spacing={1}>
-          <AppGrid xs={12} sm={7}>
+          <AppGrid xs={12}>
             <CardWhiteShadow height='100%'>
-              <StackHeader>
-                <Stack gap={1}>
-                  <LabelAmount variant={'body' as any} component='span'>
-                    {t('total_amount')}
-                  </LabelAmount>
-                  <BoxTotal>
-                    <AppSvgIcon
-                      width={20}
-                      height={18}
-                      icon={<UserWalletMetamask />}
-                    />
-                    <Divider orientation='vertical' flexItem />
-                    <Typography variant={'body2Semi' as any} component='p'>
-                      {t('total_amount')}
-                    </Typography>
-                  </BoxTotal>
-                </Stack>
-                <Typography
-                  variant={isSmDown ? 'h5' : ('h2' as any)}
-                  component='span'
-                >
-                  <span style={{ color: '#1976d2' }}>
-                    {FormatUtil.formatCurrency(usdtBalance)}{' '}
-                  </span>
-                  <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
-                </Typography>
-              </StackHeader>
+              <Stack gap={1} alignItems='center' p={0.4}>
+                <LabelAmount variant={'body' as any} component='span'>
+                  {t('total_amount')}
+                </LabelAmount>
+                <BoxTotal>
+                  <AppSvgIcon
+                    width={20}
+                    height={18}
+                    icon={<UserWalletMetamask />}
+                  />
+                  <Divider orientation='vertical' flexItem />
+                  <Typography
+                    variant={isSmDown ? 'h5' : ('h2' as any)}
+                    component='span'
+                  >
+                    <span style={{ color: '#1976d2' }}>
+                      {FormatUtil.formatCurrency(usdtBalance)}{' '}
+                    </span>
+                    <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
+                  </Typography>
+                </BoxTotal>
+              </Stack>
             </CardWhiteShadow>
-          </AppGrid>
-          <AppGrid xs={12} sm={5}>
-            <Stack gap={1} flexDirection='column'>
-              <CardWhiteShadow>
-                <Stack justifyContent='space-between'>
-                  <Stack flexDirection='column'>
-                    <LabelItemTop variant={'body' as any} component='span'>
-                      {t('available')} (USDT)
-                    </LabelItemTop>
-                    <Typography
-                      variant={'h4' as any}
-                      color={'#1976d2'}
-                      component='span'
-                    >
-                      {FormatUtil.formatCurrency(statistic?.currentAum, 0)}
-                    </Typography>
-                  </Stack>
-                  {isMyProfile && (
-                    <Button className='custom' variant='contained'>
-                      {t('withdraw')}
-                    </Button>
-                  )}
-                </Stack>
-              </CardWhiteShadow>
-              <CardWhiteShadow>
-                <Stack justifyContent='space-between'>
-                  <Stack flexDirection='column'>
-                    <LabelItemTop variant={'body' as any} component='span'>
-                      {t('invest')} (USDT)
-                    </LabelItemTop>
-                    <Typography
-                      variant={'h4' as any}
-                      component='span'
-                      color={'#1976d2'}
-                    >
-                      {FormatUtil.formatCurrency(statistic?.depositAmount, 0)}
-                    </Typography>
-                  </Stack>
-                  <InvestmentPopover />
-                </Stack>
-              </CardWhiteShadow>
-            </Stack>
           </AppGrid>
         </AppGrid>
         <Hidden smDown>
@@ -231,75 +162,23 @@ export function UserWallet({
               <Typography variant={'h5' as any} component='span'>
                 {t('history')}
               </Typography>
-              <Stack>
-                <Select
-                  value={history || 'ALL'}
-                  onChange={handleChangeSelectHistory}
-                  defaultValue='ALL'
-                  sx={{
-                    width: 200,
-                  }}
-                >
-                  <MenuItem value={'ALL'}>{t(`all`)}</MenuItem>
-                  <MenuItem value={TransactionType.BUY_ALPHA}>
-                    {t(`enum_${TransactionType.BUY_ALPHA}` as any)}
-                  </MenuItem>
-                  <MenuItem value={TransactionType.ERC20_APPROVE}>
-                    {' '}
-                    {t(`enum_${TransactionType.ERC20_APPROVE}` as any)}
-                  </MenuItem>
-                  <MenuItem value={TransactionType.MINT_ALPHA}>
-                    {' '}
-                    {t(`enum_${TransactionType.MINT_ALPHA}` as any)}
-                  </MenuItem>
-                  <MenuItem value={TransactionType.MINT_BOT}>
-                    {t(`enum_${TransactionType.MINT_BOT}` as any)}
-                  </MenuItem>
-                  <MenuItem value={TransactionType.TOKEN_WITHDRAW}>
-                    {t(`enum_${TransactionType.TOKEN_WITHDRAW}` as any)}
-                  </MenuItem>
-                  <MenuItem value={TransactionType.UPDATE_ALPHA}>
-                    {t(`enum_${TransactionType.UPDATE_ALPHA}` as any)}
-                  </MenuItem>
-                </Select>
-                <Stack spacing={2} ml={2}>
-                  {/* <Stack spacing={1} width={230}>
-                    <FormikInputDate
-                      name='startDate'
-                      placeholder={t('from')}
-                      formik={formik}
-                    />
-                    <FormikInputDate
-                      name='endDate'
-                      placeholder={t('to')}
-                      formik={formik}
-                    />
-                  </Stack> */}
-                  <Select
-                    sx={{
-                      width: 222,
-                    }}
-                    value={status || 'ALL'}
-                    onChange={handleChangeSelect}
-                  >
-                    <MenuItem value='ALL'>{t('all_status')}</MenuItem>
-                    <MenuItem value={NetworkTxStatus.SUCCESS}>
-                      {t('success')}
-                    </MenuItem>
-                    <MenuItem value={NetworkTxStatus.PENDING}>
-                      {t('pending')}
-                    </MenuItem>
-                    <MenuItem value={NetworkTxStatus.FAIL}>
-                      {t('fail')}
-                    </MenuItem>
-                  </Select>
-                </Stack>
+              <Stack gap={1.5}>
+                <TransactionSelectType onChange={handleChangeType} />{' '}
+                <TransactionSelectStatus
+                  sx={{ width: 222 }}
+                  onChange={handleChangeStatus}
+                />
               </Stack>
             </Stack>
             <UserWalletTable />
           </CardWhiteShadow>
         </Hidden>
-        {isSmDown && <UserWalletHistoryMobile />}
+        {isSmDown && (
+          <UserWalletHistoryMobile
+            onChangeType={handleChangeStatus}
+            onChangeStatus={handleChangeType}
+          />
+        )}
       </WalletContainer>
     </MainUserContentTab>
   );
