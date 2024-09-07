@@ -20,8 +20,6 @@ export function useFetchApiKeyList(
 
   const { paramsGetApiKeyList } = useAppSelector(getApiKeySlice);
 
-  console.log(paramsGetApiKeyList);
-
   const paramsDefault: SearchApiKeyDto = {
     page: 0,
     take: params.take || 12,
@@ -33,7 +31,7 @@ export function useFetchApiKeyList(
     isFirstGetData && fetchApiKeyList(paramsDefault, true);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const fetchApiKeyList = (params: GetAlphaListDto, filterReset = false) => {
+  const fetchApiKeyList = (params: SearchApiKeyDto, filterReset = false) => {
     let requestParams: SearchApiKeyDto = {
       ...(!filterReset && { ...paramsGetApiKeyList }),
       ...params,
@@ -67,13 +65,6 @@ export function useFetchApiKeyList(
     });
   };
 
-  const handleChangeStatus = (status: AlphaStatus) => {
-    fetchApiKeyList({
-      status,
-      page: 0,
-    });
-  };
-
   const handleChangePage = (page: number) => {
     fetchApiKeyList({
       ...paramsGetApiKeyList,
@@ -93,6 +84,5 @@ export function useFetchApiKeyList(
     handleChangePage,
     handleChangeSort,
     handleFilter,
-    handleChangeStatus,
   };
 }
