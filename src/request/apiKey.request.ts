@@ -8,6 +8,9 @@ class ApiKeyAuth extends AxiosCSRequest {
   createApiKey = async (body) => {
     return await this.post('', body);
   };
+  deleteApiKey = async (id) => {
+    return await this.delete(`${id}`);
+  };
 }
 
 class ApiKeyRequest extends AxiosCSRequest {

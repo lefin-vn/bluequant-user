@@ -1,5 +1,4 @@
-import React, { Fragment } from 'react';
-
+import React, { Fragment, useState } from 'react';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { EmptyData } from '@/components/EmptyData';
 import { FormikInputDate } from '@/components/formik/FormikInputDate';
@@ -7,11 +6,10 @@ import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { ModalCreateApi } from '@/components/modal/ModalCreateApi';
 import { AppPagination } from '@/components/Pagination';
 import { DeleteIconSvg } from '@/components/svgs/DeleteIcon';
-import { TopAuthorData } from '@/data/top-author-data';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFetchApiKeyList } from '@/hooks/fetch/use-fetch-api-key-list';
-import { getApiKeySlice } from '@/redux/slices/api-key-slice';
-import { useAppSelector } from '@/redux/store';
+import { getApiKeySlice, getApiKeyStart } from '@/redux/slices/api-key-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
 import {
   Box,
   Button,
@@ -33,6 +31,15 @@ import { useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
 import { MainUserContentTab } from '../styles/user-component-style';
 import { RegexUtils } from '@/utils/regex';
+import { apiKeyAuthRequest } from '@/request/apiKey.request';
+import { toast } from 'react-toastify';
+import {
+  BtnRun,
+  BtnStop,
+} from '../styles/user-investment-status-content-style';
+import dayjs from 'dayjs';
+import { useVisible } from '@/hooks/use-visible';
+import { ConfirmModal } from '@/components/modal/ModalConfirm';
 
 export const UserApi = ({
   userInfo,
@@ -41,29 +48,50 @@ export const UserApi = ({
   userInfo: UserDto;
   isMyProfile?: boolean;
 }) => {
+  const [apiKeyInfo, setApiKeyInfo] = useState<{ id: number; name: string }>();
   const t = useTranslations('index');
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
-
+  const dispatch = useAppDispatch();
   const { paramsGetApiKeyList, apiKeyList } = useAppSelector(getApiKeySlice);
-
   const {
-    handleChangePage,
-    handleChangeSort,
-    handleFilter,
-    handleChangeStatus,
-  } = useFetchApiKeyList({
+    open: visibleConfirmModal,
+    handleClose: closeConfirmModal,
+    handleOpen: openConfirmModal,
+  } = useVisible();
+  const deleteAPIkey = async (id: number) => {
+    await apiKeyAuthRequest.deleteApiKey(id);
+    await dispatch(getApiKeyStart({ ...paramsGetApiKeyList }));
+    toast.success('Delete Api key successfully');
+  };
+
+  const { handleChangePage, handleFilter } = useFetchApiKeyList({
     ...paramsGetApiKeyList,
     userId: userInfo.id,
   });
 
-  const alginNumber = isSmDown ? 'left' : 'right';
+  const alignNumber = isSmDown ? 'left' : 'right';
+
   const formik = useFormik({
-    initialValues: {},
-    onSubmit: () => {},
-    onReset: () => {},
+    initialValues: {
+      startAt: '',
+      endAt: '',
+      isActive: 'ALL',
+    },
+    onSubmit: (values) => {
+      handleFilter({
+        startAt: values.startAt
+          ? dayjs(values.startAt).format('YYYY-MM-DD')
+          : undefined,
+        endAt: values.endAt
+          ? dayjs(values.endAt).format('YYYY-MM-DD')
+          : undefined,
+        isActive: values.isActive,
+      });
+    },
   });
+
   return (
     <MainUserContentTab>
       <CardWhiteShadow>
@@ -81,27 +109,66 @@ export const UserApi = ({
         )}
         <Box sx={{ display: 'flex', marginBottom: '16px' }}>
           <Box sx={{ flex: '0 1 500px' }}>
-            <Stack spacing={{ xs: 1 }} useFlexGap flexWrap={'wrap-reverse'}>
-              <Box sx={{ flex: '1 0 100px' }}>
-                <FormikInputDate
-                  name='from'
-                  placeholder={t('from')}
-                  formik={formik}
-                />
-              </Box>
-              <Box sx={{ flex: '1 0 100px' }}>
-                <FormikInputDate
-                  name='to'
-                  placeholder={t('to')}
-                  formik={formik}
-                />
-              </Box>
-              <Box sx={{ flex: '1 0 200px' }}>
-                <Select value={'all'} onChange={() => {}}>
-                  <MenuItem value={'all'}>{t('all_status')}</MenuItem>
-                </Select>
-              </Box>
-            </Stack>
+            <form onSubmit={formik.handleSubmit}>
+              <Stack spacing={{ xs: 1 }} useFlexGap>
+                <Box sx={{ flex: '1 0 100px' }}>
+                  <FormikInputDate
+                    name='startAt'
+                    placeholder={t('from')}
+                    formik={formik}
+                    slotProps={{
+                      textField: {
+                        sx: {
+                          '& .MuiInputBase-root': {
+                            width: '150px',
+                          },
+                        },
+                      },
+                    }}
+                  />
+                </Box>
+                <Box sx={{ flex: '1 0 100px' }}>
+                  <FormikInputDate
+                    name='endAt'
+                    placeholder={t('to')}
+                    formik={formik}
+                    slotProps={{
+                      textField: {
+                        sx: {
+                          '& .MuiInputBase-root': {
+                            width: '150px',
+                          },
+                        },
+                      },
+                    }}
+                  />
+                </Box>
+                <Box sx={{ flex: '1 0 160px' }}>
+                  <Select
+                    sx={{
+                      flex: 1,
+                    }}
+                    name='isActive'
+                    value={formik.values.isActive}
+                    onChange={(e) => {
+                      formik.setFieldValue('isActive', e.target.value);
+                    }}
+                  >
+                    <MenuItem value='ALL'>{t('all')}</MenuItem>
+                    <MenuItem value='true'>{t('running')}</MenuItem>
+                    <MenuItem value='false'>{t('stop')}</MenuItem>
+                  </Select>
+                </Box>
+                <Button
+                  sx={{ height: 40, fontWeight: 600, minWidth: '100px' }}
+                  className='custom'
+                  variant='contained'
+                  type='submit'
+                >
+                  {t('search')}
+                </Button>
+              </Stack>
+            </form>
           </Box>
         </Box>
 
@@ -111,10 +178,12 @@ export const UserApi = ({
               <>
                 <TableHead>
                   <TableRow>
+                    <TableCell align='left' sx={{ width: '5%' }}>
+                      {t('id')}
+                    </TableCell>
                     <TableCell align='left' sx={{ width: '20%' }}>
                       {t('name')}
                     </TableCell>
-
                     <TableCell align='left' sx={{ width: '15%' }}>
                       {t('api_key')}
                     </TableCell>
@@ -124,13 +193,10 @@ export const UserApi = ({
                     <TableCell align='left' sx={{ width: '20%' }}>
                       {t('passphrase')}
                     </TableCell>
-                    <TableCell align='left' sx={{ width: '15%' }}>
+                    <TableCell align='center' sx={{ width: '15%' }}>
                       {t('status')}
                     </TableCell>
-                    <TableCell
-                      align={alginNumber}
-                      sx={{ width: '5%' }}
-                    ></TableCell>
+                    <TableCell align={alignNumber} sx={{ width: '5%' }} />
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -141,6 +207,17 @@ export const UserApi = ({
                           borderBottom: '1px solid #DCDCDC',
                         }}
                       >
+                        <TableCell
+                          component='th'
+                          scope='row'
+                          sx={{ width: '5%' }}
+                        >
+                          <Box style={{ paddingBottom: '20px' }}>
+                            <Typography variant={'body2Semi' as any}>
+                              {row?.id}
+                            </Typography>
+                          </Box>
+                        </TableCell>
                         <TableCell
                           component='th'
                           scope='row'
@@ -188,30 +265,52 @@ export const UserApi = ({
                         <TableCell
                           component='th'
                           scope='row'
-                          sx={{ width: '15%' }}
+                          sx={{ width: '15%', textAlign: 'center' }}
                         >
                           <Box style={{ paddingBottom: '20px' }}>
-                            <Button
-                              // variant='contained'
-                              style={{
-                                color: 'white',
-                                padding: '4px 20px',
-                                height: '24px',
-                              }}
-                              sx={{ backgroundColor: 'green' }}
-                              disabled
-                            >
-                              Running
-                            </Button>
+                            {row?.isActive ? (
+                              <BtnRun
+                                style={{
+                                  color: 'white',
+                                  padding: '4px 20px',
+                                  height: '24px',
+                                  width: '100px',
+                                }}
+                                disabled
+                              >
+                                {t('running')}
+                              </BtnRun>
+                            ) : (
+                              <BtnStop
+                                style={{
+                                  color: '#D2311B',
+                                  padding: '4px 20px',
+                                  height: '24px',
+                                  width: '100px',
+                                }}
+                                disabled
+                              >
+                                {t('stop')}
+                              </BtnStop>
+                            )}
                           </Box>
                         </TableCell>
                         {isMyProfile && (
-                          <TableCell align={alginNumber} sx={{ width: '5%' }}>
-                            <AppSvgIcon
-                              width={24}
-                              height={24}
-                              icon={DeleteIconSvg()}
-                            />
+                          <TableCell sx={{ width: '5%' }}>
+                            <Box
+                              sx={{ paddingBottom: '13px' }}
+                              className='hover'
+                              onClick={() => {
+                                setApiKeyInfo({ id: row?.id, name: row?.name });
+                                openConfirmModal();
+                              }}
+                            >
+                              <AppSvgIcon
+                                width={24}
+                                height={24}
+                                icon={DeleteIconSvg()}
+                              />
+                            </Box>
                           </TableCell>
                         )}
                       </TableRow>
@@ -223,6 +322,30 @@ export const UserApi = ({
               <EmptyData />
             )}
           </Table>
+          <ConfirmModal
+            onClose={closeConfirmModal}
+            onConfirm={() => deleteAPIkey(apiKeyInfo?.id as number)}
+            visible={visibleConfirmModal}
+            title={t('confirm_delete')}
+          >
+            <Typography textAlign='center' fontSize={17}>
+              {`Are you sure you want to delete the API: `}
+            </Typography>
+            <Stack justifyContent='center' mt={1} direction='row'>
+              <Typography>
+                {`ID: `}
+                <Typography component='span' fontWeight='bold' mr={1}>
+                  {apiKeyInfo?.id}
+                </Typography>
+              </Typography>
+              <Typography className='ellipsis' sx={{ maxWidth: '200px' }}>
+                {` Name: `}
+                <Typography component='span' fontWeight='bold'>
+                  {apiKeyInfo?.name}
+                </Typography>
+              </Typography>
+            </Stack>
+          </ConfirmModal>
         </TableContainer>
         {!!apiKeyList?.meta?.itemCount && (
           <Fragment>
