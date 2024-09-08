@@ -358,7 +358,6 @@
     "please_wait_a_moment": "Please wait a moment",
     "save_to_the_bot_as_temporary": "Save to the bot as temporary",
     "bio": "Bio",
-    "history_alpha": "History Alpha",
     "setting_composition": "Setting composition",
     "equal_weight": "Equal weight",
     "priority": "Priority",
@@ -367,6 +366,8 @@
     "change_avatar_val": "Change avatar {value}",
     "copy_successfully": "Copy successfully",
     "composition_val": "Composition {value}",
-    "bot_composition": "Bot composition"
+    "bot_composition": "Bot composition",
+    "confirm_delete": "Confirm delete",
+    "id": "ID"
   }
 }

@@ -179,7 +179,7 @@ export const UserApi = ({
                 <TableHead>
                   <TableRow>
                     <TableCell align='left' sx={{ width: '5%' }}>
-                      ID
+                      {t('id')}
                     </TableCell>
                     <TableCell align='left' sx={{ width: '20%' }}>
                       {t('name')}
@@ -326,7 +326,7 @@ export const UserApi = ({
             onClose={closeConfirmModal}
             onConfirm={() => deleteAPIkey(apiKeyInfo?.id as number)}
             visible={visibleConfirmModal}
-            title='Confirm delete'
+            title={t('confirm_delete')}
           >
             <Typography textAlign='center' fontSize={17}>
               {`Are you sure you want to delete the API: `}
