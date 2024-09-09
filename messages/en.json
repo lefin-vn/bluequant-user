@@ -368,6 +368,8 @@
     "composition_val": "Composition {value}",
     "bot_composition": "Bot composition",
     "confirm_delete": "Confirm delete",
-    "id": "ID"
+    "id": "ID",
+    "back_to_home": "Back to home papge",
+    "create_alpha": "Create Alpha"
   }
 }

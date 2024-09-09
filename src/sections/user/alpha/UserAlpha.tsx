@@ -3,17 +3,16 @@ import { AppToggle } from '@/components/toggle/AppToggle';
 import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { IUserAlphaBtn } from '@/dto/user-dto/user.enum';
-import { useVisible } from '@/hooks/use-visible';
 import { Button } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { Fragment } from 'react';
-import { CreateAlphaModal } from '../modal-create-alpha/CreateAlphaModal';
 import {
   MainUserContentTab,
   UserSubTabContainer,
 } from '../styles/user-component-style';
 import { AlphaHistory } from './AlphaHistory';
+import { NavigationLink } from '@/components/NavigationLink';
 
 export const UserAlpha = ({
   userInfo,
@@ -38,11 +37,6 @@ export const UserAlpha = ({
     ownerId: isOwnerFilter ? userInfo?.id : undefined,
     creatorId: isOwnerFilter ? undefined : userInfo.id,
   };
-  const {
-    open: isOpenCreateAlpha,
-    handleOpen: openCreateAlpha,
-    handleClose: closeCreateAlpha,
-  } = useVisible();
 
   const onChangeAlphaOwnerTab = (valueParam) => {
     window.location.href = `${relativePathUrl}?tab=ALPHA&alphaOwnerTab=${valueParam}`;
@@ -65,13 +59,17 @@ export const UserAlpha = ({
           }}
         />
         {!!isMyProfile && (
-          <Button
-            onClick={openCreateAlpha}
-            className='custom'
-            variant='outlined'
+          <NavigationLink
+            href={'/create-alpha'}
+            style={{
+              textDecoration: 'none',
+              color: 'unset',
+            }}
           >
-            {t('create_new_alpha')}
-          </Button>
+            <Button className='custom' variant='outlined'>
+              {t('create_new_alpha')}
+            </Button>
+          </NavigationLink>
         )}
       </UserSubTabContainer>
       <MainUserContentTab>
@@ -83,10 +81,6 @@ export const UserAlpha = ({
           <AlphaHistory userInfo={userInfo} />
         )}
       </MainUserContentTab>
-      <CreateAlphaModal
-        open={isOpenCreateAlpha}
-        handleClose={closeCreateAlpha}
-      />
     </Fragment>
   );
 };
