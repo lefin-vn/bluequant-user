@@ -1,18 +1,16 @@
 'use client';
 
-import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
-import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppSelector } from '@/redux/store';
+import { useEffect } from 'react';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { HomeBanner } from './HomeBanner';
+import { HomeMostValuable } from './HomeMostValuable';
+import { HomeTopAum } from './HomeTopAum';
 import { HomeTopAuthor } from './HomeTopAuthor';
-import { useAppSelector } from '@/redux/store';
-import { getUserSlice } from '@/redux/slices/user-slice';
-import { useEffect } from 'react';
+import { HomeTopStatistic } from './HomeTopPerformance';
 
 export const HomePageComponent = () => {
-  useFetchAlphaList({ take: 8 });
-  useFetchBotList({ take: 8 });
-
   const { myProfile } = useAppSelector(getUserSlice);
   useEffect(() => {
     if (myProfile && myProfile.id) {
@@ -24,9 +22,9 @@ export const HomePageComponent = () => {
     <DefaultLayout background='#ffffff'>
       <HomeBanner />
       <HomeTopAuthor />
-      {/* <HomeTopPerformance />
+      <HomeTopStatistic />
       <HomeTopAum />
-      <HomeMostValuable /> */}
+      <HomeMostValuable />
     </DefaultLayout>
   );
 };

@@ -15,6 +15,7 @@ import { DefaultLayout } from '../layout/DefaultLayout';
 import { IThemeCustom } from '../theme/theme';
 import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { Sort } from '@/dto/common.dto';
+import { useSearchParams } from 'next/navigation';
 
 const TextTitle = styled(Typography)(({ theme }) => ({
   marginBottom: 24,
@@ -27,6 +28,12 @@ const TextTitle = styled(Typography)(({ theme }) => ({
 export const AlphaMarketplacesComponent = () => {
   const t = useTranslations('index');
 
+  const searchParams = useSearchParams();
+  const searchParamsSortBy = searchParams?.get('sortBy');
+
+  const orderBy = searchParamsSortBy
+    ? searchParamsSortBy
+    : GetAlphaPStatisticsSort.topReturns;
   return (
     <DefaultLayout>
       <BreadCrumbsNav />
@@ -40,7 +47,7 @@ export const AlphaMarketplacesComponent = () => {
               // status: undefined,
               page: 0,
               take: 12,
-              orderBy: GetAlphaPStatisticsSort.topReturns as any,
+              orderBy: orderBy,
               sortBy: Sort.DESC,
               creatorId: undefined,
               ownerId: undefined,

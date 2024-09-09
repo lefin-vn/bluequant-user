@@ -1,6 +1,5 @@
 'use client';
 
-import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import {
   AppContainer,
   ChildPaddingContainer,
@@ -10,6 +9,7 @@ import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMob
 import { AppToggle } from '@/components/toggle/AppToggle';
 import { BotAlphaToggleData } from '@/components/toggle/BotAlphaToggle';
 import { RangeTimeToggle } from '@/components/toggle/RangeTimeToggle';
+import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
 import { Sort } from '@/dto/common.dto';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
@@ -28,6 +28,8 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { HomeListBot } from './HomeLisBot';
+import { HomeListAlpha } from './HomeListAlpha';
 
 export const HomeTopAum = () => {
   const t = useTranslations('index');
@@ -57,7 +59,7 @@ export const HomeTopAum = () => {
               <RangeTimeToggle lastMonth sinceDob totalSelect={2} width={297} />
             </Hidden>
             <NavigationLink
-              href={`/${stateToggle}?sortBy=${GetBotPStatisticsSort.topAum}`}
+              href={`/${stateToggle}-marketplaces?sortBy=${GetBotPStatisticsSort.topAum}`}
             >
               <Button sx={{ width: 82 }} variant='outlined'>
                 {t('see_all')}
@@ -71,11 +73,12 @@ export const HomeTopAum = () => {
           </Box>
         </Hidden>
         <Hidden smDown>
-          <CardAlphaGridShare
-            alphas={alphaMarketplace?.data}
-            spacing={2.5}
-            itemProps={{ xs: 3 }}
-          />
+          {stateToggle === 'alpha' && (
+            <HomeListAlpha orderBy={GetAlphaPStatisticsSort.topAum} />
+          )}
+          {stateToggle === 'bot' && (
+            <HomeListBot orderBy={GetBotPStatisticsSort.topAum} />
+          )}
         </Hidden>
         <Hidden smUp>
           <SwiperAlphaCardMobile alphas={alphaMarketplace?.data} />
