@@ -8,17 +8,8 @@ import { useAppSelector } from '@/redux/store';
 import { FormatUtil } from '@/utils/format';
 import { HelperUtil } from '@/utils/helper';
 import CloseIcon from '@mui/icons-material/Close';
-import {
-  Badge,
-  Button,
-  Drawer,
-  Stack,
-  badgeClasses,
-  drawerClasses,
-  styled,
-} from '@mui/material';
+import { Button, Drawer, Stack, drawerClasses, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { CreateAlphaModal } from '../user/modal-create-alpha/CreateAlphaModal';
 
 const BoxFour = styled('div')(({ theme }) => ({
   borderRadius: 16,
@@ -39,30 +30,6 @@ const BoxFive = styled('div')(({ theme }) => ({
   padding: '0 12px',
   border: '1px solid #E7E7E1',
 }));
-const BoxSix = styled('div')(({ theme }) => ({
-  borderRadius: 16,
-  maxWidth: 350,
-  width: '100%',
-  margin: 'auto',
-  marginTop: 25,
-  height: 50,
-  background: 'white',
-  border: '1px solid #E7E7E1',
-}));
-const BadgeComingSoon = styled(Badge)(({ theme }) => ({
-  height: 40,
-  [`& .${badgeClasses.standard}`]: {
-    fontSize: 10,
-    fontWeight: 400,
-    lineHeight: 12,
-    width: 'max-content',
-  },
-}));
-const ButtonCreate = styled(Button)(({ theme }) => ({
-  color: '#7F8596',
-  padding: 0,
-}));
-
 const Bnb = styled('span')(({ theme }) => ({
   fontSize: 14,
 }));
@@ -84,12 +51,6 @@ export function HeaderExpandMenu({ visible, onClose }) {
   const {
     handleOpen: openExpandMenuMobile,
     handleClose: closeExpandMenuMobile,
-  } = useVisible();
-
-  const {
-    open: isOpenCreateAlpha,
-    handleOpen: openCreateAlpha,
-    handleClose: closeCreateAlpha,
   } = useVisible();
 
   const { wallet, status } = useAppSelector(getWalletSlice);
@@ -196,23 +157,30 @@ export function HeaderExpandMenu({ visible, onClose }) {
           </NavigationLink>
         </Stack>
         <Stack justifyContent='center' alignItems='center'>
-          <Button
-            onClick={() => HelperUtil.checkLogin(openCreateAlpha)}
-            className='custom'
-            variant='outlined'
-            sx={{
-              width: '70%',
-              marginTop: 5,
-              height: 50,
+          <NavigationLink
+            href={'/create-alpha'}
+            style={{
+              textDecoration: 'none',
+              color: 'unset',
             }}
           >
-            {t('create_new_alpha')}
-          </Button>
-          <CreateAlphaModal
-            open={isOpenCreateAlpha}
-            handleClose={closeCreateAlpha}
-            url='/my-profile?tab=ALPHA&alphaOwnerTab=created_alpha'
-          />
+            <Button
+              onClick={() =>
+                HelperUtil.checkLogin(() => {
+                  closeExpandMenuMobile;
+                })
+              }
+              className='custom'
+              variant='outlined'
+              sx={{
+                width: '100%',
+                marginTop: 5,
+                height: 50,
+              }}
+            >
+              {t('create_new_alpha')}
+            </Button>
+          </NavigationLink>
         </Stack>
       </BoxFour>
     </ExpandMenuMobile>

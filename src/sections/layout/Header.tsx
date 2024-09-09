@@ -55,7 +55,6 @@ import {
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { IThemeCustom } from '../theme/theme';
-import { CreateAlphaModal } from '../user/modal-create-alpha/CreateAlphaModal';
 import { UserAvatar } from '../user/styles/user-component-style';
 import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
 
@@ -63,18 +62,6 @@ const NavLinkTopTypography = styled(NavigationLink)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
   color: (theme as IThemeCustom).palette.neutral['600'],
   textDecoration: 'unset',
-}));
-
-const BadgeComingSoon = styled(Badge)(({ theme }) => ({
-  height: 40,
-  [`& .${badgeClasses.standard}`]: {
-    fontSize: 10,
-    fontWeight: 400,
-    lineHeight: 12,
-    right: 40,
-    width: 'max-content',
-    top: 5,
-  },
 }));
 
 const HeaderApp = styled('header')(({ theme }) => ({
@@ -134,6 +121,8 @@ export function Header({ height }) {
   const [openAccountMenu, setOpenDrawer] = useState<HTMLButtonElement | null>(
     null
   );
+  const [openCreateMenu, setOpenCreateDrawer] =
+    useState<HTMLButtonElement | null>(null);
 
   const {
     open: visibleExpandMenuMobile,
@@ -142,9 +131,9 @@ export function Header({ height }) {
   } = useVisible();
 
   const {
-    open: isOpenCreateAlpha,
-    handleOpen: openCreateAlpha,
-    handleClose: closeCreateAlpha,
+    open: isOpenCreate,
+    handleOpen: openCreate,
+    handleClose: closeCreate,
   } = useVisible();
   const handleClick = (event: any) => {
     setOpenDrawer(event.currentTarget);
@@ -223,26 +212,62 @@ export function Header({ height }) {
             {status != WalletStatus.LOADING && (
               <AppGrid lg={5} md={4} display='flex' justifyContent='flex-end'>
                 <Stack alignItems='center' spacing={1}>
-                  {/* <Hidden smDown>
-                    <BadgeComingSoon color='error' badgeContent='Coming soon'>
-                      <Button disabled sx={{ width: 102 }} variant='outlined'>
-                        + {t('create')}
-                      </Button>
-                    </BadgeComingSoon>
-                  </Hidden> */}
                   <Hidden smDown>
                     <Button
-                      onClick={() => HelperUtil.checkLogin(openCreateAlpha)}
+                      onClick={(e) => {
+                        setOpenCreateDrawer(e.currentTarget);
+                        HelperUtil.checkLogin(openCreate);
+                      }}
                       className='custom'
                       variant='outlined'
+                      sx={{ width: '100px', marginRight: '6px' }}
                     >
-                      {t('create_new_alpha')}
+                      {t('create')}
                     </Button>
-                    <CreateAlphaModal
-                      open={isOpenCreateAlpha}
-                      handleClose={closeCreateAlpha}
-                      url='/my-profile?tab=ALPHA&alphaOwnerTab=created_alpha'
-                    />
+                    <PopoverUserAnchor
+                      id={id}
+                      open={isOpenCreate}
+                      anchorEl={openCreateMenu}
+                      onClose={closeCreate}
+                      disableScrollLock
+                      anchorOrigin={{
+                        vertical: 'bottom',
+                        horizontal: 'right',
+                      }}
+                      transformOrigin={{
+                        vertical: 'top',
+                        horizontal: 'right',
+                      }}
+                    >
+                      <Box p={2}>
+                        <PopoverUserMenuItem
+                          LinkComponent={IntLink}
+                          href='/create-alpha'
+                        >
+                          <ListItemIcon>
+                            <AppSvgIcon
+                              width={24}
+                              height={24}
+                              icon={<InsertChartIcon />}
+                            />
+                          </ListItemIcon>
+                          <ListItemText>{t('create_alpha')}</ListItemText>
+                        </PopoverUserMenuItem>
+                        <PopoverUserMenuItem
+                          LinkComponent={IntLink}
+                          href='/create-bot'
+                        >
+                          <ListItemIcon>
+                            <AppSvgIcon
+                              width={24}
+                              height={24}
+                              icon={<SmartToyIcon />}
+                            />
+                          </ListItemIcon>
+                          <ListItemText>{t('create_bot')}</ListItemText>
+                        </PopoverUserMenuItem>
+                      </Box>
+                    </PopoverUserAnchor>
                   </Hidden>
 
                   {isConnected && (

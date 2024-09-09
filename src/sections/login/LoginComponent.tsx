@@ -14,6 +14,7 @@ import { useAppDispatch, useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
 import { HelperUtil } from '@/utils/helper';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
+import KeyboardBackspaceIcon from '@mui/icons-material/KeyboardBackspace';
 import {
   Alert,
   Box,
@@ -28,7 +29,7 @@ import Image from 'next/image';
 import { toast } from 'react-toastify';
 import { IThemeCustom } from '../theme/theme';
 import { useMetamaskListen } from '@/hooks/metamask/use-metamask-listen';
-import { useEffect, useState } from 'react';
+import { NavigationLink } from '@/components/NavigationLink';
 
 const debounce = require('lodash.debounce');
 
@@ -174,6 +175,27 @@ export default function LoginComponent() {
             {t('metamask')}
           </MetaMaskButton>
         )}
+        <NavigationLink
+          href={'/'}
+          style={{
+            textDecoration: 'none',
+            color: 'unset',
+          }}
+        >
+          <Button
+            variant='contained'
+            className='custom'
+            sx={{
+              mt: 4,
+              minWidth: '100px',
+              display: 'flex',
+              alignItems: 'center',
+            }}
+          >
+            <KeyboardBackspaceIcon sx={{ marginRight: '5px' }} />
+            {t('back_to_home')}
+          </Button>
+        </NavigationLink>
 
         {/* <CoinBaseButton
           startIcon={
