@@ -1,8 +1,6 @@
 'use client';
 
-import { AppGrid } from '@/components/Grid';
 import { NavigationLink } from '@/components/NavigationLink';
-import { AlphaCard } from '@/components/card/AlphaCard';
 import {
   AppContainer,
   ChildPaddingContainer,
@@ -11,7 +9,7 @@ import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMob
 import { AppToggle } from '@/components/toggle/AppToggle';
 import { BotAlphaToggleData } from '@/components/toggle/BotAlphaToggle';
 import { RangeTimeToggle } from '@/components/toggle/RangeTimeToggle';
-import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
+import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
 import { Sort } from '@/dto/common.dto';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
@@ -29,7 +27,9 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { HomeListBot } from './HomeLisBot';
+import { HomeListAlpha } from './HomeListAlpha';
 
 export const HomeTopStatistic = () => {
   const t = useTranslations('index');
@@ -58,7 +58,7 @@ export const HomeTopStatistic = () => {
               <RangeTimeToggle lastMonth sinceDob totalSelect={2} width={297} />
             </Hidden>
             <NavigationLink
-              href={`/${stateToggle}?sortBy=${GetBotPStatisticsSort.topReturns}`}
+              href={`/${stateToggle}-marketplaces?sortBy=${GetBotPStatisticsSort.topReturns}`}
             >
               <Button sx={{ width: 82 }} variant='outlined'>
                 {t('see_all')}
@@ -72,18 +72,12 @@ export const HomeTopStatistic = () => {
           </Box>
         </Hidden>
         <Hidden smDown>
-          <AppGrid container spacing={2.5}>
-            {React.Children.toArray(
-              alphaMarketplace?.data?.map((item, index) => (
-                <AppGrid xs={3}>
-                  <AlphaCard
-                    alphaStatistic={(item as AlphaDto)?.alphaStatistic}
-                    alpha={item}
-                  />
-                </AppGrid>
-              ))
-            )}
-          </AppGrid>
+          {stateToggle === 'alpha' && (
+            <HomeListAlpha orderBy={GetAlphaPStatisticsSort.topReturns} />
+          )}
+          {stateToggle === 'bot' && (
+            <HomeListBot orderBy={GetBotPStatisticsSort.topReturns} />
+          )}
         </Hidden>
         <Hidden smUp>
           <SwiperAlphaCardMobile alphas={alphaMarketplace?.data} />

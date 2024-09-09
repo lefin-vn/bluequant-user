@@ -5,7 +5,7 @@ import { AppGrid } from '@/components/Grid';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
-import { Box } from '@mui/material';
+import { Box, Grid2Props } from '@mui/material';
 import React, { memo } from 'react';
 import LazyLoad from 'react-lazyload';
 import { BotCard } from './BotCard';
@@ -14,10 +14,12 @@ const BotListByStatisticBase = ({
   bots,
   isMyProfile,
   creatorId = undefined,
+  itemProps,
 }: {
   bots: BotDto[];
   isMyProfile?: boolean;
   creatorId?: number;
+  itemProps?: Grid2Props;
 }) => {
   const { myProfile } = useAppSelector(getUserSlice);
 
@@ -31,7 +33,7 @@ const BotListByStatisticBase = ({
         {React.Children.toArray(
           bots?.length > 0 &&
             bots?.map((item: BotDto, index) => (
-              <AppGrid xs={12} sm={4}>
+              <AppGrid xs={itemProps?.xs || 12} sm={itemProps?.sm || 4}>
                 <LazyLoad style={{ height: '100%' }} height={200} offset={200}>
                   <BotCard
                     bot={item}

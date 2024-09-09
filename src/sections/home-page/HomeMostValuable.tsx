@@ -1,6 +1,5 @@
 'use client';
 
-import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import {
   AppContainer,
   ChildPaddingContainer,
@@ -28,6 +27,7 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+import { HomeListAlpha } from './HomeListAlpha';
 
 export const HomeMostValuable = () => {
   const t = useTranslations('index');
@@ -74,11 +74,7 @@ export const HomeMostValuable = () => {
           </Box>
         </Hidden>
         <Hidden smDown>
-          <CardAlphaGridShare
-            alphas={alphaMarketplace?.data}
-            spacing={2.5}
-            itemProps={{ xs: 3 }}
-          />
+          <HomeListAlpha orderBy={stateToggle as GetAlphaPStatisticsSort} />
         </Hidden>
         <Hidden smUp>
           <SwiperAlphaCardMobile alphas={alphaMarketplace?.data} />

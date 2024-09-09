@@ -46,20 +46,13 @@ export const BotListComponent = () => {
   const t = useTranslations('index');
   const { botList, loadingGetBotList, paramsGetBotList } =
     useAppSelector(getBotSlice);
+  const searchParams = useSearchParams();
+  const searchParamsSortBy = searchParams?.get('sortBy');
   const { handleChangePage, handleChangeSort, formik } = useFetchBotList({
     take: 12,
     status: BotStatus.REGULAR,
+    orderBy: searchParamsSortBy ? searchParamsSortBy : '',
   });
-
-  const searchParams = useSearchParams();
-  const searchParamsSortBy = searchParams?.get('sortBy');
-
-  useEffect(() => {
-    if (searchParamsSortBy) {
-      handleChangeSort(searchParamsSortBy as GetBotPStatisticsSort);
-      // router.replace('/bot');
-    }
-  }, [searchParamsSortBy]);
 
   return (
     <DefaultLayout>
