@@ -74,11 +74,5 @@ export function AlphaCardComponent({
     </StyleAlphaCard>
   );
 }
-const areEqual = (prevProps: IAlphaCardProps, nextProps: IAlphaCardProps) => {
-  return (
-    prevProps.isChecked === nextProps.isChecked &&
-    prevProps.alpha === nextProps.alpha
-  );
-};
 
-export const AlphaCard = React.memo(AlphaCardComponent, areEqual);
+export const AlphaCard = React.memo(AlphaCardComponent);
