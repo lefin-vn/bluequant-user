@@ -97,6 +97,12 @@ export function PnlChartTrading({
         },
         yaxis: {
           show: enableYAxis,
+          labels: {
+            show: true,
+            formatter: function (value) {
+              return FormatUtil.formatCurrency(value, 0);
+            },
+          },
         },
         dataLabels: {
           enabled: false,
@@ -175,7 +181,7 @@ export function PnlChartTrading({
                   <LineChartIcon
                     color={yAxisData > 0 ? colorAfter : colorBefore}
                   />
-                  <div>{yAxisData}</div>
+                  <div>{FormatUtil.formatCurrency(yAxisData, 0)}</div>
                 </div>
               </div>
             );
