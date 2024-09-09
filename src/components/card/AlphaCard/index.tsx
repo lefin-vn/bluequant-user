@@ -12,8 +12,9 @@ import { BottomStatus } from './BottomStatus';
 import { BuyInfoStack } from './BuyInfoStack';
 import { IAlphaCardProps } from './interface';
 import { StyleAlphaCard } from './style';
+import React from 'react';
 
-export function AlphaCard({
+export function AlphaCardComponent({
   alphaStatistic,
   alpha,
   enableCheckBox = false,
@@ -73,3 +74,5 @@ export function AlphaCard({
     </StyleAlphaCard>
   );
 }
+
+export const AlphaCard = React.memo(AlphaCardComponent);

@@ -36,7 +36,6 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
 
   const [alphasChecked, setAlphasChecked] = useState<AlphaDto[]>([]);
   const t = useTranslations('index');
-  const [alphasOld, setAlphasOld] = useState<AlphaDto[]>([]);
   const { alphaMarketplace } = useAppSelector(getAlphaSlice);
   const {
     handleChangePage,
@@ -131,14 +130,13 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
   // save oldAlphasSelected before select all & save newalphasSlected = join all alphas searched & current selected in one array
   const handleSelectAll = (value) => {
     if (value) {
-      setAlphasOld(alphasChecked);
       const combinedArray = [...alphaMarketplace.data, ...alphasChecked];
       const uniqueArray = combinedArray.filter(
         (obj, index, self) => index === self.findIndex((t) => t.id === obj.id)
       );
       setAlphasChecked(uniqueArray);
     } else {
-      setAlphasChecked(alphasOld);
+      setAlphasChecked([]);
     }
   };
 
