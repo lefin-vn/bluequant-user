@@ -370,6 +370,7 @@
     "confirm_delete": "Confirm delete",
     "id": "ID",
     "back_to_home": "Back to home papge",
-    "create_alpha": "Create Alpha"
+    "create_alpha": "Create Alpha",
+    "edit_bot": "Edit bot"
   }
 }

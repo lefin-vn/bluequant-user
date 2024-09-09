@@ -1,0 +1,19 @@
+import { ServerSideContextBot } from '@/context/ServerSideContext';
+import { SSRequest } from '@/request/base/server-side';
+import { UpdateBotComponent } from '@/sections/layout/update-bot/UpdateBotComponent';
+
+export default async function UpdateBotPage({
+  params,
+}: {
+  params: { slug: Array<string> };
+}) {
+  const arrSlug = params.slug.join('').split('_');
+  const id = arrSlug[arrSlug.length - 1];
+  const bot = await SSRequest.getBotDetailById(id);
+
+  return (
+    <ServerSideContextBot bot={bot}>
+      <UpdateBotComponent />
+    </ServerSideContextBot>
+  );
+}

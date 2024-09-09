@@ -7,6 +7,7 @@ import { CompositionState, CompositionUtil } from '@/utils/composition';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import {
   Alert,
+  Box,
   Button,
   Stack,
   styled,
@@ -78,9 +79,15 @@ export const CreateBotSetComposition = ({
     <MainComponent sx={{ position: 'relative' }}>
       <MainContainer maxWidth='xl'>
         <ChildPaddingContainer>
-          <Stack alignItems='center' spacing={3} sx={{ mb: 2 }}>
-            <ArrowBackIcon className='hv' onClick={handleCancel} />
-            <Typography component='div' variant='h3'>
+          <Stack sx={{ mb: 4.25 }} flexDirection={'column'}>
+            <Typography component='p' variant='h3'>
+              {t('create_bot')}
+            </Typography>
+            <Typography
+              component='div'
+              variant={'title1Medium' as any}
+              sx={{ fontWeight: 400 }}
+            >
               {t('setting_composition')}
             </Typography>
           </Stack>

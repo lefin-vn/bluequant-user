@@ -2,7 +2,7 @@ import { BotListShare } from '@/common/bot/BotList';
 import { AppToggle } from '@/components/toggle/AppToggle';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { IUserBotBtn, IUserCreatedBotBtn } from '@/dto/user-dto/user.enum';
-import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
+import { useIntlRouter } from '@/navigation';
 import { useAppDispatch } from '@/redux/store';
 import { Button, Stack } from '@mui/material';
 import { useTranslations } from 'next-intl';
@@ -31,7 +31,7 @@ export const UserBot = ({
 
   const botOwnerTab = botOwnerTabParams || IUserBotBtn.CREATED_BOT;
   const botStatus = botStatusParams || IUserCreatedBotBtn.REGULAR_BOT;
-
+  const route = useIntlRouter();
   const onChangeBotOwnerTab = (valueParam) => {
     window.location.href = `${relativePathUrl}?tab=BOT&botOwnerTab=${valueParam}`;
   };
@@ -83,14 +83,9 @@ export const UserBot = ({
             <Button
               className='custom'
               variant='outlined'
-              onClick={() =>
-                dispatch(
-                  setModalFullLayout({
-                    visible: true,
-                    modalLayout: ModalLayout.CREATE_BOT,
-                  })
-                )
-              }
+              onClick={() => {
+                route.push('/create-bot');
+              }}
             >
               {t('create_bot')}
             </Button>

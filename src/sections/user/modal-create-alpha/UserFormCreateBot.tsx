@@ -69,13 +69,19 @@ export const UserFormCreateBot = ({
   return (
     <AppContainer sx={{ pt: isSmDown ? 3 : 10, pb: 20 }} maxWidth='xl'>
       <ChildPaddingContainer>
-        <Stack alignItems='center' spacing={3}>
-          <ArrowBackIcon className='hv' onClick={handleBack} />
-          <Typography component='div' variant='h3'>
+        <Stack flexDirection={'column'}>
+          <Typography component='p' variant='h3'>
+            {t('create_bot')}
+          </Typography>
+          <Typography
+            component='div'
+            variant={'title1Medium' as any}
+            sx={{ fontWeight: 400 }}
+          >
             {t('form')}
           </Typography>
         </Stack>
-        <CardTopItem>
+        <CardTopItem marginTop={4.25}>
           <Box
             sx={{
               p: 0.5,

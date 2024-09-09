@@ -32,6 +32,8 @@ import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { CreateBotSelectAlphasFooter } from './CreateBotSelectAlphasFooter';
 import { CreateBotSelectAlphasHeader } from './CreateBotSelectAlphasHeader';
+import { DefaultLayout } from '../DefaultLayout';
+import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',
@@ -101,13 +103,19 @@ export function CreateBotSelectAlphas({
   };
 
   return (
-    <MainComponent sx={{ position: 'relative' }}>
-      <MainContainer maxWidth='xl'>
+    <>
+      <AppContainer sx={{ pt: 10, pb: 20 }} maxWidth='xl'>
         <ChildPaddingContainer>
           <Hidden smDown>
-            <Stack alignItems='center' spacing={3}>
-              <ArrowBackIcon className='hv' onClick={handleCancel} />
-              <Typography component='div' variant='h3'>
+            <Stack flexDirection={'column'}>
+              <Typography component='p' variant='h3'>
+                {t('create_bot')}
+              </Typography>
+              <Typography
+                component='div'
+                variant={'title1Medium' as any}
+                sx={{ fontWeight: 400 }}
+              >
                 {t('select_alphas')}
               </Typography>
             </Stack>
@@ -155,7 +163,7 @@ export function CreateBotSelectAlphas({
             </AppGrid>
           </AppGrid>
         </ChildPaddingContainer>
-      </MainContainer>
+      </AppContainer>
       <Hidden smUp>
         <CreateBotSelectAlphasHeader
           onBack={handleCancel}
@@ -178,6 +186,6 @@ export function CreateBotSelectAlphas({
         alphas={alphasChecked}
         handleSaveChange={setAlphasChecked}
       />
-    </MainComponent>
+    </>
   );
 }
