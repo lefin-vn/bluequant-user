@@ -76,6 +76,12 @@ export function LineChart({
         },
         yaxis: {
           show: enableYAxis,
+          labels: {
+            show: true,
+            formatter: function (value) {
+              return FormatUtil.formatCurrency(value, 0);
+            },
+          },
         },
         dataLabels: {
           enabled: false,
@@ -120,7 +126,7 @@ export function LineChart({
                   }}
                 >
                   <LineChartIcon color={lineColor} />
-                  <div>{yAxisData}</div>
+                  <div>{FormatUtil.formatCurrency(yAxisData, 0)}</div>
                 </div>
               </div>
             );

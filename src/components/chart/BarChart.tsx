@@ -38,6 +38,15 @@ export function BarChart({
             },
           },
         },
+        yaxis: {
+          show: true,
+          labels: {
+            show: true,
+            formatter: function (value) {
+              return FormatUtil.formatCurrency(value, 0);
+            },
+          },
+        },
         dataLabels: {
           enabled: false,
         },
@@ -78,7 +87,7 @@ export function BarChart({
                   }}
                 >
                   <LineChartIcon color='rgba(51, 106, 234, 1)' />
-                  <div>{cuYData}</div>
+                  <div>{FormatUtil.formatCurrency(cuYData, 0)}</div>
                 </div>
               </div>
             );
