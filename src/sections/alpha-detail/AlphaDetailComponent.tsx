@@ -15,7 +15,7 @@ import { AlphaDetailPnlChart } from '@/sections/alpha-detail/AlphaDetailPnlChart
 import { AlphaDetailPrice } from '@/sections/alpha-detail/AlphaDetailPrice';
 import { AlphaDetailStatistics } from '@/sections/alpha-detail/AlphaDetailStatistics';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
-import { Hidden, SxProps, Typography, styled } from '@mui/material';
+import { Hidden, SxProps, Typography, alpha, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { AlphaDetailHistory } from './AlphaDetailHistory';
 import { AlphaDetailUsage } from './AlphaDetailUsage';
@@ -57,7 +57,7 @@ export function AlphaDetailComponent({
               </AppGrid>
             </Hidden>
             <AppGrid xs={12} sm={8}>
-              <AlphaDetailPnlChart />
+              <AlphaDetailPnlChart isShowSinceDOB />
               <AlphaDetailFeesChart />
               <AlphaDetailAumChart />
             </AppGrid>

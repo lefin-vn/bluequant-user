@@ -8,9 +8,10 @@ import { renderToString } from 'react-dom/server';
 import { EmptyData } from '../EmptyData';
 import { LineChartIcon } from '../svgs/LineChartIcon';
 import dayjs from 'dayjs';
+import React from 'react';
 const ApexChart = dynamic(() => import('react-apexcharts'), { ssr: false });
 
-export function PnlChartTrading({
+export function PnlChartTradingComponent({
   xAxisData,
   yAxisData,
   enableToolbar = true,
@@ -57,6 +58,14 @@ export function PnlChartTrading({
       height='100%'
       options={{
         chart: {
+          id: 'realtime',
+          animations: {
+            enabled: true,
+            easing: 'linear',
+            dynamicAnimation: {
+              speed: 1000,
+            },
+          },
           sparkline: {
             enabled: enableSparkline,
           },
@@ -82,9 +91,11 @@ export function PnlChartTrading({
           },
         },
         xaxis: {
+          type: 'datetime',
           categories: xAxisData,
           tickAmount: 10,
           stepSize: 3,
+          range: 42000000000,
           tooltip: {
             enabled: false,
           },
@@ -192,3 +203,12 @@ export function PnlChartTrading({
     />
   );
 }
+
+const areEqual = (prevProps, nextProps) => {
+  return (
+    prevProps.xAxisData === nextProps.xAxisData &&
+    prevProps.yAxisData === nextProps.yAxisData
+  );
+};
+
+export const PnlChartTrading = React.memo(PnlChartTradingComponent, areEqual);

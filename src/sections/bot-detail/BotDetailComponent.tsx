@@ -123,7 +123,7 @@ export const BotDetailComponent = () => {
                 <Box pt={0.25} pb={{ xs: 0, sm: 20 }}>
                   {tab === BotTabName.CHART && (
                     <Fragment>
-                      <BotDetailPnlChart isShowSinceDOB />
+                      <BotDetailPnlChart isShowSinceDOB id={Number(bot?.id)} />
                       <BotDetailFeesChart />
                       <BotDetailAumChart bot={bot as BotDto} />
                     </Fragment>
