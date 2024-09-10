@@ -28,6 +28,8 @@ const ColorBackground = (id: number) => {
 };
 
 const ChipAuthorColumn = ({ label, id }: { label: any; id: number }) => {
+  const { idTop3AuthorArray } = useAppSelector(getUserSlice);
+  const top3Authors = idTop3AuthorArray ?? [];
   return (
     <Chip
       label={label}
@@ -44,7 +46,7 @@ const ChipAuthorColumn = ({ label, id }: { label: any; id: number }) => {
           padding: '0',
         },
       }}
-      variant='outlined'
+      variant={top3Authors.includes(id) ? 'filled' : 'outlined'}
     />
   );
 };
@@ -68,8 +70,8 @@ export const AvatarNameFollower = ({ user }: { user: UserDto }) => {
       >
         <Avatar
           sx={{ width: 38, height: 38 }}
-          alt='Remy Sharp'
-          src={GenerateUtil.url(user?.avatar) || Constants.defaultUserImage}
+          alt={user?.avatar || ''}
+          src={GenerateUtil.url(user?.avatar) || 'No Avatar'}
         />
       </NavigationLink>
       <Stack direction='column'>

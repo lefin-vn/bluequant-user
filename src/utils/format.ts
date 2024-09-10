@@ -47,4 +47,11 @@ export class FormatUtil {
     if (value > 1 || value < -1) return FormatUtil.formatCurrency(value);
     else return value.toFixed(5);
   };
+  static formatNumberWithLimit = (num: number, limit: number) => {
+    const numStr = num.toString();
+    if (numStr.length > limit) {
+      return `${numStr.slice(0, limit)}...`;
+    }
+    return numStr;
+  };
 }

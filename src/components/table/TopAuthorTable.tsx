@@ -140,19 +140,41 @@ export function TopAuthorTable() {
                   <AvatarNameFollower user={row} />
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  {FormatUtil.formatCurrency(getRandomNumber(1, 100))}$
+                  <Typography>
+                    {FormatUtil.formatNumberWithLimit(
+                      FormatUtil.formatCurrency(getRandomNumber(1, 9000000)),
+                      7
+                    )}
+                    $
+                  </Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  {FormatUtil.formatCurrency(getRandomNumber(1, 100))}$
+                  <Typography>
+                    {FormatUtil.formatNumberWithLimit(
+                      FormatUtil.formatCurrency(getRandomNumber(1, 99999)),
+                      5
+                    )}
+                    $
+                  </Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  {FormatUtil.formatCurrency(getRandomNumber(1, 100))}$
+                  <Typography>
+                    {FormatUtil.formatNumberWithLimit(
+                      FormatUtil.formatCurrency(getRandomNumber(1, 9999)),
+                      4
+                    )}
+                    $
+                  </Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  {getRandomNumber(1, 100)}%
+                  <Typography fontSize={14}>
+                    {getRandomNumber(1, 100)}%
+                  </Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  {getRandomNumber(1, 100)}%
+                  <Typography fontSize={14}>
+                    {getRandomNumber(1, 100)}%
+                  </Typography>
                 </TableCell>
               </TableRow>
             ))

@@ -45,8 +45,8 @@ export const UserAvatarAddress = ({
               width: sizeAvatar ? sizeAvatar : takeAll ? '40' : 30,
               height: sizeAvatar ? sizeAvatar : takeAll ? '40' : 30,
             }}
-            alt={'user avatar'}
-            src={GenerateUtil.url(avatar) || Constants.defaultUserImage}
+            alt={avatar || ''}
+            src={GenerateUtil.url(avatar) || 'No Avatar'}
           />
           {name && (
             <Typography
