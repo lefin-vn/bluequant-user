@@ -65,7 +65,7 @@ export const AlphaTopInfo = ({
               }}
             >
               <CreatorNameText component='h3'>
-                {ownerAlpha?.name || ''}
+                {ownerAlpha?.name || alpha?.creator?.name}
               </CreatorNameText>
             </NavigationLink>
 
