@@ -141,7 +141,7 @@ export function ModalStopBot({
           fontSizeLabel={18}
           fontSize={22}
         />
-        <LivePnlChart />
+        <LivePnlChart id={bot?.id as number} />
       </Stack>
       <Stack
         justifyContent='center'

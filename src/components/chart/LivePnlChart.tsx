@@ -13,27 +13,29 @@ import { BtnTime } from '@/components/button/BtnTime';
 import { ITime } from '@/dto/storage-dto/storage.enum';
 import { ValueDirectionChartShare } from '@/common/value-direction/ValueDirectionChart';
 import { PnlChartTrading } from '@/components/chart/PnlChartTrading';
+import { listChartData, startTime } from '@/data/chartdata';
+import dayjs from 'dayjs';
 
-export const LivePnlChart = () => {
+export const LivePnlChart = ({ id }: { id?: number }) => {
   const t = useTranslations('index');
 
-  const originalChartData = StorageUtils.CSVContentToJSON(
-    pnlBotDetailData
-  ) as PnlChartInterface[];
-  const oXAxisData = originalChartData.map((item) => item.timestamp);
-  const oYAxisData = originalChartData.map((item) => item.profit_and_loss);
+  const indexData = Number(id) % 5;
+  const listTime = listChartData[indexData]?.data?.map((item, index) => {
+    {
+      const count = index + 1;
+      const newTime = dayjs(startTime)
+        .add(count, 'day')
+        .format('YYYY-MM-DDTHH:mm:ss[Z]')
+        .toString();
+      return newTime;
+    }
+  });
 
-  const lastMonthChartData = ChartUtils.getChartData(
-    ITime.ONE_MONTH,
-    oXAxisData,
-    oYAxisData
-  );
-  const [xData, setXData] = useState<string[]>(lastMonthChartData.xAxisData);
-  const [yData, setYData] = useState<string[]>(lastMonthChartData.yAxisData);
+  const oXAxisData = listTime?.map((item) => item).slice(0, 450);
+  const oYAxisData = listChartData[indexData]?.data.slice(0, oXAxisData.length);
 
-  const isSmDown = useMediaQuery((theme: Theme) =>
-    theme.breakpoints.down('sm')
-  );
+  const [xData, setXData] = useState<string[]>(oXAxisData || []);
+  const [yData, setYData] = useState<string[]>(oYAxisData || []);
 
   const updateChartData = (cTime: ITime) => {
     const chartData = ChartUtils.getChartData(cTime, oXAxisData, oYAxisData);
@@ -58,6 +60,7 @@ export const LivePnlChart = () => {
             isShowSinceDOB={false}
             isShowSinceTrading
             width={0}
+            defaultValue={ITime.SINCE_TRADING}
           />
         </AppGrid>
       </AppGrid>
@@ -80,7 +83,7 @@ export const LivePnlChart = () => {
           lineColor={ChartUtils.pnlChartLineColor(false)}
           isShowNoData
           stokeWidth={4}
-          DOB={new Date('2023-11-30')}
+          DOB={new Date('2024-09-20T07:00:00Z')}
         />
       </Box>
     </CardWhiteShadow>

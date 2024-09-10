@@ -53,7 +53,11 @@ export const UserFavorite = ({
           <UserAuthorFavorite />
         )}
         {favoriteOwnertab === IUserFavoriteBtn.BOT_FAVORITE && (
-          <BotListShare isMyProfile={isMyProfile} userInfo={userInfo} />
+          <BotListShare
+            isMyProfile={isMyProfile}
+            userInfo={userInfo}
+            isTabFavorite
+          />
         )}
         {favoriteOwnertab === IUserFavoriteBtn.ALPHA_FAVORITE && (
           <AlphaListShare apiType={ALPHA_LIST_TYPE.FAVORITE} />

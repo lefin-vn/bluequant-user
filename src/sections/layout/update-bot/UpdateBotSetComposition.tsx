@@ -3,6 +3,7 @@ import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
+import { LivePnlChart } from '@/components/chart/LivePnlChart';
 import { AppGrid } from '@/components/Grid';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
@@ -10,7 +11,6 @@ import { changeUpdateBotState, UpdateBotState } from '@/redux/slices/bot-slice';
 import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 import { useAppDispatch } from '@/redux/store';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
-import { BotDetailPnlChart } from '@/sections/bot-detail/BotDetailPnlChart';
 import { BotDetailStats } from '@/sections/bot-detail/BotDetailStats';
 import { CompositionState, CompositionUtil } from '@/utils/composition';
 import { GenerateUtil } from '@/utils/generate';
@@ -21,6 +21,7 @@ import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { BotSetComposition } from '../create-bot/BotSetComposition';
 import { UpdateBotSetCompositionFooter } from './UpdateBotSetCompositionFooter';
+import { BackTestChart } from '@/components/chart/BackTestChart';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',
@@ -142,7 +143,7 @@ export const UpdateBotSetComposition = ({
                 </Typography>
                 <AppGrid container spacing={2} sx={{ marginX: 2 }}>
                   <AppGrid xs={12} sm={8}>
-                    <BotDetailPnlChart widthToggle={150} />
+                    <BackTestChart />
                   </AppGrid>
                   <AppGrid xs={12} sm={4}>
                     <BotDetailStats />

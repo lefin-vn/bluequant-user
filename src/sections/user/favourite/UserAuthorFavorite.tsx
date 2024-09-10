@@ -22,8 +22,10 @@ export const UserAuthorFavorite = () => {
   const { myProfile } = useAppSelector(getUserSlice);
   const t = useTranslations('index');
   const { authorList, paramsGetAuthorList } = useAppSelector(getUserSlice);
+
+  const userIds = myProfile?.userFavorite?.userFollowerIds || [];
   const { handleChangePage, handleChangeSort, formik } = useFetchAuthorList({
-    userIds: myProfile?.userFavorite?.userFollowerIds || [],
+    userIds: userIds?.length > 0 ? userIds : [-1],
   });
 
   return (

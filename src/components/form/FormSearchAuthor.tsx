@@ -104,7 +104,7 @@ export const FormSearchAuthor = ({
             <AppSvgIcon height={24} width={24} icon={<SearchSvg />} />
           </SearchIconWrapper>
           <FormikInputField
-            name='alphaName'
+            name='name'
             placeholder={'Search by author name'}
             formik={formik}
             inputField={InputIconSearch}
