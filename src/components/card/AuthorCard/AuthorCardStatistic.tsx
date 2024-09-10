@@ -23,13 +23,13 @@ export const AuthorCardStatistic = ({
             <Typography className='token ellipsis' sx={{ cursor: 'pointer' }}>
               {`${currentAum}`}
             </Typography>
-            <Typography className={'token'}>$ </Typography>
+            <Typography className={'token'}>$</Typography>
           </Stack>
         </AppTooltip>
         {t('AUM')}
       </Grid>
       <Grid item xs={6} sx={{ textAlign: 'center' }}>
-        <p className='percent'>{`+${userStatistic?.rSinceDOB || ''}%`}</p>
+        <p className='percent'>{`+${userStatistic?.rSinceDOB || '0'}%`}</p>
         {t('return_since_dob')}
       </Grid>
     </StyleBoxStatistic>
