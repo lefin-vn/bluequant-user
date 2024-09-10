@@ -131,6 +131,7 @@ export const AlphaDetailHistory = () => {
       <Button
         fullWidth
         variant='outlined'
+        disabled={!itemCountAlphaHistory}
         color='inherit'
         sx={{ marginTop: 2 }}
         onClick={openAlphaHistory}
