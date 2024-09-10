@@ -12,6 +12,9 @@ class Constants {
   static defaultAlphaImage = '/images/robot-avatar.png';
   static defaultUserImage = '/images/avatar_default.png';
   static defaultCoverPhoto = '/images/cover-image-default.png';
+  static GoldMedal = '/images/top1.png';
+  static SilverMedal = '/images/top2.png';
+  static BronzeMedal = '/images/top3.png';
 }
 
 export default Constants;

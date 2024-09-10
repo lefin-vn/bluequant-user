@@ -16,9 +16,13 @@ export type IUserSlice = {
   errorMessage?: string;
   updateSuccess?: boolean;
   authorList?: PageDto<UserDto>;
+  topAuthorList?: PageDto<UserDto>;
   loadingAuthorList?: boolean;
+  loadingTopAuthorList?: boolean;
   paramsGetAuthorList?: any;
+  paramsGetTopAuthorList?: any;
   statistic?: UserStatisticDto;
+  idTop3AuthorArray?: number[];
 };
 
 const initialState: IUserSlice = {
@@ -28,9 +32,13 @@ const initialState: IUserSlice = {
   errorMessage: undefined,
   updateSuccess: false,
   authorList: {} as any,
+  topAuthorList: {} as any,
   loadingAuthorList: false,
+  loadingTopAuthorList: false,
   paramsGetAuthorList: {},
+  paramsGetTopAuthorList: {},
   statistic: {} as any,
+  idTop3AuthorArray: [] as number[],
 };
 
 const sliceName = 'userSlice';
@@ -67,8 +75,33 @@ const userSlice = createSlice({
       state.loadingAuthorList = false;
       state.authorList = payload;
     },
+    getIdsTop3Author: (
+      state: IUserSlice,
+      { payload }: { payload: number[] }
+    ) => {
+      if (state.idTop3AuthorArray?.length === 0) {
+        state.idTop3AuthorArray = payload;
+      }
+    },
+    getTopAuthorListStart: (
+      state: IUserSlice,
+      { payload }: { payload: UserDto }
+    ) => {
+      state.paramsGetTopAuthorList = payload;
+      state.loadingTopAuthorList = true;
+    },
+    getTopAuthorListSuccess: (
+      state: IUserSlice,
+      { payload }: { payload: PageDto<UserDto> }
+    ) => {
+      state.topAuthorList = payload;
+      state.loadingTopAuthorList = false;
+    },
     getAuthorListError: (state: IUserSlice, { payload }: ErrorAction) => {
       state.loadingAuthorList = false;
+    },
+    getTopAuthorListError: (state: IUserSlice, { payload }: ErrorAction) => {
+      state.loadingTopAuthorList = false;
     },
     updateAuthorList: (state: IUserSlice, { payload }: UpdateAuthorList) => {
       const newAuthorListData = state.authorList?.data?.map((item) => {
@@ -106,8 +139,12 @@ export const {
   getMyProfileSuccess,
   getMyProfileError,
   getAuthorListStart,
+  getTopAuthorListStart,
   getAuthorListSuccess,
+  getIdsTop3Author,
+  getTopAuthorListSuccess,
   getAuthorListError,
+  getTopAuthorListError,
   updateAuthorList,
   getUserStatisticStart,
   getUserStatisticSuccess,

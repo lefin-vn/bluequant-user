@@ -1,7 +1,10 @@
 'use client';
 
 import { AvatarNameFollower } from '@/components/avatar/AvatarNameFollower';
-import { TopAuthorData } from '@/data/top-author-data';
+import { useFetchTopAuthor } from '@/hooks/fetch/use-top-author';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppSelector } from '@/redux/store';
+import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import {
   Hidden,
@@ -14,6 +17,7 @@ import {
   TableHead,
   TableRow,
   Theme,
+  Typography,
   styled,
   tableCellClasses,
   useMediaQuery,
@@ -32,6 +36,21 @@ const TableHeadTopAuthor = styled(TableHead)(({ theme }) => ({
     fontWeight: 700,
   } as SxProps,
 }));
+const ContentRankColumn = ({ id }: { id: number }) => {
+  const { idTop3AuthorArray } = useAppSelector(getUserSlice);
+  const top3Authors = idTop3AuthorArray ?? [];
+
+  switch (id) {
+    case top3Authors[0]:
+      return <img src={Constants.GoldMedal} alt='Gold Medal' width={24} />;
+    case top3Authors[1]:
+      return <img src={Constants.SilverMedal} alt='Silver Medal' width={24} />;
+    case top3Authors[2]:
+      return <img src={Constants.BronzeMedal} alt='Bronze Medal' width={24} />;
+    default:
+      return <Typography fontWeight={600}>{id + 1}</Typography>;
+  }
+};
 
 export function TopAuthorTable() {
   const t = useTranslations('index');
@@ -40,7 +59,8 @@ export function TopAuthorTable() {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
-
+  const { handleFilter, handleChangePage } = useFetchTopAuthor({});
+  const { topAuthorList } = useAppSelector(getUserSlice);
   const changeOrder = (order: string) => () => {
     setOrderBy(orderBy !== order ? order : '');
   };
@@ -49,7 +69,9 @@ export function TopAuthorTable() {
     clsx(orderBy === field && 'active', 'sortAble hv');
 
   const alginNumber = isSmDown ? 'left' : 'right';
-
+  function getRandomNumber(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
   return (
     <TableContainer
       sx={{ paddingBottom: '24px', borderRadius: '0px 0px 8px 8px' }}
@@ -60,9 +82,11 @@ export function TopAuthorTable() {
         <TableHeadTopAuthor>
           <TableRow>
             <Hidden smDown>
-              <TableCell align='center'>{t('rank')}</TableCell>
+              <TableCell align='center' sx={{ padding: 0 }}>
+                {t('rank')}
+              </TableCell>
             </Hidden>
-            <TableCell align='left' sx={{ width: 2 }}>
+            <TableCell align='left' sx={{ width: '200px' }}>
               {t('author')}
             </TableCell>
             <TableCell
@@ -90,6 +114,7 @@ export function TopAuthorTable() {
               align={alginNumber}
               className={renderClassSortAble('since_dob')}
               onClick={changeOrder('since_dob')}
+              sx={{ width: '165px' }}
             >
               {t('returns_since_dob')}
             </TableCell>
@@ -100,40 +125,35 @@ export function TopAuthorTable() {
             >
               {t('sharpe_since_dob')}
             </TableCell>
-            {/* <TableCell align={alginNumber}></TableCell> */}
           </TableRow>
         </TableHeadTopAuthor>
         <TableBody>
           {React.Children.toArray(
-            TopAuthorData.map((row, index) => (
+            topAuthorList?.data?.map((row, index) => (
               <TableRow>
                 <Hidden smDown>
-                  <TableCell align='center'>{index + 1}</TableCell>
+                  <TableCell align='center'>
+                    <ContentRankColumn id={row?.id as number} />
+                  </TableCell>
                 </Hidden>
                 <TableCell component='th' scope='row' sx={{ width: 2 }}>
-                  <AvatarNameFollower
-                    numOfFollower={row.numOfFollower}
-                    title={row.author}
-                  />
+                  <AvatarNameFollower user={row} />
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  ${FormatUtil.formatCurrency(row.botAum)}
+                  {FormatUtil.formatCurrency(getRandomNumber(1, 100))}$
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  ${FormatUtil.formatCurrency(row.alphaAum)}
+                  {FormatUtil.formatCurrency(getRandomNumber(1, 100))}$
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  ${FormatUtil.formatCurrency(row.generatedFee)}
+                  {FormatUtil.formatCurrency(getRandomNumber(1, 100))}$
                 </TableCell>
-                <TableCell align={alginNumber}>{row.returnSinceDOB}%</TableCell>
-                <TableCell align={alginNumber}>{row.sharpeSinceDOB}%</TableCell>
-                {/* <TableCell align={alginNumber}>
-                  <AppSvgIcon
-                    width={24}
-                    height={24}
-                    icon={!row.follow ? <HeartBorderSvg /> : <HeartFillSvg />}
-                  />
-                </TableCell> */}
+                <TableCell align={alginNumber}>
+                  {getRandomNumber(1, 100)}%
+                </TableCell>
+                <TableCell align={alginNumber}>
+                  {getRandomNumber(1, 100)}%
+                </TableCell>
               </TableRow>
             ))
           )}

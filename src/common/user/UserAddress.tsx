@@ -1,4 +1,5 @@
 import { CopyIcon } from '@/components/icon/CopyIcon';
+import { NavigationLink } from '@/components/NavigationLink';
 import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import { FormatUtil } from '@/utils/format';
 import { Stack, Typography } from '@mui/material';
@@ -10,8 +11,10 @@ export const UserAddress = ({
   evmAddresscolor = '',
   fontSizeAddress,
   fontWeightAddress,
+  linkToAuthor = false,
 }: {
   showTooltip?: boolean;
+  linkToAuthor?: boolean;
   evmAddress: string;
   url: string;
   evmAddresscolor?: string;
@@ -26,34 +29,45 @@ export const UserAddress = ({
         fontSize={fontSizeAddress || 14}
         fontWeight={fontWeightAddress ? fontWeightAddress : 600}
       >
-        {showTooltip ? (
-          <AppTooltip className='primary' title={evmAddress} arrow>
-            <a
-              href={url}
-              target='_blank'
-              rel='noopener noreferrer'
-              className='hover'
-              style={{
-                textDecoration: 'none',
-                color: evmAddresscolor ? evmAddresscolor : '#000000d9',
-              }}
-            >
-              {FormatUtil.ellipsisAddress(evmAddress as any)}
-            </a>
-          </AppTooltip>
-        ) : (
-          <a
+        {linkToAuthor ? (
+          <NavigationLink
             href={url}
-            target='_blank'
-            rel='noopener noreferrer'
-            className='hover'
-            style={{
-              textDecoration: 'none',
-              color: evmAddresscolor ? evmAddresscolor : '#000000d9',
-            }}
+            style={{ textDecoration: 'none', color: 'unset' }}
           >
             {FormatUtil.ellipsisAddress(evmAddress as any)}
-          </a>
+          </NavigationLink>
+        ) : (
+          <>
+            {showTooltip ? (
+              <AppTooltip className='primary' title={evmAddress} arrow>
+                <a
+                  href={url}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='hover'
+                  style={{
+                    textDecoration: 'none',
+                    color: evmAddresscolor ? evmAddresscolor : '#000000d9',
+                  }}
+                >
+                  {FormatUtil.ellipsisAddress(evmAddress as any)}
+                </a>
+              </AppTooltip>
+            ) : (
+              <a
+                href={url}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='hover'
+                style={{
+                  textDecoration: 'none',
+                  color: evmAddresscolor ? evmAddresscolor : '#000000d9',
+                }}
+              >
+                {FormatUtil.ellipsisAddress(evmAddress as any)}
+              </a>
+            )}
+          </>
         )}
       </Typography>
 

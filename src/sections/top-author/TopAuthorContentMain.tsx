@@ -26,6 +26,9 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppSelector } from '@/redux/store';
+import { useFetchTopAuthor } from '@/hooks/fetch/use-top-author';
 
 const HeaderContent = styled(Stack)(({ theme }) => ({
   backgroundColor: 'rgba(255, 255, 255, 1)',
@@ -46,7 +49,8 @@ export function TopAuthorContentMain() {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
-
+  const { topAuthorList } = useAppSelector(getUserSlice);
+  const { handleChangePage } = useFetchTopAuthor({});
   return (
     <AppContainer
       sx={{ pt: isSmDown ? 10 : 10, paddingBottom: '160px' }}
@@ -78,7 +82,11 @@ export function TopAuthorContentMain() {
           </HeaderContent>
         </Box>
         <TopAuthorTable />
-        <AppPagination callbackChangePage={null} count={4} page={1} />
+        <AppPagination
+          callbackChangePage={handleChangePage}
+          count={topAuthorList?.meta?.pageCount}
+          page={(topAuthorList?.meta?.page as number) + 1}
+        />
       </ChildPaddingContainer>
     </AppContainer>
   );

@@ -5,9 +5,13 @@ import {
   getMyProfileError,
   getMyProfileStart,
   getMyProfileSuccess,
+  getTopAuthorListStart,
+  getTopAuthorListError,
+  getTopAuthorListSuccess,
   getUserStatisticError,
   getUserStatisticStart,
   getUserStatisticSuccess,
+  getIdsTop3Author,
 } from '@/redux/slices/user-slice';
 import { userAuthRequest, userRequest } from '@/request/user.request';
 import { put, takeLatest } from 'redux-saga/effects';
@@ -46,6 +50,20 @@ function* watchGetAuthorList({ payload }: any) {
   }
 }
 
+function* watchGetTopAuthorList({ payload }: any) {
+  console.log(payload);
+  try {
+    const response = yield userRequest.getAuthorList(payload);
+    if (payload.page == 0) {
+      const topIds = response?.data?.slice(0, 3).map((author) => author.id);
+      yield put(getIdsTop3Author(topIds as number[]));
+    }
+    yield put(getTopAuthorListSuccess(response));
+  } catch (error: any) {
+    yield put(getTopAuthorListError(error));
+  }
+}
+
 function* watchGetUserStatistic({ payload }: GetUserStatisticStart) {
   try {
     const response = yield userRequest.getStatistic(payload.id);
@@ -59,5 +77,6 @@ export default function* userSaga() {
   yield takeLatest(loginByWallet, watchLoginByWallet);
   yield takeLatest(getMyProfileStart, watchGetMyProfile);
   yield takeLatest(getAuthorListStart, watchGetAuthorList);
+  yield takeLatest(getTopAuthorListStart, watchGetTopAuthorList);
   yield takeLatest(getUserStatisticStart, watchGetUserStatistic);
 }
