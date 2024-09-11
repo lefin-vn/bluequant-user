@@ -1,5 +1,6 @@
 import { BotListShare } from '@/common/bot/BotList';
 import { AppToggle } from '@/components/toggle/AppToggle';
+import { UserDto } from '@/dto/user-dto/user-dto';
 import { IUserBotBtn, IUserCreatedBotBtn } from '@/dto/user-dto/user.enum';
 import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 import { useAppDispatch } from '@/redux/store';
@@ -12,7 +13,6 @@ import {
   UserSubTabContainer,
 } from '../styles/user-component-style';
 import { UserBotTemporaryList } from './UserBotTemporaryList';
-import { UserDto } from '@/dto/user-dto/user-dto';
 
 export const UserBot = ({
   userInfo,
@@ -100,7 +100,13 @@ export const UserBot = ({
       <MainUserContentTab>
         {botOwnerTab === IUserBotBtn.CREATED_BOT &&
           botStatus === IUserCreatedBotBtn.REGULAR_BOT && (
-            <BotListShare isMyProfile={isMyProfile} userInfo={userInfo} />
+            <BotListShare
+              isMyProfile={isMyProfile}
+              userInfo={userInfo}
+              params={{
+                creatorId: userInfo?.id,
+              }}
+            />
           )}
 
         {botOwnerTab === IUserBotBtn.CREATED_BOT &&
@@ -111,7 +117,13 @@ export const UserBot = ({
             />
           )}
         {botOwnerTab === IUserBotBtn.COPIED_BOT && (
-          <BotListShare isMyProfile={isMyProfile} userInfo={userInfo} />
+          <BotListShare
+            isMyProfile={isMyProfile}
+            userInfo={userInfo}
+            params={{
+              userCopiedId: userInfo?.id,
+            }}
+          />
         )}
       </MainUserContentTab>
     </Fragment>

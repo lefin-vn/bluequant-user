@@ -31,6 +31,8 @@ export const UserFavorite = ({
   const onChangeFavoriteOwnerTab = (valueParam) => {
     window.location.href = `/my-profile?tab=FAVORITE&favoriteOwnerTab=${valueParam}`;
   };
+
+  const botIds = userInfo?.userFavorite?.botIds || [];
   return (
     <Fragment>
       <UserSubTabContainer>
@@ -56,7 +58,9 @@ export const UserFavorite = ({
           <BotListShare
             isMyProfile={isMyProfile}
             userInfo={userInfo}
-            isTabFavorite
+            params={{
+              botIds: botIds?.length > 0 ? botIds : [-1],
+            }}
           />
         )}
         {favoriteOwnertab === IUserFavoriteBtn.ALPHA_FAVORITE && (

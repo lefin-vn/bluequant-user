@@ -70,7 +70,11 @@ export function BotTemporaryAlphaCardComponent({
         isRedMode={isRedMode}
         alphaStatistic={alphaStatistic}
       />
-      <AlphaPnlChart isRedMode={isRedMode} dataFilePath={alpha?.pnlUrl} />
+      <AlphaPnlChart
+        isRedMode={isRedMode}
+        dataFilePath={alpha?.pnlUrl}
+        id={alpha?.id}
+      />
       <BottomStatus status={alpha?.status} />
       <Divider sx={{ my: 1.5 }} />
       {!!structureVal && (
