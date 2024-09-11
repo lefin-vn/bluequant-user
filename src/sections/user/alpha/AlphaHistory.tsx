@@ -165,6 +165,7 @@ export function AlphaHistory({ userInfo }) {
                                   evmAddress={row?.sender?.evmAddress}
                                   name={row?.sender?.name}
                                   userId={row?.sender?.id}
+                                  avatar={row?.sender?.avatar}
                                 />
                               </Stack>
                             )}
@@ -186,6 +187,7 @@ export function AlphaHistory({ userInfo }) {
                                   evmAddress={row?.receiver?.evmAddress}
                                   name={row?.receiver?.name}
                                   userId={row?.receiver?.id}
+                                  avatar={row?.receiver?.avatar}
                                 />
                               </Stack>
                             )}
