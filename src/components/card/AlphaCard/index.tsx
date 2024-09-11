@@ -60,7 +60,11 @@ export function AlphaCardComponent({
       {(isOwner || isCreator) && isOnProfile && (
         <AlphaStateInfoStack alpha={alpha} />
       )}
-      <AlphaPnlChart isRedMode={isRedMode} dataFilePath={alpha?.pnlUrl} />
+      <AlphaPnlChart
+        isRedMode={isRedMode}
+        dataFilePath={alpha?.pnlUrl}
+        id={alpha?.id}
+      />
       <BuyInfoStack
         alpha={alpha}
         isOwner={isOwner}

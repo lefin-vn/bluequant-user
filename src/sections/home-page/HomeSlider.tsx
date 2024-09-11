@@ -51,15 +51,15 @@ export function HomeSlider() {
   const listSlider = [
     {
       id: 1,
-      src: '/images/slider.png',
+      src: '/images/newSlider.jpeg',
     },
     {
       id: 2,
-      src: '/images/slider.png',
+      src: '/images/newSlider.jpeg',
     },
     {
       id: 3,
-      src: '/images/slider.png',
+      src: '/images/newSlider.jpeg',
     },
   ];
 

@@ -270,7 +270,7 @@ export function BotCard({
           </AppGrid>
         </AppGrid>
       )}
-      <BotPnlChart isRedMode={isRedMode} dataFilePath={''} />
+      <BotPnlChart isRedMode={isRedMode} dataFilePath={''} id={bot.id} />
       {!isOverview && (
         <>
           {haveCopied && !haveOwned && (
