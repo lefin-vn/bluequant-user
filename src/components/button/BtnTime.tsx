@@ -14,6 +14,7 @@ type BtnTimeProps = {
   isShowAll?: boolean;
   isShowOneYear?: boolean;
   isShowOneWeek?: boolean;
+  defaultValue?: ITime;
 };
 
 export const BtnTime = ({
@@ -24,8 +25,9 @@ export const BtnTime = ({
   isShowOneYear = false,
   isShowAll = false,
   width = 300,
+  defaultValue,
 }: BtnTimeProps) => {
-  const [time, setTime] = useState<ITime>(ITime.ONE_MONTH);
+  const [time, setTime] = useState<ITime>(defaultValue || ITime.ONE_MONTH);
   const t = useTranslations('index');
 
   const isSmDown = useMediaQuery((theme: Theme) =>
@@ -42,7 +44,7 @@ export const BtnTime = ({
       <AppToggle
         width={width}
         onChange={handleTime}
-        defaultValue={ITime.ONE_MONTH}
+        defaultValue={time}
         sx={{
           marginTop: isSmDown ? 2 : 0,
         }}

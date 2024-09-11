@@ -17,9 +17,13 @@ import { Fragment } from 'react';
 export const BotListShare = ({
   userInfo,
   isMyProfile = false,
+  isOnProfile = true,
+  isTabFavorite = false,
 }: {
   userInfo?: UserDto;
   isMyProfile?: boolean;
+  isOnProfile?: boolean;
+  isTabFavorite?: boolean;
 }) => {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
@@ -27,12 +31,14 @@ export const BotListShare = ({
 
   const { botList, loadingGetBotList, paramsGetBotList } =
     useAppSelector(getBotSlice);
-
+  const botIds = userInfo?.userFavorite?.botIds || [];
   const { handleChangePage, handleChangeSort, formik } = useFetchBotList({
     status: BotStatus.REGULAR,
-    ...(isMyProfile
-      ? { botIds: userInfo?.userFavorite?.botIds || [] }
-      : { creatorId: userInfo?.id }),
+    ...(isOnProfile && { creatorId: userInfo?.id }),
+    ...(isTabFavorite && {
+      botIds: botIds?.length > 0 ? botIds : [-1],
+      creatorId: undefined,
+    }),
   });
 
   return (

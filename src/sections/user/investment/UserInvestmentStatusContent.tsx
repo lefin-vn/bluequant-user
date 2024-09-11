@@ -45,13 +45,6 @@ export const RenderStatusContent = ({
           >
             {t('run_bot')}
           </BtnRun>
-          <BtnEdit
-            className='custom'
-            variant='contained'
-            onClick={handleOpenAjustInvestment}
-          >
-            {t('invest_more')}
-          </BtnEdit>
         </Fragment>
       );
   }

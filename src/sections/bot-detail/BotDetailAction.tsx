@@ -12,6 +12,7 @@ import { Info24Svg } from '@/components/svgs/Info24';
 import { BotDto, BotUserStatistics } from '@/dto/bot-dto/bot-dto';
 import { BotAction, BotStatus } from '@/dto/bot-dto/bot.enum';
 import { useVisible } from '@/hooks/use-visible';
+import { HelperUtil } from '@/utils/helper';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import {
   Box,
@@ -135,13 +136,13 @@ export function BotDetailAction({
             color={isActionStop ? 'error' : 'inherit'}
             onClick={() => {
               if (action === BotAction.COPY_BOT) {
-                openModalCopyBot();
+                HelperUtil.checkLogin(openModalCopyBot);
               }
               if (action === BotAction.RUN_BOT) {
-                openModalRunBot();
+                HelperUtil.checkLogin(openModalRunBot);
               }
               if (action === BotAction.STOP_BOT) {
-                openModalStopBot();
+                HelperUtil.checkLogin(openModalStopBot);
               }
             }}
           >

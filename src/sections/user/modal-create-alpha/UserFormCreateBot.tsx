@@ -21,12 +21,13 @@ import {
 } from '@/components/card/Container';
 import { FormGroup } from '@/components/form/FormGroup';
 import { AppGrid } from '@/components/Grid';
-import { BotDetailPnlChart } from '@/sections/bot-detail/BotDetailPnlChart';
 import { BotDetailStats } from '@/sections/bot-detail/BotDetailStats';
 import { BotTemporaryAlphaCard } from '@/sections/bot-detail/BotTemporaryAlphaCard';
 import { CompositionState } from '@/utils/composition';
 import React from 'react';
 import LazyLoad from 'react-lazyload';
+import { LivePnlChart } from '@/components/chart/LivePnlChart';
+import { BackTestChart } from '@/components/chart/BackTestChart';
 
 interface ICreateBot {
   handleBack: () => void;
@@ -126,7 +127,7 @@ export const UserFormCreateBot = ({
                 <FilterLabel>Backtest</FilterLabel>
                 <Grid container spacing={2}>
                   <Grid item xs={12} sm={8}>
-                    <BotDetailPnlChart widthToggle={150} />
+                    <BackTestChart />
                   </Grid>
                   <Grid item xs={12} sm={4}>
                     <BotDetailStats />

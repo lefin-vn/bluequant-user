@@ -95,7 +95,7 @@ export function PnlChartTradingComponent({
           categories: xAxisData,
           tickAmount: 10,
           stepSize: 3,
-          range: 42000000000,
+          // range: 42000000000,
           tooltip: {
             enabled: false,
           },
