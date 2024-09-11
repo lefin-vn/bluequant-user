@@ -299,11 +299,8 @@ export function Header({ height }) {
                       <Box>
                         <UserAvatar
                           className='user-avatar'
-                          alt={'user avatar'}
-                          src={
-                            GenerateUtil.url(myProfile?.avatar) ||
-                            Constants.defaultUserImage
-                          }
+                          alt={myProfile?.avatar || ''}
+                          src={GenerateUtil.url(myProfile?.avatar) || ''}
                           sx={{
                             width: 36,
                             height: 36,

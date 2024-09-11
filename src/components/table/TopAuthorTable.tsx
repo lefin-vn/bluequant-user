@@ -92,38 +92,40 @@ export function TopAuthorTable() {
             <TableCell
               align={alginNumber}
               className={renderClassSortAble('bot_aum')}
-              onClick={changeOrder('bot_aum')}
+              // onClick={changeOrder('bot_aum')}
             >
-              {t('bot_aum')}
+              {`${t('bot_aum')}($)`}
             </TableCell>
             <TableCell
               align={alginNumber}
               className={renderClassSortAble('alpha_aum')}
-              onClick={changeOrder('alpha_aum')}
+              // onClick={changeOrder('alpha_aum')}
             >
-              {t('alpha_aum')}
+              {`${t('alpha_aum')}($)`}
             </TableCell>
             <TableCell
               align={alginNumber}
               className={renderClassSortAble('generated_fees')}
-              onClick={changeOrder('generated_fees')}
+              // onClick={changeOrder('generated_fees')}
             >
-              {t('generated_fees')}
+              {`${t('generated_fees')}($)`}
             </TableCell>
             <TableCell
               align={alginNumber}
               className={renderClassSortAble('since_dob')}
-              onClick={changeOrder('since_dob')}
-              sx={{ width: '165px' }}
+              // onClick={changeOrder('since_dob')}
+              sx={{ width: '120px' }}
             >
-              {t('returns_since_dob')}
+              {`${t('returns')}(%)`}
             </TableCell>
             <TableCell
               align={alginNumber}
               className={renderClassSortAble('sharpe_since_dob')}
-              onClick={changeOrder('sharpe_since_dob')}
+              sx={{ width: '120px' }}
+
+              // onClick={changeOrder('sharpe_since_dob')}
             >
-              {t('sharpe_since_dob')}
+              {`${t('sharpe')}(%)`}
             </TableCell>
           </TableRow>
         </TableHeadTopAuthor>
@@ -143,37 +145,34 @@ export function TopAuthorTable() {
                   <Typography>
                     {FormatUtil.formatNumberWithLimit(
                       FormatUtil.formatCurrency(getRandomNumber(1, 9000000)),
-                      7
+                      9
                     )}
-                    $
                   </Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
                   <Typography>
                     {FormatUtil.formatNumberWithLimit(
                       FormatUtil.formatCurrency(getRandomNumber(1, 99999)),
-                      5
+                      7
                     )}
-                    $
                   </Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
                   <Typography>
                     {FormatUtil.formatNumberWithLimit(
                       FormatUtil.formatCurrency(getRandomNumber(1, 9999)),
-                      4
+                      6
                     )}
-                    $
                   </Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
                   <Typography fontSize={14}>
-                    {getRandomNumber(1, 100)}%
+                    {getRandomNumber(1, 100)}
                   </Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
                   <Typography fontSize={14}>
-                    {getRandomNumber(1, 100)}%
+                    {getRandomNumber(1, 100)}
                   </Typography>
                 </TableCell>
               </TableRow>
