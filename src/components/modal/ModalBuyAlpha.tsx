@@ -88,7 +88,7 @@ export function ModalBuyAlpha({
   const { wallet, usdtBalance } = useAppSelector(getWalletSlice);
   const [loadingBuyAlpha, setLoadingBuyAlpha] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [totalPrice, setTotalPrice] = useState<number>();
+  // const [totalPrice, setTotalPrice] = useState<number>();
   const t = useTranslations('index');
   const [statusProcess, setStatusProcess] = useState<String>(
     GenerateUtil.pleaseMsg(t, BuyAlphaStatus.WAIT_ACCEPT_TRANSACTION)
@@ -118,24 +118,24 @@ export function ModalBuyAlpha({
     }
     return true;
   };
-  useEffect(() => {
-    const caculateFee = async () => {
-      setLoading(true);
-      const bqMarketContract = new BQMarketContract(
-        new ethers.BrowserProvider(window.ethereum) as any,
-        buyNFTAddress
-      );
-      const feePercentage = await bqMarketContract.getFeePercentage();
-      const price = alpha?.price ?? 0;
-      const priceInWei = ethers.parseUnits(price.toString(), 18);
-      const fee = (feePercentage * priceInWei) / BigInt(1e18);
-      const etherValue = Number(fee) / 1e18;
-      setTotalPrice(etherValue);
-      setLoading(false);
-      return etherValue.toString();
-    };
-    caculateFee();
-  }, []);
+  // useEffect(() => {
+  //   const caculateFee = async () => {
+  //     setLoading(true);
+  //     const bqMarketContract = new BQMarketContract(
+  //       new ethers.BrowserProvider(window.ethereum) as any,
+  //       buyNFTAddress
+  //     );
+  //     const feePercentage = await bqMarketContract.getFeePercentage();
+  //     const price = alpha?.price ?? 0;
+  //     const priceInWei = ethers.parseUnits(price.toString(), 18);
+  //     const fee = (feePercentage * priceInWei) / BigInt(1e18);
+  //     const etherValue = Number(fee) / 1e18;
+  //     setTotalPrice(etherValue);
+  //     setLoading(false);
+  //     return etherValue.toString();
+  //   };
+  //   caculateFee();
+  // }, []);
 
   const handleBuyAlpha = async () => {
     try {
@@ -242,7 +242,8 @@ export function ModalBuyAlpha({
                     style={{ fontSize: '14px' }}
                   >
                     <b>{`${t('service_fee')}`}</b>
-                    <b>{`${totalPrice} USDT`}</b>
+                    {/* <b>{`${totalPrice} USDT`}</b> */}
+                    <b>{`${0} USDT`}</b>
                   </Stack>
                   <Divider sx={{ marginY: '12px', borderColor: '#EFEFEF' }} />
                   <Stack
@@ -251,7 +252,8 @@ export function ModalBuyAlpha({
                   >
                     <b>{t('total')}</b>
                     <b>
-                      {`${(totalPrice as number) + (alpha?.price as number)} USDT`}
+                      {/* {`${(totalPrice as number) + (alpha?.price as number)} USDT`} */}
+                      {`${alpha?.price as number} USDT`}
                     </b>
                   </Stack>
                 </Box>
