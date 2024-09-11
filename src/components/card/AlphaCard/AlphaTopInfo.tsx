@@ -55,9 +55,12 @@ export const AlphaTopInfo = ({
           <Stack>
             <NavigationLink
               href={
-                GenerateUtil.isMyProfile(myProfile?.id, alpha?.owner?.id)
+                GenerateUtil.isMyProfile(
+                  myProfile?.id,
+                  alpha?.owner?.id || alpha?.creator?.id
+                )
                   ? `/my-profile`
-                  : GenerateUtil.genUserUrl(alpha?.owner)
+                  : GenerateUtil.genUserUrl(alpha?.owner || alpha?.creator)
               }
               style={{
                 textDecoration: 'none',
@@ -65,7 +68,7 @@ export const AlphaTopInfo = ({
               }}
             >
               <CreatorNameText component='h3'>
-                {ownerAlpha?.name || ''}
+                {ownerAlpha?.name || alpha?.creator?.name}
               </CreatorNameText>
             </NavigationLink>
 

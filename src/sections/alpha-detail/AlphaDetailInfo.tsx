@@ -107,6 +107,7 @@ const UserAvatar = ({ alpha, myProfileId, name, nameId, isOwner = false }) => {
   const evmAddress = isOwner
     ? alpha?.owner?.evmAddress
     : (alpha?.creator?.evmAddress as UserDto);
+  const avatar = isOwner ? alpha?.owner?.avatar : alpha?.creator?.avatar;
   return (
     <NavigationLink
       href={
@@ -119,11 +120,10 @@ const UserAvatar = ({ alpha, myProfileId, name, nameId, isOwner = false }) => {
       style={{ textDecoration: 'none', color: 'unset' }}
     >
       <Stack spacing={{ xs: 1 }} mr={1} alignItems='center'>
-        <img
-          src='/images/robot-avatar.png'
-          width={27}
-          height={27}
-          alt='creator avatar'
+        <Avatar
+          sx={{ width: 27, height: 27 }}
+          alt={avatar || ''}
+          src={GenerateUtil.url(avatar) || 'No Avatar'}
         />
         {name ? (
           <Typography variant={'body1Medium' as any} sx={{ cursor: 'pointer' }}>

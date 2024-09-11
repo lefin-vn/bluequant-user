@@ -20,7 +20,8 @@ export const AuthorCardAvatarAndBanner = ({
       <StyleCardHeader
         avatar={
           <StyleCardAvatar
-            src={GenerateUtil.url(avatar) || Constants.defaultUserImage}
+            alt={avatar || ''}
+            src={GenerateUtil.url(avatar) || ''}
             sx={{ width: 90, height: 90 }}
           />
         }

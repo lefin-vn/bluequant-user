@@ -24,7 +24,7 @@ export interface GetAuthorListDto extends QueryListDto {
   name?: string;
 
   userIds?: number[];
-
+  // orderBy:
   // AUM
   cAumFrom?: number;
   cAumTo?: number;

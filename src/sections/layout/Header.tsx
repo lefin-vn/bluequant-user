@@ -57,6 +57,7 @@ import { useState } from 'react';
 import { IThemeCustom } from '../theme/theme';
 import { UserAvatar } from '../user/styles/user-component-style';
 import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
+import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 
 const NavLinkTopTypography = styled(NavigationLink)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -255,7 +256,14 @@ export function Header({ height }) {
                         </PopoverUserMenuItem>
                         <PopoverUserMenuItem
                           LinkComponent={IntLink}
-                          href='/create-bot'
+                          onClick={() =>
+                            dispatch(
+                              setModalFullLayout({
+                                visible: true,
+                                modalLayout: ModalLayout.CREATE_BOT,
+                              })
+                            )
+                          }
                         >
                           <ListItemIcon>
                             <AppSvgIcon
@@ -299,11 +307,8 @@ export function Header({ height }) {
                       <Box>
                         <UserAvatar
                           className='user-avatar'
-                          alt={'user avatar'}
-                          src={
-                            GenerateUtil.url(myProfile?.avatar) ||
-                            Constants.defaultUserImage
-                          }
+                          alt={myProfile?.avatar || ''}
+                          src={GenerateUtil.url(myProfile?.avatar) || ''}
                           sx={{
                             width: 36,
                             height: 36,

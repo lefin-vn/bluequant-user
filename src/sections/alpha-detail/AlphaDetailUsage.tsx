@@ -155,6 +155,7 @@ export const AlphaDetailUsage = () => {
 
       <Button
         fullWidth
+        disabled={!itemCountAlphaUsage}
         variant='outlined'
         color='inherit'
         sx={{ marginTop: 2 }}

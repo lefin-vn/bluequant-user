@@ -48,6 +48,7 @@ import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { UserAvatar } from './styles/user-component-style';
+import { UserAddress } from '@/common/user/UserAddress';
 
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -79,9 +80,22 @@ const UserAvatarInfo = ({
         }),
       }}
     >
-      <Typography variant={isSmDown ? ('title1Semi' as any) : ('h5' as any)}>
-        {userInfo?.name || 'Unamed'}
-      </Typography>
+      <Stack alignItems='center'>
+        <Typography
+          variant={isSmDown ? ('title1Semi' as any) : ('h5' as any)}
+          mr={1}
+        >
+          {userInfo?.name || 'Unamed'}
+        </Typography>
+
+        <Box sx={{ marginTop: '5px' }}>
+          <UserAddress
+            evmAddress={userInfo?.evmAddress}
+            url={`${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${userInfo?.evmAddress}`}
+            evmAddresscolor='rgba(0, 0, 0, 0.68)'
+          />
+        </Box>
+      </Stack>
       <Typography
         variant={isSmDown ? ('sub' as any) : ('body2' as any)}
         sx={{ color: '#6F767E' }}
@@ -212,10 +226,8 @@ const UserChildContent = ({
             sx={{ cursor: 'pointer' }}
           >
             <UserAvatar
-              alt={'user avatar'}
-              src={
-                GenerateUtil.url(userInfo?.avatar) || Constants.defaultUserImage
-              }
+              alt={userInfo?.avatar || ''}
+              src={GenerateUtil.url(userInfo?.avatar) || ''}
               sx={{
                 width: '100px !important',
                 height: '100px !important',
@@ -242,11 +254,8 @@ const UserChildContent = ({
             >
               <UserAvatar
                 className='user-avatar'
-                alt={'user avatar'}
-                src={
-                  GenerateUtil.url(userInfo?.avatar) ||
-                  Constants.defaultUserImage
-                }
+                alt={userInfo?.avatar || ''}
+                src={GenerateUtil.url(userInfo?.avatar) || ''}
                 sx={{ width: 150, height: 150, border: '2px solid #ffffff' }}
               />
               {isMyProfile && (

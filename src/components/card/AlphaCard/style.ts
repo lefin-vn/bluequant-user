@@ -12,7 +12,7 @@ export const StyleAlphaCard = styled(CardWhiteShadow)(({ theme }) => ({
 export const AlphaNameText = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
   color: (theme as IThemeCustom).palette.body,
-  maxWidth: 150,
+  maxWidth: 125,
 })) as typeof Typography;
 
 export const CreatorNameText = styled(Typography)(({ theme }) => ({
