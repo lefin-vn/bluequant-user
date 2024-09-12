@@ -131,7 +131,7 @@ export function UserRegularBotCard({ bot }: { bot: BotDto }) {
           </BotValueDesTypography>
         </AppGrid>
       </AppGrid>
-      <BotPnlChart isRedMode={isRedMode} dataFilePath={''} />
+      <BotPnlChart isRedMode={isRedMode} dataFilePath={''} id={bot.id} />
       <Stack
         sx={{ width: '100%', mt: 1.8 }}
         justifyContent='flex-end'
