@@ -10,9 +10,11 @@ import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFetchApiKeyList } from '@/hooks/fetch/use-fetch-api-key-list';
 import { getApiKeySlice, getApiKeyStart } from '@/redux/slices/api-key-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { Visibility, VisibilityOff } from '@mui/icons-material';
 import {
   Box,
   Button,
+  IconButton,
   MenuItem,
   Paper,
   Select,
@@ -48,6 +50,9 @@ export const UserApi = ({
   userInfo: UserDto;
   isMyProfile?: boolean;
 }) => {
+  const [showSecret, setShowSecret] = useState(false);
+  const [showPassphrase, setShowPassphrase] = useState(false);
+
   const [apiKeyInfo, setApiKeyInfo] = useState<{ id: number; name: string }>();
   const t = useTranslations('index');
   const isSmDown = useMediaQuery((theme: Theme) =>
@@ -72,6 +77,13 @@ export const UserApi = ({
   });
 
   const alignNumber = isSmDown ? 'left' : 'right';
+
+  const toggleShowSecret = () => {
+    setShowSecret(!showSecret);
+  };
+  const toggleShowPassphrase = () => {
+    setShowPassphrase(!showPassphrase);
+  };
 
   const formik = useFormik({
     initialValues: {
@@ -245,22 +257,64 @@ export const UserApi = ({
                           scope='row'
                           sx={{ width: '20%' }}
                         >
-                          <Box style={{ paddingBottom: '20px' }}>
-                            <Typography variant={'body2Semi' as any}>
-                              {RegexUtils.hiddenString(row.secretKey)}
+                          <Stack
+                            style={{ paddingBottom: '20px' }}
+                            alignItems='center'
+                          >
+                            <Typography
+                              variant={'body2Semi' as any}
+                              minWidth={50}
+                            >
+                              {showSecret ? row.secretKey : '******'}
                             </Typography>
-                          </Box>
+                            <IconButton
+                              onClick={toggleShowSecret}
+                              sx={{ marginLeft: '7px' }}
+                            >
+                              {showSecret ? (
+                                <VisibilityOff sx={{ fontSize: '17px' }} />
+                              ) : (
+                                <Visibility
+                                  sx={{
+                                    fontSize: '17px',
+                                    paddingBottom: '2px',
+                                  }}
+                                />
+                              )}
+                            </IconButton>
+                          </Stack>
                         </TableCell>
                         <TableCell
                           component='th'
                           scope='row'
                           sx={{ width: '20%' }}
                         >
-                          <Box style={{ paddingBottom: '20px' }}>
-                            <Typography variant={'body2Semi' as any}>
-                              {RegexUtils.hiddenString(row.passphrase)}
+                          <Stack
+                            style={{ paddingBottom: '20px' }}
+                            alignItems='center'
+                          >
+                            <Typography
+                              variant={'body2Semi' as any}
+                              minWidth={50}
+                            >
+                              {showPassphrase ? row.passphrase : '******'}
                             </Typography>
-                          </Box>
+                            <IconButton
+                              onClick={toggleShowPassphrase}
+                              sx={{ marginLeft: '7px' }}
+                            >
+                              {showPassphrase ? (
+                                <VisibilityOff sx={{ fontSize: '17px' }} />
+                              ) : (
+                                <Visibility
+                                  sx={{
+                                    fontSize: '17px',
+                                    paddingBottom: '2px',
+                                  }}
+                                />
+                              )}
+                            </IconButton>
+                          </Stack>
                         </TableCell>
                         <TableCell
                           component='th'
