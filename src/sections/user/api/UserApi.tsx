@@ -50,8 +50,10 @@ export const UserApi = ({
   userInfo: UserDto;
   isMyProfile?: boolean;
 }) => {
-  const [showSecret, setShowSecret] = useState(false);
-  const [showPassphrase, setShowPassphrase] = useState(false);
+  const [visibleSecretRow, setVisibleSecretRow] = useState<number | null>(null);
+  const [visiblePassphrase, setVisiblePassphrase] = useState<number | null>(
+    null
+  );
 
   const [apiKeyInfo, setApiKeyInfo] = useState<{ id: number; name: string }>();
   const t = useTranslations('index');
@@ -78,11 +80,11 @@ export const UserApi = ({
 
   const alignNumber = isSmDown ? 'left' : 'right';
 
-  const toggleShowSecret = () => {
-    setShowSecret(!showSecret);
+  const toggleShowSecret = (id: number) => {
+    setVisibleSecretRow(visibleSecretRow === id ? null : id);
   };
-  const toggleShowPassphrase = () => {
-    setShowPassphrase(!showPassphrase);
+  const toggleShowPassphrase = (id: number) => {
+    setVisiblePassphrase(visiblePassphrase === id ? null : id);
   };
 
   const formik = useFormik({
@@ -265,13 +267,15 @@ export const UserApi = ({
                               variant={'body2Semi' as any}
                               minWidth={50}
                             >
-                              {showSecret ? row.secretKey : '******'}
+                              {visibleSecretRow == row.id
+                                ? row.secretKey
+                                : '******'}
                             </Typography>
                             <IconButton
-                              onClick={toggleShowSecret}
+                              onClick={() => toggleShowSecret(row.id)}
                               sx={{ marginLeft: '7px' }}
                             >
-                              {showSecret ? (
+                              {visibleSecretRow == row.id ? (
                                 <VisibilityOff sx={{ fontSize: '17px' }} />
                               ) : (
                                 <Visibility
@@ -297,13 +301,15 @@ export const UserApi = ({
                               variant={'body2Semi' as any}
                               minWidth={50}
                             >
-                              {showPassphrase ? row.passphrase : '******'}
+                              {visiblePassphrase == row.id
+                                ? row.passphrase
+                                : '******'}
                             </Typography>
                             <IconButton
-                              onClick={toggleShowPassphrase}
+                              onClick={() => toggleShowPassphrase(row.id)}
                               sx={{ marginLeft: '7px' }}
                             >
-                              {showPassphrase ? (
+                              {visiblePassphrase == row.id ? (
                                 <VisibilityOff sx={{ fontSize: '17px' }} />
                               ) : (
                                 <Visibility
