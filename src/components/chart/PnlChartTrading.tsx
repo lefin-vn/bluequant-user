@@ -45,7 +45,19 @@ export function PnlChartTradingComponent({
   colorAfter?: string;
 }) {
   if (isShowNoData && (xAxisData?.length == 0 || yAxisData?.length == 0)) {
-    return <EmptyData />;
+    return (
+      <EmptyData
+        sx={{
+          padding: '0px',
+          background: background,
+          minHeight: 64,
+          '& svg': {
+            width: 32,
+            height: 32,
+          },
+        }}
+      />
+    );
   }
 
   const indexDOB = xAxisData.findIndex((item) => {

@@ -64,6 +64,7 @@ export function AlphaCardComponent({
         isRedMode={isRedMode}
         dataFilePath={alpha?.pnlPath}
         id={alpha?.id}
+        dob={alpha?.dob}
       />
       <BuyInfoStack
         alpha={alpha}

@@ -5,11 +5,13 @@ import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { useFetchAlgorithm } from '@/hooks/fetch/use-fetch-algorithm';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
+import { useIntlRouter } from '@/navigation';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { CreateBotState } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
 import { botAuthRequest } from '@/request/bot.request';
 import { UserFormCreateBot } from '@/sections/user/modal-create-alpha/UserFormCreateBot';
+import { CompositionState } from '@/utils/composition';
 import { GenerateUtil } from '@/utils/generate';
 import { CircularProgress, Stack } from '@mui/material';
 import Backdrop from '@mui/material/Backdrop';
@@ -18,12 +20,9 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
-import { CreateBotSelectAlphas } from './CreateBotSelectAlphas';
-import { useIntlRouter } from '@/navigation';
-import { CreateBotSetComposition } from './CreateBotSetComposition';
-import { CompositionState } from '@/utils/composition';
 import { DefaultLayout } from '../DefaultLayout';
-import { AppContainer } from '@/components/card/Container';
+import { CreateBotSelectAlphas } from './CreateBotSelectAlphas';
+import { CreateBotSetComposition } from './CreateBotSetComposition';
 
 export function CreateBotComponent() {
   useFetchAlgorithm();

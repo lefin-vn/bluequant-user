@@ -51,7 +51,8 @@ export function AlphaDetailPnlChartComponent({
               .format('YYYY-MM-DDTHH:mm:ss[Z]')
               .toString();
             const profit_and_loss = listItem[listItem.length - 1];
-            pnlValue = pnlValue + Number(profit_and_loss);
+            if (timestamp == 'Invalid Date') return;
+            pnlValue = pnlValue + Number(profit_and_loss || 0);
             return {
               timestamp,
               profit_and_loss: pnlValue,
@@ -113,6 +114,7 @@ export function AlphaDetailPnlChartComponent({
             updateTime={(cTime) => updateChartData(cTime)}
             isShowSinceDOB={isShowSinceDOB}
             width={widthToggle || 300}
+            defaultValue={ITime.SINCE_DOB}
           />
         </AppGrid>
       </AppGrid>

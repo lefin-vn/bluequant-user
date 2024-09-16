@@ -2,7 +2,7 @@
 
 import { Box, SxProps, ToggleButtonGroup, useTheme } from '@mui/material';
 import ToggleButton from '@mui/material/ToggleButton';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AppGrid } from '../Grid';
 
 export type AppToggleData = {
@@ -40,6 +40,10 @@ export const AppToggle = ({
     setState(newAlignment || state);
     !!onChange && onChange(newAlignment || state);
   };
+
+  useEffect(() => {
+    setState(defaultValue);
+  }, [defaultValue]);
 
   const countItem =
     data?.options?.filter((item) => !item.disabled).length || 12;
