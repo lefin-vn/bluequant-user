@@ -83,10 +83,7 @@ export const botStatisticData = {
     description:
       'Adaugeo quia dedico suus vitium spero thalassinus ventito. Statua curriculum benevolentia arma conscendo ademptio. Vehemens labore curto constans voco demum acer sollicito uxor.',
     url: 'ca336ab46b1eba41986e47eb.csv',
-    pnlUrl: 'hunger/profit_and_loss.csv',
-    feeUrl: 'hunger/generated_fees.csv',
-    aumUrl: 'hunger/assets_under_management.csv',
-    tokenWeightsUrl: 'hunger/tokens_weight.csv',
+    pnlPath: 'hunger/profit_and_loss.csv',
     transactionHash:
       'LVRvViQMKEeJhyJPeHccAJcilENJZEPuxvXpmWSMWCRkzZIOGoYmlMsPuCyoDHrvUb',
     price: 445,

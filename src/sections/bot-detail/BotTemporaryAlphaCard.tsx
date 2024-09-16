@@ -72,7 +72,7 @@ export function BotTemporaryAlphaCardComponent({
       />
       <AlphaPnlChart
         isRedMode={isRedMode}
-        dataFilePath={alpha?.pnlUrl}
+        dataFilePath={alpha?.pnlPath}
         id={alpha?.id}
       />
       <BottomStatus status={alpha?.status} />
