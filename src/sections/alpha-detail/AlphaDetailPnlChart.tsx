@@ -81,7 +81,12 @@ export function AlphaDetailPnlChartComponent({
   const updateChartData = (cTime: ITime) => {
     const oXAxisData = pnlData.map((item) => item?.timestamp);
     const oYAxisData = pnlData.map((item) => item?.profit_and_loss);
-    const chartData = ChartUtils.getChartData(cTime, oXAxisData, oYAxisData);
+    const chartData = ChartUtils.getChartData(
+      cTime,
+      oXAxisData,
+      oYAxisData,
+      alpha?.dob
+    );
     setXData(chartData.xAxisData);
     setYData(chartData.yAxisData);
   };
@@ -114,7 +119,8 @@ export function AlphaDetailPnlChartComponent({
             updateTime={(cTime) => updateChartData(cTime)}
             isShowSinceDOB={isShowSinceDOB}
             width={widthToggle || 300}
-            defaultValue={ITime.SINCE_DOB}
+            defaultValue={ITime.ALL}
+            isShowAll
           />
         </AppGrid>
       </AppGrid>

@@ -31,6 +31,7 @@ export enum StatisticRange {
   THREE_MONTHS,
   ONE_YEAR,
   SINCE_DOB,
+  ALL,
 }
 
 export interface StatisticsDto {
@@ -82,6 +83,12 @@ export function AlphaDetailStatistics() {
       turnover: alphaStatistic?.tSinceDOB,
       dd: alphaStatistic?.ddSinceDOB,
     },
+    [StatisticRange.ALL]: {
+      return: alphaStatistic?.rAll,
+      sharpe: alphaStatistic?.sAll,
+      turnover: alphaStatistic?.tAll,
+      dd: alphaStatistic?.ddAll,
+    },
   };
 
   const getSxShowStats = (range: StatisticRange) =>
@@ -118,7 +125,7 @@ export function AlphaDetailStatistics() {
               </Typography>
             </Box>
           </AppGrid>
-          <AppGrid xs={2.4}>
+          {/* <AppGrid xs={2.4}>
             <Box
               sx={getSxShowStats(StatisticRange.THREE_MONTHS)}
               onClick={() => setRangeStats(StatisticRange.THREE_MONTHS)}
@@ -130,7 +137,7 @@ export function AlphaDetailStatistics() {
                 {t('3m')}
               </Typography>
             </Box>
-          </AppGrid>
+          </AppGrid> */}
           <AppGrid xs={2.4} sx={{ pr: 0.5 }}>
             <Box
               sx={getSxShowStats(StatisticRange.ONE_YEAR)}
@@ -158,6 +165,21 @@ export function AlphaDetailStatistics() {
                 sx={{ color: '#494E5B' }}
               >
                 DOB
+              </Typography>
+            </Box>
+          </AppGrid>
+          <AppGrid xs={2.4} sx={{ pr: 0.5 }}>
+            <Box
+              sx={getSxShowStats(StatisticRange.ALL)}
+              onClick={() => {
+                setRangeStats(StatisticRange.ALL);
+              }}
+            >
+              <Typography
+                variant={'body2Semi' as any}
+                sx={{ color: '#494E5B' }}
+              >
+                {t('all')}
               </Typography>
             </Box>
           </AppGrid>

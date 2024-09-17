@@ -43,6 +43,12 @@ export const botStatistic: Record<StatisticRange, StatisticsDto> = {
     turnover: 43.58,
     dd: 25.58,
   },
+  [StatisticRange.ALL]: {
+    return: 10.56,
+    sharpe: -12.34,
+    turnover: 21.58,
+    dd: 41.58,
+  },
 };
 
 export const botStatisticData = {
