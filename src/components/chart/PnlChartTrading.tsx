@@ -202,7 +202,9 @@ export function PnlChartTradingComponent({
                   <LineChartIcon
                     color={yAxisData > 0 ? colorAfter : colorBefore}
                   />
-                  <div>{FormatUtil.formatCurrency(yAxisData, 0)}</div>
+                  <div>
+                    {FormatUtil.formatCurrency(yAxisData.toFixed(2), 0)}
+                  </div>
                 </div>
               </div>
             );

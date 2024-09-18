@@ -65,7 +65,7 @@ export function AlphaDetailPnlChartComponent({
         setYData(oYAxisData);
         setPnlData(convertList);
       } catch (err: any) {
-        toast.error(err?.message);
+        console.log(err);
       }
     };
 

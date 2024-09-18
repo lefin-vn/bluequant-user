@@ -372,6 +372,7 @@
     "back_to_home": "Back to home papge",
     "create_alpha": "Create Alpha",
     "edit_bot": "Edit bot",
-    "no_data_yet": "No data yet"
+    "no_data_yet": "No data yet",
+    "submit_val": "Submit {value}"
   }
 }
