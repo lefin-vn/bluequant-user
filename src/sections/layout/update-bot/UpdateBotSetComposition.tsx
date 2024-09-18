@@ -22,6 +22,7 @@ import { toast } from 'react-toastify';
 import { BotSetComposition } from '../create-bot/BotSetComposition';
 import { UpdateBotSetCompositionFooter } from './UpdateBotSetCompositionFooter';
 import { BackTestChart } from '@/components/chart/BackTestChart';
+import { useIntlRouter } from '@/navigation';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',
@@ -63,7 +64,7 @@ export const UpdateBotSetComposition = ({
   const [isOverComposition, setIsOverComposition] = useState(false);
   const [isShowChart, setIsShowChart] = useState(false);
   const [algorithm, setAlgorithm] = useState(bot?.algorithmId || 0);
-
+  const route = useIntlRouter();
   const dispatch = useAppDispatch();
   const recalculatePercentages = () => {
     const newComposition =
@@ -109,15 +110,8 @@ export const UpdateBotSetComposition = ({
       };
       await botAuthRequest.update(bot?.id, postData);
       toast.success(GenerateUtil.UpdateSuccessMsg(t, 'temporary_bot'));
-      dispatch(
-        setModalFullLayout({
-          visible: false,
-          modalLayout: ModalLayout.UPDATE_BOT,
-        })
-      );
+      route.push('/bot/' + bot?.slug + '_' + bot?.id);
       dispatch(changeUpdateBotState(UpdateBotState.UPDATE_LIST_ALPHAS));
-      const response = await botRequest.getDetail(bot?.id as number);
-      setBot && setBot(response);
       setIsLoading(false);
     } catch (error: any) {
       setIsLoading(false);
@@ -129,9 +123,15 @@ export const UpdateBotSetComposition = ({
     <MainComponent sx={{ position: 'relative' }}>
       <MainContainer maxWidth='xl'>
         <ChildPaddingContainer>
-          <Stack alignItems='center'>
-            <ArrowBackIcon className='hv' onClick={handleCancel} />
-            <Typography component='h3' variant='h3' ml={3}>
+          <Stack flexDirection='column'>
+            <Typography component='p' variant='h3'>
+              {t('edit_bot')}
+            </Typography>
+            <Typography
+              component='div'
+              variant={'title1Medium' as any}
+              sx={{ fontWeight: 400 }}
+            >
               {t('setting_composition')}
             </Typography>
           </Stack>

@@ -15,13 +15,9 @@ export function ModalFullLayout() {
   }
   switch (modalLayout) {
     case ModalLayout.CREATE_BOT:
-      return (
-        <CreateBotComponent onClose={handleClose(ModalLayout.CREATE_BOT)} />
-      );
+      return <CreateBotComponent />;
     case ModalLayout.UPDATE_BOT:
-      return (
-        <UpdateBotComponent onClose={handleClose(ModalLayout.UPDATE_BOT)} />
-      );
+      return <UpdateBotComponent />;
     case ModalLayout.SUGGEST_LOGIN:
       return (
         <ModalVerifyLogin onClose={handleClose(ModalLayout.SUGGEST_LOGIN)} />

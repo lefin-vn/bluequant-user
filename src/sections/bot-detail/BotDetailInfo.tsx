@@ -19,6 +19,7 @@ import { BotStatus } from '@/dto/bot-dto/bot.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFavoriteBot } from '@/hooks/use-favorite-bot';
 import { useVisible } from '@/hooks/use-visible';
+import { useIntlRouter } from '@/navigation';
 import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
@@ -186,6 +187,8 @@ export const BotDetailInfo = ({
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
+
+  const route = useIntlRouter();
 
   const {
     open: visibleChangeAvatar,
@@ -402,12 +405,7 @@ export const BotDetailInfo = ({
                 }}
                 onClick={() =>
                   HelperUtil.checkLogin(() =>
-                    dispatch(
-                      setModalFullLayout({
-                        visible: true,
-                        modalLayout: ModalLayout.UPDATE_BOT,
-                      })
-                    )
+                    route.push(`/update-bot/${bot?.slug}_${bot?.id}`)
                   )
                 }
               >

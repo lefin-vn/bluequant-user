@@ -143,10 +143,16 @@ export function UpdateBotEditAlphasComponent({
         <ChildPaddingContainer>
           <Hidden smDown>
             <Stack alignItems='center' justifyContent='space-between'>
-              <Stack alignItems='center'>
-                <ArrowBackIcon className='hv' onClick={handleCancel} />
-                <Typography component='h3' variant='h3' ml={3}>
-                  Edit bot
+              <Stack flexDirection='column'>
+                <Typography component='p' variant='h3'>
+                  {t('edit_bot')}
+                </Typography>
+                <Typography
+                  component='div'
+                  variant={'title1Medium' as any}
+                  sx={{ fontWeight: 400 }}
+                >
+                  {t('select_alphas')}
                 </Typography>
               </Stack>
               <ButtonAdd

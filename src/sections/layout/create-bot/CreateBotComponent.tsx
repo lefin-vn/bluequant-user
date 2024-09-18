@@ -22,8 +22,10 @@ import { CreateBotSelectAlphas } from './CreateBotSelectAlphas';
 import { useIntlRouter } from '@/navigation';
 import { CreateBotSetComposition } from './CreateBotSetComposition';
 import { CompositionState } from '@/utils/composition';
+import { DefaultLayout } from '../DefaultLayout';
+import { AppContainer } from '@/components/card/Container';
 
-export function CreateBotComponent({ onClose }: { onClose: any }) {
+export function CreateBotComponent() {
   useFetchAlgorithm();
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -68,7 +70,7 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
 
   const handleCancel = (value: CreateBotState) => {
     if (createBotState === CreateBotState.SELECT_ALPHAS) {
-      onClose();
+      router.push('/');
     }
     setCreateBotState(value);
   };
@@ -76,11 +78,10 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
   const handleCreateBot = async (data?: any) => {
     try {
       setIsLoading(true);
-      await botAuthRequest.create(data);
+      const res = await botAuthRequest.create(data);
       await toast.success(GenerateUtil.CreateSuccessMsg(t, 'temporary_bot'));
       setIsLoading(false);
-      await router.push('/my-profile?tab=BOT&botStatus=temporary_bot');
-      onClose();
+      await router.push('/bot/' + res.slug + '_' + res.id);
     } catch (error: any) {
       setErrorMessage(error.data.message);
       setIsLoading(false);
@@ -199,7 +200,7 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
   };
 
   return (
-    <>
+    <DefaultLayout>
       <Backdrop
         sx={{ color: '#fff', zIndex: (theme) => theme.zIndex.drawer + 1 }}
         open={isLoading}
@@ -209,6 +210,6 @@ export function CreateBotComponent({ onClose }: { onClose: any }) {
         </Stack>
       </Backdrop>
       {renderMainContent()}
-    </>
+    </DefaultLayout>
   );
 }

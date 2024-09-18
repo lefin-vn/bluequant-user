@@ -16,13 +16,16 @@ import { UpdateBotSetComposition } from './UpdateBotSetComposition';
 import { AppBackdrop } from '@/components/AppBackdrop';
 import { toast } from 'react-toastify';
 import { botRequest } from '@/request/bot.request';
+import { useIntlRouter } from '@/navigation';
+import { DefaultLayout } from '../DefaultLayout';
 
-export function UpdateBotComponent({ onClose }: { onClose: any }) {
+export function UpdateBotComponent() {
   const { updateBotState } = useAppSelector(getBotSlice);
   const { bot, setBot } = useContext(ServerSideContext);
   useFetchAlgorithm();
   const [alphasChecked, setAlphasChecked] = useState<AlphaDto[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const router = useIntlRouter();
 
   useEffect(() => {
     if (bot) {
@@ -41,7 +44,7 @@ export function UpdateBotComponent({ onClose }: { onClose: any }) {
 
   const handleCancel = () => {
     updateBotState === UpdateBotState.UPDATE_LIST_ALPHAS
-      ? onClose()
+      ? router.back()
       : dispatch(changeUpdateBotState(UpdateBotState.UPDATE_LIST_ALPHAS));
   };
 
@@ -106,9 +109,9 @@ export function UpdateBotComponent({ onClose }: { onClose: any }) {
   };
 
   return (
-    <>
+    <DefaultLayout>
       <AppBackdrop isLoading={isLoading} />
       {renderMainContent()}
-    </>
+    </DefaultLayout>
   );
 }
