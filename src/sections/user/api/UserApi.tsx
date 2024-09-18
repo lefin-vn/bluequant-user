@@ -50,10 +50,8 @@ export const UserApi = ({
   userInfo: UserDto;
   isMyProfile?: boolean;
 }) => {
-  const [visibleSecretRow, setVisibleSecretRow] = useState<number | null>(null);
-  const [visiblePassphrase, setVisiblePassphrase] = useState<number | null>(
-    null
-  );
+  const [visibleSecretRows, setVisibleSecretRows] = useState<number[]>([]);
+  const [visiblePassphrases, setVisiblePassphrases] = useState<number[]>([]);
 
   const [apiKeyInfo, setApiKeyInfo] = useState<{ id: number; name: string }>();
   const t = useTranslations('index');
@@ -77,14 +75,23 @@ export const UserApi = ({
     ...paramsGetApiKeyList,
     userId: userInfo.id,
   });
-
+  const changePage = (page) => {
+    setVisibleSecretRows([]);
+    setVisiblePassphrases([]);
+    handleChangePage(page);
+  };
   const alignNumber = isSmDown ? 'left' : 'right';
 
   const toggleShowSecret = (id: number) => {
-    setVisibleSecretRow(visibleSecretRow === id ? null : id);
+    if (visibleSecretRows.includes(id))
+      setVisibleSecretRows(visibleSecretRows.filter((rowId) => rowId !== id));
+    else setVisibleSecretRows([...visibleSecretRows, id]);
   };
+
   const toggleShowPassphrase = (id: number) => {
-    setVisiblePassphrase(visiblePassphrase === id ? null : id);
+    if (visiblePassphrases.includes(id))
+      setVisiblePassphrases(visiblePassphrases.filter((rowId) => rowId !== id));
+    else setVisiblePassphrases([...visiblePassphrases, id]);
   };
 
   const formik = useFormik({
@@ -267,7 +274,7 @@ export const UserApi = ({
                               variant={'body2Semi' as any}
                               minWidth={50}
                             >
-                              {visibleSecretRow == row.id
+                              {visibleSecretRows.includes(row.id)
                                 ? row.secretKey
                                 : '******'}
                             </Typography>
@@ -275,7 +282,7 @@ export const UserApi = ({
                               onClick={() => toggleShowSecret(row.id)}
                               sx={{ marginLeft: '7px' }}
                             >
-                              {visibleSecretRow == row.id ? (
+                              {visibleSecretRows.includes(row.id) ? (
                                 <VisibilityOff sx={{ fontSize: '17px' }} />
                               ) : (
                                 <Visibility
@@ -301,7 +308,7 @@ export const UserApi = ({
                               variant={'body2Semi' as any}
                               minWidth={50}
                             >
-                              {visiblePassphrase == row.id
+                              {visiblePassphrases.includes(row.id)
                                 ? row.passphrase
                                 : '******'}
                             </Typography>
@@ -309,7 +316,7 @@ export const UserApi = ({
                               onClick={() => toggleShowPassphrase(row.id)}
                               sx={{ marginLeft: '7px' }}
                             >
-                              {visiblePassphrase == row.id ? (
+                              {visiblePassphrases.includes(row.id) ? (
                                 <VisibilityOff sx={{ fontSize: '17px' }} />
                               ) : (
                                 <Visibility
@@ -410,7 +417,7 @@ export const UserApi = ({
         {!!apiKeyList?.meta?.itemCount && (
           <Fragment>
             <AppPagination
-              callbackChangePage={handleChangePage}
+              callbackChangePage={changePage}
               count={apiKeyList.meta.pageCount}
               page={apiKeyList.meta.page + 1}
             />
