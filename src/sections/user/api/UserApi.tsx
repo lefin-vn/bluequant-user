@@ -10,9 +10,11 @@ import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFetchApiKeyList } from '@/hooks/fetch/use-fetch-api-key-list';
 import { getApiKeySlice, getApiKeyStart } from '@/redux/slices/api-key-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { Visibility, VisibilityOff } from '@mui/icons-material';
 import {
   Box,
   Button,
+  IconButton,
   MenuItem,
   Paper,
   Select,
@@ -48,6 +50,9 @@ export const UserApi = ({
   userInfo: UserDto;
   isMyProfile?: boolean;
 }) => {
+  const [visibleSecretRows, setVisibleSecretRows] = useState<number[]>([]);
+  const [visiblePassphrases, setVisiblePassphrases] = useState<number[]>([]);
+
   const [apiKeyInfo, setApiKeyInfo] = useState<{ id: number; name: string }>();
   const t = useTranslations('index');
   const isSmDown = useMediaQuery((theme: Theme) =>
@@ -70,8 +75,24 @@ export const UserApi = ({
     ...paramsGetApiKeyList,
     userId: userInfo.id,
   });
-
+  const changePage = (page) => {
+    setVisibleSecretRows([]);
+    setVisiblePassphrases([]);
+    handleChangePage(page);
+  };
   const alignNumber = isSmDown ? 'left' : 'right';
+
+  const toggleShowSecret = (id: number) => {
+    if (visibleSecretRows.includes(id))
+      setVisibleSecretRows(visibleSecretRows.filter((rowId) => rowId !== id));
+    else setVisibleSecretRows([...visibleSecretRows, id]);
+  };
+
+  const toggleShowPassphrase = (id: number) => {
+    if (visiblePassphrases.includes(id))
+      setVisiblePassphrases(visiblePassphrases.filter((rowId) => rowId !== id));
+    else setVisiblePassphrases([...visiblePassphrases, id]);
+  };
 
   const formik = useFormik({
     initialValues: {
@@ -245,22 +266,68 @@ export const UserApi = ({
                           scope='row'
                           sx={{ width: '20%' }}
                         >
-                          <Box style={{ paddingBottom: '20px' }}>
-                            <Typography variant={'body2Semi' as any}>
-                              {RegexUtils.hiddenString(row.secretKey)}
+                          <Stack
+                            style={{ paddingBottom: '20px' }}
+                            alignItems='center'
+                          >
+                            <Typography
+                              variant={'body2Semi' as any}
+                              minWidth={50}
+                            >
+                              {visibleSecretRows.includes(row.id)
+                                ? row.secretKey
+                                : '******'}
                             </Typography>
-                          </Box>
+                            <IconButton
+                              onClick={() => toggleShowSecret(row.id)}
+                              sx={{ marginLeft: '7px' }}
+                            >
+                              {visibleSecretRows.includes(row.id) ? (
+                                <VisibilityOff sx={{ fontSize: '17px' }} />
+                              ) : (
+                                <Visibility
+                                  sx={{
+                                    fontSize: '17px',
+                                    paddingBottom: '2px',
+                                  }}
+                                />
+                              )}
+                            </IconButton>
+                          </Stack>
                         </TableCell>
                         <TableCell
                           component='th'
                           scope='row'
                           sx={{ width: '20%' }}
                         >
-                          <Box style={{ paddingBottom: '20px' }}>
-                            <Typography variant={'body2Semi' as any}>
-                              {RegexUtils.hiddenString(row.passphrase)}
+                          <Stack
+                            style={{ paddingBottom: '20px' }}
+                            alignItems='center'
+                          >
+                            <Typography
+                              variant={'body2Semi' as any}
+                              minWidth={50}
+                            >
+                              {visiblePassphrases.includes(row.id)
+                                ? row.passphrase
+                                : '******'}
                             </Typography>
-                          </Box>
+                            <IconButton
+                              onClick={() => toggleShowPassphrase(row.id)}
+                              sx={{ marginLeft: '7px' }}
+                            >
+                              {visiblePassphrases.includes(row.id) ? (
+                                <VisibilityOff sx={{ fontSize: '17px' }} />
+                              ) : (
+                                <Visibility
+                                  sx={{
+                                    fontSize: '17px',
+                                    paddingBottom: '2px',
+                                  }}
+                                />
+                              )}
+                            </IconButton>
+                          </Stack>
                         </TableCell>
                         <TableCell
                           component='th'
@@ -350,7 +417,7 @@ export const UserApi = ({
         {!!apiKeyList?.meta?.itemCount && (
           <Fragment>
             <AppPagination
-              callbackChangePage={handleChangePage}
+              callbackChangePage={changePage}
               count={apiKeyList.meta.pageCount}
               page={apiKeyList.meta.page + 1}
             />
