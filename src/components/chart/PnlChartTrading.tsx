@@ -60,9 +60,20 @@ export function PnlChartTradingComponent({
     );
   }
 
-  const indexDOB = xAxisData.findIndex((item) => {
-    return dayjs(DOB).isSame(dayjs(item));
-  });
+  const genDob = (dob, xData) => {
+    const dobFormat = dayjs(dob).format('YYYY-MM-DDTHH:mm:ss[Z]').toString();
+
+    for (let i = 0; i < xData?.length; i++) {
+      if (
+        dayjs(xData[i]).isSame(dayjs(dobFormat)) ||
+        dayjs(xData[i]).isAfter(dayjs(dobFormat))
+      )
+        return i;
+    }
+    return xData.length;
+  };
+
+  const indexDOB = genDob(DOB, xAxisData);
 
   return (
     <ApexChart

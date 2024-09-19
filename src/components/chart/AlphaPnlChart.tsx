@@ -23,7 +23,7 @@ function AlphaPnlChartComponent({
   dob?: Date;
 }) {
   const [pnlData, setPnlData] = useState<any>([]);
-  // COMMENT TO FIX DATA EXTEND PERFORMANCE
+  const maxPoints = 500; // Số lối điểm muốn vẽ
 
   useEffect(() => {
     const getDataByFilePath = async () => {
@@ -49,7 +49,6 @@ function AlphaPnlChartComponent({
                 profit_and_loss: pnlValue,
               };
             });
-
           setPnlData(convertList);
         } catch (err: any) {
           console.log(err);
@@ -58,17 +57,19 @@ function AlphaPnlChartComponent({
     };
     getDataByFilePath();
   }, []);
+  const downSampleData = (data, maxPoints) => {
+    const step = Math.ceil(data.length / maxPoints);
+    return data.filter((_, index) => index % step === 0);
+  };
 
-  const oXAxisData = pnlData?.map((item) => item?.timestamp);
-  const oYAxisData = pnlData?.map((item) => item?.profit_and_loss);
-
-  const dobFormat = dayjs(dob).format('YYYY-MM-DDTHH:mm:ss[Z]').toString();
-
-  const dobAlpha = dayjs(dobFormat).isAfter(
-    dayjs(pnlData?.[pnlData?.length - 1]?.timestamp)
-  )
-    ? pnlData?.[pnlData?.length - 1]?.timestamp
-    : dobFormat;
+  const oXAxisData = downSampleData(
+    pnlData?.map((item) => item?.timestamp),
+    maxPoints
+  );
+  const oYAxisData = downSampleData(
+    pnlData?.map((item) => item?.profit_and_loss),
+    maxPoints
+  );
 
   return (
     <Box
@@ -87,7 +88,7 @@ function AlphaPnlChartComponent({
         enableGrid={false}
         stokeWidth={1}
         enableSparkline
-        DOB={new Date(dobAlpha)}
+        DOB={dob}
         background={ChartUtils.pnlChartBgColor(false)}
       />
     </Box>

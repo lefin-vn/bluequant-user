@@ -34,6 +34,7 @@ export function AlphaDetailPnlChartComponent({
   const [pnlData, setPnlData] = useState<any>([]);
   const [xData, setXData] = useState<string[]>([]);
   const [yData, setYData] = useState<string[]>([]);
+  const maxPoints = 500; // Số lượng điểm muốn vẽ
 
   useEffect(() => {
     const fetchData = async () => {
@@ -61,8 +62,8 @@ export function AlphaDetailPnlChartComponent({
 
         const oXAxisData = convertList.map((item) => item.timestamp);
         const oYAxisData = convertList.map((item) => item.profit_and_loss);
-        setXData(oXAxisData);
-        setYData(oYAxisData);
+        setXData(downSampleData(oXAxisData, maxPoints));
+        setYData(downSampleData(oYAxisData, maxPoints));
         setPnlData(convertList);
       } catch (err: any) {
         console.log(err);
@@ -87,22 +88,23 @@ export function AlphaDetailPnlChartComponent({
       oYAxisData,
       alpha?.dob
     );
-    setXData(chartData.xAxisData);
-    setYData(chartData.yAxisData);
+    if (cTime === ITime.ALL || cTime === ITime.SINCE_DOB) {
+      setXData(downSampleData(oXAxisData, maxPoints));
+      setYData(downSampleData(oYAxisData, maxPoints));
+    } else {
+      setXData(chartData.xAxisData);
+      setYData(chartData.yAxisData);
+    }
+  };
+
+  const downSampleData = (data, maxPoints) => {
+    const step = Math.ceil(data.length / maxPoints);
+    return data.filter((_, index) => index % step === 0);
   };
 
   const PNLPrice = 20.5;
-
-  const dobFormat = dayjs(alpha?.dob)
-    .format('YYYY-MM-DDTHH:mm:ss[Z]')
-    .toString();
-
-  const dob = dayjs(dobFormat).isAfter(
-    dayjs(pnlData?.[pnlData?.length - 1]?.timestamp)
-  )
-    ? pnlData?.[pnlData?.length - 1]?.timestamp
-    : dobFormat;
   console.log('render-chart-pnl', xData);
+
   return (
     <CardWhiteShadow>
       <AppGrid container>
@@ -146,7 +148,7 @@ export function AlphaDetailPnlChartComponent({
           lineColor={ChartUtils.pnlChartLineColor(false)}
           isShowNoData
           stokeWidth={4}
-          DOB={dob}
+          DOB={alpha?.dob}
         />
       </Box>
     </CardWhiteShadow>
