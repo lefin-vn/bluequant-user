@@ -122,3 +122,14 @@ export interface UserFavoriteDto extends AbstractTimeEntityDto {
 
   botIds?: number[];
 }
+
+export interface TopAuthorDto extends AbstractTimeEntityDto {
+  id?: number;
+  userId?: number;
+  user?: UserDto;
+  botAum?: number;
+  alphaAum?: number;
+  cumulativeReturn?: number;
+  cumulativeGeneratedFee?: number;
+  currentAum?: number;
+}

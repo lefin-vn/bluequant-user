@@ -14,8 +14,9 @@ class UserRequest extends AxiosCSRequest {
   };
 
   getAuthorList = async (params: any): Promise<GetAuthorListSuccess> => {
-    return await this.get(`/search`, params);
+    return await this.get(`/leader-board`, params);
   };
+
   getUserFavorite = async (id, body): Promise<PageDto<UserDto>> => {
     return await this.get(`/${id}/followers`, body);
   };

@@ -214,7 +214,7 @@ export function PnlChartTradingComponent({
                     color={yAxisData > 0 ? colorAfter : colorBefore}
                   />
                   <div>
-                    {FormatUtil.formatCurrency(yAxisData.toFixed(2), 0)}
+                    {`${FormatUtil.formatCurrency(yAxisData.toFixed(2), 0)} USDT`}
                   </div>
                 </div>
               </div>

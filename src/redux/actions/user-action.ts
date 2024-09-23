@@ -13,6 +13,8 @@ export type GetAuthorListSuccess = Record<PayloadName, PageDto<UserDto>>;
 
 export type GetUserStatisticStart = Record<PayloadName, { id: number }>;
 
+export type GetTopAuthorListStart = Record<PayloadName, GetAuthorListDto>;
+
 export type UpdateAuthorList = Record<
   PayloadName,
   { authorId: number; newFollowerIds: number[] }

@@ -1,11 +1,14 @@
-import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { useEffect } from 'react';
 import { Sort } from '@/dto/common.dto';
-import { FilterUtils } from '@/utils/filter';
-import { getTopAuthorListStart, getUserSlice } from '@/redux/slices/user-slice';
 import { GetAuthorListDto } from '@/dto/user-dto/user-dto';
+import { getTopAuthorListStart, getUserSlice } from '@/redux/slices/user-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { FilterUtils } from '@/utils/filter';
+import { useEffect } from 'react';
 
-export const useFetchTopAuthor = (params: GetAuthorListDto) => {
+export const useFetchTopAuthor = (
+  params: GetAuthorListDto,
+  isFirstGetData: boolean = true
+) => {
   const dispatch = useAppDispatch();
   const { paramsGetTopAuthorList, topAuthorList } =
     useAppSelector(getUserSlice);
@@ -14,12 +17,12 @@ export const useFetchTopAuthor = (params: GetAuthorListDto) => {
     page: 0,
     take: 10,
     orderBy: 'createdAt',
-    sortBy: Sort.ASC,
+    sortBy: Sort.DESC,
     ...params,
   };
 
   useEffect(() => {
-    fetchTopAuthor(paramsDefault);
+    isFirstGetData && fetchTopAuthor(paramsDefault);
   }, []);
 
   const fetchTopAuthor = async (

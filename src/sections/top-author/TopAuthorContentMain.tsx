@@ -3,19 +3,21 @@ import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import {
   InputIconSearch,
   InputSearch,
   SearchIconWrapper,
 } from '@/components/input/InputSearch';
 import { AppPagination } from '@/components/Pagination';
-import { FormikInputField } from '@/components/formik/FormikInputField';
-import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { SearchSvg } from '@/components/svgs/Search';
 import { TopAuthorTable } from '@/components/table/TopAuthorTable';
 import { AppToggle } from '@/components/toggle/AppToggle';
 import { TopAuthorToggleData } from '@/components/toggle/TopAuthorToggle';
-import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
+import { ITopAuthorField } from '@/dto/user-dto/user.enum';
+import { useFetchTopAuthor } from '@/hooks/fetch/use-top-author';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppSelector } from '@/redux/store';
 import { HomePageTitle } from '@/sections/home-page/HomeTypography';
 import {
   Box,
@@ -26,9 +28,7 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { getUserSlice } from '@/redux/slices/user-slice';
-import { useAppSelector } from '@/redux/store';
-import { useFetchTopAuthor } from '@/hooks/fetch/use-top-author';
+import { useState } from 'react';
 
 const HeaderContent = styled(Stack)(({ theme }) => ({
   backgroundColor: 'rgba(255, 255, 255, 1)',
@@ -43,21 +43,40 @@ const InputSearchMain = styled(InputSearch)(({ theme }) => ({
   } as SxProps,
 }));
 
+import debounce from 'lodash.debounce';
+
 export function TopAuthorContentMain() {
   const t = useTranslations('index');
-  const { formik } = useFetchAlphaList({});
+  const [searchValue, setSearchValue] = useState('');
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
+
+  const { handleChangePage, handleFilter } = useFetchTopAuthor({
+    orderBy: ITopAuthorField.currentAum,
+  });
+
   const { topAuthorList } = useAppSelector(getUserSlice);
-  const { handleChangePage } = useFetchTopAuthor({});
+
+  const handleSearch = debounce((value) => {
+    handleFilter({ name: value });
+  }, 1500);
+
+  const handleInputChange = (e) => {
+    const value = e.target.value;
+    setSearchValue(value);
+    handleSearch(value);
+  };
+
   return (
     <AppContainer
       sx={{ pt: isSmDown ? 10 : 10, paddingBottom: '160px' }}
       maxWidth='xl'
     >
       <ChildPaddingContainer>
-        <HomePageTitle sx={{ marginBottom: '40px' }}>Top Authors</HomePageTitle>
+        <HomePageTitle sx={{ marginBottom: '40px' }}>
+          {t('top_author')}
+        </HomePageTitle>
         <Box>
           <HeaderContent
             justifyContent='space-between'
@@ -72,16 +91,16 @@ export function TopAuthorContentMain() {
               <SearchIconWrapper>
                 <AppSvgIcon height={24} width={24} icon={<SearchSvg />} />
               </SearchIconWrapper>
-              <FormikInputField
-                name='alphaName'
-                placeholder='Search by keyword'
-                formik={formik}
-                inputField={InputIconSearch}
+              <InputIconSearch
+                name='userName'
+                placeholder='Search by username'
+                value={searchValue}
+                onChange={handleInputChange}
               />
             </InputSearchMain>
           </HeaderContent>
         </Box>
-        <TopAuthorTable />
+        <TopAuthorTable handleFilter={handleFilter} />
         <AppPagination
           callbackChangePage={handleChangePage}
           count={topAuthorList?.meta?.pageCount}
