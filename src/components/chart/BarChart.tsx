@@ -87,7 +87,7 @@ export function BarChart({
                   }}
                 >
                   <LineChartIcon color='rgba(51, 106, 234, 1)' />
-                  <div>{FormatUtil.formatCurrency(cuYData, 0)}</div>
+                  <div>{`${FormatUtil.formatCurrency(cuYData, 0)} USDT`}</div>
                 </div>
               </div>
             );

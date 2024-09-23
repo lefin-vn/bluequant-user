@@ -5,7 +5,7 @@ import { AppGrid } from '@/components/Grid';
 import { StorageUtils } from '@/utils/storage';
 import { Box, Typography } from '@mui/material';
 import { PnlChartInterface } from '@/dto/chart';
-import { useContext, useEffect, useState } from 'react';
+import { memo, useContext, useEffect, useState } from 'react';
 import { ChartUtils } from '@/utils/chart';
 import { useTranslations } from 'next-intl';
 import { pnlAlphaDetailData } from '@/data/alpha-detail-data';
@@ -16,77 +16,94 @@ import { PnlChartTrading } from '@/components/chart/PnlChartTrading';
 import { listChartData, startTime } from '@/data/chartdata';
 import dayjs from 'dayjs';
 import { ServerSideContext } from '@/context/ServerSideContext';
+import { GenerateUtil } from '@/utils/generate';
+import axios from 'axios';
+import { toast } from 'react-toastify';
 
 type PnlChartProps = {
   isShowSinceDOB?: boolean;
   widthToggle?: number;
 };
 
-export function AlphaDetailPnlChart({
+export function AlphaDetailPnlChartComponent({
   isShowSinceDOB = false,
   widthToggle,
 }: PnlChartProps) {
   const t = useTranslations('index');
   const { alpha } = useContext(ServerSideContext);
+  const [pnlData, setPnlData] = useState<any>([]);
+  const [xData, setXData] = useState<string[]>([]);
+  const [yData, setYData] = useState<string[]>([]);
+  const maxPoints = 500; // Số lượng điểm muốn vẽ
 
-  const originalChartData = StorageUtils.CSVContentToJSON(
-    pnlAlphaDetailData
-  ) as PnlChartInterface[];
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const pnlPath = GenerateUtil.url(alpha?.pnlPath);
+        const response = await axios.get(pnlPath);
+        let pnlValue = 0;
+        const convertList = response.data
+          .split('\n')
+          .slice(0, -1)
+          .map((item) => {
+            const listItem = item.split(',');
+            if (!listItem || listItem.length == 0) return;
+            const timestamp = dayjs(listItem[0])
+              .format('YYYY-MM-DDTHH:mm:ss[Z]')
+              .toString();
+            const profit_and_loss = listItem[listItem.length - 1];
+            if (timestamp == 'Invalid Date') return;
+            pnlValue = pnlValue + Number(profit_and_loss || 0);
+            return {
+              timestamp,
+              profit_and_loss: pnlValue,
+            };
+          });
+
+        const oXAxisData = convertList.map((item) => item.timestamp);
+        const oYAxisData = convertList.map((item) => item.profit_and_loss);
+        setXData(downSampleData(oXAxisData, maxPoints));
+        setYData(downSampleData(oYAxisData, maxPoints));
+        setPnlData(convertList);
+      } catch (err: any) {
+        console.log(err);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  // const originalChartData = StorageUtils.CSVContentToJSON(
+  //   pnlAlphaDetailData
+  // ) as PnlChartInterface[];
   // const oXAxisData = originalChartData.map((item) => item.timestamp);
   // const oYAxisData = originalChartData.map((item) => item.profit_and_loss);
 
-  // const [xData, setXData] = useState<string[]>(oXAxisData.slice(-7));
-  // const [yData, setYData] = useState<string[]>(oYAxisData.slice(-7));
-
   const updateChartData = (cTime: ITime) => {
-    const chartData = ChartUtils.getChartData(cTime, oXAxisData, oYAxisData);
-    setXData(chartData.xAxisData);
-    setYData(chartData.yAxisData);
-  };
-
-  const indexData = Number(alpha?.id) % 5;
-  const listTime = listChartData[indexData]?.data?.map((item, index) => {
-    {
-      const count = index + 1;
-      const newTime = dayjs(startTime)
-        .add(count, 'day')
-        .format('YYYY-MM-DDTHH:mm:ss[Z]')
-        .toString();
-      return newTime;
+    const oXAxisData = pnlData.map((item) => item?.timestamp);
+    const oYAxisData = pnlData.map((item) => item?.profit_and_loss);
+    const chartData = ChartUtils.getChartData(
+      cTime,
+      oXAxisData,
+      oYAxisData,
+      alpha?.dob
+    );
+    if (cTime === ITime.ALL || cTime === ITime.SINCE_DOB) {
+      setXData(downSampleData(oXAxisData, maxPoints));
+      setYData(downSampleData(oYAxisData, maxPoints));
+    } else {
+      setXData(chartData.xAxisData);
+      setYData(chartData.yAxisData);
     }
-  });
-
-  const oXAxisData = listTime?.map((item) => item).slice(0, 380);
-  const oYAxisData = listChartData[indexData]?.data.slice(0, oXAxisData.length);
-
-  const [xData, setXData] = useState<string[]>(oXAxisData || []);
-  const [yData, setYData] = useState<string[]>(oYAxisData || []);
-  const PNLPrice = 20.5;
-
-  // Hàm để sinh dữ liệu ngẫu nhiên
-  const generateData = () => {
-    setYData((yData) => {
-      const newValue = listChartData[indexData]?.data[yData.length];
-      setXData((xData) => {
-        const lastTime = xData[xData.length - 1];
-        const newTime = dayjs(lastTime)
-          .add(1, 'day')
-          .format('YYYY-MM-DDTHH:mm:ss[Z]')
-          .toString();
-        return newValue ? [...xData, newTime] : [...xData];
-      });
-      return newValue ? [...yData, newValue] : [...yData];
-    });
   };
 
-  // Cập nhật dữ liệu mỗi giây
-  useEffect(() => {
-    const interval = setInterval(() => {
-      generateData();
-    }, 1000);
+  const downSampleData = (data, maxPoints) => {
+    const step = Math.ceil(data.length / maxPoints);
+    return data.filter((_, index) => index % step === 0);
+  };
 
-    return () => clearInterval(interval);
-  }, []);
+  const PNLPrice = 20.5;
+  console.log('render-chart-pnl', xData);
 
   return (
     <CardWhiteShadow>
@@ -104,6 +121,8 @@ export function AlphaDetailPnlChart({
             updateTime={(cTime) => updateChartData(cTime)}
             isShowSinceDOB={isShowSinceDOB}
             width={widthToggle || 300}
+            defaultValue={ITime.ALL}
+            isShowAll
           />
         </AppGrid>
       </AppGrid>
@@ -129,9 +148,11 @@ export function AlphaDetailPnlChart({
           lineColor={ChartUtils.pnlChartLineColor(false)}
           isShowNoData
           stokeWidth={4}
-          DOB={new Date('2024-09-20T07:00:00Z')}
+          DOB={alpha?.dob}
         />
       </Box>
     </CardWhiteShadow>
   );
 }
+
+export const AlphaDetailPnlChart = memo(AlphaDetailPnlChartComponent);

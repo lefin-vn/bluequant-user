@@ -11,12 +11,14 @@ import {
   getUserStatisticError,
   getUserStatisticStart,
   getUserStatisticSuccess,
-  getIdsTop3Author,
 } from '@/redux/slices/user-slice';
 import { userAuthRequest, userRequest } from '@/request/user.request';
 import { put, takeLatest } from 'redux-saga/effects';
 import { LoginByWallet } from '../actions/auth-action';
-import { GetUserStatisticStart } from '../actions/user-action';
+import {
+  GetTopAuthorListStart,
+  GetUserStatisticStart,
+} from '../actions/user-action';
 import {
   loginByWallet,
   loginByWalletError,
@@ -50,14 +52,9 @@ function* watchGetAuthorList({ payload }: any) {
   }
 }
 
-function* watchGetTopAuthorList({ payload }: any) {
-  console.log(payload);
+function* watchGetTopAuthorList({ payload }: GetTopAuthorListStart) {
   try {
-    const response = yield userRequest.getAuthorList(payload);
-    if (payload.page == 0) {
-      const topIds = response?.data?.slice(0, 3).map((author) => author.id);
-      yield put(getIdsTop3Author(topIds as number[]));
-    }
+    const response = yield userRequest.getTopAuthorList(payload);
     yield put(getTopAuthorListSuccess(response));
   } catch (error: any) {
     yield put(getTopAuthorListError(error));

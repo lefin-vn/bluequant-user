@@ -40,3 +40,11 @@ export enum IUserPageTab {
   INVESTMENT = 'INVESTMENT',
   API = 'API',
 }
+
+export enum ITopAuthorField {
+  botAum = 'botAum',
+  alphaAum = 'alphaAum',
+  cumulativeReturn = 'cumulativeReturn',
+  cumulativeGeneratedFee = 'cumulativeGeneratedFee',
+  currentAum = 'currentAum',
+}

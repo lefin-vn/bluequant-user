@@ -1,9 +1,14 @@
 import { ErrorAction, PageDto } from '@/dto/common.dto';
-import { UserDto, UserStatisticDto } from '@/dto/user-dto/user-dto';
+import {
+  TopAuthorDto,
+  UserDto,
+  UserStatisticDto,
+} from '@/dto/user-dto/user-dto';
 import { createSlice } from '@reduxjs/toolkit';
 import {
   GetAuthorListStart,
   GetAuthorListSuccess,
+  GetTopAuthorListStart,
   GetUserStatisticStart,
   UpdateAuthorList,
 } from '../actions/user-action';
@@ -16,13 +21,12 @@ export type IUserSlice = {
   errorMessage?: string;
   updateSuccess?: boolean;
   authorList?: PageDto<UserDto>;
-  topAuthorList?: PageDto<UserDto>;
+  topAuthorList?: PageDto<TopAuthorDto>;
   loadingAuthorList?: boolean;
   loadingTopAuthorList?: boolean;
   paramsGetAuthorList?: any;
   paramsGetTopAuthorList?: any;
   statistic?: UserStatisticDto;
-  idTop3AuthorArray?: number[];
 };
 
 const initialState: IUserSlice = {
@@ -38,7 +42,6 @@ const initialState: IUserSlice = {
   paramsGetAuthorList: {},
   paramsGetTopAuthorList: {},
   statistic: {} as any,
-  idTop3AuthorArray: [] as number[],
 };
 
 const sliceName = 'userSlice';
@@ -75,24 +78,16 @@ const userSlice = createSlice({
       state.loadingAuthorList = false;
       state.authorList = payload;
     },
-    getIdsTop3Author: (
-      state: IUserSlice,
-      { payload }: { payload: number[] }
-    ) => {
-      if (state.idTop3AuthorArray?.length === 0) {
-        state.idTop3AuthorArray = payload;
-      }
-    },
     getTopAuthorListStart: (
       state: IUserSlice,
-      { payload }: { payload: UserDto }
+      { payload }: GetTopAuthorListStart
     ) => {
       state.paramsGetTopAuthorList = payload;
       state.loadingTopAuthorList = true;
     },
     getTopAuthorListSuccess: (
       state: IUserSlice,
-      { payload }: { payload: PageDto<UserDto> }
+      { payload }: { payload: PageDto<TopAuthorDto> }
     ) => {
       state.topAuthorList = payload;
       state.loadingTopAuthorList = false;
@@ -141,7 +136,6 @@ export const {
   getAuthorListStart,
   getTopAuthorListStart,
   getAuthorListSuccess,
-  getIdsTop3Author,
   getTopAuthorListSuccess,
   getAuthorListError,
   getTopAuthorListError,

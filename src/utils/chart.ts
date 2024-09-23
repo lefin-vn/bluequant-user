@@ -45,7 +45,8 @@ export class ChartUtils {
   static getChartData(
     time: ITime,
     xData: string[],
-    yData: string[]
+    yData: string[],
+    dob?: Date
   ): ChartInterface {
     switch (time) {
       case ITime.ONE_WEEK:
@@ -86,9 +87,20 @@ export class ChartUtils {
           yAxisData: yData.slice(-365),
         };
       case ITime.SINCE_DOB:
+        const indexDob = xData.findIndex((item) => {
+          return dayjs(dob).isSame(dayjs(item));
+        });
+
+        if (indexDob === -1) {
+          return {
+            xAxisData: [],
+            yAxisData: [],
+          };
+        }
+
         return {
-          xAxisData: xData,
-          yAxisData: yData,
+          xAxisData: xData.slice(indexDob),
+          yAxisData: yData.slice(indexDob),
         };
       default:
         return {

@@ -8,6 +8,8 @@ import { NavigationLink } from '@/components/NavigationLink';
 import { TopAuthorTable } from '@/components/table/TopAuthorTable';
 import { AppToggle } from '@/components/toggle/AppToggle';
 import { TopAuthorToggleData } from '@/components/toggle/TopAuthorToggle';
+import { ITopAuthorField } from '@/dto/user-dto/user.enum';
+import { useFetchTopAuthor } from '@/hooks/fetch/use-top-author';
 import { HomePageTitle } from '@/sections/home-page/HomeTypography';
 import { Button, Stack, Theme, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
@@ -18,6 +20,10 @@ export const HomeTopAuthor = () => {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
+
+  const { handleFilter } = useFetchTopAuthor({
+    orderBy: ITopAuthorField.currentAum,
+  });
 
   return (
     <AppContainer sx={{ pt: isSmDown ? 10 : 32 }} maxWidth='xl'>
@@ -35,7 +41,7 @@ export const HomeTopAuthor = () => {
           </NavigationLink>
         </Stack>
 
-        <TopAuthorTable />
+        <TopAuthorTable handleFilter={handleFilter} />
       </ChildPaddingContainer>
     </AppContainer>
   );

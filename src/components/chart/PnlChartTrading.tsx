@@ -45,12 +45,35 @@ export function PnlChartTradingComponent({
   colorAfter?: string;
 }) {
   if (isShowNoData && (xAxisData?.length == 0 || yAxisData?.length == 0)) {
-    return <EmptyData />;
+    return (
+      <EmptyData
+        sx={{
+          padding: '0px',
+          background: background,
+          minHeight: 64,
+          '& svg': {
+            width: 32,
+            height: 32,
+          },
+        }}
+      />
+    );
   }
 
-  const indexDOB = xAxisData.findIndex((item) => {
-    return dayjs(DOB).isSame(dayjs(item));
-  });
+  const genDob = (dob, xData) => {
+    const dobFormat = dayjs(dob).format('YYYY-MM-DDTHH:mm:ss[Z]').toString();
+
+    for (let i = 0; i < xData?.length; i++) {
+      if (
+        dayjs(xData[i]).isSame(dayjs(dobFormat)) ||
+        dayjs(xData[i]).isAfter(dayjs(dobFormat))
+      )
+        return i;
+    }
+    return xData.length;
+  };
+
+  const indexDOB = genDob(DOB, xAxisData);
 
   return (
     <ApexChart
@@ -91,11 +114,9 @@ export function PnlChartTradingComponent({
           },
         },
         xaxis: {
-          type: 'datetime',
           categories: xAxisData,
           tickAmount: 10,
           stepSize: 3,
-          // range: 42000000000,
           tooltip: {
             enabled: false,
           },
@@ -192,7 +213,9 @@ export function PnlChartTradingComponent({
                   <LineChartIcon
                     color={yAxisData > 0 ? colorAfter : colorBefore}
                   />
-                  <div>{FormatUtil.formatCurrency(yAxisData, 0)}</div>
+                  <div>
+                    {`${FormatUtil.formatCurrency(yAxisData.toFixed(2), 0)} USDT`}
+                  </div>
                 </div>
               </div>
             );

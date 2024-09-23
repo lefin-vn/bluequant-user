@@ -13,14 +13,12 @@ import { useAppSelector } from '@/redux/store';
 import { UserAddress } from '@/common/user/UserAddress';
 
 const ColorBackground = (id: number) => {
-  const { idTop3AuthorArray } = useAppSelector(getUserSlice);
-  const top3Authors = idTop3AuthorArray ?? [];
   switch (id) {
-    case top3Authors[0]:
+    case 0:
       return '#FFD700';
-    case top3Authors[1]:
-      return '#E5E4E2';
-    case top3Authors[2]:
+    case 1:
+      return '#e2e5e2';
+    case 2:
       return '#f3bc86';
     default:
       return 'white';
@@ -28,8 +26,6 @@ const ColorBackground = (id: number) => {
 };
 
 const ChipAuthorColumn = ({ label, id }: { label: any; id: number }) => {
-  const { idTop3AuthorArray } = useAppSelector(getUserSlice);
-  const top3Authors = idTop3AuthorArray ?? [];
   return (
     <Chip
       label={label}
@@ -46,11 +42,17 @@ const ChipAuthorColumn = ({ label, id }: { label: any; id: number }) => {
           padding: '0',
         },
       }}
-      variant={top3Authors.includes(id) ? 'filled' : 'outlined'}
+      variant={id < 3 ? 'filled' : 'outlined'}
     />
   );
 };
-export const AvatarNameFollower = ({ user }: { user: UserDto }) => {
+export const AvatarNameFollower = ({
+  user,
+  rankIndex,
+}: {
+  user: UserDto;
+  rankIndex: number;
+}) => {
   const t = useTranslations('index');
   const { myProfile } = useAppSelector(getUserSlice);
 
@@ -84,7 +86,7 @@ export const AvatarNameFollower = ({ user }: { user: UserDto }) => {
             }
             style={{ textDecoration: 'none' }}
           >
-            <ChipAuthorColumn label={user?.name} id={user?.id as number} />
+            <ChipAuthorColumn label={user?.name} id={rankIndex} />
           </NavigationLink>
         ) : (
           <ChipAuthorColumn
@@ -100,7 +102,7 @@ export const AvatarNameFollower = ({ user }: { user: UserDto }) => {
                 linkToAuthor
               />
             }
-            id={user?.id as number}
+            id={rankIndex}
           />
         )}
         <TypographySub component='span' sx={{ marginLeft: '3px' }}>

@@ -43,6 +43,12 @@ export const botStatistic: Record<StatisticRange, StatisticsDto> = {
     turnover: 43.58,
     dd: 25.58,
   },
+  [StatisticRange.ALL]: {
+    return: 10.56,
+    sharpe: -12.34,
+    turnover: 21.58,
+    dd: 41.58,
+  },
 };
 
 export const botStatisticData = {
@@ -83,10 +89,7 @@ export const botStatisticData = {
     description:
       'Adaugeo quia dedico suus vitium spero thalassinus ventito. Statua curriculum benevolentia arma conscendo ademptio. Vehemens labore curto constans voco demum acer sollicito uxor.',
     url: 'ca336ab46b1eba41986e47eb.csv',
-    pnlUrl: 'hunger/profit_and_loss.csv',
-    feeUrl: 'hunger/generated_fees.csv',
-    aumUrl: 'hunger/assets_under_management.csv',
-    tokenWeightsUrl: 'hunger/tokens_weight.csv',
+    pnlPath: 'hunger/profit_and_loss.csv',
     transactionHash:
       'LVRvViQMKEeJhyJPeHccAJcilENJZEPuxvXpmWSMWCRkzZIOGoYmlMsPuCyoDHrvUb',
     price: 445,

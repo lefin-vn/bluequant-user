@@ -223,7 +223,7 @@ export function Header({ height }) {
                       variant='outlined'
                       sx={{ width: '100px', marginRight: '6px' }}
                     >
-                      {t('create')}
+                      {t('submit')}
                     </Button>
                     <PopoverUserAnchor
                       id={id}
@@ -252,18 +252,13 @@ export function Header({ height }) {
                               icon={<InsertChartIcon />}
                             />
                           </ListItemIcon>
-                          <ListItemText>{t('create_alpha')}</ListItemText>
+                          <ListItemText>
+                            {t('submit_val', { value: 'alpha' })}
+                          </ListItemText>
                         </PopoverUserMenuItem>
                         <PopoverUserMenuItem
                           LinkComponent={IntLink}
-                          onClick={() =>
-                            dispatch(
-                              setModalFullLayout({
-                                visible: true,
-                                modalLayout: ModalLayout.CREATE_BOT,
-                              })
-                            )
-                          }
+                          href='/create-bot'
                         >
                           <ListItemIcon>
                             <AppSvgIcon
@@ -272,7 +267,9 @@ export function Header({ height }) {
                               icon={<SmartToyIcon />}
                             />
                           </ListItemIcon>
-                          <ListItemText>{t('create_bot')}</ListItemText>
+                          <ListItemText>
+                            {t('submit_val', { value: 'bot' })}
+                          </ListItemText>
                         </PopoverUserMenuItem>
                       </Box>
                     </PopoverUserAnchor>

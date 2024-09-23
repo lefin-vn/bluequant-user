@@ -1,7 +1,9 @@
 'use client';
 
 import { AvatarNameFollower } from '@/components/avatar/AvatarNameFollower';
-import { useFetchTopAuthor } from '@/hooks/fetch/use-top-author';
+import { QueryListDto } from '@/dto/common.dto';
+import { UserDto } from '@/dto/user-dto/user-dto';
+import { ITopAuthorField } from '@/dto/user-dto/user.enum';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
@@ -24,7 +26,7 @@ import {
 } from '@mui/material';
 import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
-import React, { useState } from 'react';
+import React, { useMemo } from 'react';
 
 const TableHeadTopAuthor = styled(TableHead)(({ theme }) => ({
   [`& .${tableCellClasses.root}.sortAble`]: {
@@ -36,42 +38,60 @@ const TableHeadTopAuthor = styled(TableHead)(({ theme }) => ({
     fontWeight: 700,
   } as SxProps,
 }));
-const ContentRankColumn = ({ id }: { id: number }) => {
-  const { idTop3AuthorArray } = useAppSelector(getUserSlice);
-  const top3Authors = idTop3AuthorArray ?? [];
 
+const ContentRankColumn = ({ id }: { id: number }) => {
   switch (id) {
-    case top3Authors[0]:
+    case 0:
       return <img src={Constants.GoldMedal} alt='Gold Medal' width={24} />;
-    case top3Authors[1]:
+    case 1:
       return <img src={Constants.SilverMedal} alt='Silver Medal' width={24} />;
-    case top3Authors[2]:
+    case 2:
       return <img src={Constants.BronzeMedal} alt='Bronze Medal' width={24} />;
     default:
       return <Typography fontWeight={600}>{id + 1}</Typography>;
   }
 };
 
-export function TopAuthorTable() {
+export function TopAuthorTable({
+  handleFilter,
+}: {
+  handleFilter: (data: QueryListDto) => void;
+}) {
   const t = useTranslations('index');
-  const [orderBy, setOrderBy] = useState<string>('botAum');
 
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
-  const { handleFilter, handleChangePage } = useFetchTopAuthor({});
-  const { topAuthorList } = useAppSelector(getUserSlice);
-  const changeOrder = (order: string) => () => {
-    setOrderBy(orderBy !== order ? order : '');
+
+  const { topAuthorList, paramsGetTopAuthorList } =
+    useAppSelector(getUserSlice);
+
+  const orderBy = paramsGetTopAuthorList.orderBy;
+
+  const changeOrder = (order: ITopAuthorField) => () => {
+    const newOrderBy = orderBy !== order ? order : '';
+    handleFilter({
+      orderBy: newOrderBy,
+    });
   };
 
   const renderClassSortAble = (field) =>
     clsx(orderBy === field && 'active', 'sortAble hv');
 
   const alginNumber = isSmDown ? 'left' : 'right';
-  function getRandomNumber(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-  }
+
+  const genRank = (index: number) => {
+    const page = topAuthorList?.meta.page || 0;
+    const limit = topAuthorList?.meta.take || 0;
+    const rank = index + page * limit;
+    return rank;
+  };
+
+  const rankIds =
+    useMemo(() => {
+      return topAuthorList?.data?.map((_, index) => genRank(index));
+    }, [topAuthorList]) || [];
+
   return (
     <TableContainer
       sx={{ paddingBottom: '24px', borderRadius: '0px 0px 8px 8px' }}
@@ -91,41 +111,40 @@ export function TopAuthorTable() {
             </TableCell>
             <TableCell
               align={alginNumber}
-              className={renderClassSortAble('bot_aum')}
-              // onClick={changeOrder('bot_aum')}
+              className={renderClassSortAble(ITopAuthorField.botAum)}
+              onClick={changeOrder(ITopAuthorField.botAum)}
             >
               {`${t('bot_aum')}($)`}
             </TableCell>
             <TableCell
               align={alginNumber}
-              className={renderClassSortAble('alpha_aum')}
-              // onClick={changeOrder('alpha_aum')}
+              className={renderClassSortAble(ITopAuthorField.alphaAum)}
+              onClick={changeOrder(ITopAuthorField.alphaAum)}
             >
               {`${t('alpha_aum')}($)`}
             </TableCell>
             <TableCell
               align={alginNumber}
-              className={renderClassSortAble('generated_fees')}
-              // onClick={changeOrder('generated_fees')}
+              className={renderClassSortAble(ITopAuthorField.currentAum)}
+              onClick={changeOrder(ITopAuthorField.currentAum)}
+            >
+              {`${t('current_aum')}(%)`}
+            </TableCell>
+            <TableCell
+              align={alginNumber}
+              className={renderClassSortAble(
+                ITopAuthorField.cumulativeGeneratedFee
+              )}
+              onClick={changeOrder(ITopAuthorField.cumulativeGeneratedFee)}
             >
               {`${t('generated_fees')}($)`}
             </TableCell>
             <TableCell
               align={alginNumber}
-              className={renderClassSortAble('since_dob')}
-              // onClick={changeOrder('since_dob')}
-              sx={{ width: '120px' }}
+              className={renderClassSortAble(ITopAuthorField.cumulativeReturn)}
+              onClick={changeOrder(ITopAuthorField.cumulativeReturn)}
             >
               {`${t('returns')}(%)`}
-            </TableCell>
-            <TableCell
-              align={alginNumber}
-              className={renderClassSortAble('sharpe_since_dob')}
-              sx={{ width: '120px' }}
-
-              // onClick={changeOrder('sharpe_since_dob')}
-            >
-              {`${t('sharpe')}(%)`}
             </TableCell>
           </TableRow>
         </TableHeadTopAuthor>
@@ -135,44 +154,34 @@ export function TopAuthorTable() {
               <TableRow>
                 <Hidden smDown>
                   <TableCell align='center'>
-                    <ContentRankColumn id={row?.id as number} />
+                    <ContentRankColumn id={rankIds[index] as number} />
                   </TableCell>
                 </Hidden>
                 <TableCell component='th' scope='row' sx={{ width: 2 }}>
-                  <AvatarNameFollower user={row} />
+                  <AvatarNameFollower
+                    user={row.user as UserDto}
+                    rankIndex={rankIds[index]}
+                  />
+                </TableCell>
+                <TableCell align={alginNumber}>
+                  <Typography>{`${FormatUtil.formatCurrency(row.botAum?.toFixed(2), 0)} USDT`}</Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
                   <Typography>
-                    {FormatUtil.formatNumberWithLimit(
-                      FormatUtil.formatCurrency(getRandomNumber(1, 9000000)),
-                      9
-                    )}
-                  </Typography>
-                </TableCell>
-                <TableCell align={alginNumber}>
-                  <Typography>
-                    {FormatUtil.formatNumberWithLimit(
-                      FormatUtil.formatCurrency(getRandomNumber(1, 99999)),
-                      7
-                    )}
+                    {`${FormatUtil.formatCurrency(row.alphaAum?.toFixed(2), 0)} USDT`}
                   </Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
                   <Typography>
-                    {FormatUtil.formatNumberWithLimit(
-                      FormatUtil.formatCurrency(getRandomNumber(1, 9999)),
-                      6
-                    )}
+                    {`${FormatUtil.formatCurrency(row.currentAum?.toFixed(2), 0)} USDT`}
                   </Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  <Typography fontSize={14}>
-                    {getRandomNumber(1, 100)}
-                  </Typography>
+                  <Typography>{`${FormatUtil.formatCurrency(row.cumulativeReturn?.toFixed(2), 0)} USDT`}</Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  <Typography fontSize={14}>
-                    {getRandomNumber(1, 100)}
+                  <Typography>
+                    {`${FormatUtil.formatCurrency(row.cumulativeGeneratedFee?.toFixed(2), 0)} USDT`}
                   </Typography>
                 </TableCell>
               </TableRow>

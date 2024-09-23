@@ -126,7 +126,7 @@ export function LineChart({
                   }}
                 >
                   <LineChartIcon color={lineColor} />
-                  <div>{FormatUtil.formatCurrency(yAxisData, 0)}</div>
+                  <div>{`${FormatUtil.formatCurrency(yAxisData, 0)} USDT`}</div>
                 </div>
               </div>
             );

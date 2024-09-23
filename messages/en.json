@@ -87,7 +87,7 @@
     "coinbase": "Coinbase",
     "please_install_metamask": "Please install Metamask extension",
     "this_month": "This month",
-    "top_author": "Top Author",
+    "top_author": "Top Authors",
     "rank": "Rank",
     "bot_aum": "Bot Aum",
     "alpha_aum": "Alpha AUM",
@@ -371,6 +371,8 @@
     "id": "ID",
     "back_to_home": "Back to home papge",
     "create_alpha": "Create Alpha",
-    "edit_bot": "Edit bot"
+    "edit_bot": "Edit bot",
+    "no_data_yet": "No data yet",
+    "submit_val": "Submit {value}"
   }
 }
