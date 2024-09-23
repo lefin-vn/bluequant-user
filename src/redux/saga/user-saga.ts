@@ -54,7 +54,7 @@ function* watchGetAuthorList({ payload }: any) {
 
 function* watchGetTopAuthorList({ payload }: GetTopAuthorListStart) {
   try {
-    const response = yield userRequest.getAuthorList(payload);
+    const response = yield userRequest.getTopAuthorList(payload);
     yield put(getTopAuthorListSuccess(response));
   } catch (error: any) {
     yield put(getTopAuthorListError(error));

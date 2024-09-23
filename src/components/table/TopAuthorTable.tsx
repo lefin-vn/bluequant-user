@@ -7,6 +7,7 @@ import { ITopAuthorField } from '@/dto/user-dto/user.enum';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
+import { FormatUtil } from '@/utils/format';
 import {
   Hidden,
   Paper,
@@ -125,7 +126,6 @@ export function TopAuthorTable({
             <TableCell
               align={alginNumber}
               className={renderClassSortAble(ITopAuthorField.currentAum)}
-              sx={{ width: '120px' }}
               onClick={changeOrder(ITopAuthorField.currentAum)}
             >
               {`${t('current_aum')}(%)`}
@@ -143,7 +143,6 @@ export function TopAuthorTable({
               align={alginNumber}
               className={renderClassSortAble(ITopAuthorField.cumulativeReturn)}
               onClick={changeOrder(ITopAuthorField.cumulativeReturn)}
-              sx={{ width: '120px' }}
             >
               {`${t('returns')}(%)`}
             </TableCell>
@@ -165,20 +164,24 @@ export function TopAuthorTable({
                   />
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  <Typography>{row.botAum}</Typography>
+                  <Typography>{`${FormatUtil.formatCurrency(row.botAum?.toFixed(2), 0)} USDT`}</Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  <Typography>{row.alphaAum}</Typography>
+                  <Typography>
+                    {`${FormatUtil.formatCurrency(row.alphaAum?.toFixed(2), 0)} USDT`}
+                  </Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  <Typography>{row.currentAum}</Typography>
+                  <Typography>
+                    {`${FormatUtil.formatCurrency(row.currentAum?.toFixed(2), 0)} USDT`}
+                  </Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  <Typography fontSize={14}>{row.cumulativeReturn}</Typography>
+                  <Typography>{`${FormatUtil.formatCurrency(row.cumulativeReturn?.toFixed(2), 0)} USDT`}</Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  <Typography fontSize={14}>
-                    {row.cumulativeGeneratedFee}
+                  <Typography>
+                    {`${FormatUtil.formatCurrency(row.cumulativeGeneratedFee?.toFixed(2), 0)} USDT`}
                   </Typography>
                 </TableCell>
               </TableRow>

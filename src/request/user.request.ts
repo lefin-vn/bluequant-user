@@ -14,6 +14,10 @@ class UserRequest extends AxiosCSRequest {
   };
 
   getAuthorList = async (params: any): Promise<GetAuthorListSuccess> => {
+    return await this.get(`/search`, params);
+  };
+
+  getTopAuthorList = async (params: any): Promise<GetAuthorListSuccess> => {
     return await this.get(`/leader-board`, params);
   };
 
