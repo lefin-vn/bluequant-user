@@ -114,21 +114,21 @@ export function TopAuthorTable({
               className={renderClassSortAble(ITopAuthorField.botAum)}
               onClick={changeOrder(ITopAuthorField.botAum)}
             >
-              {`${t('bot_aum')}($)`}
+              {`${t('bot_aum')}(USDT)`}
             </TableCell>
             <TableCell
               align={alginNumber}
               className={renderClassSortAble(ITopAuthorField.alphaAum)}
               onClick={changeOrder(ITopAuthorField.alphaAum)}
             >
-              {`${t('alpha_aum')}($)`}
+              {`${t('alpha_aum')}(USDT)`}
             </TableCell>
             <TableCell
               align={alginNumber}
               className={renderClassSortAble(ITopAuthorField.currentAum)}
               onClick={changeOrder(ITopAuthorField.currentAum)}
             >
-              {`${t('current_aum')}(%)`}
+              {`${t('current_aum')}(USDT)`}
             </TableCell>
             <TableCell
               align={alginNumber}
@@ -137,7 +137,7 @@ export function TopAuthorTable({
               )}
               onClick={changeOrder(ITopAuthorField.cumulativeGeneratedFee)}
             >
-              {`${t('generated_fees')}($)`}
+              {`${t('generated_fees')}(USDT)`}
             </TableCell>
             <TableCell
               align={alginNumber}
@@ -177,11 +177,11 @@ export function TopAuthorTable({
                   </Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  <Typography>{`${FormatUtil.formatCurrency(row.cumulativeReturn?.toFixed(2), 0)} USDT`}</Typography>
+                  <Typography>{`${FormatUtil.formatCurrency(row.cumulativeGeneratedFee?.toFixed(2), 0)} USDT`}</Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
                   <Typography>
-                    {`${FormatUtil.formatCurrency(row.cumulativeGeneratedFee?.toFixed(2), 0)} USDT`}
+                    {`${FormatUtil.formatCurrency(row.cumulativeReturn?.toFixed(2), 0)} %`}
                   </Typography>
                 </TableCell>
               </TableRow>

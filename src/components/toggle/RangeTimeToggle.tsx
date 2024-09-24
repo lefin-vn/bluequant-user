@@ -5,6 +5,7 @@ import ToggleButton from '@mui/material/ToggleButton';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 import { AppGrid } from '../Grid';
+import { ITime } from '@/dto/storage-dto/storage.enum';
 
 export const RangeTimeToggle = ({
   width,
@@ -12,27 +13,30 @@ export const RangeTimeToggle = ({
   sinceDob = false,
   totalSelect,
   sx,
+  value,
+  onChange,
 }: {
   width?: number;
   lastMonth?: boolean;
   sinceDob?: boolean;
   totalSelect: number;
   sx?: SxProps;
+  value: ITime;
+  onChange: (value: ITime) => void;
 }) => {
   const t = useTranslations('index');
-  const [state, setState] = useState<string | null>('1');
 
   const handleChangeState = (
     event: React.MouseEvent<HTMLElement>,
     newAlignment: string | null
   ) => {
-    setState(newAlignment || state);
+    onChange(newAlignment as ITime);
   };
 
   return (
     <Box sx={{ maxWidth: width || '100%', width: '100%', ...sx }}>
       <ToggleButtonGroup
-        value={state}
+        value={value}
         className='app-toggle'
         exclusive
         onChange={handleChangeState}
@@ -41,14 +45,14 @@ export const RangeTimeToggle = ({
         <AppGrid container>
           {lastMonth && (
             <AppGrid xs={12 / totalSelect}>
-              <ToggleButton value='1' aria-label='1'>
+              <ToggleButton value={ITime.ONE_MONTH} aria-label='1'>
                 {t('last_month')}
               </ToggleButton>
             </AppGrid>
           )}
           {sinceDob && (
             <AppGrid xs={12 / totalSelect}>
-              <ToggleButton value='2' aria-label='2'>
+              <ToggleButton value={ITime.SINCE_DOB} aria-label='2'>
                 {t('since_dob')}
               </ToggleButton>
             </AppGrid>
