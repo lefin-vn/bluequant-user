@@ -5,6 +5,7 @@ import { FormSearchAuthor } from '@/components/form/FormSearchAuthor';
 import { AppGrid } from '@/components/Grid';
 import { AppPagination } from '@/components/Pagination';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
+import { GetUserPStatisticsSort } from '@/dto/user-dto/user.enum';
 import { useFetchAuthorList } from '@/hooks/fetch/use-fetch-author-list';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
@@ -33,8 +34,8 @@ export const UserAuthorFavorite = () => {
       <AppGrid container spacing={2.5}>
         {isSmDown ? (
           <AuthorListMobileHeader
-            sortValue={paramsGetAuthorList.orderBy as GetAlphaPStatisticsSort}
-            totalAlpha={authorList?.meta?.itemCount || 0}
+            sortValue={paramsGetAuthorList.orderBy as GetUserPStatisticsSort}
+            totalUser={authorList?.meta?.itemCount || 0}
             callBackSortSelect={handleChangeSort}
             formik={formik}
           />
@@ -46,8 +47,8 @@ export const UserAuthorFavorite = () => {
         <AppGrid xs={12} sm={9}>
           <Hidden smDown>
             <AuthorListTopWrap
-              sortValue={paramsGetAuthorList.orderBy as GetAlphaPStatisticsSort}
-              totalAlpha={authorList?.meta?.itemCount || 0}
+              sortValue={paramsGetAuthorList.orderBy as GetUserPStatisticsSort}
+              totalUser={authorList?.meta?.itemCount || 0}
               callBackSortSelect={handleChangeSort}
               enableCheckSelectAlpha={false}
             />

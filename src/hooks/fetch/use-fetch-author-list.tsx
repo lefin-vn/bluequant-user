@@ -5,6 +5,7 @@ import {
 } from '@/dto/alpha-dto/alpha.enum';
 import { Sort } from '@/dto/common.dto';
 import { GetAuthorListDto } from '@/dto/user-dto/user-dto';
+import { GetUserPStatisticsSort } from '@/dto/user-dto/user.enum';
 import { getAuthorListStart, getUserSlice } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { FilterUtils } from '@/utils/filter';
@@ -58,7 +59,7 @@ export function useFetchAuthorList(
     );
   };
 
-  const handleChangeSort = (orderBy: GetAlphaPStatisticsSort) => {
+  const handleChangeSort = (orderBy: GetUserPStatisticsSort) => {
     fetchAuthorList({
       orderBy,
       sortBy: Sort.DESC,

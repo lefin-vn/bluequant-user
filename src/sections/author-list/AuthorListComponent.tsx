@@ -10,7 +10,6 @@ import {
   ChildPaddingContainer,
 } from '@/components/card/Container';
 import { FormSearchAuthor } from '@/components/form/FormSearchAuthor';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { useFetchAuthorList } from '@/hooks/fetch/use-fetch-author-list';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
@@ -28,6 +27,7 @@ import React from 'react';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { AuthorListMobileHeader } from './AuthorListMobileHeader';
 import { AuthorListTopWrap } from './AuthorListTopWrap';
+import { GetUserPStatisticsSort } from '@/dto/user-dto/user.enum';
 const Title = styled('div')(({ theme }) => ({
   marginTop: 40,
   fontSize: 40,
@@ -70,9 +70,9 @@ export const AuthorListComponent = () => {
             {isSmDown ? (
               <AuthorListMobileHeader
                 sortValue={
-                  paramsGetAuthorList.orderBy as GetAlphaPStatisticsSort
+                  paramsGetAuthorList.orderBy as GetUserPStatisticsSort
                 }
-                totalAlpha={authorList?.meta?.itemCount || 0}
+                totalUser={authorList?.meta?.itemCount || 0}
                 callBackSortSelect={handleChangeSort}
                 formik={formik}
               />
@@ -85,9 +85,9 @@ export const AuthorListComponent = () => {
               <Hidden smDown>
                 <AuthorListTopWrap
                   sortValue={
-                    paramsGetAuthorList.orderBy as GetAlphaPStatisticsSort
+                    paramsGetAuthorList.orderBy as GetUserPStatisticsSort
                   }
-                  totalAlpha={authorList?.meta?.itemCount || 0}
+                  totalUser={authorList?.meta?.itemCount || 0}
                   callBackSortSelect={handleChangeSort}
                   enableCheckSelectAlpha={false}
                 />

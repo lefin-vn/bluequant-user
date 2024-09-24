@@ -4,6 +4,7 @@ import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { FilterSvg } from '@/components/svgs/Filter';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
+import { GetUserPStatisticsSort } from '@/dto/user-dto/user.enum';
 import { useVisible } from '@/hooks/use-visible';
 import {
   Button,
@@ -30,16 +31,16 @@ const StackFilter = styled(Stack)(({ theme }) => ({
 })) as typeof Stack;
 
 export interface IAlphaListMobileHeader {
-  sortValue: GetAlphaPStatisticsSort;
-  totalAlpha: number;
-  callBackSortSelect: (value: GetAlphaPStatisticsSort) => void;
+  sortValue: GetUserPStatisticsSort;
+  totalUser: number;
+  callBackSortSelect: (value: GetUserPStatisticsSort) => void;
   formik: any;
   isFormBotProcess?: boolean;
 }
 
 export function AuthorListMobileHeader({
   sortValue,
-  totalAlpha = 0,
+  totalUser = 0,
   callBackSortSelect,
   formik,
   isFormBotProcess = false,
@@ -49,14 +50,14 @@ export function AuthorListMobileHeader({
   const t = useTranslations('index');
 
   const handleChangeSelect = (event: SelectChangeEvent) => {
-    callBackSortSelect(event.target.value as GetAlphaPStatisticsSort);
+    callBackSortSelect(event.target.value as GetUserPStatisticsSort);
   };
   return (
     <Fragment>
       <AppGrid xs={12}>
         {!isFormBotProcess && (
           <Typography variant={'body2' as any} color='#6F767E' component='span'>
-            Total 10
+            Total {totalUser}
           </Typography>
         )}
 
@@ -70,21 +71,17 @@ export function AuthorListMobileHeader({
                 background: '#F9F9F9',
               },
             }}
-            value={sortValue || GetAlphaPStatisticsSort.topReturns}
+            value={sortValue || GetUserPStatisticsSort.topReturns}
             onChange={handleChangeSelect}
-            disabled={!totalAlpha}
           >
-            <MenuItem value={GetAlphaPStatisticsSort.topReturns}>
-              Bot AUM
-            </MenuItem>
-            <MenuItem value={GetAlphaPStatisticsSort.topAum}>
-              {' '}
+            <MenuItem value={GetUserPStatisticsSort.botAum}>Bot AUM</MenuItem>
+            <MenuItem value={GetUserPStatisticsSort.alphaAum}>
               Alpha AUM
             </MenuItem>
-            <MenuItem value={GetAlphaPStatisticsSort.topPrice}>
+            <MenuItem value={GetUserPStatisticsSort.topGeneratedFee}>
               Earnings
             </MenuItem>
-            <MenuItem value={GetAlphaPStatisticsSort.topGeneratedFee}>
+            <MenuItem value={GetUserPStatisticsSort.topReturns}>
               Returns
             </MenuItem>
           </Select>
