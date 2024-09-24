@@ -7,32 +7,21 @@ import {
 import { NavigationLink } from '@/components/NavigationLink';
 import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
 import { AppToggle } from '@/components/toggle/AppToggle';
-import { RangeTimeToggle } from '@/components/toggle/RangeTimeToggle';
 import { ValuableToggleData } from '@/components/toggle/ValuableToggle';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
-import { Sort } from '@/dto/common.dto';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
 import {
   HomePageTitle,
   HomepageDescription,
 } from '@/sections/home-page/HomeTypography';
-import {
-  Box,
-  Button,
-  Hidden,
-  Stack,
-  Theme,
-  useMediaQuery,
-} from '@mui/material';
+import { Button, Hidden, Stack, Theme, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { HomeListAlpha } from './HomeListAlpha';
 
 export const HomeMostValuable = () => {
   const t = useTranslations('index');
-  const [orderBy, setOrderBy] = useState<string>('botAum');
-  const [sortBy, setSortBy] = useState<Sort>(Sort.DESC);
   const { alphaMarketplace } = useAppSelector(getAlphaSlice);
   const [stateToggle, setStateToggle] = useState<string | null>(
     GetAlphaPStatisticsSort.topPrice
@@ -58,9 +47,6 @@ export const HomeMostValuable = () => {
             data={ValuableToggleData(t)}
           />
           <Stack sx={{ flex: 1 }} spacing={2} justifyContent='flex-end'>
-            <Hidden smDown>
-              <RangeTimeToggle lastMonth sinceDob totalSelect={2} width={297} />
-            </Hidden>
             <NavigationLink href={`/alpha-marketplaces?sortBy=${stateToggle}`}>
               <Button sx={{ width: 82 }} variant='outlined'>
                 {t('see_all')}
@@ -68,11 +54,6 @@ export const HomeMostValuable = () => {
             </NavigationLink>
           </Stack>
         </Stack>
-        <Hidden smUp>
-          <Box mb={3}>
-            <RangeTimeToggle lastMonth sinceDob totalSelect={2} />
-          </Box>
-        </Hidden>
         <Hidden smDown>
           <HomeListAlpha orderBy={stateToggle as GetAlphaPStatisticsSort} />
         </Hidden>

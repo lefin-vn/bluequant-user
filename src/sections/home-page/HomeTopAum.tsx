@@ -8,24 +8,15 @@ import { NavigationLink } from '@/components/NavigationLink';
 import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
 import { AppToggle } from '@/components/toggle/AppToggle';
 import { BotAlphaToggleData } from '@/components/toggle/BotAlphaToggle';
-import { RangeTimeToggle } from '@/components/toggle/RangeTimeToggle';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
-import { Sort } from '@/dto/common.dto';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { useAppSelector } from '@/redux/store';
 import {
   HomePageTitle,
   HomepageDescription,
 } from '@/sections/home-page/HomeTypography';
-import {
-  Box,
-  Button,
-  Hidden,
-  Stack,
-  Theme,
-  useMediaQuery,
-} from '@mui/material';
+import { Button, Hidden, Stack, Theme, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { HomeListBot } from './HomeLisBot';
@@ -33,8 +24,6 @@ import { HomeListAlpha } from './HomeListAlpha';
 
 export const HomeTopAum = () => {
   const t = useTranslations('index');
-  const [orderBy, setOrderBy] = useState<string>('botAum');
-  const [sortBy, setSortBy] = useState<Sort>(Sort.DESC);
 
   const { alphaMarketplace } = useAppSelector(getAlphaSlice);
   const [stateToggle, setStateToggle] = useState<string | null>('bot');
@@ -42,7 +31,10 @@ export const HomeTopAum = () => {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
-
+  const stateStatistic =
+    stateToggle === 'bot'
+      ? GetBotPStatisticsSort.topAum
+      : GetAlphaPStatisticsSort.topAum;
   return (
     <AppContainer sx={{ pt: 10 }} maxWidth='xl'>
       <ChildPaddingContainer>
@@ -55,11 +47,8 @@ export const HomeTopAum = () => {
             onChange={setStateToggle}
           />
           <Stack sx={{ flex: 1 }} spacing={2} justifyContent='flex-end'>
-            <Hidden smDown>
-              <RangeTimeToggle lastMonth sinceDob totalSelect={2} width={297} />
-            </Hidden>
             <NavigationLink
-              href={`/${stateToggle}-marketplaces?sortBy=${GetBotPStatisticsSort.topAum}`}
+              href={`/${stateToggle}-marketplaces?sortBy=${stateStatistic}`}
             >
               <Button sx={{ width: 82 }} variant='outlined'>
                 {t('see_all')}
@@ -67,11 +56,6 @@ export const HomeTopAum = () => {
             </NavigationLink>
           </Stack>
         </Stack>
-        <Hidden smUp>
-          <Box mb={3}>
-            <RangeTimeToggle lastMonth sinceDob totalSelect={2} />
-          </Box>
-        </Hidden>
         <Hidden smDown>
           {stateToggle === 'alpha' && (
             <HomeListAlpha orderBy={GetAlphaPStatisticsSort.topAum} />
