@@ -120,6 +120,71 @@ export const FormSearchAuthor = ({
               <FilterLabel component='label'>Bot AUM</FilterLabel>
               <Stack spacing={1}>
                 <FormikInputField
+                  name='fromBotAum'
+                  placeholder={t('from')}
+                  type='number'
+                  formik={formik}
+                  inputField={InputBase}
+                />
+                <FormikInputField
+                  name='toBotAum'
+                  placeholder={t('to')}
+                  type='number'
+                  formik={formik}
+                  inputField={InputBase}
+                />
+              </Stack>
+            </Box>
+            <Box>
+              <FilterLabel component='label'>Alpha AUM</FilterLabel>
+              <Stack spacing={1}>
+                <FormikInputField
+                  name='fromAlphaAum'
+                  placeholder={t('from')}
+                  type='number'
+                  formik={formik}
+                  inputField={InputBase}
+                />
+                <FormikInputField
+                  name='toAlphaAum'
+                  placeholder={t('to')}
+                  type='number'
+                  formik={formik}
+                  inputField={InputBase}
+                />
+              </Stack>
+            </Box>
+          </Box>
+          <DividerFilter />
+          <Box>
+            <TypeFilterLabel component='label'>Earnings (USDT)</TypeFilterLabel>
+            <Box>
+              <FilterLabel component='label'>Current Earnings</FilterLabel>
+              <Stack spacing={1}>
+                <FormikInputField
+                  name='fromFee'
+                  placeholder={t('from')}
+                  type='number'
+                  formik={formik}
+                  inputField={InputBase}
+                />
+                <FormikInputField
+                  name='toFee'
+                  placeholder={t('to')}
+                  type='number'
+                  formik={formik}
+                  inputField={InputBase}
+                />
+              </Stack>
+            </Box>
+          </Box>
+          <DividerFilter />
+          <Box>
+            <TypeFilterLabel component='label'>Returns (%)</TypeFilterLabel>
+            <Box>
+              <FilterLabel component='label'>{t('since_dob')}</FilterLabel>
+              <Stack spacing={1}>
+                <FormikInputField
                   name='rSinceDOBFrom'
                   placeholder={t('from')}
                   type='number'
@@ -135,31 +200,12 @@ export const FormSearchAuthor = ({
                 />
               </Stack>
             </Box>
-            <Box>
-              <FilterLabel component='label'>Alpha AUM</FilterLabel>
-              <Stack spacing={1}>
-                <FormikInputField
-                  name='rOneWeekFrom'
-                  placeholder={t('from')}
-                  type='number'
-                  formik={formik}
-                  inputField={InputBase}
-                />
-                <FormikInputField
-                  name='rOneWeekTo'
-                  placeholder={t('to')}
-                  type='number'
-                  formik={formik}
-                  inputField={InputBase}
-                />
-              </Stack>
-            </Box>
           </Box>
           <DividerFilter />
           <Box>
-            <TypeFilterLabel component='label'>Earnings (USDT)</TypeFilterLabel>
+            <TypeFilterLabel component='label'>Sharpe (%)</TypeFilterLabel>
             <Box>
-              <FilterLabel component='label'>Current Earnings</FilterLabel>
+              <FilterLabel component='label'>{t('since_dob')}</FilterLabel>
               <Stack spacing={1}>
                 <FormikInputField
                   name='sSinceDOBFrom'
@@ -178,53 +224,6 @@ export const FormSearchAuthor = ({
               </Stack>
             </Box>
           </Box>
-          <DividerFilter />
-          <Box>
-            <TypeFilterLabel component='label'>Returns (%)</TypeFilterLabel>
-            <Box>
-              <FilterLabel component='label'>{t('since_dob')}</FilterLabel>
-              <Stack spacing={1}>
-                <FormikInputField
-                  name='tSinceDOBFrom'
-                  placeholder={t('from')}
-                  type='number'
-                  formik={formik}
-                  inputField={InputBase}
-                />
-                <FormikInputField
-                  name='tSinceDOBTo'
-                  placeholder={t('to')}
-                  type='number'
-                  formik={formik}
-                  inputField={InputBase}
-                />
-              </Stack>
-            </Box>
-          </Box>
-          <DividerFilter />
-          <Box>
-            <TypeFilterLabel component='label'>Sharpe (%)</TypeFilterLabel>
-            <Box>
-              <FilterLabel component='label'>{t('since_dob')}</FilterLabel>
-              <Stack spacing={1}>
-                <FormikInputField
-                  name='ddSinceDOBFrom'
-                  placeholder={t('from')}
-                  type='number'
-                  formik={formik}
-                  inputField={InputBase}
-                />
-                <FormikInputField
-                  name='ddSinceDOBTo'
-                  placeholder={t('to')}
-                  type='number'
-                  formik={formik}
-                  inputField={InputBase}
-                />
-              </Stack>
-            </Box>
-          </Box>
-          <DividerFilter />
         </ScrollSearchAuthor>
         <DividerFilter />
         <Stack spacing={2}>

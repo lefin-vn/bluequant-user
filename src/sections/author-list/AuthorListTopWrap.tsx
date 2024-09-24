@@ -2,7 +2,7 @@
 
 import { CardWhiteShadow } from '@/components/card/Card';
 import { AppCheckbox } from '@/components/input/Checkbox';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
+import { GetUserPStatisticsSort } from '@/dto/user-dto/user.enum';
 import {
   Box,
   MenuItem,
@@ -15,21 +15,21 @@ import { useTranslations } from 'next-intl';
 
 export function AuthorListTopWrap({
   sortValue,
-  totalAlpha = 0,
+  totalUser = 0,
   callBackSortSelect,
   enableSelectOwner = false,
   enableCheckSelectAlpha = false,
 }: {
-  callBackSortSelect: (value: GetAlphaPStatisticsSort) => void;
-  totalAlpha: number;
-  sortValue: GetAlphaPStatisticsSort;
+  callBackSortSelect: (value: GetUserPStatisticsSort) => void;
+  totalUser: number;
+  sortValue: GetUserPStatisticsSort;
   enableSelectOwner?: boolean;
   enableCheckSelectAlpha?: boolean;
 }) {
   const t = useTranslations('index');
 
   const handleChangeSelect = (event: SelectChangeEvent) => {
-    callBackSortSelect(event.target.value as GetAlphaPStatisticsSort);
+    callBackSortSelect(event.target.value as GetUserPStatisticsSort);
   };
 
   return (
@@ -42,7 +42,7 @@ export function AuthorListTopWrap({
             color={'body' as any}
             component='span'
           >
-            Total 10
+            Total {totalUser}
           </Typography>
         </Box>
         <Stack spacing={2} alignItems='center'>
@@ -59,20 +59,15 @@ export function AuthorListTopWrap({
             }}
             value={sortValue}
             onChange={handleChangeSelect}
-            disabled={!totalAlpha}
           >
-            <MenuItem value={GetAlphaPStatisticsSort.topReturns}>
-              Bot AUM
-            </MenuItem>
-            <MenuItem value={GetAlphaPStatisticsSort.topAum}>
-              {' '}
+            <MenuItem value={GetUserPStatisticsSort.botAum}>Bot AUM</MenuItem>
+            <MenuItem value={GetUserPStatisticsSort.alphaAum}>
               Alpha AUM
             </MenuItem>
-            <MenuItem value={GetAlphaPStatisticsSort.topPrice}>
-              {' '}
+            <MenuItem value={GetUserPStatisticsSort.topGeneratedFee}>
               Earnings
             </MenuItem>
-            <MenuItem value={GetAlphaPStatisticsSort.topGeneratedFee}>
+            <MenuItem value={GetUserPStatisticsSort.topReturns}>
               Returns
             </MenuItem>
           </Select>
@@ -82,11 +77,10 @@ export function AuthorListTopWrap({
             sx={{
               width: 222,
             }}
-            value={GetAlphaPStatisticsSort.all}
+            value={GetUserPStatisticsSort.all}
             onChange={handleChangeSelect}
-            disabled={!totalAlpha}
           >
-            <MenuItem value={GetAlphaPStatisticsSort.all}>
+            <MenuItem value={GetUserPStatisticsSort.all}>
               All own/not own
             </MenuItem>
           </Select>
