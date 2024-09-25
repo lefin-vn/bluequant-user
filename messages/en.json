@@ -96,7 +96,7 @@
     "followers_val": "{value} followers",
     "fee": "Fee",
     "copy_global_elite_traders": "Copy Global Elite Traders",
-    "description_banner_ladingpage": "3,883,933 Users Have Jumped & Grow Their Portfolio",
+    "description_banner_ladingpage_val": "{value} Users Have Jumped & Grow Their Portfolio",
     "top_performance": "Top Performance",
     "top_by_returns": "Top by Returns",
     "top_popular": "Top Popular",
