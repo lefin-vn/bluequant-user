@@ -21,6 +21,7 @@ import { useTranslations } from 'next-intl';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { AppScroll } from '../Scroll';
+import { IExchangeTYPE } from '@/dto/user-dto/user.enum';
 
 const TitleCreateApi = styled('h1')(({ theme }) => ({
   fontSize: 24,
@@ -100,7 +101,7 @@ export function ModalCreateApi() {
         >
           <Formik
             initialValues={{
-              exchange: 'Binance',
+              exchangeType: IExchangeTYPE.BINANCE,
               name: '',
               apiKey: '',
               secretKey: '',
@@ -124,11 +125,11 @@ export function ModalCreateApi() {
               try {
                 await apiKeyAuthRequest.createApiKey(values);
                 toast.success('Create api key successfully');
-                await dispatch(getApiKeyStart({ ...paramsGetApiKeyList }));
+                dispatch(getApiKeyStart({ ...paramsGetApiKeyList }));
                 closeModalCreateApi();
-              } catch (error) {}
-              closeModalCreateApi();
-              // toast.error(error)
+              } catch (error: any) {
+                toast.error(error?.data.message);
+              }
             }}
           >
             {({
@@ -161,18 +162,18 @@ export function ModalCreateApi() {
                     {t('exchange')}
                   </TitleInput>
                   <Select
-                    name='exchange'
+                    name='exchangeType'
                     MenuProps={{
                       className: 'over-header app-select',
                     }}
                     sx={{
                       marginTop: '6px',
                     }}
-                    value={values.exchange}
+                    value={values.exchangeType}
                     onChange={handleChange} // Bind to Formik's handleChange
                   >
-                    <MenuItem value='Binance'>
-                      <b>Binance</b>
+                    <MenuItem value={IExchangeTYPE.BINANCE}>
+                      <b>{t('binance')}</b>
                     </MenuItem>
                   </Select>
                   <Box>

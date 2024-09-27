@@ -1,4 +1,4 @@
-import { LoginResponse, PageDto } from '@/dto/common.dto';
+import { LoginResponse, PageDto, QueryListDto } from '@/dto/common.dto';
 import { UserDto, UserStatisticDto } from '@/dto/user-dto/user-dto';
 import { GetAuthorListSuccess } from '@/redux/actions/user-action';
 import { AxiosCSRequest } from './base/axios';
@@ -65,6 +65,14 @@ class UserAuthRequest extends AxiosCSRequest {
     status: boolean
   ): Promise<number[]> => {
     return await this.post(`/${alphaId}/favorite-alpha/${status}`);
+  };
+
+  getExchangeBinance = async (): Promise<any> => {
+    return await this.get(`/exchange-binance`);
+  };
+
+  getUserTransactionHistories = async (params: QueryListDto): Promise<any> => {
+    return await this.get(`/transaction-histories`, params);
   };
 }
 

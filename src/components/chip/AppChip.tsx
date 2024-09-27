@@ -2,6 +2,7 @@ import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import {
   ActiveState,
   BotStatus,
+  BotTransactionAction,
   BotTransactionStatus,
 } from '@/dto/bot-dto/bot.enum';
 import {
@@ -66,6 +67,11 @@ const botStatusColors = {
   [BotStatus.REGULAR]: '#0F8A6F',
 };
 
+const userActionColors = {
+  [BotTransactionAction.WITHDRAW]: '#E45F35',
+  [BotTransactionAction.DEPOSIT]: '#0F8A6F',
+};
+
 export const ChipAlphaMarket = createStatusChip(AlphaStatus, alphaStatusColors);
 
 export const ChipBotStatus = createStatusChip(BotStatus, botStatusColors);
@@ -83,4 +89,9 @@ export const ChipInvestmentStatus = createStatusChip(
 export const ChipTransactionTableType = createStatusChip(
   TransactionTableType,
   transactionTableTypeColors
+);
+
+export const UserActionChip = createStatusChip(
+  BotTransactionAction,
+  userActionColors
 );

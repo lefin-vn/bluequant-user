@@ -39,8 +39,12 @@ export enum IUserPageTab {
   WALLET = 'WALLET',
   INVESTMENT = 'INVESTMENT',
   API = 'API',
+  HISTORY = 'HISTORY',
 }
 
+export enum IExchangeTYPE {
+  BINANCE = 'BINANCE',
+}
 export enum ITopAuthorField {
   botAum = 'botAum',
   alphaAum = 'alphaAum',
@@ -55,4 +59,10 @@ export enum GetUserPStatisticsSort {
   alphaAum = 'userStatistic.alphaAum',
   topReturns = 'userStatistic.cumulativeReturn',
   topGeneratedFee = 'userStatistic.cumulativeGeneratedFee',
+}
+
+export enum HistoryTab {
+  USER = 'USER',
+  ALPHA = 'ALPHA',
+  BOT = 'BOT',
 }

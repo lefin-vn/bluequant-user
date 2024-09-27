@@ -179,7 +179,7 @@ export function UserInvestmentTable({
                           fontWeight: 'bold !important',
                         }}
                       >
-                        {`${FormatUtil.formatCurrency(row.totalDeposit) || 0} $`}
+                        {`${FormatUtil.formatCurrency(row.totalDeposit) || 0} USDT`}
                       </TableCell>
                       <TableCell>
                         {FormatUtil.formatDate(

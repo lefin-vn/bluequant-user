@@ -23,7 +23,7 @@ export const HomeListBot = ({ orderBy }: { orderBy: any }) => {
       const res = await botRequest.getAll(params);
       setBot(res.data);
     } catch (e: any) {
-      await toast.error(e.data.message);
+      toast.error(e?.data?.message);
     } finally {
       setIsLoading(false);
     }
