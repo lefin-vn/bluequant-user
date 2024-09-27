@@ -4,6 +4,9 @@ import { useTranslations } from 'next-intl';
 import { Fragment } from 'react';
 import { IThemeCustom } from '../theme/theme';
 import { HomeSlider } from './HomeSlider';
+import { values } from 'lodash';
+import { useAppSelector } from '@/redux/store';
+import { getUserSlice } from '@/redux/slices/user-slice';
 
 const LabelGlobalTraders = styled(Typography)(({ theme }) => ({
   fontWeight: 500,
@@ -75,6 +78,8 @@ export const Image = styled('img')(({ theme }) => ({
 export function HomeBanner() {
   const t = useTranslations('index');
 
+  const { topAuthorList } = useAppSelector(getUserSlice);
+
   return (
     <Fragment>
       <BannerContainer>
@@ -85,7 +90,9 @@ export function HomeBanner() {
                 {t('copy_global_elite_traders')}
               </LabelGlobalTraders>
               <LabelTotalUsed>
-                {t('description_banner_ladingpage')}
+                {t('description_banner_ladingpage_val', {
+                  value: topAuthorList?.meta.itemCount || 0,
+                })}
               </LabelTotalUsed>
             </ListTypography>
             <BodyImg flex={1}>

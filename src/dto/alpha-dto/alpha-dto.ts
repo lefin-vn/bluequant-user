@@ -55,6 +55,8 @@ export interface AlphaStatisticDto extends AbstractTimeEntityDto {
   aumOneMonth?: number;
   alphaId?: number;
   creator?: UserDto;
+  cumulativeReturn?: number;
+  cumulativeGeneratedFee?: number;
 }
 
 export interface AlphaBotStructureDto extends AbstractTimeEntityDto {

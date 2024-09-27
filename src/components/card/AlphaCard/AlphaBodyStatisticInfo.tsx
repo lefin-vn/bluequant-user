@@ -18,7 +18,7 @@ export const AlphaBodyStatisticInfo = ({
     <AppGrid mt={2} mb={1} container>
       <AppGrid xs={6}>
         <AlphaValueText className={isRedMode ? 'red' : 'green'} component='div'>
-          {alphaStatistic?.rOneYear}%
+          {`${FormatUtil.formatCurrency(alphaStatistic?.rOneYear?.toFixed(2))} %`}
         </AlphaValueText>
         <AlphaValueDesText component='label'>
           {t('monthly_returns')}
@@ -26,13 +26,16 @@ export const AlphaBodyStatisticInfo = ({
       </AppGrid>
       <AppGrid xs={6}>
         <AppTooltip
-          title={`${FormatUtil.formatCurrency(alphaStatistic?.currentAum) || 0} USDT`}
+          title={`${FormatUtil.formatCurrency(alphaStatistic) || 0} USDT`}
           arrow
           className='primary'
         >
-          <Stack alignItems='center' justifyContent='center'>
+          <Stack>
             <AlphaValueText component='div' className='ellipsis'>
-              {FormatUtil.formatCurrency(alphaStatistic?.currentAum) || 0}
+              {FormatUtil.formatCurrency(
+                alphaStatistic?.currentAum?.toFixed(2),
+                0
+              )}
             </AlphaValueText>
             <AlphaValueText
               component='div'
@@ -48,7 +51,7 @@ export const AlphaBodyStatisticInfo = ({
         </AppTooltip>
 
         <AlphaValueDesText component='label'>
-          {t('estimated_monthly_earnings')}
+          {t('current_aum')}
         </AlphaValueDesText>
       </AppGrid>
     </AppGrid>

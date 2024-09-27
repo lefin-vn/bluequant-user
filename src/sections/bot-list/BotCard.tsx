@@ -203,7 +203,7 @@ export function BotCard({
             className={isRedMode ? 'red' : 'green'}
             component='div'
           >
-            {botStatistic?.rOneYear || 0}%
+            {`${(FormatUtil.formatCurrency(botStatistic?.rOneYear?.toFixed(2)), 0)} %`}
           </BotValueTypography>
           <BotValueDesTypography component='label'>
             {t('monthly_returns')}
@@ -211,10 +211,10 @@ export function BotCard({
         </AppGrid>
         <AppGrid xs={6}>
           <BotValueTypography component='div'>
-            {(FormatUtil.formatCurrency(botStatistic?.currentAum), 0)} USDT
+            {`${(FormatUtil.formatCurrency(botStatistic?.currentAum?.toFixed(2)), 0)} USDT`}
           </BotValueTypography>
           <BotValueDesTypography component='label'>
-            {t('estimated_monthly_earnings')}
+            {t('current_aum')}
           </BotValueDesTypography>
         </AppGrid>
       </AppGrid>
