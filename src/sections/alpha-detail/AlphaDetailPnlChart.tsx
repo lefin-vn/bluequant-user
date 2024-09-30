@@ -1,24 +1,19 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/card/Card';
-import { AppGrid } from '@/components/Grid';
-import { StorageUtils } from '@/utils/storage';
-import { Box, Typography } from '@mui/material';
-import { PnlChartInterface } from '@/dto/chart';
-import { memo, useContext, useEffect, useState } from 'react';
-import { ChartUtils } from '@/utils/chart';
-import { useTranslations } from 'next-intl';
-import { pnlAlphaDetailData } from '@/data/alpha-detail-data';
-import { LineChart } from '@/components/chart/LineChart';
-import { ITime } from '@/dto/storage-dto/storage.enum';
 import { BtnTime } from '@/components/button/BtnTime';
+import { CardWhiteShadow } from '@/components/card/Card';
 import { PnlChartTrading } from '@/components/chart/PnlChartTrading';
-import { listChartData, startTime } from '@/data/chartdata';
-import dayjs from 'dayjs';
+import { AppGrid } from '@/components/Grid';
 import { ServerSideContext } from '@/context/ServerSideContext';
+import { ITime } from '@/dto/storage-dto/storage.enum';
+import { ChartUtils } from '@/utils/chart';
+import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
+import { Box, Typography } from '@mui/material';
 import axios from 'axios';
-import { toast } from 'react-toastify';
+import dayjs from 'dayjs';
+import { useTranslations } from 'next-intl';
+import { memo, useContext, useEffect, useState } from 'react';
 
 type PnlChartProps = {
   isShowSinceDOB?: boolean;
@@ -89,8 +84,8 @@ export function AlphaDetailPnlChartComponent({
       alpha?.dob
     );
     if (cTime === ITime.ALL || cTime === ITime.SINCE_DOB) {
-      setXData(downSampleData(oXAxisData, maxPoints));
-      setYData(downSampleData(oYAxisData, maxPoints));
+      setXData(downSampleData(chartData.xAxisData, maxPoints));
+      setYData(downSampleData(chartData.yAxisData, maxPoints));
     } else {
       setXData(chartData.xAxisData);
       setYData(chartData.yAxisData);
@@ -102,8 +97,9 @@ export function AlphaDetailPnlChartComponent({
     return data.filter((_, index) => index % step === 0);
   };
 
-  const PNLPrice = 20.5;
-  console.log('render-chart-pnl', xData);
+  const PNLPrice = FormatUtil.formatPercentage(
+    alpha?.alphaStatistic?.rOneMonth
+  );
 
   return (
     <CardWhiteShadow>
@@ -129,9 +125,11 @@ export function AlphaDetailPnlChartComponent({
       <Box mt={{ xs: 3, sm: 4 }}>
         <Typography
           variant={'h4' as any}
-          color={PNLPrice < 0 ? '#D2311B' : '#0F8A6F'}
+          color={Number(PNLPrice) < 0 ? '#D2311B' : '#0F8A6F'}
         >
-          {PNLPrice < 0 ? `-${Math.abs(PNLPrice)}%` : `+${Math.abs(PNLPrice)}%`}
+          {Number(PNLPrice) < 0
+            ? `-${Math.abs(PNLPrice)}%`
+            : `+${Math.abs(PNLPrice)}%`}
         </Typography>
         <Typography mt={0.5}>{t('return_from_30_days')}</Typography>
       </Box>

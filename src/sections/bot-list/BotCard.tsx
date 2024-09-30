@@ -198,20 +198,30 @@ export function BotCard({
         <IconFavoriteBot id={bot.id} />
       </Stack>
       <AppGrid mt={2} mb={1} container>
-        <AppGrid xs={6}>
+        <AppGrid
+          xs={6}
+          justifyContent={'space-between'}
+          flexDirection={'column'}
+          display={'flex'}
+        >
           <BotValueTypography
             className={isRedMode ? 'red' : 'green'}
             component='div'
           >
-            {`${(FormatUtil.formatCurrency(botStatistic?.rOneYear?.toFixed(2)), 0)} %`}
+            {`${FormatUtil.formatPercentage(botStatistic?.rOneYear)} %`}
           </BotValueTypography>
           <BotValueDesTypography component='label'>
             {t('monthly_returns')}
           </BotValueDesTypography>
         </AppGrid>
-        <AppGrid xs={6}>
+        <AppGrid
+          xs={6}
+          justifyContent={'space-between'}
+          flexDirection={'column'}
+          display={'flex'}
+        >
           <BotValueTypography component='div'>
-            {`${(FormatUtil.formatCurrency(botStatistic?.currentAum?.toFixed(2)), 0)} USDT`}
+            {`${FormatUtil.formatCurrency(botStatistic?.currentAum)} USDT`}
           </BotValueTypography>
           <BotValueDesTypography component='label'>
             {t('current_aum')}

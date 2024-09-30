@@ -6,10 +6,9 @@ import { AppGrid } from '@/components/Grid';
 import { BotStatus } from '@/dto/bot-dto/bot.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
+import { useIntlRouter } from '@/navigation';
 import { getBotSlice } from '@/redux/slices/bot-slice';
-import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
-import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { BotCard } from '@/sections/bot-list/BotCard';
+import { useAppSelector } from '@/redux/store';
 import { Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React from 'react';
@@ -27,7 +26,7 @@ export function UserBotTemporaryList({
     creatorId: userInfo.id,
   });
   const t = useTranslations('index');
-  const dispatch = useAppDispatch();
+  const route = useIntlRouter();
   return (
     <CardWhiteShadow
       sx={(theme) => ({
@@ -55,31 +54,13 @@ export function UserBotTemporaryList({
             ))
           )}
           <AppGrid xs={12} sm={3}>
-            <EmptyCard
-              onClick={() =>
-                dispatch(
-                  setModalFullLayout({
-                    visible: true,
-                    modalLayout: ModalLayout.CREATE_BOT,
-                  })
-                )
-              }
-            />
+            <EmptyCard onClick={() => route.push('/create-bot', {})} />
           </AppGrid>
         </AppGrid>
       ) : (
         <Stack flexDirection={'column'}>
           <EmptyData />
-          <EmptyCard
-            onClick={() =>
-              dispatch(
-                setModalFullLayout({
-                  visible: true,
-                  modalLayout: ModalLayout.CREATE_BOT,
-                })
-              )
-            }
-          />
+          <EmptyCard onClick={() => route.push('/create-bot', {})} />
         </Stack>
       )}
     </CardWhiteShadow>

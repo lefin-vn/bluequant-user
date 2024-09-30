@@ -20,7 +20,9 @@ export function BotDetailFeesChart() {
     feesBotDetailData
   ) as FeeChartInterface[];
   const oXAxisData = originalChartData.map((item) => item.timestamp);
-  const oYAxisData = originalChartData.map((item) => item.generated_fees);
+  const oYAxisData = originalChartData.map((item) =>
+    item.generated_fees.replace('-', '')
+  );
 
   const lastMonthChartData = ChartUtils.getChartData(
     ITime.ONE_MONTH,

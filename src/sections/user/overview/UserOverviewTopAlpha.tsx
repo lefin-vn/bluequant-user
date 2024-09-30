@@ -1,5 +1,6 @@
 'use client';
 
+import { EmptyData } from '@/components/EmptyData';
 import { AppGrid } from '@/components/Grid';
 import { AlphaCard } from '@/components/card/AlphaCard';
 import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
@@ -52,15 +53,19 @@ export const UserOverviewTopAlpha = () => {
       <Typography variant={'title1Semi' as any}>{t('top_alpha')}</Typography>
       <Hidden smDown>
         <AppGrid container spacing={2} minWidth={600}>
-          {alphaMarketplace?.data?.map((item, index) => (
-            <AppGrid key={index} xs={6}>
-              <AlphaCard
-                alphaStatistic={(item as AlphaDto)?.alphaStatistic}
-                alpha={item}
-                isOverview
-              />
-            </AppGrid>
-          ))}
+          {!alphaMarketplace?.data || alphaMarketplace?.data?.length == 0 ? (
+            <EmptyData />
+          ) : (
+            alphaMarketplace?.data?.map((item, index) => (
+              <AppGrid key={index} xs={6}>
+                <AlphaCard
+                  alphaStatistic={(item as AlphaDto)?.alphaStatistic}
+                  alpha={item}
+                  isOverview
+                />
+              </AppGrid>
+            ))
+          )}
         </AppGrid>
       </Hidden>
       <Hidden smUp>

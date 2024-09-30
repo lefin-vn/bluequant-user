@@ -59,8 +59,8 @@ export const BinanceBalance = () => {
               variant={isSmDown ? 'h5' : ('h2' as any)}
               component='span'
             >
-              <span style={{ color: '#1976d2' }}>
-                {` ${FormatUtil.formatCurrency(Number(balanceUSDT?.free).toFixed(2), 0)} `}
+              <span style={{ color: 'rgb(25, 118, 210)' }}>
+                {` ${FormatUtil.formatCurrency(balanceUSDT?.free)} `}
               </span>
               <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
             </Typography>

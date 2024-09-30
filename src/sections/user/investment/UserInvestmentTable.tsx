@@ -246,7 +246,7 @@ export function UserInvestmentTable({
                     fontWeight={700}
                     fontSize={20}
                   >
-                    {`${FormatUtil.formatCurrency(bot?.totalDeposit) || 0} `}
+                    {`${FormatUtil.formatCurrency(bot?.totalDeposit)} `}
                     <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
                   </Typography>
                 </Stack>

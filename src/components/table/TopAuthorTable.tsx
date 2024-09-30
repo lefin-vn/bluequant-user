@@ -164,24 +164,24 @@ export function TopAuthorTable({
                   />
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  <Typography>{`${FormatUtil.formatCurrency(row.botAum?.toFixed(2), 0)} USDT`}</Typography>
+                  <Typography>{`${FormatUtil.formatCurrency(row.botAum)} USDT`}</Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
                   <Typography>
-                    {`${FormatUtil.formatCurrency(row.alphaAum?.toFixed(2), 0)} USDT`}
+                    {`${FormatUtil.formatCurrency(row.alphaAum)} USDT`}
                   </Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
                   <Typography>
-                    {`${FormatUtil.formatCurrency(row.currentAum?.toFixed(2), 0)} USDT`}
+                    {`${FormatUtil.formatCurrency(row.currentAum)} USDT`}
                   </Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  <Typography>{`${FormatUtil.formatCurrency(row.cumulativeGeneratedFee?.toFixed(2), 0)} USDT`}</Typography>
+                  <Typography>{`${FormatUtil.formatCurrency(row.cumulativeGeneratedFee)} USDT`}</Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
                   <Typography>
-                    {`${FormatUtil.formatCurrency(row.cumulativeReturn?.toFixed(2), 0)} %`}
+                    {`${FormatUtil.formatPercentage(row.cumulativeReturn)} %`}
                   </Typography>
                 </TableCell>
               </TableRow>

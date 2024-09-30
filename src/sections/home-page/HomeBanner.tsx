@@ -91,7 +91,7 @@ export function HomeBanner() {
               </LabelGlobalTraders>
               <LabelTotalUsed>
                 {t('description_banner_ladingpage_val', {
-                  value: topAuthorList?.meta.itemCount || 0,
+                  value: topAuthorList?.meta?.itemCount || 0,
                 })}
               </LabelTotalUsed>
             </ListTypography>

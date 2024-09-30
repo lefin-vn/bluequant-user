@@ -44,7 +44,7 @@ export const BalanceLabelValue = ({
         fontSize={fontSizeLabel}
       >{`${label || t('balance')}: `}</TitleTotal>
       <LabelAmount fontSize={fontSize}>
-        {`${FormatUtil.formatCurrency(balance) || 0} `}
+        {`${FormatUtil.formatCurrency(balance, 0, 2)} `}
         <span style={{ color: 'rgb(69,100,132)' }}>{type}</span>
       </LabelAmount>
     </Stack>

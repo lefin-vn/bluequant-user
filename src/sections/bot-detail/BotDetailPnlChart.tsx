@@ -87,13 +87,13 @@ export const BotDetailPnlChartComponent = ({
   };
 
   // Cập nhật dữ liệu mỗi giây
-  useEffect(() => {
-    const interval = setInterval(() => {
-      generateData();
-    }, 1000);
+  // useEffect(() => {
+  //   const interval = setInterval(() => {
+  //     generateData();
+  //   }, 1000);
 
-    return () => clearInterval(interval);
-  }, []);
+  //   return () => clearInterval(interval);
+  // }, []);
 
   return (
     <CardWhiteShadow>

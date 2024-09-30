@@ -5,6 +5,7 @@ import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { AlphaCard } from '../card/AlphaCard';
 import { BoxSwiperHorizontal } from './BoxSwiper';
+import { EmptyData } from '../EmptyData';
 
 export const SwiperAlphaCardMobile = ({
   alphas,
@@ -28,12 +29,16 @@ export const SwiperAlphaCardMobile = ({
         slidesOffsetBefore={16}
         spaceBetween={16}
       >
-        {React.Children.toArray(
-          alphas?.map((item, index) => (
-            <SwiperSlide>
-              <AlphaCard alphaStatistic={item?.alphaStatistic} alpha={item} />
-            </SwiperSlide>
-          ))
+        {!alphas || alphas.length === 0 ? (
+          <EmptyData />
+        ) : (
+          React.Children.toArray(
+            alphas?.map((item, index) => (
+              <SwiperSlide>
+                <AlphaCard alphaStatistic={item?.alphaStatistic} alpha={item} />
+              </SwiperSlide>
+            ))
+          )
         )}
       </Swiper>
     </BoxSwiperHorizontal>

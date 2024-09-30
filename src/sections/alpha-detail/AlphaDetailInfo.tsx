@@ -22,6 +22,7 @@ import { useVisible } from '@/hooks/use-visible';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
+import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
 import { HelperUtil } from '@/utils/helper';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
@@ -377,7 +378,7 @@ export function AlphaDetailInfo() {
             <Stack direction='column' spacing={0.5}>
               <Typography variant={'body' as any}>{t('total_aum')}</Typography>
               <Typography variant={'title1Semi' as any}>
-                {alphaStatistic?.currentAum}
+                {FormatUtil.formatCurrency(alphaStatistic?.currentAum)}
               </Typography>
               {alphaStatistic?.aumOneMonth &&
                 alphaStatistic.aumOneMonth >= 0 && (
@@ -388,7 +389,7 @@ export function AlphaDetailInfo() {
                     />
                     <Typography variant={'sub' as any} align='center'>
                       <span style={{ color: '#0F8A6F' }}>
-                        {`${alphaStatistic.aumOneMonth}% `}
+                        {`${FormatUtil.formatPercentage(alphaStatistic.aumOneMonth)}% `}
                       </span>
                       <span>{t('this_month')}</span>
                     </Typography>
@@ -403,7 +404,7 @@ export function AlphaDetailInfo() {
                     />
                     <Typography variant={'sub' as any} align='center'>
                       <span style={{ color: '#D2311B' }}>
-                        {`${alphaStatistic.aumOneMonth}% `}
+                        {`${FormatUtil.formatPercentage(alphaStatistic.aumOneMonth)}% `}
                       </span>
                       <span>{t('this_month')}</span>
                     </Typography>
@@ -424,7 +425,7 @@ export function AlphaDetailInfo() {
                   <ArrowUpwardIcon sx={{ color: '#0F8A6F' }} fontSize='small' />
                   <Typography variant={'sub' as any} align='center'>
                     <span style={{ color: '#0F8A6F' }}>
-                      {`${alphaStatistic.rOneMonth}% `}
+                      {`${FormatUtil.formatPercentage(alphaStatistic.rOneMonth)}% `}
                     </span>
                     <span>{t('this_month')}</span>
                   </Typography>
@@ -438,7 +439,7 @@ export function AlphaDetailInfo() {
                   />
                   <Typography variant={'sub' as any} align='center'>
                     <span style={{ color: '#D2311B' }}>
-                      {`${alphaStatistic.rOneMonth}% `}
+                      {`${FormatUtil.formatPercentage(alphaStatistic.rOneMonth)}% `}
                     </span>
                     <span>{t('this_month')}</span>
                   </Typography>

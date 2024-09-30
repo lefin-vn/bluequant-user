@@ -20,6 +20,7 @@ import { BoxSwiperHorizontal } from '@/components/swiper/BoxSwiper';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useDispatch } from 'react-redux';
 import 'swiper/css';
+import { EmptyData } from '@/components/EmptyData';
 
 export function UserOverviewTopBot({ isMyProfile }) {
   const { botList } = useAppSelector(getBotSlice);
@@ -48,11 +49,15 @@ export function UserOverviewTopBot({ isMyProfile }) {
       <Typography variant={'title1Semi' as any}>{t('top_bot')}</Typography>
       <Hidden smDown>
         <AppGrid container spacing={2} minWidth={600}>
-          {botList?.data?.map((item, index) => (
-            <AppGrid key={index} xs={6}>
-              <BotCard bot={item} isMyProfile={isMyProfile} isOverview />
-            </AppGrid>
-          ))}
+          {!botList?.data || botList?.data?.length == 0 ? (
+            <EmptyData />
+          ) : (
+            botList?.data?.map((item, index) => (
+              <AppGrid key={index} xs={6}>
+                <BotCard bot={item} isMyProfile={isMyProfile} isOverview />
+              </AppGrid>
+            ))
+          )}
         </AppGrid>
       </Hidden>
       <Hidden smUp>
@@ -63,11 +68,15 @@ export function UserOverviewTopBot({ isMyProfile }) {
             slidesOffsetBefore={16}
             spaceBetween={16}
           >
-            {botList?.data?.map((item, index) => (
-              <SwiperSlide key={index}>
-                <BotCard bot={item} isMyProfile={isMyProfile} isOverview />
-              </SwiperSlide>
-            ))}
+            {!botList?.data || botList?.data?.length == 0 ? (
+              <EmptyData />
+            ) : (
+              botList?.data?.map((item, index) => (
+                <SwiperSlide key={index}>
+                  <BotCard bot={item} isMyProfile={isMyProfile} isOverview />
+                </SwiperSlide>
+              ))
+            )}
           </Swiper>
         </BoxSwiperHorizontal>
       </Hidden>

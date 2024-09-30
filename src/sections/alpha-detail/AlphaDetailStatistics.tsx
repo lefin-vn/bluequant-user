@@ -4,6 +4,7 @@ import { CardWhiteShadow } from '@/components/card/Card';
 import { CardDarkGrey } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 import { ServerSideContext } from '@/context/ServerSideContext';
+import { FormatUtil } from '@/utils/format';
 import {
   Box,
   SxProps,
@@ -194,7 +195,7 @@ export function AlphaDetailStatistics() {
         <AppGrid xs={6}>
           <Typography
             sx={{ textAlign: 'end' }}
-          >{`${alphaStatisticByRange[rangeStats].return}%`}</Typography>
+          >{`${FormatUtil.formatPercentage(alphaStatisticByRange[rangeStats].return)}%`}</Typography>
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
@@ -204,7 +205,7 @@ export function AlphaDetailStatistics() {
         <AppGrid xs={6}>
           <Typography
             sx={{ textAlign: 'end' }}
-          >{`${alphaStatisticByRange[rangeStats].sharpe}%`}</Typography>
+          >{`${FormatUtil.formatPercentage(alphaStatisticByRange[rangeStats].sharpe)}%`}</Typography>
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
@@ -214,7 +215,7 @@ export function AlphaDetailStatistics() {
         <AppGrid xs={6}>
           <Typography
             sx={{ textAlign: 'end' }}
-          >{`${alphaStatisticByRange[rangeStats].turnover}%`}</Typography>
+          >{`${FormatUtil.formatPercentage(alphaStatisticByRange[rangeStats].turnover)}%`}</Typography>
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
@@ -224,7 +225,7 @@ export function AlphaDetailStatistics() {
         <AppGrid xs={6}>
           <Typography
             sx={{ textAlign: 'end' }}
-          >{`${alphaStatisticByRange[rangeStats].dd}%`}</Typography>
+          >{`${FormatUtil.formatPercentage(alphaStatisticByRange[rangeStats].dd)}%`}</Typography>
         </AppGrid>
       </AppGrid>
     </CardWhiteShadow>

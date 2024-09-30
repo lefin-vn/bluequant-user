@@ -32,7 +32,7 @@ export function ProfileStatisticShare() {
             <AppGrid xs={6}>
               <Typography
                 sx={{ textAlign: 'end' }}
-              >{`${FormatUtil.formatCurrency(statistic?.currentAum || 0)} USDT`}</Typography>
+              >{`${FormatUtil.formatCurrency(statistic?.currentAum, 0)} USDT`}</Typography>
             </AppGrid>
             <AppGrid xs={6}>
               <Typography variant={'body2' as any}>
