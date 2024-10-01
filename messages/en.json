@@ -373,6 +373,7 @@
     "create_alpha": "Create Alpha",
     "edit_bot": "Edit bot",
     "no_data_yet": "No data yet",
-    "submit_val": "Submit {value}"
+    "submit_val": "Submit {value}",
+    "binance": "Binance"
   }
 }

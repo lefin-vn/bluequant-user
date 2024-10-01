@@ -179,7 +179,7 @@ export function UserInvestmentTable({
                           fontWeight: 'bold !important',
                         }}
                       >
-                        {`${FormatUtil.formatCurrency(row.totalDeposit) || 0} $`}
+                        {`${FormatUtil.formatCurrency(row.totalDeposit) || 0} USDT`}
                       </TableCell>
                       <TableCell>
                         {FormatUtil.formatDate(
@@ -246,7 +246,7 @@ export function UserInvestmentTable({
                     fontWeight={700}
                     fontSize={20}
                   >
-                    {`${FormatUtil.formatCurrency(bot?.totalDeposit) || 0} `}
+                    {`${FormatUtil.formatCurrency(bot?.totalDeposit)} `}
                     <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
                   </Typography>
                 </Stack>

@@ -83,7 +83,7 @@ export const BuyInfoStack = ({
     >
       <Typography variant={'body' as any} component='div'>
         <span>{t('price')}: </span>
-        {FormatUtil.formatCurrency(alpha?.price)} USDT
+        {FormatUtil.formatCurrency(alpha?.price, 0)} USDT
       </Typography>
       {showBtnBuy && canBuy && (
         <Button

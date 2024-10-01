@@ -15,8 +15,8 @@ const fmt = {
 
 BigNumber.config({ FORMAT: fmt });
 export class FormatUtil {
-  static formatCurrency = (value, defaultValue: any = '') =>
-    value ? new BigNumber(value.toString()).toFormat() : defaultValue;
+  static formatCurrency = (value, defaultValue: any = '', fixed = 2) =>
+    value ? new BigNumber(value.toString()).toFormat(fixed) : defaultValue;
 
   static formatDate = (
     date: string | Date,
@@ -53,5 +53,10 @@ export class FormatUtil {
       return `${numStr.slice(0, limit)}...`;
     }
     return numStr;
+  };
+
+  static formatPercentage = (value, defaultValue: any = 0, fixed = 2) => {
+    if (!value) return defaultValue;
+    return `${Number(value).toFixed(fixed)}`;
   };
 }

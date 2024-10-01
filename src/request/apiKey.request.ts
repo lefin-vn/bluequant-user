@@ -3,6 +3,7 @@ import { PageDto } from '@/dto/common.dto';
 import { AxiosCSRequest } from './base/axios';
 import { SSRequest } from './base/server-side';
 import { SearchApiKeyDto } from '@/dto/api-key/search-api-key.dto';
+import { ApiKeyDto } from '@/dto/api-key/api-key-dto';
 
 class ApiKeyAuth extends AxiosCSRequest {
   createApiKey = async (body) => {
@@ -14,7 +15,7 @@ class ApiKeyAuth extends AxiosCSRequest {
 }
 
 class ApiKeyRequest extends AxiosCSRequest {
-  search = async (params: SearchApiKeyDto): Promise<PageDto<BotDto>> => {
+  search = async (params: SearchApiKeyDto): Promise<PageDto<ApiKeyDto>> => {
     return await this.get('/search', params);
   };
 }

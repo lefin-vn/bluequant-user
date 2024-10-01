@@ -28,6 +28,7 @@ import {
   Theme,
   Typography,
   useMediaQuery,
+  useTheme,
 } from '@mui/material';
 import { useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
@@ -42,6 +43,7 @@ import {
 import dayjs from 'dayjs';
 import { useVisible } from '@/hooks/use-visible';
 import { ConfirmModal } from '@/components/modal/ModalConfirm';
+import { FormatUtil } from '@/utils/format';
 
 export const UserApi = ({
   userInfo,
@@ -113,6 +115,7 @@ export const UserApi = ({
     },
   });
 
+  const theme = useTheme();
   return (
     <MainUserContentTab>
       <CardWhiteShadow>
@@ -211,6 +214,9 @@ export const UserApi = ({
                     <TableCell align='left' sx={{ width: '20%' }}>
                       {t('api_secret')}
                     </TableCell>
+                    <TableCell align='left' sx={{ width: '10%' }}>
+                      {t('exchange')}
+                    </TableCell>
                     <TableCell align='left' sx={{ width: '20%' }}>
                       {t('passphrase')}
                     </TableCell>
@@ -257,10 +263,11 @@ export const UserApi = ({
                         >
                           <Box style={{ paddingBottom: '20px' }}>
                             <Typography variant={'body2Semi' as any}>
-                              {RegexUtils.hiddenString(row.apiKey)}
+                              {FormatUtil.ellipsisAddress(row.apiKey)}
                             </Typography>
                           </Box>
                         </TableCell>
+
                         <TableCell
                           component='th'
                           scope='row'
@@ -294,6 +301,20 @@ export const UserApi = ({
                               )}
                             </IconButton>
                           </Stack>
+                        </TableCell>
+                        <TableCell
+                          component='th'
+                          scope='row'
+                          sx={{ width: '10%' }}
+                        >
+                          <Box style={{ paddingBottom: '20px' }}>
+                            <Typography
+                              variant={'body2Semi' as any}
+                              color={theme.palette.secondary.main}
+                            >
+                              {row?.exchangeType}
+                            </Typography>
+                          </Box>
                         </TableCell>
                         <TableCell
                           component='th'

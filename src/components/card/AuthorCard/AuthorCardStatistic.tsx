@@ -11,9 +11,7 @@ export const AuthorCardStatistic = ({
   userStatistic?: UserStatisticDto;
 }) => {
   const t = useTranslations('index');
-  const currentAum = userStatistic?.currentAum
-    ? FormatUtil.formatCurrency(userStatistic.currentAum)
-    : '0';
+  const currentAum = FormatUtil.formatCurrency(userStatistic?.currentAum, 0);
 
   return (
     <StyleBoxStatistic container spacing='16px'>

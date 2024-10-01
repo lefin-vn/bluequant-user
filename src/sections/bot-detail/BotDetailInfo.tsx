@@ -27,6 +27,7 @@ import { botAuthRequest, botRequest } from '@/request/bot.request';
 import { uploadAuthAPI } from '@/request/upload.request';
 import Constants from '@/utils/constant';
 import { fileUtil } from '@/utils/file';
+import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
 import { HelperUtil } from '@/utils/helper';
 import {
@@ -331,11 +332,13 @@ export const BotDetailInfo = ({
                   {t('total_aum')}
                 </Typography>
                 <Typography variant={'title1Semi' as any}>
-                  {bot?.botStatistic?.currentAum}
+                  {FormatUtil.formatCurrency(bot?.botStatistic?.currentAum)}
                 </Typography>
                 {botStatisticData?.aumOneMonth && (
                   <ValueDirectionMonthLabelShare
-                    percentage={Number(bot?.botStatistic?.aumOneMonth)}
+                    percentage={FormatUtil.formatPercentage(
+                      bot?.botStatistic?.aumOneMonth
+                    )}
                   />
                 )}
               </Stack>
@@ -345,12 +348,14 @@ export const BotDetailInfo = ({
                 <Typography variant={'body' as any}>
                   {t('returns_since_dob')}
                 </Typography>
-                <Typography
-                  variant={'title1Semi' as any}
-                >{`${bot?.botStatistic?.rSinceDOB}%`}</Typography>
+                <Typography variant={'title1Semi' as any}>
+                  {`${FormatUtil.formatPercentage(bot?.botStatistic?.rSinceDOB)} %`}
+                </Typography>
                 {bot?.botStatistic?.rOneMonth && (
                   <ValueDirectionMonthLabelShare
-                    percentage={bot?.botStatistic?.rOneMonth}
+                    percentage={FormatUtil.formatPercentage(
+                      bot?.botStatistic?.rOneMonth
+                    )}
                   />
                 )}
               </Stack>

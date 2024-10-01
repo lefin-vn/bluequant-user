@@ -20,7 +20,9 @@ export function AlphaDetailFeesChart() {
     feesAlphaDetailData
   ) as FeeChartInterface[];
   const oXAxisData = originalChartData.map((item) => item.timestamp);
-  const oYAxisData = originalChartData.map((item) => item.generated_fees);
+  const oYAxisData = originalChartData.map((item) =>
+    item.generated_fees.replace('-', '')
+  );
 
   const [xData, setXData] = useState<string[]>(oXAxisData.slice(-7));
   const [yData, setYData] = useState<string[]>(oYAxisData.slice(-7));

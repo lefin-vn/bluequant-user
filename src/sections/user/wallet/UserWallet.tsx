@@ -147,7 +147,7 @@ export function UserWallet({
                     component='span'
                   >
                     <span style={{ color: '#1976d2' }}>
-                      {FormatUtil.formatCurrency(usdtBalance)}{' '}
+                      {FormatUtil.formatCurrency(usdtBalance, 0)}
                     </span>
                     <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
                   </Typography>

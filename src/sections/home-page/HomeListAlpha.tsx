@@ -26,7 +26,7 @@ export const HomeListAlpha = ({ orderBy }: { orderBy: any }) => {
       const res = await alphaRequest.marketplace(params);
       setAlphas(res.data);
     } catch (e: any) {
-      await toast.error(e.data.message);
+      toast.error(e?.data?.message);
     } finally {
       setIsLoading(false);
     }
