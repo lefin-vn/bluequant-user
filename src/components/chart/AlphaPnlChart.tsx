@@ -66,6 +66,7 @@ function AlphaPnlChartComponent({
     pnlData?.map((item) => item?.timestamp),
     maxPoints
   );
+
   const oYAxisData = downSampleData(
     pnlData?.map((item) => item?.profit_and_loss),
     maxPoints

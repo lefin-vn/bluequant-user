@@ -31,13 +31,13 @@ import { useState } from 'react';
 import { HomeListBot } from './HomeLisBot';
 import { HomeListAlpha } from './HomeListAlpha';
 import { ITime } from '@/dto/storage-dto/storage.enum';
+import { HomeListTopMobile } from './HomeListTopMobile';
 
 export const HomeTopStatistic = () => {
   const t = useTranslations('index');
   const [orderBy, setOrderBy] = useState<ITime>(ITime.ONE_MONTH);
 
-  const { alphaMarketplace } = useAppSelector(getAlphaSlice);
-  const [stateToggle, setStateToggle] = useState<string | null>('bot');
+  const [stateToggle, setStateToggle] = useState<string>('bot');
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
@@ -46,12 +46,22 @@ export const HomeTopStatistic = () => {
     stateToggle === 'bot'
       ? GetBotPStatisticsSort.topReturns
       : GetAlphaPStatisticsSort.topReturns;
+  const convertOrderBy =
+    orderBy === ITime.ONE_MONTH
+      ? `${stateToggle}Statistic.rOneMonth`
+      : `${stateToggle}Statistic.rSinceDOB`;
+
   return (
-    <AppContainer sx={{ pt: 10 }} maxWidth='xl'>
+    <AppContainer sx={{ pt: isSmDown ? 5 : 10 }} maxWidth='xl'>
       <ChildPaddingContainer>
         <HomePageTitle>{t('top_performance')}</HomePageTitle>
         <HomepageDescription>{t('top_by_returns')}</HomepageDescription>
-        <Stack mt={3} mb={{ xs: 1.5, sm: 3 }} justifyContent='space-between'>
+        <Stack
+          mt={3}
+          mb={{ xs: 1.5, sm: 3 }}
+          justifyContent='space-between'
+          gap={isSmDown ? 2 : 0}
+        >
           <AppToggle
             width={isSmDown ? 181 : 297}
             data={BotAlphaToggleData(t)}
@@ -78,7 +88,7 @@ export const HomeTopStatistic = () => {
           </Stack>
         </Stack>
         <Hidden smUp>
-          <Box mb={3}>
+          <Box mb={1.5}>
             <RangeTimeToggle
               value={orderBy}
               onChange={setOrderBy}
@@ -90,26 +100,12 @@ export const HomeTopStatistic = () => {
         </Hidden>
         <Hidden smDown>
           {stateToggle === 'alpha' && (
-            <HomeListAlpha
-              orderBy={
-                orderBy === ITime.ONE_MONTH
-                  ? 'alphaStatistic.rOneMonth'
-                  : 'alphaStatistic.rSinceDOB'
-              }
-            />
+            <HomeListAlpha orderBy={convertOrderBy} />
           )}
-          {stateToggle === 'bot' && (
-            <HomeListBot
-              orderBy={
-                orderBy === ITime.ONE_MONTH
-                  ? 'botStatistic.rOneMonth'
-                  : 'botStatistic.rSinceDOB'
-              }
-            />
-          )}
+          {stateToggle === 'bot' && <HomeListBot orderBy={convertOrderBy} />}
         </Hidden>
         <Hidden smUp>
-          <SwiperAlphaCardMobile alphas={alphaMarketplace?.data} />
+          <HomeListTopMobile type={stateToggle} orderBy={convertOrderBy} />
         </Hidden>
       </ChildPaddingContainer>
     </AppContainer>

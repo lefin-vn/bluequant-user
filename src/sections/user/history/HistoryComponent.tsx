@@ -12,6 +12,8 @@ import {
   UserSubTabContainer,
 } from '../styles/user-component-style';
 import { UserActionHistories } from './UserActionHistories';
+import { EmptyData } from '@/components/EmptyData';
+import { CardWhiteShadow } from '@/components/card/Card';
 
 type Props = {
   userInfo: UserDto;
@@ -57,6 +59,13 @@ export const HistoryComponent = ({ userInfo }: Props) => {
       <MainUserContentTab>
         <HistoryContainer maxWidth='xl'>
           {exchangeTab === HistoryTab.USER && <UserActionHistories />}
+          {exchangeTab !== HistoryTab.USER && (
+            <>
+              <CardWhiteShadow mt={1} sx={{ paddingY: 3 }}>
+                <EmptyData />
+              </CardWhiteShadow>
+            </>
+          )}
         </HistoryContainer>
       </MainUserContentTab>
     </Fragment>

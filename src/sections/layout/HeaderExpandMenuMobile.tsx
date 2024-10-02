@@ -8,8 +8,29 @@ import { useAppSelector } from '@/redux/store';
 import { FormatUtil } from '@/utils/format';
 import { HelperUtil } from '@/utils/helper';
 import CloseIcon from '@mui/icons-material/Close';
-import { Button, Drawer, Stack, drawerClasses, styled } from '@mui/material';
+import {
+  Button,
+  Drawer,
+  ListItemIcon,
+  ListItemText,
+  Stack,
+  drawerClasses,
+  styled,
+  Box,
+  popoverClasses,
+  Popover,
+  ListItemButton,
+  SxProps,
+  listItemIconClasses,
+  typographyClasses,
+} from '@mui/material';
 import { useTranslations } from 'next-intl';
+import SmartToyIcon from '@mui/icons-material/SmartToy';
+import { useState } from 'react';
+import { IntLink } from '@/navigation';
+import InsertChartIcon from '@mui/icons-material/InsertChart';
+import { IThemeCustom } from '../theme/theme';
+import AddIcon from '@mui/icons-material/Add';
 
 const BoxFour = styled('div')(({ theme }) => ({
   borderRadius: 16,
@@ -45,15 +66,43 @@ const ExpandMenuMobile = styled(Drawer)(({ theme }) => ({
     width: `100%`,
   },
 }));
+
+const PopoverUserMenuItem = styled(ListItemButton)(({ theme }) => ({
+  padding: 5,
+  [`& .${listItemIconClasses.root}`]: {
+    minWidth: 32,
+  } as SxProps,
+  [`& .${typographyClasses.root}`]: {
+    ...(theme as IThemeCustom).typography.bodyRegular,
+    color: '#282736',
+  },
+})) as typeof ListItemButton;
+
+const PopoverUserAnchor = styled(Popover)(({ theme }) => ({
+  zIndex: `9999 !important`,
+  [`& .${popoverClasses.paper}`]: {
+    width: 220,
+    boxShadow: 'rgba(0, 0, 0, 0.2) 0px 6px 32px',
+    borderRadius: 12,
+  } as SxProps,
+}));
+
 export function HeaderExpandMenu({ visible, onClose }) {
   const t = useTranslations('index');
 
+  const [openCreateMenu, setOpenCreateDrawer] =
+    useState<HTMLButtonElement | null>(null);
+
   const {
-    handleOpen: openExpandMenuMobile,
-    handleClose: closeExpandMenuMobile,
+    open: isOpenCreate,
+    handleOpen: openCreate,
+    handleClose: closeCreate,
   } = useVisible();
 
-  const { wallet, status } = useAppSelector(getWalletSlice);
+  const { wallet } = useAppSelector(getWalletSlice);
+
+  const open = Boolean(openCreateMenu);
+  const id = open ? 'submit-popover' : undefined;
 
   return (
     <ExpandMenuMobile
@@ -62,15 +111,14 @@ export function HeaderExpandMenu({ visible, onClose }) {
       onClose={onClose}
       disableScrollLock
     >
-      <BoxFour sx={{ position: 'relative' }}>
+      <BoxFour sx={{ position: 'relative', height: '100%' }}>
         <Stack
           direction='row'
           justifyContent='right'
           sx={{ marginTop: `24px`, marginRight: `16px` }}
         >
-          <div onClick={closeExpandMenuMobile}>
+          <div onClick={onClose}>
             <CloseIcon
-              onClick={onClose}
               sx={{
                 borderRadius: `8px`,
                 width: 24,
@@ -127,7 +175,7 @@ export function HeaderExpandMenu({ visible, onClose }) {
         )}
 
         <Stack
-          marginTop={10}
+          marginTop={5}
           direction='column'
           justifyContent='center'
           alignItems='center'
@@ -145,7 +193,7 @@ export function HeaderExpandMenu({ visible, onClose }) {
               textDecoration: 'none',
               fontSize: 25,
             }}
-            href='/bot'
+            href='/bot-marketplaces'
           >
             <b>Bot</b>
           </NavigationLink>
@@ -156,32 +204,58 @@ export function HeaderExpandMenu({ visible, onClose }) {
             <b> Alpha</b>
           </NavigationLink>
         </Stack>
-        <Stack justifyContent='center' alignItems='center'>
-          <NavigationLink
-            href={'/create-alpha'}
-            style={{
-              textDecoration: 'none',
-              color: 'unset',
+        <Box
+          sx={{
+            padding: 6,
+            bottom: 0,
+            position: 'absolute',
+            width: '100%',
+          }}
+        >
+          <Button
+            onClick={(e) => {
+              setOpenCreateDrawer(e.currentTarget);
+              HelperUtil.checkLogin(openCreate);
             }}
+            fullWidth
+            aria-describedby={id}
+            className='custom'
+            variant='outlined'
+            endIcon={<AddIcon color='primary' />}
           >
-            <Button
-              onClick={() =>
-                HelperUtil.checkLogin(() => {
-                  closeExpandMenuMobile;
-                })
-              }
-              className='custom'
-              variant='outlined'
-              sx={{
-                width: '100%',
-                marginTop: 5,
-                height: 50,
-              }}
-            >
-              {t('create_new_alpha')}
-            </Button>
-          </NavigationLink>
-        </Stack>
+            {t('submit')}
+          </Button>
+        </Box>
+        <PopoverUserAnchor
+          id={id}
+          open={isOpenCreate}
+          anchorEl={openCreateMenu}
+          onClose={closeCreate}
+          disableScrollLock
+          anchorOrigin={{
+            vertical: 'top',
+            horizontal: 'right',
+          }}
+          transformOrigin={{
+            vertical: 'bottom',
+            horizontal: 'right',
+          }}
+        >
+          <Box p={2}>
+            <PopoverUserMenuItem LinkComponent={IntLink} href='/create-alpha'>
+              <ListItemIcon>
+                <AppSvgIcon width={24} height={24} icon={<InsertChartIcon />} />
+              </ListItemIcon>
+              <ListItemText>{t('submit_val', { value: 'alpha' })}</ListItemText>
+            </PopoverUserMenuItem>
+            <PopoverUserMenuItem LinkComponent={IntLink} href='/create-bot'>
+              <ListItemIcon>
+                <AppSvgIcon width={24} height={24} icon={<SmartToyIcon />} />
+              </ListItemIcon>
+              <ListItemText>{t('submit_val', { value: 'bot' })}</ListItemText>
+            </PopoverUserMenuItem>
+          </Box>
+        </PopoverUserAnchor>
       </BoxFour>
     </ExpandMenuMobile>
   );

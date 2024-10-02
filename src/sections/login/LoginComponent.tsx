@@ -20,9 +20,11 @@ import {
   Box,
   Button,
   Stack,
+  Theme,
   Typography,
   buttonClasses,
   styled,
+  useMediaQuery,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
@@ -131,12 +133,14 @@ export default function LoginComponent() {
     status !== WalletStatus.PAGE_NOT_LOADED &&
     (status === WalletStatus.LOADING || loadingSignMessage);
 
+  const smDown = useMediaQuery((theme: Theme) => theme.breakpoints.down('sm'));
   return (
     <Stack
       sx={{ minHeight: '100vh' }}
       alignItems='center'
       justifyContent='center'
       direction='column'
+      padding={smDown ? 2 : 0}
     >
       <Image
         src='/images/logo-horizontal.png'
