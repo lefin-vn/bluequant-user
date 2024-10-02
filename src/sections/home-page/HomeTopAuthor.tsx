@@ -29,7 +29,7 @@ export const HomeTopAuthor = () => {
     <AppContainer sx={{ pt: isSmDown ? 10 : 32 }} maxWidth='xl'>
       <ChildPaddingContainer>
         <HomePageTitle>{t('top_author')}</HomePageTitle>
-        <Stack my={3} justifyContent='space-between'>
+        <Stack my={3} justifyContent='space-between' gap={isSmDown ? 2 : 0}>
           <AppToggle
             width={isSmDown ? 181 : 297}
             data={TopAuthorToggleData(t)}

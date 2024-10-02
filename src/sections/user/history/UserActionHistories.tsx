@@ -11,6 +11,7 @@ import { GenerateUtil } from '@/utils/generate';
 import {
   Avatar,
   Box,
+  LinearProgress,
   Paper,
   Stack,
   Table,
@@ -35,12 +36,12 @@ export function UserActionHistories() {
 
   return (
     <Box marginTop={3}>
-      <AppBackdrop isLoading={isLoading} />
       <CardWhiteShadow mt={1} sx={{ paddingY: 3 }}>
         <Stack gap={3} flexDirection='column'>
           <Typography variant={'h5' as any} component='span'>
             {t('history')}
           </Typography>
+          {isLoading && <LinearProgress sx={{ marginBottom: 1 }} />}
           <TableContainer className='app-table' component={Paper}>
             <Table sx={{ minWidth: 900 }} aria-label='simple table'>
               {histories.data && histories?.data.length > 0 ? (

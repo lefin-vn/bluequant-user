@@ -3,11 +3,7 @@ import { BotStatisticDto } from '@/dto/bot-dto/bot-dto';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { AlphaCard } from '../card/AlphaCard';
 import { BotCard } from '@/sections/bot-list/BotCard';
-
-export enum listDataProps {
-  Alpha = 'Alpha',
-  Bot = 'Bot',
-}
+import { listDataProps } from './SwiperManyRow';
 
 export const TypeCardComponent = ({
   type,

@@ -5,12 +5,10 @@ import {
   ChildPaddingContainer,
 } from '@/components/card/Container';
 import { NavigationLink } from '@/components/NavigationLink';
-import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
+import { listDataProps } from '@/components/swiper/SwiperManyRow';
 import { AppToggle } from '@/components/toggle/AppToggle';
 import { ValuableToggleData } from '@/components/toggle/ValuableToggle';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
-import { getAlphaSlice } from '@/redux/slices/alpha-slice';
-import { useAppSelector } from '@/redux/store';
 import {
   HomePageTitle,
   HomepageDescription,
@@ -19,11 +17,11 @@ import { Button, Hidden, Stack, Theme, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { HomeListAlpha } from './HomeListAlpha';
+import { HomeListTopMobile } from './HomeListTopMobile';
 
 export const HomeMostValuable = () => {
   const t = useTranslations('index');
-  const { alphaMarketplace } = useAppSelector(getAlphaSlice);
-  const [stateToggle, setStateToggle] = useState<string | null>(
+  const [stateToggle, setStateToggle] = useState<string>(
     GetAlphaPStatisticsSort.topPrice
   );
 
@@ -32,11 +30,16 @@ export const HomeMostValuable = () => {
   );
 
   return (
-    <AppContainer sx={{ py: 10 }} maxWidth='xl'>
+    <AppContainer sx={{ py: isSmDown ? 5 : 10 }} maxWidth='xl'>
       <ChildPaddingContainer>
         <HomePageTitle>{t('top_valuable')}</HomePageTitle>
         <HomepageDescription>{t('top_by_price_earnings')}</HomepageDescription>
-        <Stack mt={3} mb={{ xs: 1.5, sm: 3 }} justifyContent='space-between'>
+        <Stack
+          mt={3}
+          mb={{ xs: 1.5, sm: 3 }}
+          justifyContent='space-between'
+          gap={isSmDown ? 2 : 0}
+        >
           {/* <ValuableToggle
             width={isSmDown ? 181 : 297}
             setStateToggle={setStateToggle}
@@ -58,7 +61,7 @@ export const HomeMostValuable = () => {
           <HomeListAlpha orderBy={stateToggle as GetAlphaPStatisticsSort} />
         </Hidden>
         <Hidden smUp>
-          <SwiperAlphaCardMobile alphas={alphaMarketplace?.data} />
+          <HomeListTopMobile type={listDataProps.Alpha} orderBy={stateToggle} />
         </Hidden>
       </ChildPaddingContainer>
     </AppContainer>

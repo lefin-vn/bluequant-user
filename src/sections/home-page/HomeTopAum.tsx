@@ -21,12 +21,13 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { HomeListBot } from './HomeLisBot';
 import { HomeListAlpha } from './HomeListAlpha';
+import { HomeListTopMobile } from './HomeListTopMobile';
 
 export const HomeTopAum = () => {
   const t = useTranslations('index');
 
   const { alphaMarketplace } = useAppSelector(getAlphaSlice);
-  const [stateToggle, setStateToggle] = useState<string | null>('bot');
+  const [stateToggle, setStateToggle] = useState<string>('bot');
 
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
@@ -36,11 +37,16 @@ export const HomeTopAum = () => {
       ? GetBotPStatisticsSort.topAum
       : GetAlphaPStatisticsSort.topAum;
   return (
-    <AppContainer sx={{ pt: 10 }} maxWidth='xl'>
+    <AppContainer sx={{ pt: isSmDown ? 5 : 10 }} maxWidth='xl'>
       <ChildPaddingContainer>
         <HomePageTitle>{t('top_popular')}</HomePageTitle>
         <HomepageDescription>{t('top_by_aum')}</HomepageDescription>
-        <Stack mt={3} mb={{ xs: 1.5, sm: 3 }} justifyContent='space-between'>
+        <Stack
+          mt={3}
+          mb={{ xs: 1.5, sm: 3 }}
+          justifyContent='space-between'
+          gap={isSmDown ? 2 : 0}
+        >
           <AppToggle
             width={isSmDown ? 181 : 297}
             data={BotAlphaToggleData(t)}
@@ -65,7 +71,10 @@ export const HomeTopAum = () => {
           )}
         </Hidden>
         <Hidden smUp>
-          <SwiperAlphaCardMobile alphas={alphaMarketplace?.data} />
+          <HomeListTopMobile
+            type={stateToggle}
+            orderBy={`${stateToggle}Statistic.currentAum`}
+          />
         </Hidden>
       </ChildPaddingContainer>
     </AppContainer>

@@ -590,7 +590,10 @@ export const FormSearchAlphas = ({
         <DividerFilter />
         <Stack spacing={2}>
           <ClearBtn
-            onClick={() => formik.resetForm()}
+            onClick={() => {
+              formik.resetForm();
+              toggleBtnFilter();
+            }}
             className={
               !(formik.isValid && formik.dirty) ? 'disabled-pointer ' : ''
             }
@@ -604,7 +607,10 @@ export const FormSearchAlphas = ({
             fullWidth
             className='custom'
             variant='contained'
-            onClick={debounce(() => formik.handleSubmit(), 300)}
+            onClick={debounce(() => {
+              formik.handleSubmit();
+              toggleBtnFilter();
+            }, 300)}
           >
             {t('apply')}
           </Button>

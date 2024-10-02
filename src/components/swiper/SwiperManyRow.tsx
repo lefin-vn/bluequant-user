@@ -6,8 +6,8 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { TypeCardComponent } from './SwiperTypeCard';
 
 export enum listDataProps {
-  Alpha = 'Alpha',
-  Bot = 'Bot',
+  Alpha = 'alpha',
+  Bot = 'bot',
 }
 
 export const SwiperManyRow = ({
@@ -27,8 +27,14 @@ export const SwiperManyRow = ({
         listData?.map((current, index, array) => {
           if (index % numberRow == 0) {
             return (
-              <SwiperSlide>
-                <Stack flexDirection='column' gap={spaceBetween}>
+              <SwiperSlide
+                style={{
+                  height: 'auto',
+                  paddingBottom: spaceBetween,
+                  paddingTop: spaceBetween,
+                }}
+              >
+                <Stack flexDirection='column' gap={spaceBetween} height='100%'>
                   {React.Children.toArray(
                     Array.from({ length: numberRow }).map((_, i) => {
                       const currentIndex = index + i;
