@@ -43,9 +43,9 @@ export class FormatUtil {
   static ellipsisAddress = (address: string) =>
     FormatUtil.ellipsisCenter(address, 6, 6);
 
-  static convertCurrency = (value: number) => {
+  static convertCurrency = (value: number, defaultValue: number = 0) => {
     if (value > 1 || value < -1) return FormatUtil.formatCurrency(value);
-    else return value.toFixed(5);
+    else return value ? value.toFixed(5) : defaultValue.toFixed(5);
   };
   static formatNumberWithLimit = (num: number, limit: number) => {
     const numStr = num.toString();

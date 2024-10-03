@@ -68,25 +68,34 @@ export function useFetchAlphaList(
   };
 
   const handleChangeSort = (orderBy: GetAlphaPStatisticsSort) => {
-    fetchAlphaList({
-      orderBy,
-      sortBy: Sort.DESC,
-      page: 0,
-    });
+    fetchAlphaList(
+      {
+        orderBy,
+        sortBy: Sort.DESC,
+        page: 0,
+      },
+      apiType
+    );
   };
 
   const handleChangeStatus = (status: AlphaStatus) => {
-    fetchAlphaList({
-      status,
-      page: 0,
-    });
+    fetchAlphaList(
+      {
+        status,
+        page: 0,
+      },
+      apiType
+    );
   };
 
   const handleChangePage = (page: number) => {
-    fetchAlphaList({
-      ...paramsGetAlphaMarketplace,
-      page: page - 1,
-    });
+    fetchAlphaList(
+      {
+        ...paramsGetAlphaMarketplace,
+        page: page - 1,
+      },
+      apiType
+    );
   };
 
   const formik = useFormik({

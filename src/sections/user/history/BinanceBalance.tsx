@@ -60,7 +60,7 @@ export const BinanceBalance = () => {
               component='span'
             >
               <span style={{ color: 'rgb(25, 118, 210)' }}>
-                {` ${FormatUtil.formatCurrency(balanceUSDT?.free)} `}
+                {` ${FormatUtil.formatCurrency(balanceUSDT?.free, 0)} `}
               </span>
               <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
             </Typography>

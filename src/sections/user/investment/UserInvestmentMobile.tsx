@@ -1,12 +1,21 @@
+import { AppBackdrop } from '@/components/AppBackdrop';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { AppModal } from '@/components/modal/AppModal';
+import { AppPagination } from '@/components/Pagination';
+import { AppToggle } from '@/components/toggle/AppToggle';
+import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import { BotUserStatistics } from '@/dto/bot-dto/bot-dto';
+import { BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
+import { UserDto } from '@/dto/user-dto/user-dto';
+import { IExchangeTYPE } from '@/dto/user-dto/user.enum';
 import { useFetchBotTransaction } from '@/hooks/fetch/use-fetch-bot-transaction';
 import { useVisible } from '@/hooks/use-visible';
+import { useIntlRouter } from '@/navigation';
 import { getBotSlice, getBotTransactionStart } from '@/redux/slices/bot-slice';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { botAuthRequest } from '@/request/bot.request';
+import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
 import {
@@ -19,9 +28,13 @@ import {
   styled,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React, { useState } from 'react';
+import React, { Fragment, useState } from 'react';
 import { toast } from 'react-toastify';
 import { IThemeCustom } from '../../theme/theme';
+import {
+  MainUserContentTab,
+  UserSubTabContainer,
+} from '../styles/user-component-style';
 import {
   BtnModalCancel,
   BtnModalSave,
@@ -36,17 +49,19 @@ import {
   TitleTotal,
 } from '../styles/user-investment-mobile-style';
 import { RenderStatusContent } from './UserInvestmentStatusContent';
-import { AppPagination } from '@/components/Pagination';
-import { AppBackdrop } from '@/components/AppBackdrop';
-import { BotTransactionAction } from '@/dto/bot-dto/bot.enum';
-import { UserDto } from '@/dto/user-dto/user-dto';
 
 const LabelLastSevenDay = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.title2Semi,
-  marginTop: 12,
-  marginBottom: 24,
+  marginTop: 4,
+  marginBottom: 4,
 })) as typeof Typography;
-export function UserInvestmentMobile({ userInfo }: { userInfo: UserDto }) {
+export function UserInvestmentMobile({
+  userInfo,
+  isMyProfile,
+}: {
+  userInfo: UserDto;
+  isMyProfile: boolean;
+}) {
   const t = useTranslations('index');
   const [status, setStatus] = React.useState('all');
   const [inputValueCapital, setInputValueCapital] = useState('');
@@ -123,133 +138,184 @@ export function UserInvestmentMobile({ userInfo }: { userInfo: UserDto }) {
     setBot(bot);
   };
 
-  return (
-    <Box>
-      <AppBackdrop isLoading={isLoading} />
+  const route = useIntlRouter();
+  const onChangeExchangeTab = (valueParam) => {
+    const relativePathUrl = isMyProfile
+      ? `/my-profile`
+      : `${GenerateUtil.genUserUrl(userInfo)}`;
 
-      <CardWhiteShadow py={3}>
-        <Stack flexDirection='column' gap={3}>
-          <TitleTotal component='span'>{t('total_invest')}</TitleTotal>
-          <LabelAmount>
-            {FormatUtil.convertCurrency(totalInvest) || 0} USDT
-          </LabelAmount>
-        </Stack>
-      </CardWhiteShadow>
-      <Typography mt={3} variant={'h5' as any}>
-        {t('invest')}
-      </Typography>
-      <Stack marginTop={1.5}>
-        <Select
-          sx={{
-            flex: 1,
+    route.push(
+      `${relativePathUrl}?tab=INVESTMENT&exchangeTab=${valueParam}`,
+      {}
+    );
+  };
+
+  return (
+    <Fragment>
+      <UserSubTabContainer gap={2}>
+        <AppToggle
+          width={120}
+          onChange={onChangeExchangeTab}
+          defaultValue={IExchangeTYPE.BINANCE}
+          data={{
+            ariaLabel: 'user alpha tab toggle',
+            options: [{ value: IExchangeTYPE.BINANCE, label: t('binance') }],
           }}
-          type='select'
-          value={status}
-          onChange={handleChangeSelectStatus}
-          defaultValue='all'
-        >
-          <MenuItem value='all'>{t('all_status')}</MenuItem>
-          <MenuItem value='Running'>{t('running')}</MenuItem>
-          <MenuItem value='Stoped'>{t('stoped')}</MenuItem>
-        </Select>
-      </Stack>
-      <Stack mt={3} gap={1.5} flexDirection='column'>
-        {React.Children.toArray(
-          botTransactions.data.map((item) => (
-            <CardWhiteShadow borderRadius={0}>
-              <Box>
-                <Stack justifyContent='space-between'>
-                  <Stack gap={0.4} flexDirection='column'>
-                    <Typography variant={'body2Semi' as any} component='span'>
-                      {item.bot?.name}
-                    </Typography>
-                    <Typography variant={'body2' as any} component='span'>
-                      {`${t('last')} ${item.lastSevenDays}`}
-                    </Typography>
-                  </Stack>
-                  <Stack gap={1.5} flexDirection='column'>
-                    <TitleAmount>{`(USDT) ${item.totalDeposit}`}</TitleAmount>
-                    <Box>
-                      <ChipStatus label={item.status} className={item.status} />
-                    </Box>
-                  </Stack>
-                </Stack>
-                <LabelLastSevenDay
-                  variant={'title2Semi' as any}
-                  component='p'
-                  color={Number(item.lastSevenDays) < 0 ? '#D2311B' : '#0F8A6F'}
-                >
-                  {Number(item.lastSevenDays) < 0
-                    ? `-${Math.abs(Number(item.lastSevenDays))}%`
-                    : `+${Math.abs(Number(item.lastSevenDays))}%`}
-                </LabelLastSevenDay>
-                <Stack gap={1.2}>
-                  <RenderStatusContent
-                    status={item.status}
-                    t={t}
-                    handleUpdateStatus={(value) =>
-                      handleUpdateStatus(item?.bot?.id, value)
-                    }
-                    handleOpenAjustInvestment={() =>
-                      handleOpenAjustInvestment(item)
-                    }
-                  />
-                </Stack>
-              </Box>
-            </CardWhiteShadow>
-          ))
-        )}
-        {!!botTransactions?.meta?.itemCount && (
-          <AppPagination
-            callbackChangePage={handleChangePage}
-            count={botTransactions.meta.pageCount}
-            page={botTransactions.meta.page + 1}
-          />
-        )}
-      </Stack>
-      <AppModal width={380} open={editCapital} onClose={handleCloseEditCapital}>
-        <Box>
+        />
+      </UserSubTabContainer>
+      <MainUserContentTab>
+        <AppBackdrop isLoading={isLoading} />
+
+        <CardWhiteShadow py={3}>
           <Stack flexDirection='column' gap={3}>
-            <Typography variant={'h5' as any} component='p' align='center'>
-              {t('deposit_val', { value: '' })}
-            </Typography>
+            <TitleTotal component='span'>{t('total_invest')}</TitleTotal>
+            <LabelAmount>
+              {FormatUtil.convertCurrency(totalInvest, 0)}
+              <span style={{ color: 'rgb(69,100,132)' }}>{`  USDT`}</span>
+            </LabelAmount>
+          </Stack>
+        </CardWhiteShadow>
+        <Typography mt={3} variant={'h5' as any}>
+          {t('invest')}
+        </Typography>
+        <Stack marginTop={1.5}>
+          <Select
+            sx={{
+              flex: 1,
+            }}
+            type='select'
+            value={status}
+            onChange={handleChangeSelectStatus}
+            defaultValue='all'
+          >
+            <MenuItem value='all'>{t('all_status')}</MenuItem>
+            <MenuItem value={BotTransactionStatus.RUNNING}>
+              {t('running')}
+            </MenuItem>
+            <MenuItem value={BotTransactionStatus.STOPPED}>
+              {t('stoped')}
+            </MenuItem>
+          </Select>
+        </Stack>
+        <Stack mt={3} gap={1.5} flexDirection='column'>
+          {React.Children.toArray(
+            botTransactions.data?.map((item) => (
+              <CardWhiteShadow borderRadius={0}>
+                <Box>
+                  <Stack justifyContent='space-between'>
+                    <Stack
+                      flexDirection='column'
+                      justifyContent='space-between'
+                    >
+                      <Typography variant={'body2Semi' as any} component='span'>
+                        {item.bot?.name}
+                      </Typography>
+                      <AppTooltip title={t('last_run')}>
+                        <Typography variant={'body2' as any} component='span'>
+                          {`${FormatUtil.formatDate(
+                            item.lastDateRun,
+                            Constants.formatDateTime
+                          )}`}
+                        </Typography>
+                      </AppTooltip>
+                    </Stack>
+                    <Stack gap={1} flexDirection='column'>
+                      <TitleAmount>{`(USDT) ${item.totalDeposit}`}</TitleAmount>
+                      <Box>
+                        <ChipStatus
+                          label={item.status}
+                          className={item.status}
+                        />
+                      </Box>
+                    </Stack>
+                  </Stack>
+                  <AppTooltip title={t('last_7_days')}>
+                    <LabelLastSevenDay
+                      variant={'body2' as any}
+                      component='div'
+                      color={
+                        Number(item.lastSevenDays) < 0 ? '#D2311B' : '#0F8A6F'
+                      }
+                    >
+                      {Number(item.lastSevenDays) < 0
+                        ? `-${Math.abs(Number(item.lastSevenDays || 0))}%`
+                        : `+${Math.abs(Number(item.lastSevenDays || 0))}%`}
+                    </LabelLastSevenDay>
+                  </AppTooltip>
+                  {isMyProfile && (
+                    <Stack gap={1.2}>
+                      <RenderStatusContent
+                        status={item.status}
+                        t={t}
+                        handleUpdateStatus={(value) =>
+                          handleUpdateStatus(item?.bot?.id, value)
+                        }
+                        handleOpenAjustInvestment={() =>
+                          handleOpenAjustInvestment(item)
+                        }
+                      />
+                    </Stack>
+                  )}
+                </Box>
+              </CardWhiteShadow>
+            ))
+          )}
+          {!!botTransactions?.meta?.itemCount && (
+            <AppPagination
+              callbackChangePage={handleChangePage}
+              count={botTransactions.meta.pageCount}
+              page={botTransactions.meta.page + 1}
+            />
+          )}
+        </Stack>
+        <AppModal
+          width={380}
+          open={editCapital}
+          onClose={handleCloseEditCapital}
+        >
+          <Box>
             <Stack flexDirection='column' gap={3}>
-              <LabelNameBot>{bot?.bot?.name}</LabelNameBot>
-              <Stack flexDirection='column' gap={1.5}>
-                <Stack justifyContent='space-between'>
-                  <LabelMount>{t('amount')}</LabelMount>
-                  <LabelBalance>
-                    {t('balance_val', { value: usdtBalance })}
-                  </LabelBalance>
-                </Stack>
-                <Stack
-                  borderRadius={1.5}
-                  border='2px solid rgba(42, 133, 255, 0.25)'
-                >
-                  <LabelModalInput>USDT</LabelModalInput>
-                  <CapitalModalInput
-                    value={inputValueCapital}
-                    onChange={handleChangeCapital}
-                    type='number'
-                  ></CapitalModalInput>
+              <Typography variant={'h5' as any} component='p' align='center'>
+                {t('deposit_val', { value: '' })}
+              </Typography>
+              <Stack flexDirection='column' gap={3}>
+                <LabelNameBot>{bot?.bot?.name}</LabelNameBot>
+                <Stack flexDirection='column' gap={1.5}>
+                  <Stack justifyContent='space-between'>
+                    <LabelMount>{t('amount')}</LabelMount>
+                    <LabelBalance>
+                      {t('balance_val', { value: usdtBalance })}
+                    </LabelBalance>
+                  </Stack>
+                  <Stack
+                    borderRadius={1.5}
+                    border='2px solid rgba(42, 133, 255, 0.25)'
+                  >
+                    <LabelModalInput>USDT</LabelModalInput>
+                    <CapitalModalInput
+                      value={inputValueCapital}
+                      onChange={handleChangeCapital}
+                      type='number'
+                    ></CapitalModalInput>
+                  </Stack>
                 </Stack>
               </Stack>
+              <Stack gap={2} justifyContent='center'>
+                <BtnModalCancel onClick={handleCloseEditCapital}>
+                  {t('cancel')}
+                </BtnModalCancel>
+                <BtnModalSave
+                  variant='contained'
+                  disabled={!inputValueCapital}
+                  onClick={handleDeposit}
+                >
+                  {t('save')}
+                </BtnModalSave>
+              </Stack>
             </Stack>
-            <Stack gap={2} justifyContent='center'>
-              <BtnModalCancel onClick={handleCloseEditCapital}>
-                {t('cancel')}
-              </BtnModalCancel>
-              <BtnModalSave
-                variant='contained'
-                disabled={!inputValueCapital}
-                onClick={handleDeposit}
-              >
-                {t('save')}
-              </BtnModalSave>
-            </Stack>
-          </Stack>
-        </Box>
-      </AppModal>
-    </Box>
+          </Box>
+        </AppModal>
+      </MainUserContentTab>
+    </Fragment>
   );
 }

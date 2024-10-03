@@ -191,7 +191,7 @@ export function Header({ height }) {
                   </Stack>
                 </Hidden>
               </Stack>
-              <Hidden smDown>
+              {/* <Hidden smDown>
                 <Box>
                   <InputSearch sx={{ width: 350 }}>
                     <SearchIconWrapper>
@@ -208,7 +208,7 @@ export function Header({ height }) {
                     />
                   </InputSearch>
                 </Box>
-              </Hidden>
+              </Hidden> */}
             </AppGrid>
             {status != WalletStatus.LOADING && (
               <AppGrid lg={5} md={4} display='flex' justifyContent='flex-end'>

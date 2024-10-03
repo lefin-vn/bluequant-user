@@ -27,6 +27,7 @@ import { useIntlRouter } from '@/navigation';
 import { useSearchParams } from 'next/navigation';
 import { IExchangeTYPE } from '@/dto/user-dto/user.enum';
 import { BinanceBalance } from '../history/BinanceBalance';
+import { GenerateUtil } from '@/utils/generate';
 
 const TitleTotal = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -83,8 +84,15 @@ export function UserInvestment({
     0
   );
 
+  const relativePathUrl = isMyProfile
+    ? `/my-profile`
+    : `${GenerateUtil.genUserUrl(userInfo)}`;
+
   const onChangeExchangeTab = (valueParam) => {
-    route.push(`/my-profile?tab=EXCHANGE&exchangeTab=${valueParam}`, {});
+    route.push(
+      `${relativePathUrl}?tab=INVESTMENT&exchangeTab=${valueParam}`,
+      {}
+    );
   };
   return (
     <Fragment>

@@ -64,7 +64,6 @@ export function UserOverviewTopBot({ isMyProfile }) {
         <BoxSwiperHorizontal>
           <Swiper
             slidesPerView='auto'
-            autoHeight
             slidesOffsetBefore={16}
             spaceBetween={16}
           >
@@ -72,7 +71,10 @@ export function UserOverviewTopBot({ isMyProfile }) {
               <EmptyData />
             ) : (
               botList?.data?.map((item, index) => (
-                <SwiperSlide key={index}>
+                <SwiperSlide
+                  key={index}
+                  style={{ height: 'auto', boxSizing: 'border-box' }}
+                >
                   <BotCard bot={item} isMyProfile={isMyProfile} isOverview />
                 </SwiperSlide>
               ))

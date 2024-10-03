@@ -45,6 +45,7 @@ import { BotPnlChart } from '../../components/chart/BotPnlChart';
 import { AppGrid } from '../../components/Grid';
 import { IThemeCustom } from '../theme/theme';
 import { IconFavoriteBot } from './IconFarvoiteBot';
+import { AppTooltip } from '@/components/tooltip/AppTooltip';
 
 const StyleBotCard = styled(CardWhiteShadow)(({ theme }) => ({
   height: '100%',
@@ -220,9 +221,16 @@ export function BotCard({
           flexDirection={'column'}
           display={'flex'}
         >
-          <BotValueTypography component='div'>
-            {`${FormatUtil.formatCurrency(botStatistic?.currentAum)} USDT`}
-          </BotValueTypography>
+          <AppTooltip
+            title={`${FormatUtil.formatCurrency(botStatistic?.currentAum, 0)} USDT`}
+            arrow
+            className='primary'
+          >
+            <BotValueTypography component='div'>
+              {`${FormatUtil.formatCurrency(botStatistic?.currentAum, 0)}$`}
+            </BotValueTypography>
+          </AppTooltip>
+
           <BotValueDesTypography component='label'>
             {t('current_aum')}
           </BotValueDesTypography>
@@ -231,7 +239,7 @@ export function BotCard({
 
       {(haveOwned || haveCopied) && isMyProfile && !isOverview && (
         <AppGrid mb={2} container>
-          <AppGrid sm={6}>
+          <AppGrid xs={6}>
             <Box>
               <Typography sx={{ fontWeight: 400, fontSize: '12px' }}>
                 {t('status')}
@@ -258,7 +266,7 @@ export function BotCard({
             </Box>
           </AppGrid>
 
-          <AppGrid sm={6}>
+          <AppGrid xs={6}>
             <Box
               sx={{
                 display: 'inline-block',

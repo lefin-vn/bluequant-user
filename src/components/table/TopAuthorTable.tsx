@@ -164,24 +164,24 @@ export function TopAuthorTable({
                   />
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  <Typography>{`${FormatUtil.formatCurrency(row.botAum)} USDT`}</Typography>
+                  <Typography>{`${FormatUtil.formatCurrency(row.botAum, 0)} USDT`}</Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
                   <Typography>
-                    {`${FormatUtil.formatCurrency(row.alphaAum)} USDT`}
+                    {`${FormatUtil.formatCurrency(row.alphaAum, 0)} USDT`}
                   </Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
                   <Typography>
-                    {`${FormatUtil.formatCurrency(row.currentAum)} USDT`}
+                    {`${FormatUtil.formatCurrency(row.currentAum, 0)} USDT`}
                   </Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  <Typography>{`${FormatUtil.formatCurrency(row.cumulativeGeneratedFee)} USDT`}</Typography>
+                  <Typography>{`${FormatUtil.formatCurrency(row.cumulativeGeneratedFee, 0)} USDT`}</Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
                   <Typography>
-                    {`${FormatUtil.formatPercentage(row.cumulativeReturn)} %`}
+                    {`${FormatUtil.formatPercentage(row.cumulativeReturn, 0)} %`}
                   </Typography>
                 </TableCell>
               </TableRow>
