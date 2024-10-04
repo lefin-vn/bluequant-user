@@ -378,7 +378,7 @@ export function AlphaDetailInfo() {
             <Stack direction='column' spacing={0.5}>
               <Typography variant={'body' as any}>{t('total_aum')}</Typography>
               <Typography variant={'title1Semi' as any}>
-                {FormatUtil.formatCurrency(alphaStatistic?.currentAum)}
+                {FormatUtil.formatCurrency(alphaStatistic?.currentAum, 0)}
               </Typography>
               {alphaStatistic?.aumOneMonth &&
                 alphaStatistic.aumOneMonth >= 0 && (

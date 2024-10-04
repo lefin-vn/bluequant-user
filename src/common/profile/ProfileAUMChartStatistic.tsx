@@ -43,7 +43,10 @@ export function ProfileAUMChartStatistic({
 
   const fetchChartData = async (iTime = ITime.ONE_MONTH) => {
     const query = {
-      startDate: GenerateUtil.getTimeBefore(iTime, new Date()),
+      startDate: GenerateUtil.getTimeBefore(
+        iTime,
+        userInfo.createdAt || new Date()
+      ),
     };
     const requestParams = FilterUtils.cleanObject(query);
     try {
@@ -81,7 +84,7 @@ export function ProfileAUMChartStatistic({
   );
 
   return (
-    <CardTopItem sx={{ p: 3, position: 'relative' }}>
+    <CardTopItem sx={{ p: isSmDown ? 2 : 3, position: 'relative' }}>
       <LoadingChart isLoading={isLoading} />
       <Stack
         direction='column'
@@ -106,7 +109,6 @@ export function ProfileAUMChartStatistic({
               isShowOneWeek
               isShowOneYear
               isShowAll
-              isShowSinceDOB
               width={800}
             />
           </AppGrid>

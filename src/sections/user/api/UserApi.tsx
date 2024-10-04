@@ -132,42 +132,15 @@ export const UserApi = ({
           </Stack>
         )}
         <Box sx={{ display: 'flex', marginBottom: '16px' }}>
-          <Box sx={{ flex: '0 1 500px' }}>
+          <Box sx={{ flex: '1 1 500px' }}>
             <form onSubmit={formik.handleSubmit}>
-              <Stack spacing={{ xs: 1 }} useFlexGap>
-                <Box sx={{ flex: '1 0 100px' }}>
-                  <FormikInputDate
-                    name='startAt'
-                    placeholder={t('from')}
-                    formik={formik}
-                    slotProps={{
-                      textField: {
-                        sx: {
-                          '& .MuiInputBase-root': {
-                            width: '150px',
-                          },
-                        },
-                      },
-                    }}
-                  />
-                </Box>
-                <Box sx={{ flex: '1 0 100px' }}>
-                  <FormikInputDate
-                    name='endAt'
-                    placeholder={t('to')}
-                    formik={formik}
-                    slotProps={{
-                      textField: {
-                        sx: {
-                          '& .MuiInputBase-root': {
-                            width: '150px',
-                          },
-                        },
-                      },
-                    }}
-                  />
-                </Box>
-                <Box sx={{ flex: '1 0 160px' }}>
+              <Stack
+                spacing={{ xs: 1.5, sm: 1 }}
+                useFlexGap
+                flexDirection={isSmDown ? 'column' : 'row'}
+                mt={isSmDown ? 2 : 0}
+              >
+                <Box sx={{ flex: isSmDown ? '1' : '0 1 160px' }}>
                   <Select
                     sx={{
                       flex: 1,
@@ -183,8 +156,50 @@ export const UserApi = ({
                     <MenuItem value='false'>{t('stop')}</MenuItem>
                   </Select>
                 </Box>
+                <Stack gap={1} sx={{ flex: isSmDown ? '1' : '' }}>
+                  <Box sx={{ flex: '1 1 100px' }}>
+                    <FormikInputDate
+                      name='startAt'
+                      placeholder={t('from')}
+                      formik={formik}
+                      slotProps={{
+                        textField: {
+                          sx: {
+                            '& .MuiInputBase-root': {
+                              width: isSmDown ? '100%' : '150px',
+                              height: '40px !important',
+                            },
+                          },
+                        },
+                      }}
+                    />
+                  </Box>
+                  <Box sx={{ flex: '1 1 100px' }}>
+                    <FormikInputDate
+                      name='endAt'
+                      placeholder={t('to')}
+                      formik={formik}
+                      slotProps={{
+                        textField: {
+                          sx: {
+                            '& .MuiInputBase-root': {
+                              width: isSmDown ? '100%' : '150px',
+                              height: '40px !important',
+                            },
+                          },
+                        },
+                      }}
+                    />
+                  </Box>
+                </Stack>
+
                 <Button
-                  sx={{ height: 40, fontWeight: 600, minWidth: '100px' }}
+                  sx={{
+                    height: 40,
+                    fontWeight: 600,
+                    minWidth: '100px',
+                    mt: isSmDown ? 1 : 0,
+                  }}
                   className='custom'
                   variant='contained'
                   type='submit'

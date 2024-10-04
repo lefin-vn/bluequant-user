@@ -175,8 +175,8 @@ export function UserWallet({
         </Hidden>
         {isSmDown && (
           <UserWalletHistoryMobile
-            onChangeType={handleChangeStatus}
-            onChangeStatus={handleChangeType}
+            onChangeType={handleChangeType}
+            onChangeStatus={handleChangeStatus}
           />
         )}
       </WalletContainer>

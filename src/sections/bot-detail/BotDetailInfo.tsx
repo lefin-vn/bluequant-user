@@ -332,7 +332,7 @@ export const BotDetailInfo = ({
                   {t('total_aum')}
                 </Typography>
                 <Typography variant={'title1Semi' as any}>
-                  {FormatUtil.formatCurrency(bot?.botStatistic?.currentAum)}
+                  {FormatUtil.formatCurrency(bot?.botStatistic?.currentAum, 0)}
                 </Typography>
                 {botStatisticData?.aumOneMonth && (
                   <ValueDirectionMonthLabelShare

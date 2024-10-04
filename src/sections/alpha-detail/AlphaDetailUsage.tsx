@@ -108,7 +108,7 @@ export const AlphaDetailUsage = () => {
                             className='ellipsis'
                           >
                             {row?.aum
-                              ? `${FormatUtil.formatCurrency(row.aum)}`
+                              ? `${FormatUtil.formatCurrency(row.aum, 0)}`
                               : 0}
                           </Typography>
                           <span

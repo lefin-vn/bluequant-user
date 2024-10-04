@@ -93,8 +93,8 @@ export class ChartUtils {
 
         if (indexDob === -1) {
           return {
-            xAxisData: [],
-            yAxisData: [],
+            xAxisData: xData,
+            yAxisData: yData,
           };
         }
 

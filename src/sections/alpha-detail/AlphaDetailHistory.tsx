@@ -84,7 +84,7 @@ export const AlphaDetailHistory = () => {
                     </Stack>
                   </TableCell>
                   <AppTooltip
-                    title={`${FormatUtil.formatCurrency(WalletTransactionUtil.calculateAmount(row)) || 0} USDT`}
+                    title={`${FormatUtil.formatCurrency(WalletTransactionUtil.calculateAmount(row), 0)} USDT`}
                     arrow
                     className='primary'
                   >
@@ -100,7 +100,7 @@ export const AlphaDetailHistory = () => {
                           }}
                           className='ellipsis'
                         >
-                          {`${FormatUtil.formatCurrency(WalletTransactionUtil.calculateAmount(row))}` ||
+                          {`${FormatUtil.formatCurrency(WalletTransactionUtil.calculateAmount(row), 0)}` ||
                             0}
                         </Typography>
                         <span

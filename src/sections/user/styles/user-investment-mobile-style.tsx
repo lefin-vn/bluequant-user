@@ -22,6 +22,7 @@ export const LabelAmount = styled(Typography)(({ theme }) => ({
   fontWeight: 500,
   fontSize: 32,
   lineHeight: '38px',
+  color: 'rgb(25, 118, 210)',
 }));
 export const BtnStop = styled(Button)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,

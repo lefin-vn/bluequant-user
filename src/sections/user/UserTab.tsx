@@ -62,7 +62,7 @@ export const UserTab = ({
             <TabElement label={t('history')} value={IUserPageTab.HISTORY} />
           </TabsList>
         </TabContext>
-        <SearchContainer>
+        {/* <SearchContainer>
           <InputSearch>
             <SearchIconWrapper>
               <AppSvgIcon width={24} height={24} icon={<SearchSvg />} />
@@ -72,7 +72,7 @@ export const UserTab = ({
               inputProps={{ 'aria-label': 'search' }}
             />
           </InputSearch>
-        </SearchContainer>
+        </SearchContainer> */}
       </TabsContainer>
       {/* {children} */}
     </Stack>

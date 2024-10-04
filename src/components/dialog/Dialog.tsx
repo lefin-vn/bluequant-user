@@ -55,13 +55,14 @@ export const AppDialog = ({
       padding: 5,
     },
   }));
+  const isDownSm = theme.breakpoints.down('sm');
   return (
     <Modal keepMounted={false} open={open} onClose={onClose}>
       <Box
         sx={{
           ...style,
           maxWidth: { xs: '100%', sm: width || 500 },
-          maxHeight: { xs: '60%', sm: '100vh' },
+          maxHeight: { xs: '90%', sm: '100vh' },
           overflow: 'auto',
         }}
       >
