@@ -48,32 +48,58 @@ export class ChartUtils {
     yData: string[],
     dob?: Date
   ): ChartInterface {
-    switch (time) {
-      case ITime.ONE_WEEK:
-        return {
-          xAxisData: xData.slice(-7),
-          yAxisData: yData.slice(-7),
-        };
+    if (xData.length == 0 || yData.length == 0) {
+      return {
+        xAxisData: [],
+        yAxisData: [],
+      };
+    }
 
-      case ITime.ONE_MONTH:
-        if (xData.length == 0 || yData.length == 0) {
+    switch (time) {
+      case ITime.ONE_WEEK: {
+        const date = dayjs().subtract(1, 'week');
+
+        if (dayjs(date).isBefore(dayjs(xData[0]))) {
           return {
             xAxisData: xData,
             yAxisData: yData,
           };
         }
-        const date = new Date(xData[xData.length - 1]);
 
-        // Get the same day of the previous month
-        date.setMonth(date.getMonth() - 1);
+        const previousDate = date.toISOString().split('T')[0];
+        const startIndex = xData.findIndex((item) =>
+          new RegExp(previousDate).test(item)
+        );
+
+        if (startIndex === -1) {
+          return {
+            xAxisData: [],
+            yAxisData: [],
+          };
+        }
+        return {
+          xAxisData: xData.slice(startIndex),
+          yAxisData: yData.slice(startIndex),
+        };
+      }
+      case ITime.ONE_MONTH: {
+        const date = dayjs().subtract(1, 'month');
+
+        if (dayjs(date).isBefore(dayjs(xData[0]))) {
+          return {
+            xAxisData: xData,
+            yAxisData: yData,
+          };
+        }
+
         const previousDate = date.toISOString().split('T')[0];
         const startIndex = xData.findIndex((item) =>
           new RegExp(previousDate).test(item)
         );
         if (startIndex === -1) {
           return {
-            xAxisData: xData,
-            yAxisData: yData,
+            xAxisData: [],
+            yAxisData: [],
           };
         }
 
@@ -81,20 +107,49 @@ export class ChartUtils {
           xAxisData: xData.slice(startIndex),
           yAxisData: yData.slice(startIndex),
         };
-      case ITime.ONE_YEAR:
+      }
+      case ITime.ONE_YEAR: {
+        const date = dayjs().subtract(1, 'year');
+
+        if (dayjs(date).isBefore(dayjs(xData[0]))) {
+          return {
+            xAxisData: xData,
+            yAxisData: yData,
+          };
+        }
+
+        const previousDate = date.toISOString().split('T')[0];
+        const startIndex = xData.findIndex((item) =>
+          new RegExp(previousDate).test(item)
+        );
+        if (startIndex === -1) {
+          return {
+            xAxisData: [],
+            yAxisData: [],
+          };
+        }
+
         return {
-          xAxisData: xData.slice(-365),
-          yAxisData: yData.slice(-365),
+          xAxisData: xData.slice(startIndex),
+          yAxisData: yData.slice(startIndex),
         };
+      }
+
       case ITime.SINCE_DOB:
+        if (dayjs(dayjs(dob)).isBefore(dayjs(xData[0]))) {
+          return {
+            xAxisData: xData,
+            yAxisData: yData,
+          };
+        }
         const indexDob = xData.findIndex((item) => {
           return dayjs(dob).isSame(dayjs(item));
         });
 
         if (indexDob === -1) {
           return {
-            xAxisData: xData,
-            yAxisData: yData,
+            xAxisData: [],
+            yAxisData: [],
           };
         }
 

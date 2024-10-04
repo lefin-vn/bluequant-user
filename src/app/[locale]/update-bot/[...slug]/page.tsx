@@ -1,4 +1,4 @@
-import { ServerSideContextBot } from '@/context/ServerSideContext';
+import { ServerSideContextProvider } from '@/context/ServerSideContext';
 import { SSRequest } from '@/request/base/server-side';
 import { UpdateBotComponent } from '@/sections/layout/update-bot/UpdateBotComponent';
 
@@ -12,8 +12,8 @@ export default async function UpdateBotPage({
   const bot = await SSRequest.getBotDetailById(id);
 
   return (
-    <ServerSideContextBot bot={bot}>
+    <ServerSideContextProvider bot={bot}>
       <UpdateBotComponent />
-    </ServerSideContextBot>
+    </ServerSideContextProvider>
   );
 }

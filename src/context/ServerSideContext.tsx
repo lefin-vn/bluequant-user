@@ -20,18 +20,12 @@ export const ServerSideContext = createContext<IServerSideContext>({});
 export function ServerSideContextProvider(props: IServerSideContext) {
   const [alpha, setAlpha] = useState(props.alpha);
   const [user, setUser] = useState(props.user);
+  const [bot, setBot] = useState(props.bot);
+
   return (
     <ServerSideContext.Provider
-      value={{ ...props, alpha, setAlpha, user, setUser }}
+      value={{ ...props, alpha, setAlpha, user, setUser, bot, setBot }}
     >
-      {props.children}
-    </ServerSideContext.Provider>
-  );
-}
-export function ServerSideContextBot(props: IServerSideContext) {
-  const [bot, setBot] = useState(props.bot);
-  return (
-    <ServerSideContext.Provider value={{ ...props, bot, setBot }}>
       {props.children}
     </ServerSideContext.Provider>
   );

@@ -55,7 +55,6 @@ export const AppDialog = ({
       padding: 5,
     },
   }));
-  const isDownSm = theme.breakpoints.down('sm');
   return (
     <Modal keepMounted={false} open={open} onClose={onClose}>
       <Box

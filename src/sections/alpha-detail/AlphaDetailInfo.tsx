@@ -378,9 +378,9 @@ export function AlphaDetailInfo() {
             <Stack direction='column' spacing={0.5}>
               <Typography variant={'body' as any}>{t('total_aum')}</Typography>
               <Typography variant={'title1Semi' as any}>
-                {FormatUtil.formatCurrency(alphaStatistic?.currentAum, 0)}
+                {`${FormatUtil.formatCurrency(alphaStatistic?.currentAum, 0)} USDT`}
               </Typography>
-              {alphaStatistic?.aumOneMonth &&
+              {!!alphaStatistic?.aumOneMonth &&
                 alphaStatistic.aumOneMonth >= 0 && (
                   <Stack alignItems='center' spacing={0.5}>
                     <ArrowUpwardIcon
@@ -395,7 +395,7 @@ export function AlphaDetailInfo() {
                     </Typography>
                   </Stack>
                 )}
-              {alphaStatistic?.aumOneMonth &&
+              {!!alphaStatistic?.aumOneMonth &&
                 alphaStatistic.aumOneMonth < 0 && (
                   <Stack alignItems='center' spacing={0.5}>
                     <ArrowDownwardIcon
@@ -420,7 +420,7 @@ export function AlphaDetailInfo() {
               <Typography
                 variant={'title1Semi' as any}
               >{`${alphaStatistic?.rSinceDOB}%`}</Typography>
-              {alphaStatistic?.rOneMonth && alphaStatistic.rOneMonth >= 0 && (
+              {!!alphaStatistic?.rOneMonth && alphaStatistic.rOneMonth >= 0 && (
                 <Stack alignItems='center' spacing={0.5}>
                   <ArrowUpwardIcon sx={{ color: '#0F8A6F' }} fontSize='small' />
                   <Typography variant={'sub' as any} align='center'>
@@ -431,7 +431,7 @@ export function AlphaDetailInfo() {
                   </Typography>
                 </Stack>
               )}
-              {alphaStatistic?.rOneMonth && alphaStatistic.rOneMonth < 0 && (
+              {!!alphaStatistic?.rOneMonth && alphaStatistic.rOneMonth < 0 && (
                 <Stack alignItems='center' spacing={0.5}>
                   <ArrowDownwardIcon
                     sx={{ color: '#D2311B' }}
