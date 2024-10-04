@@ -5,6 +5,7 @@ import { BtnTime } from '@/components/button/BtnTime';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { PnlChartTrading } from '@/components/chart/PnlChartTrading';
 import { AppGrid } from '@/components/Grid';
+import { ServerSideContext } from '@/context/ServerSideContext';
 import { botStatisticData, pnlBotDetailData } from '@/data/bot-detail-data';
 import { listChartData, startTime } from '@/data/chartdata';
 import { PnlChartInterface } from '@/dto/chart';
@@ -14,8 +15,7 @@ import { StorageUtils } from '@/utils/storage';
 import { Box, Theme, Typography, useMediaQuery } from '@mui/material';
 import dayjs from 'dayjs';
 import { useTranslations } from 'next-intl';
-import React, { useEffect } from 'react';
-import { useState } from 'react';
+import React, { useContext, useState } from 'react';
 
 type PnlChartProps = {
   isShowSinceDOB?: boolean;
@@ -28,6 +28,7 @@ export const BotDetailPnlChartComponent = ({
   id,
 }: PnlChartProps) => {
   const t = useTranslations('index');
+  const { bot } = useContext(ServerSideContext);
 
   const originalChartData = StorageUtils.CSVContentToJSON(
     pnlBotDetailData
@@ -65,7 +66,12 @@ export const BotDetailPnlChartComponent = ({
   );
 
   const updateChartData = (cTime: ITime) => {
-    const chartData = ChartUtils.getChartData(cTime, oXAxisData, oYAxisData);
+    const chartData = ChartUtils.getChartData(
+      cTime,
+      oXAxisData,
+      oYAxisData,
+      bot?.dob || new Date()
+    );
     setXData(chartData.xAxisData);
     setYData(chartData.yAxisData);
   };
@@ -108,8 +114,10 @@ export const BotDetailPnlChartComponent = ({
         </AppGrid>
         <AppGrid xs={12} sm={4.5}>
           <BtnTime
+            defaultValue={ITime.ALL}
             updateTime={(cTime) => updateChartData(cTime)}
             isShowSinceDOB={isShowSinceDOB}
+            isShowAll
             width={widthToggle || 300}
           />
         </AppGrid>

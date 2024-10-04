@@ -39,6 +39,8 @@ export interface IAlphaListMobileHeader {
   isFormBotProcess?: boolean;
   callbackChangeStatus?: (status: AlphaStatus) => void;
   callBackSortSelect: (value: GetAlphaPStatisticsSort) => void;
+  handleSelectAll?: (value: boolean) => void;
+  isChecked?: boolean;
 }
 
 export function AlphaListMobileHeader({

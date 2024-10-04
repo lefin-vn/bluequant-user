@@ -6,7 +6,7 @@ import { AppGrid } from '@/components/Grid';
 import { ModalBuyAlpha } from '@/components/modal/ModalBuyAlpha';
 import { AlphaDto, AlphaStatisticDto } from '@/dto/alpha-dto/alpha-dto';
 import { useVisible } from '@/hooks/use-visible';
-import { Grid2Props } from '@mui/material';
+import { Grid2Props, useMediaQuery, Theme } from '@mui/material';
 import React, { useState } from 'react';
 import LazyLoad from 'react-lazyload';
 export interface AlphaCardProps {
@@ -54,6 +54,9 @@ export const CardAlphaGridShare = ({
     handleClose: closeModalBuyAlpha,
   } = useVisible();
 
+  const isSmDown = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down('sm')
+  );
   return (
     <AppGrid container spacing={spacing ? spacing : 2} {...containerProps}>
       {!alphas || alphas?.length == 0 ? (
@@ -69,7 +72,7 @@ export const CardAlphaGridShare = ({
                 style={{ height: '100%' }}
                 height={200}
                 overflow={overflowLazyLoad}
-                offset={200}
+                offset={isSmDown ? 600 : 200}
               >
                 <AlphaCard
                   alpha={alpha}

@@ -27,6 +27,8 @@ import {
   SxProps,
   Typography,
   styled,
+  useMediaQuery,
+  Theme,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
@@ -102,9 +104,13 @@ export function CreateBotSelectAlphas({
     return isArray2InArray1;
   };
 
+  const isSmDown = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down('sm')
+  );
+
   return (
     <>
-      <AppContainer sx={{ pt: 10, pb: 20 }} maxWidth='xl'>
+      <AppContainer sx={{ mt: isSmDown ? 20 : 10, pb: 20 }} maxWidth='xl'>
         <ChildPaddingContainer>
           <Hidden smDown>
             <Stack flexDirection={'column'}>
@@ -173,6 +179,8 @@ export function CreateBotSelectAlphas({
           }
           totalAlpha={alphaMarketplace?.meta?.itemCount || 0}
           callBackSortSelect={handleChangeSort}
+          handleSelectAll={handleSelectAll}
+          isChecked={isChecked()}
         />
       </Hidden>
       <CreateBotSelectAlphasFooter

@@ -28,7 +28,12 @@ export function BotDetailAumChart({ bot }: Props) {
   const extractChartData = (data, iTime) => {
     const oXAxisData = data?.map((item) => item?.timestamp);
     const oYAxisData = data?.map((item) => item?.totalDeposit);
-    const chartData = ChartUtils.getChartData(iTime, oXAxisData, oYAxisData);
+    const chartData = ChartUtils.getChartData(
+      iTime,
+      oXAxisData,
+      oYAxisData,
+      bot?.dob
+    );
     return chartData;
   };
 

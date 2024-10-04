@@ -40,6 +40,10 @@ const FilterLabel = styled(Typography)(({ theme }) => ({
   marginTop: 14,
   marginBottom: 6,
   display: 'block',
+  [theme.breakpoints.down('sm')]: {
+    marginTop: 8,
+    marginBottom: 4,
+  },
 })) as typeof Typography;
 
 export const ModalUpdateAlphaInfo = ({
@@ -174,6 +178,13 @@ export const ModalUpdateAlphaInfo = ({
       keepMounted
       onClose={handleClose}
       aria-describedby='alert-dialog-slide-description'
+      sx={{
+        '& .MuiPaper-root': {
+          margin: {
+            xs: 2,
+          },
+        },
+      }}
     >
       <Box
         sx={{
@@ -196,13 +207,20 @@ export const ModalUpdateAlphaInfo = ({
           </Box>
         ) : (
           <>
-            <DialogTitle textAlign={'center'}>
+            <DialogTitle textAlign={'center'} padding={1.5}>
               <Typography variant='h5'>{t('edit_alpha')}</Typography>
             </DialogTitle>
             <DialogContent
               sx={{
                 overflowY: 'auto',
                 maxHeight: '100%',
+                padding: {
+                  xs: 1.5,
+                  sm: 3,
+                },
+                paddingBottom: {
+                  xs: 0,
+                },
               }}
             >
               <DialogContentText id='alert-dialog-slide-description'>
@@ -441,7 +459,7 @@ export const ModalUpdateAlphaInfo = ({
                         )}
 
                         <Grid item xs={12}>
-                          <Box mt={1}>
+                          <Box mt={{ xs: 0, sm: 1 }}>
                             <FormControlLabel
                               control={
                                 <Checkbox

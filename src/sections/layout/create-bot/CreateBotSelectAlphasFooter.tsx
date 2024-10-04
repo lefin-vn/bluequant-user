@@ -110,6 +110,9 @@ export function CreateBotSelectAlphasFooter({
                   height: 40,
                   padding: '0 20px',
                   borderRadius: 2,
+                  width: {
+                    xs: '100%',
+                  },
                 }}
               >
                 {t('save_to_the_bot_as_temporary')}

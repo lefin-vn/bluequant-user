@@ -30,7 +30,12 @@ export function AlphaDetailAumChart() {
   const extractChartData = (data, iTime) => {
     const oXAxisData = data?.map((item) => item?.timestamp);
     const oYAxisData = data?.map((item) => item?.totalDeposit);
-    const chartData = ChartUtils.getChartData(iTime, oXAxisData, oYAxisData);
+    const chartData = ChartUtils.getChartData(
+      iTime,
+      oXAxisData,
+      oYAxisData,
+      alpha?.dob
+    );
     return chartData;
   };
 
@@ -73,7 +78,7 @@ export function AlphaDetailAumChart() {
     }
   };
 
-  const AumPrice = 40.5;
+  const AumPrice = chartDataConvert?.xAxisData.length > 0 ? 40.5 : 0;
 
   return (
     <CardWhiteShadow sx={{ mt: 2, position: 'relative' }}>

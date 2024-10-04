@@ -112,8 +112,13 @@ export const BotDetailComponent = () => {
                 </AppGrid>
                 <AppGrid xs={12} sx={{ pt: 1 }}>
                   <BotDetailAction
-                    action={BotAction.COPY_BOT}
+                    action={
+                      !!haveCopied || isCreatedBot
+                        ? botAction
+                        : BotAction.COPY_BOT
+                    }
                     bot={bot as BotDto}
+                    isCreatedBot={isCreatedBot}
                     myBotTransaction={haveCopied as BotUserStatistics}
                   />
                 </AppGrid>

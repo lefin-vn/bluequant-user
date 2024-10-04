@@ -8,11 +8,12 @@ import {
 import { IThemeCustom } from '@/sections/theme/theme';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { Box, Stack, Typography, styled } from '@mui/material';
+import { useTranslations } from 'next-intl';
 
 const MainComponent = styled(Box)(({ theme }) => ({
   position: 'fixed',
   background: 'white',
-  top: 0,
+  top: 80,
   padding: 16,
   width: '100vw',
 }));
@@ -23,10 +24,18 @@ const TextSelectAlpha = styled(Typography)(({ theme }) => ({
 
 export function CreateBotSelectAlphasHeader({
   onBack,
+  handleSelectAll,
+  isChecked = false,
   ...props
 }: {
   onBack: any;
 } & IAlphaListMobileHeader) {
+  const t = useTranslations('index');
+
+  const handleCheck = (value) => {
+    handleSelectAll && handleSelectAll(value);
+  };
+
   return (
     <MainComponent>
       <Stack alignItems='center' spacing={2}>
@@ -35,13 +44,13 @@ export function CreateBotSelectAlphasHeader({
       </Stack>
       <AlphaListMobileHeader isFormBotProcess {...props} />
       <Box mt={2}>
-        <AppCheckbox partChecked />
+        <AppCheckbox isChecked={isChecked} onChange={handleCheck} />
         <Typography
           variant={'body' as any}
           color={'body' as any}
           component='span'
         >
-          total 46 alphas
+          {t('total_alphas_val', { value: props.totalAlpha })}
         </Typography>
       </Box>
     </MainComponent>
