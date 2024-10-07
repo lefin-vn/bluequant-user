@@ -108,7 +108,10 @@ export function CreateBotSelectAlphasFooter({
                 severity='info'
                 sx={{
                   height: 40,
-                  padding: '0 20px',
+                  padding: {
+                    xs: '0 4px',
+                    sm: '0 20px',
+                  },
                   borderRadius: 2,
                   width: {
                     xs: '100%',

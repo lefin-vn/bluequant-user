@@ -81,14 +81,14 @@ export function PnlChartTradingComponent({
       height='100%'
       options={{
         chart: {
-          id: 'realtime',
-          animations: {
-            enabled: true,
-            easing: 'linear',
-            dynamicAnimation: {
-              speed: 1000,
-            },
-          },
+          // id: 'realtime',
+          // animations: {
+          //   enabled: true,
+          //   easing: 'linear',
+          //   dynamicAnimation: {
+          //     speed: 1000,
+          //   },
+          // },
           sparkline: {
             enabled: enableSparkline,
           },

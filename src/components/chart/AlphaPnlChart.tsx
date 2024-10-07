@@ -1,34 +1,34 @@
 'use client';
 import { ChartUtils } from '@/utils/chart';
-import { StorageUtils } from '@/utils/storage';
-import { Box } from '@mui/material';
-import React, { useEffect, useState } from 'react';
-import { LineChart } from './LineChart';
-import { listChartData, startTime } from '@/data/chartdata';
-import dayjs from 'dayjs';
-import { PnlChartTrading } from './PnlChartTrading';
-import axios from 'axios';
 import { GenerateUtil } from '@/utils/generate';
-import { toast } from 'react-toastify';
+import { Box, Skeleton } from '@mui/material';
+import axios from 'axios';
+import dayjs from 'dayjs';
+import React, { useCallback, useEffect, useState } from 'react';
+import { PnlChartTrading } from './PnlChartTrading';
 
 function AlphaPnlChartComponent({
   isRedMode,
   dataFilePath,
   id,
   dob,
+  isMonthDataPnl = false,
 }: {
   isRedMode?: boolean;
   dataFilePath?: string;
   id?: number;
   dob?: Date;
+  isMonthDataPnl?: any;
 }) {
   const [pnlData, setPnlData] = useState<any>([]);
+  const [isLoading, setIsLoading] = useState(false);
   const maxPoints = 500; // Số lối điểm muốn vẽ
 
   useEffect(() => {
     const getDataByFilePath = async () => {
       if (dataFilePath) {
         try {
+          setIsLoading(true);
           const pnlPath = GenerateUtil.url(dataFilePath);
           const response = await axios.get(pnlPath);
           let pnlValue = 0;
@@ -52,25 +52,31 @@ function AlphaPnlChartComponent({
           setPnlData(convertList);
         } catch (err: any) {
           console.log(err);
+        } finally {
+          setIsLoading(false);
         }
       }
     };
     getDataByFilePath();
   }, []);
-  const downSampleData = (data, maxPoints) => {
+  const downSampleData = useCallback((data, maxPoints) => {
     const step = Math.ceil(data.length / maxPoints);
     return data.filter((_, index) => index % step === 0);
-  };
+  }, []);
 
-  const oXAxisData = downSampleData(
-    pnlData?.map((item) => item?.timestamp),
-    maxPoints
-  );
+  const oXAxisData = isMonthDataPnl
+    ? pnlData?.map((item) => item?.timestamp).slice(-30)
+    : downSampleData(
+        pnlData?.map((item) => item?.timestamp),
+        maxPoints
+      );
 
-  const oYAxisData = downSampleData(
-    pnlData?.map((item) => item?.profit_and_loss),
-    maxPoints
-  );
+  const oYAxisData = isMonthDataPnl
+    ? pnlData?.map((item) => item?.profit_and_loss).slice(-30)
+    : downSampleData(
+        pnlData?.map((item) => item?.profit_and_loss),
+        maxPoints
+      );
 
   return (
     <Box
@@ -78,20 +84,24 @@ function AlphaPnlChartComponent({
         height: 64,
       }}
     >
-      <PnlChartTrading
-        xAxisData={oXAxisData || []}
-        yAxisData={oYAxisData || []}
-        lineColor={ChartUtils.pnlChartLineColor(false)}
-        isShowNoData
-        enableToolbar={false}
-        enableXAxis={false}
-        enableYAxis={false}
-        enableGrid={false}
-        stokeWidth={1}
-        enableSparkline
-        DOB={dob}
-        background={ChartUtils.pnlChartBgColor(false)}
-      />
+      {isLoading ? (
+        <Skeleton variant='rectangular' width='100%' height={64} />
+      ) : (
+        <PnlChartTrading
+          xAxisData={oXAxisData || []}
+          yAxisData={oYAxisData || []}
+          lineColor={ChartUtils.pnlChartLineColor(false)}
+          isShowNoData
+          enableToolbar={false}
+          enableXAxis={false}
+          enableYAxis={false}
+          enableGrid={false}
+          stokeWidth={1}
+          enableSparkline
+          DOB={dob}
+          background={ChartUtils.pnlChartBgColor(false)}
+        />
+      )}
     </Box>
   );
 }

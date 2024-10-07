@@ -45,7 +45,7 @@ export const BotSetComposition = ({
       sx={(theme) => ({
         pt: 2,
         px: 3,
-        [theme.breakpoints.down('sm')]: { pt: 1.5 },
+        [theme.breakpoints.down('sm')]: { padding: 0, background: 'unset' },
         background: '#fff',
       })}
     >
@@ -59,6 +59,9 @@ export const BotSetComposition = ({
             onChange={handleSelect}
             MenuProps={{
               className: 'over-header app-select',
+            }}
+            sx={{
+              '& .MuiSelect-select': { backgroundColor: '#fff' },
             }}
           >
             {React.Children.toArray(

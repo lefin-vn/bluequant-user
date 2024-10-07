@@ -6,7 +6,7 @@ import { AppGrid } from '@/components/Grid';
 import { ModalBuyAlpha } from '@/components/modal/ModalBuyAlpha';
 import { AlphaDto, AlphaStatisticDto } from '@/dto/alpha-dto/alpha-dto';
 import { useVisible } from '@/hooks/use-visible';
-import { Grid2Props, useMediaQuery, Theme } from '@mui/material';
+import { Grid2Props, Theme, useMediaQuery } from '@mui/material';
 import React, { useState } from 'react';
 import LazyLoad from 'react-lazyload';
 export interface AlphaCardProps {
@@ -32,6 +32,7 @@ export const CardAlphaGridShare = ({
   isOnProfile = false,
   alphasChecked,
   overflowLazyLoad = false,
+  isLazyLoad = false,
   ...containerProps
 }: {
   alphas: AlphaDto[];
@@ -40,6 +41,7 @@ export const CardAlphaGridShare = ({
   itemProps?: Grid2Props;
   alphaCardProps?: AlphaCardProps;
   isOnProfile?: boolean;
+  isLazyLoad?: boolean;
   alphasChecked?: AlphaDto[];
 } & Grid2Props) => {
   console.log('Re-render: ', alphas);
@@ -57,6 +59,23 @@ export const CardAlphaGridShare = ({
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
+
+  const renderContent = (alpha: AlphaDto) => {
+    return (
+      <AlphaCard
+        alpha={alpha}
+        alphaStatistic={alpha?.alphaStatistic as AlphaStatisticDto}
+        openModalBuyAlpha={openModalBuyAlpha}
+        handleBuyAlpha={(alpha) => {
+          setChooseBuyAlpha(alpha);
+        }}
+        isOnProfile={isOnProfile}
+        isChecked={alphasChecked?.some((a) => a.id === alpha.id)}
+        {...alphaCardProps}
+        isMonthDataPnl={isLazyLoad}
+      />
+    );
+  };
   return (
     <AppGrid container spacing={spacing ? spacing : 2} {...containerProps}>
       {!alphas || alphas?.length == 0 ? (
@@ -68,24 +87,19 @@ export const CardAlphaGridShare = ({
               xs={itemProps?.xs || defaultXs}
               sm={itemProps?.sm || defaultSm}
             >
-              <LazyLoad
-                style={{ height: '100%' }}
-                height={200}
-                overflow={overflowLazyLoad}
-                offset={isSmDown ? 600 : 200}
-              >
-                <AlphaCard
-                  alpha={alpha}
-                  alphaStatistic={alpha?.alphaStatistic as AlphaStatisticDto}
-                  openModalBuyAlpha={openModalBuyAlpha}
-                  handleBuyAlpha={(alpha) => {
-                    setChooseBuyAlpha(alpha);
-                  }}
-                  isOnProfile={isOnProfile}
-                  isChecked={alphasChecked?.some((a) => a.id === alpha.id)}
-                  {...alphaCardProps}
-                />
-              </LazyLoad>
+              {isLazyLoad ? (
+                <LazyLoad
+                  height={200}
+                  offset={200}
+                  once
+                  overflow={overflowLazyLoad}
+                  style={{ width: '100%' }}
+                >
+                  {renderContent(alpha)}
+                </LazyLoad>
+              ) : (
+                renderContent(alpha)
+              )}
             </AppGrid>
           ))
         )

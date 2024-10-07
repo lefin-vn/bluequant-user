@@ -60,9 +60,6 @@ const FilterLabel = styled(Typography)(({ theme }) => ({
 })) as typeof Typography;
 
 export const CreateAlphaComponent = () => {
-  const isSmDOwn = useMediaQuery((theme: Theme) =>
-    theme.breakpoints.down('sm')
-  );
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const t = useTranslations('index');
@@ -163,7 +160,7 @@ export const CreateAlphaComponent = () => {
     theme.breakpoints.down('sm')
   );
   return (
-    <DefaultLayout background={isSmDOwn ? '#ffffff' : ''}>
+    <DefaultLayout background={isSmDown ? '#ffffff' : ''}>
       <BreadCrumbsNav />
       <AppContainer
         maxWidth='xl'
@@ -181,7 +178,7 @@ export const CreateAlphaComponent = () => {
                 mt: '20px',
                 mb: '30px',
                 borderRadius: '8px',
-                padding: '0 15px',
+                paddingX: isSmDown ? 0 : 2,
               }}
             >
               <DialogTitle textAlign={'center'}>
@@ -198,7 +195,13 @@ export const CreateAlphaComponent = () => {
                 </Stack>
               ) : (
                 <>
-                  <DialogContent>
+                  <DialogContent
+                    sx={{
+                      [`${theme.breakpoints.down('sm')}`]: {
+                        px: 2,
+                      },
+                    }}
+                  >
                     <DialogContentText id='alert-dialog-slide-description'>
                       <Grid container>
                         <Grid item xs={12}>

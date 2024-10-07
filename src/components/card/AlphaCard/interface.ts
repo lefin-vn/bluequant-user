@@ -14,6 +14,7 @@ export interface IAlphaCardProps {
   handleBuyAlpha?: (alpha: AlphaDto) => void;
   onCheckSelect?: (alphas: AlphaDto, checked: boolean) => void;
   isOverview?: boolean;
+  isMonthDataPnl?: boolean;
 }
 
 export interface AlphaTopInfoProps {
