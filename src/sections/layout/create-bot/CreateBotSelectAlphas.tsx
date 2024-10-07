@@ -110,7 +110,7 @@ export function CreateBotSelectAlphas({
 
   return (
     <>
-      <AppContainer sx={{ mt: isSmDown ? 20 : 10, pb: 20 }} maxWidth='xl'>
+      <AppContainer sx={{ mt: isSmDown ? 10.5 : 10, pb: 20 }} maxWidth='xl'>
         <ChildPaddingContainer>
           <Hidden smDown>
             <Stack flexDirection={'column'}>
@@ -158,6 +158,7 @@ export function CreateBotSelectAlphas({
                   showBtnBuy: false,
                 }}
                 alphasChecked={alphasChecked}
+                isLazyLoad
               />
               {!!alphaMarketplace?.meta?.itemCount && (
                 <AppPagination

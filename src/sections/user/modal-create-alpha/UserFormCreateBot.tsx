@@ -67,7 +67,14 @@ export const UserFormCreateBot = ({
   );
 
   return (
-    <AppContainer sx={{ pt: isSmDown ? 3 : 10, pb: 20 }} maxWidth='xl'>
+    <AppContainer
+      sx={{
+        pt: isSmDown ? 3 : 10,
+        pb: 20,
+        backgroundColor: isSmDown ? '#fff' : '',
+      }}
+      maxWidth='xl'
+    >
       <ChildPaddingContainer>
         <Stack flexDirection={'column'}>
           <Typography component='p' variant='h3'>
@@ -81,7 +88,15 @@ export const UserFormCreateBot = ({
             {t('form')}
           </Typography>
         </Stack>
-        <CardTopItem marginTop={4.25}>
+        <CardTopItem
+          marginTop={4.25}
+          sx={(theme) => ({
+            [theme.breakpoints.down('sm')]: {
+              p: 0,
+              boxShadow: 'none',
+            },
+          })}
+        >
           <Box
             sx={{
               p: 0.5,
@@ -181,6 +196,7 @@ export const UserFormCreateBot = ({
                 width: '100vw',
                 background: '#ffffff',
                 height: 60,
+                px: isSmDown ? 2 : 8,
               }}
             >
               <Stack>
@@ -192,13 +208,13 @@ export const UserFormCreateBot = ({
                   Run backtest
                 </Button>
               </Stack>
-              <Stack spacing={2}>
+              <Stack spacing={2} flex={1} justifyContent={'flex-end'}>
                 <Button
-                  variant='text'
+                  variant='outlined'
                   color='primary'
                   className='custom'
                   sx={{
-                    width: '150px',
+                    flex: '0 1 120px',
                   }}
                   onClick={handleBack}
                 >
@@ -208,7 +224,7 @@ export const UserFormCreateBot = ({
                   className='custom'
                   variant='contained'
                   sx={{
-                    width: '150px',
+                    flex: '0 1 120px',
                   }}
                   onClick={handleCreateAlpha}
                   disabled={!isShowChart}

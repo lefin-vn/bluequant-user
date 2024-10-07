@@ -16,6 +16,7 @@ const MainComponent = styled(Box)(({ theme }) => ({
   top: 80,
   padding: 16,
   width: '100vw',
+  [(theme as IThemeCustom).breakpoints.down('sm')]: { top: 0, zIndex: 9999 },
 }));
 
 const TextSelectAlpha = styled(Typography)(({ theme }) => ({

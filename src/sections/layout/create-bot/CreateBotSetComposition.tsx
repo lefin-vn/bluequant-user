@@ -29,8 +29,28 @@ const MainContainer = styled(AppContainer)(({ theme }) => ({
   paddingTop: 80,
   paddingBottom: 160,
   [theme.breakpoints.down('sm')]: {
-    paddingTop: 140,
+    paddingTop: 30,
   } as SxProps,
+}));
+
+const MainFooter = styled(Stack)(({ theme }) => ({
+  justifyContent: 'space-around',
+  alignItems: 'center',
+  gap: '16px',
+  position: 'fixed',
+  bottom: 0,
+  left: 0,
+  width: '100vw',
+  backgroundColor: '#FFFFFF',
+  height: 60,
+  paddingLeft: 64,
+  paddingRight: 64,
+  [theme.breakpoints.down('sm')]: {
+    flexDirection: 'column',
+    paddingLeft: 0,
+    paddingRight: 0,
+    height: 'auto',
+  },
 }));
 
 type CreateBotSetCompositionProps = {
@@ -91,7 +111,17 @@ export const CreateBotSetComposition = ({
               {t('setting_composition')}
             </Typography>
           </Stack>
-          <CardWhiteShadow sx={{ marginBottom: 2.5, p: 2 }}>
+          <CardWhiteShadow
+            sx={(theme) => ({
+              marginBottom: 2.5,
+              p: 2,
+              [theme.breakpoints.down('sm')]: {
+                padding: 0,
+                background: 'unset',
+                boxShadow: 'unset',
+              },
+            })}
+          >
             <BotSetComposition
               alphas={alphasChecked}
               stateComposition={stateComposition}
@@ -100,24 +130,13 @@ export const CreateBotSetComposition = ({
               setAlgorithm={setAlgorithm}
             />
           </CardWhiteShadow>
-          <Stack
-            justifyContent='space-around'
-            alignItems='center'
-            spacing={2}
-            sx={{
-              position: 'fixed',
-              bottom: 0,
-              left: 0,
-              width: '100vw',
-              background: '#ffffff',
-              height: 60,
-            }}
-          >
-            <Stack spacing={2}>
+          <MainFooter>
+            <Stack gap={2} width={'100%'} px={2}>
               <Button
                 variant='contained'
                 className='custom'
                 onClick={handleCalculateEqual}
+                sx={{ flex: '0 1 180px' }}
               >
                 {t('equal_weight')}
               </Button>
@@ -125,43 +144,49 @@ export const CreateBotSetComposition = ({
                 variant='contained'
                 color='secondary'
                 onClick={recalculatePercentages}
+                sx={{ flex: '0 1 180px' }}
               >
                 {t('priority')}
               </Button>
             </Stack>
-            <Stack spacing={2}>
+            {isOverComposition && (
+              <Stack width={'100%'} px={2} justifyContent={'end'}>
+                <Alert
+                  variant='filled'
+                  severity='error'
+                  sx={{
+                    padding: '0 20px',
+                    width: {
+                      xs: '100%',
+                      sm: 'fit-content',
+                    },
+                  }}
+                >
+                  {t('total_composition_over_val', { value: '100%' })}
+                </Alert>
+              </Stack>
+            )}
+            <Stack gap={2} width={'100%'} px={2}>
               <Button
-                variant='text'
+                variant='outlined'
                 color='primary'
-                className='custom'
-                sx={{
-                  width: '150px',
-                }}
+                sx={{ flex: '0 1 180px' }}
                 onClick={handleCancel}
               >
                 {t('back')}
               </Button>
-              {isOverComposition && (
-                <Alert
-                  variant='filled'
-                  severity='error'
-                  sx={{ mt: 2, padding: '0 20px' }}
-                >
-                  {t('total_composition_over_val', { value: '100%' })}
-                </Alert>
-              )}
               <Button
                 className='custom'
                 variant='contained'
                 sx={{
-                  width: '150px',
+                  flex: '0 1 180px',
                 }}
                 onClick={confirmChangeComposition}
               >
                 {t('next')}
               </Button>
             </Stack>
-          </Stack>
+          </MainFooter>
         </ChildPaddingContainer>
       </MainContainer>
     </MainComponent>

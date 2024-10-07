@@ -13,7 +13,8 @@ import { BuyInfoStack } from './BuyInfoStack';
 import { IAlphaCardProps } from './interface';
 import { StyleAlphaCard } from './style';
 import React from 'react';
-
+import LazyLoad from 'react-lazyload';
+import { Skeleton } from '@mui/material';
 export function AlphaCardComponent({
   alphaStatistic,
   alpha,
@@ -27,6 +28,7 @@ export function AlphaCardComponent({
   openModalBuyAlpha = () => {},
   handleBuyAlpha = (alpha: AlphaDto) => {},
   onCheckSelect = () => {},
+  isMonthDataPnl = false,
 }: IAlphaCardProps) {
   const isRedMode = (alphaStatistic?.rOneYear as number) < 0;
   console.log('re-render: ', alpha.id);
@@ -60,12 +62,21 @@ export function AlphaCardComponent({
       {(isOwner || isCreator) && isOnProfile && (
         <AlphaStateInfoStack alpha={alpha} />
       )}
-      <AlphaPnlChart
-        isRedMode={isRedMode}
-        dataFilePath={alpha?.pnlPath}
-        id={alpha?.id}
-        dob={alpha?.dob}
-      />
+      <LazyLoad
+        height={64}
+        once
+        loading={
+          <Skeleton variant='rectangular' sx={{ width: '100%', height: 64 }} />
+        }
+      >
+        <AlphaPnlChart
+          isRedMode={isRedMode}
+          dataFilePath={alpha?.pnlPath}
+          id={alpha?.id}
+          dob={alpha?.dob}
+          isMonthDataPnl={isMonthDataPnl}
+        />
+      </LazyLoad>
       <BuyInfoStack
         alpha={alpha}
         isOwner={isOwner}
