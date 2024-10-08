@@ -8,7 +8,7 @@ import {
 import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { AppGrid } from '@/components/Grid';
 import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlpha';
-import { ModalUpdateInformationAlpha } from '@/components/modal/ModalUpdateInformationAlpha';
+import { ModalUpdateInformationBot } from '@/components/modal/ModalUpdateInformationBot';
 import { BlueEditIconSvg } from '@/components/svgs/BlueEditIcon';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import {
@@ -94,9 +94,9 @@ export function UpdateBotEditAlphasComponent({
     handleClose: closeModalReviewSelectAlpha,
   } = useVisible();
   const {
-    open: visibleModalUpdateInformationAlpha,
-    handleOpen: openModalUpdateInformationAlpha,
-    handleClose: closeModalUpdateInformationAlpha,
+    open: visibleModalUpdateInformationBot,
+    handleOpen: openModalUpdateInformationBot,
+    handleClose: closeModalUpdateInformationBot,
   } = useVisible();
 
   useEffect(() => {
@@ -156,7 +156,7 @@ export function UpdateBotEditAlphasComponent({
                 </Typography>
               </Stack>
               <ButtonAdd
-                onClick={openModalUpdateInformationAlpha}
+                onClick={openModalUpdateInformationBot}
                 variant='outlined'
                 size='small'
                 className='custom'
@@ -245,9 +245,9 @@ export function UpdateBotEditAlphasComponent({
         handleSaveChange={setAlphasChecked}
       />
 
-      <ModalUpdateInformationAlpha
-        open={visibleModalUpdateInformationAlpha}
-        onClose={closeModalUpdateInformationAlpha}
+      <ModalUpdateInformationBot
+        open={visibleModalUpdateInformationBot}
+        onClose={closeModalUpdateInformationBot}
         bot={bot}
         setBot={setBot}
       />

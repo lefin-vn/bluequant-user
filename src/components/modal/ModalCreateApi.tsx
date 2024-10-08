@@ -108,9 +108,9 @@ export function ModalCreateApi() {
               passphrase: '',
             }}
             validationSchema={Yup.object({
-              name: Yup.string().required(
-                GenerateUtil.requireMsg(t, 'api_name')
-              ),
+              name: Yup.string()
+                .required(GenerateUtil.requireMsg(t, 'api_name'))
+                .max(50),
               apiKey: Yup.string().required(
                 GenerateUtil.requireMsg(t, 'api_key')
               ),
