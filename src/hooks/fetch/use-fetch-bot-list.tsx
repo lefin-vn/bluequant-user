@@ -109,7 +109,9 @@ export function useFetchBotList(
       ddSinceDOBFrom: '' as any,
       ddSinceDOBTo: '' as any,
     },
-    validationSchema: Yup.object({}),
+    validationSchema: Yup.object({
+      botName: Yup.string().max(50, 'Max length is 50 characters'),
+    }),
     onSubmit: handleFilter,
     onReset: handleResetFilter,
   });

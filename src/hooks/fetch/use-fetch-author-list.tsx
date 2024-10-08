@@ -121,7 +121,9 @@ export function useFetchAuthorList(
       ddSinceDOBFrom: '' as any,
       ddSinceDOBTo: '' as any,
     },
-    validationSchema: Yup.object({}),
+    validationSchema: Yup.object({
+      name: Yup.string().max(50),
+    }),
     onSubmit: handleFilter,
     onReset: handleResetFilter,
   });

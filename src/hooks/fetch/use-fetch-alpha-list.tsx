@@ -139,7 +139,9 @@ export function useFetchAlphaList(
       ddSinceDOBTo: '' as any,
       isMinted: '' as any,
     },
-    validationSchema: Yup.object({}),
+    validationSchema: Yup.object({
+      alphaName: Yup.string().max(50),
+    }),
     onSubmit: handleFilter,
     onReset: handleResetFilter,
   });

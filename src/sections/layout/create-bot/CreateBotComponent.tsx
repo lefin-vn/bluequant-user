@@ -60,8 +60,9 @@ export function CreateBotComponent() {
       algorithmId: 1,
     },
     validationSchema: Yup.object({
-      name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
-      price: Yup.string().required(GenerateUtil.requireMsg(t, 'price')),
+      name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')).max(50),
+      price: Yup.string().required(GenerateUtil.requireMsg(t, 'price')).min(1),
+      description: Yup.string().max(200),
     }),
     onSubmit: (values) => {},
     validateOnBlur: false,
