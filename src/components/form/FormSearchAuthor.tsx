@@ -19,6 +19,7 @@ import {
   SxProps,
   Typography,
   styled,
+  FormHelperText,
 } from '@mui/material';
 import { FormikProps } from 'formik';
 import { useTranslations } from 'next-intl';
@@ -110,6 +111,11 @@ export const FormSearchAuthor = ({
             inputField={InputIconSearch}
           />
         </InputSearch>
+        {formik.touched.name && formik.errors.name && (
+          <FormHelperText error id='helper-text-name'>
+            {String(formik.errors.name)}
+          </FormHelperText>
+        )}
         <DividerFilter />
         <ScrollSearchAuthor>
           <Box>
@@ -228,7 +234,10 @@ export const FormSearchAuthor = ({
         <DividerFilter />
         <Stack spacing={2}>
           <ClearBtn
-            onClick={() => formik.resetForm()}
+            onClick={() => {
+              formik.resetForm();
+              toggleBtnFilter && toggleBtnFilter();
+            }}
             className={
               !(formik.isValid && formik.dirty) ? 'disabled-pointer ' : ''
             }
@@ -242,7 +251,10 @@ export const FormSearchAuthor = ({
             fullWidth
             className='custom'
             variant='contained'
-            onClick={debounce(() => formik.handleSubmit(), 300)}
+            onClick={debounce(() => {
+              formik.handleSubmit();
+              toggleBtnFilter && toggleBtnFilter();
+            }, 300)}
           >
             {t('apply')}
           </Button>

@@ -115,11 +115,11 @@ export const CreateAlphaComponent = () => {
       configPath: undefined,
     },
     validationSchema: Yup.object({
-      name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
-      description: Yup.string().required(
-        GenerateUtil.requireMsg(t, 'description')
-      ),
-      price: Yup.string().required(GenerateUtil.requireMsg(t, 'price')),
+      name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')).max(50),
+      description: Yup.string()
+        .required(GenerateUtil.requireMsg(t, 'description'))
+        .max(200),
+      price: Yup.string().required(GenerateUtil.requireMsg(t, 'price')).min(0),
       codePath: Yup.string()
         .required(GenerateUtil.requireMsg(t, 'alpha_code'))
         .test(

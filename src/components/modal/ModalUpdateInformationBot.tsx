@@ -28,7 +28,7 @@ const CloseBtn = styled(Button)(({ theme }) => ({
   } as SxProps,
 }));
 
-export function ModalUpdateInformationAlpha({
+export function ModalUpdateInformationBot({
   open,
   onClose,
   bot,
@@ -43,8 +43,9 @@ export function ModalUpdateInformationAlpha({
   const [isLoading, setIsLoading] = useState(false);
 
   const validationSchema = Yup.object({
-    name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
+    name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')).max(50),
     price: Yup.string().required(GenerateUtil.requireMsg(t, 'price')),
+    description: Yup.string().max(200),
   });
   if (!open) {
     return <></>;
@@ -79,8 +80,8 @@ export function ModalUpdateInformationAlpha({
         </Stack>
       ) : (
         <>
-          <Stack justifyContent='space-between' alignItems='center'>
-            <Typography variant={'h6' as any}>{t('edit_alpha')}</Typography>
+          <Stack justifyContent='center' alignItems='center' width={'100%'}>
+            <Typography variant={'h6' as any}>{t('edit_bot')}</Typography>
             {/* <CloseBtn onClick={onClose}>
           <AppSvgIcon width={24} height={24} icon={<CloseSquareSvg />} />
         </CloseBtn> */}

@@ -174,17 +174,22 @@ const UserChildContent = ({
       bio: '',
     },
     validationSchema: Yup.object({
-      name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
+      name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')).max(50),
+      bio: Yup.string().max(200),
       facebookUrl: Yup.string()
+        .max(150)
         .url('Invalid URL')
         .matches(/^https:\/\/www\.facebook\.com\/.*$/, 'Invalid Facebook URL.'),
       linkedinUrl: Yup.string()
+        .max(150)
         .url('Invalid URL')
         .matches(/^https:\/\/www\.linkedin\.com\/.*$/, 'Invalid LinkedIn URL.'),
       xUrl: Yup.string()
+        .max(150)
         .url('Invalid URL')
         .matches(/^https:\/\/x\.com\/.*$/, 'Invalid X URL. '),
       instagramUrl: Yup.string()
+        .max(150)
         .url('Invalid URL')
         .matches(
           /^https:\/\/www\.instagram\.com\/.*$/,

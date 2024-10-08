@@ -18,6 +18,7 @@ import {
   Divider,
   FormControl,
   FormControlLabel,
+  FormHelperText,
   Hidden,
   InputBase,
   Stack,
@@ -122,25 +123,32 @@ export const FormSearchAlphas = ({
             inputField={InputIconSearch}
           />
         </InputSearch>
+        {formik.touched.alphaName && formik.errors.alphaName && (
+          <FormHelperText error id='helper-text-name'>
+            {String(formik.errors.alphaName)}
+          </FormHelperText>
+        )}
         <DividerFilter />
         <ScrollSearchAlpha>
           {isOnProfile && (
-            <Stack alignItems='center'>
-              <FormControl>
-                <Checkbox
-                  checked={formik.values.isMinted}
-                  onChange={(e) =>
-                    formik.setFieldValue('isMinted', e.target.checked)
-                  }
-                  aria-label='Is Minted'
-                />
-              </FormControl>
-              <FilterLabel component='label' sx={{ margin: 0 }}>
-                {t('alpha_is_minted')}
-              </FilterLabel>
-            </Stack>
+            <Fragment>
+              <Stack alignItems='center'>
+                <FormControl>
+                  <Checkbox
+                    checked={formik.values.isMinted}
+                    onChange={(e) =>
+                      formik.setFieldValue('isMinted', e.target.checked)
+                    }
+                    aria-label='Is Minted'
+                  />
+                </FormControl>
+                <FilterLabel component='label' sx={{ margin: 0 }}>
+                  {t('alpha_is_minted')}
+                </FilterLabel>
+              </Stack>
+              <DividerFilter />
+            </Fragment>
           )}
-          <DividerFilter />
 
           <Box>
             <TypeFilterLabel component='label'>
@@ -524,7 +532,7 @@ export const FormSearchAlphas = ({
               <FilterLabel component='label'>{t('since_dob')}</FilterLabel>
               <Stack direction='column' spacing={1}>
                 <FormikInputDate
-                  name='sinceDOBfrom'
+                  name='sinceDOBFrom'
                   placeholder={t('from')}
                   formik={formik}
                 />
@@ -592,7 +600,7 @@ export const FormSearchAlphas = ({
           <ClearBtn
             onClick={() => {
               formik.resetForm();
-              toggleBtnFilter();
+              toggleBtnFilter && toggleBtnFilter();
             }}
             className={
               !(formik.isValid && formik.dirty) ? 'disabled-pointer ' : ''
@@ -609,7 +617,7 @@ export const FormSearchAlphas = ({
             variant='contained'
             onClick={debounce(() => {
               formik.handleSubmit();
-              toggleBtnFilter();
+              toggleBtnFilter && toggleBtnFilter();
             }, 300)}
           >
             {t('apply')}

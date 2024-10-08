@@ -15,6 +15,7 @@ import {
   Box,
   Button,
   Divider,
+  FormHelperText,
   Hidden,
   InputBase,
   Stack,
@@ -119,6 +120,11 @@ export const FormSearchBots = ({
             inputField={InputIconSearch}
           />
         </InputSearch>
+        {formik.touched.botName && formik.errors.botName && (
+          <FormHelperText error id='helper-text-name'>
+            {String(formik.errors.botName)}
+          </FormHelperText>
+        )}
         <DividerFilter />
         <ScrollSearchBot>
           <Box>
@@ -503,7 +509,7 @@ export const FormSearchBots = ({
               <FilterLabel component='label'>{t('since_dob')}</FilterLabel>
               <Stack direction='column' spacing={1}>
                 <FormikInputDate
-                  name='sinceDOBfrom'
+                  name='sinceDOBFrom'
                   placeholder={t('from')}
                   formik={formik}
                 />
@@ -540,14 +546,13 @@ export const FormSearchBots = ({
               </Stack>
             </Box>
           </Box>
-          <DividerFilter />
         </ScrollSearchBot>
         <DividerFilter />
         <Stack spacing={2}>
           <ClearBtn
             onClick={() => {
               formik.resetForm();
-              toggleBtnFilter();
+              toggleBtnFilter && toggleBtnFilter();
             }}
             className={
               !(formik.isValid && formik.dirty) ? 'disabled-pointer ' : ''
@@ -564,7 +569,7 @@ export const FormSearchBots = ({
             variant='contained'
             onClick={debounce(() => {
               formik.handleSubmit();
-              toggleBtnFilter();
+              toggleBtnFilter && toggleBtnFilter();
             }, 300)}
           >
             {t('apply')}
