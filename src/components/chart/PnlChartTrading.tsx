@@ -9,6 +9,7 @@ import { EmptyData } from '../EmptyData';
 import { LineChartIcon } from '../svgs/LineChartIcon';
 import dayjs from 'dayjs';
 import React from 'react';
+import { useMediaQuery, Theme } from '@mui/material';
 const ApexChart = dynamic(() => import('react-apexcharts'), { ssr: false });
 
 export function PnlChartTradingComponent({
@@ -27,6 +28,7 @@ export function PnlChartTradingComponent({
   DOB,
   colorBefore = '#D2311B',
   colorAfter = '#0F8A6F',
+  isMmmDd = false,
 }: {
   xAxisData: string[];
   yAxisData: string[];
@@ -43,7 +45,12 @@ export function PnlChartTradingComponent({
   DOB?: Date;
   colorBefore?: string;
   colorAfter?: string;
+  isMmmDd?: boolean;
 }) {
+  const isSmDown = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down('sm')
+  );
+
   if (isShowNoData && (xAxisData?.length == 0 || yAxisData?.length == 0)) {
     return (
       <EmptyData
@@ -115,7 +122,7 @@ export function PnlChartTradingComponent({
         },
         xaxis: {
           categories: xAxisData,
-          tickAmount: 10,
+          tickAmount: isSmDown ? 5 : 10,
           stepSize: 3,
           tooltip: {
             enabled: false,
@@ -123,7 +130,9 @@ export function PnlChartTradingComponent({
           labels: {
             show: enableXAxis,
             formatter: function (value) {
-              return FormatUtil.formatDate(value, Constants.formatMmmDd);
+              return isMmmDd
+                ? FormatUtil.formatDate(value, Constants.formatMmmDd)
+                : FormatUtil.formatDate(value, Constants.formatMmmYyyy);
             },
           },
         },
@@ -132,7 +141,9 @@ export function PnlChartTradingComponent({
           labels: {
             show: true,
             formatter: function (value) {
-              return FormatUtil.formatCurrency(value, 0);
+              return isSmDown
+                ? FormatUtil.formatShortCurrency(value, 0)
+                : FormatUtil.formatCurrency(value, 0);
             },
           },
         },

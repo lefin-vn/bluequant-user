@@ -79,14 +79,14 @@ export function TopAuthorContentMain() {
         </HomePageTitle>
         <Box>
           <HeaderContent
-            justifyContent='space-between'
+            justifyContent='end'
             direction={{ xs: 'column', sm: 'row' }}
             gap={1.5}
           >
-            <AppToggle
+            {/* <AppToggle
               width={isSmDown ? 181 : 297}
               data={TopAuthorToggleData(t)}
-            />
+            /> */}
             <InputSearchMain>
               <SearchIconWrapper>
                 <AppSvgIcon height={24} width={24} icon={<SearchSvg />} />

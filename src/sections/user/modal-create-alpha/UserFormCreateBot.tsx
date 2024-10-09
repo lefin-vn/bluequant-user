@@ -78,7 +78,7 @@ export const UserFormCreateBot = ({
       <ChildPaddingContainer>
         <Stack flexDirection={'column'}>
           <Typography component='p' variant='h3'>
-            {t('create_bot')}
+            {t('submit_bot')}
           </Typography>
           <Typography
             component='div'

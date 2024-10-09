@@ -149,6 +149,7 @@ export function UserWallet({
                     <span style={{ color: '#1976d2' }}>
                       {FormatUtil.formatCurrency(usdtBalance, 0)}
                     </span>
+                    {isSmDown && <br />}
                     <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
                   </Typography>
                 </BoxTotal>

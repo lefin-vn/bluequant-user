@@ -148,6 +148,7 @@ export function ProfileAUMChartStatistic({
             yAxisData={chartDataConvert?.yAxisData || []}
             lineColor={ChartUtils.pnlChartLineColor(false)}
             isShowNoData
+            isMmmDd
           />
         </Box>
       </Stack>

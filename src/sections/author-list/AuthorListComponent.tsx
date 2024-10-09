@@ -46,7 +46,8 @@ export const BoxTwo = styled('div')(({ theme }) => ({
   marginTop: 20,
   padding: '7px 23.57px',
   [theme.breakpoints.down('sm')]: {
-    padding: '12px 24px',
+    padding: 8,
+    backgroundColor: 'unset',
     marginTop: 0,
   } as SxProps,
 }));

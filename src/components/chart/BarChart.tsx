@@ -6,17 +6,23 @@ import dynamic from 'next/dynamic';
 import { renderToString } from 'react-dom/server';
 import { LineChartIcon } from '../svgs/LineChartIcon';
 import { EmptyData } from '../EmptyData';
+import { useMediaQuery, Theme } from '@mui/material';
 const ApexChart = dynamic(() => import('react-apexcharts'), { ssr: false });
 
 export function BarChart({
   xAxisData,
   yAxisData,
   isShowNoData = false,
+  isMmmDd = false,
 }: {
   xAxisData: string[];
   yAxisData: string[];
   isShowNoData?: boolean;
+  isMmmDd?: boolean;
 }) {
+  const isSmDown = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down('sm')
+  );
   if (isShowNoData && (xAxisData?.length == 0 || yAxisData?.length == 0)) {
     return <EmptyData />;
   }
@@ -27,14 +33,16 @@ export function BarChart({
       options={{
         xaxis: {
           categories: xAxisData,
-          tickAmount: 10,
+          tickAmount: isSmDown ? 5 : 10,
           stepSize: 3,
           tooltip: {
             enabled: false,
           },
           labels: {
             formatter: function (value) {
-              return FormatUtil.formatDate(value, Constants.formatMmmDd);
+              return isMmmDd
+                ? FormatUtil.formatDate(value, Constants.formatMmmDd)
+                : FormatUtil.formatDate(value, Constants.formatMmmYyyy);
             },
           },
         },
@@ -43,7 +51,9 @@ export function BarChart({
           labels: {
             show: true,
             formatter: function (value) {
-              return FormatUtil.formatCurrency(value, 0);
+              return isSmDown
+                ? FormatUtil.formatShortCurrency(value, 0)
+                : FormatUtil.formatCurrency(value, 0);
             },
           },
         },

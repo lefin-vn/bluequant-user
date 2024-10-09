@@ -114,6 +114,7 @@ export function BotDetailAumChart({ bot }: Props) {
             yAxisData={chartDataConvert?.yAxisData || []}
             lineColor={ChartUtils.pnlChartLineColor(false)}
             isShowNoData
+            isMmmDd={chartDataConvert?.xAxisData?.length < 365}
           />
         </Box>
       </Box>

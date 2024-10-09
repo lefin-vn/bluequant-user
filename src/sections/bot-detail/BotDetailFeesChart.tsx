@@ -75,6 +75,7 @@ export function BotDetailFeesChart() {
           xAxisData={oXAxisData.slice(-30)}
           yAxisData={oYAxisData.slice(-30)}
           isShowNoData
+          isMmmDd
         />
       </Box>
     </CardWhiteShadow>

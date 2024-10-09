@@ -100,6 +100,7 @@ function AlphaPnlChartComponent({
           enableSparkline
           DOB={dob}
           background={ChartUtils.pnlChartBgColor(false)}
+          isMmmDd={isMonthDataPnl}
         />
       )}
     </Box>
