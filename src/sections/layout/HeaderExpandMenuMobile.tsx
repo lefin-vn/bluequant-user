@@ -206,7 +206,7 @@ export function HeaderExpandMenu({ visible, onClose }) {
         </Stack>
         <Box
           sx={{
-            padding: 6,
+            padding: 4,
             bottom: 0,
             position: 'absolute',
             width: '100%',

@@ -14,6 +14,7 @@ import axios from 'axios';
 import dayjs from 'dayjs';
 import { useTranslations } from 'next-intl';
 import { memo, useContext, useEffect, useState } from 'react';
+import { theme } from '../theme/theme';
 
 type PnlChartProps = {
   isShowSinceDOB?: boolean;
@@ -138,6 +139,9 @@ export function AlphaDetailPnlChartComponent({
           mt: 4,
           minHeight: 400,
           '& .apexcharts-toolbar': { display: 'none !important' },
+          [theme.breakpoints.down('sm')]: {
+            marginLeft: '-8px',
+          },
         }}
       >
         <PnlChartTrading
@@ -147,6 +151,7 @@ export function AlphaDetailPnlChartComponent({
           isShowNoData
           stokeWidth={4}
           DOB={alpha?.dob}
+          isMmmDd={xData.length < 365}
         />
       </Box>
     </CardWhiteShadow>

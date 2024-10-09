@@ -58,7 +58,15 @@ export const UserBot = ({
             }}
           />
         )}
-        <Stack direction='row' gap={2} width={'100%'} justifyContent='end'>
+        <Stack
+          direction={{
+            xs: 'column',
+            sm: 'row',
+          }}
+          gap={2}
+          width={'100%'}
+          justifyContent='end'
+        >
           {botOwnerTab === IUserBotBtn.CREATED_BOT && (
             <AppToggle
               width={300}
@@ -85,6 +93,9 @@ export const UserBot = ({
               variant='outlined'
               onClick={() => {
                 route.push('/create-bot');
+              }}
+              sx={{
+                maxWidth: '120px',
               }}
             >
               {t('create_bot')}

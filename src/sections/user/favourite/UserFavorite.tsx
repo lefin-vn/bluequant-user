@@ -12,6 +12,7 @@ import { useSearchParams } from 'next/navigation';
 import { IUserFavoriteBtn } from '@/dto/user-dto/user.enum';
 import { ALPHA_LIST_TYPE } from '@/dto/alpha-dto/alpha.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
+import { useIntlRouter } from '@/navigation';
 
 export const UserFavorite = ({
   userInfo,
@@ -22,14 +23,14 @@ export const UserFavorite = ({
 }) => {
   const t = useTranslations('index');
   const searchParams = useSearchParams();
-
+  const route = useIntlRouter();
   const favoriteOwnerTabParams = searchParams?.get('favoriteOwnerTab');
 
   const favoriteOwnertab =
     favoriteOwnerTabParams || IUserFavoriteBtn.AUTHOR_FAVORITE;
 
   const onChangeFavoriteOwnerTab = (valueParam) => {
-    window.location.href = `/my-profile?tab=FAVORITE&favoriteOwnerTab=${valueParam}`;
+    route.push(`/my-profile?tab=FAVORITE&favoriteOwnerTab=${valueParam}`);
   };
 
   const botIds = userInfo?.userFavorite?.botIds || [];

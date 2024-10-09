@@ -131,6 +131,7 @@ export const BotDetailPnlChartComponent = ({
           mt: 4,
           minHeight: 400,
           '& .apexcharts-toolbar': { display: 'none !important' },
+          marginLeft: isSmDown ? '-8px' : '',
         }}
       >
         <PnlChartTrading
@@ -140,6 +141,7 @@ export const BotDetailPnlChartComponent = ({
           isShowNoData
           stokeWidth={4}
           DOB={new Date('2024-09-20T07:00:00Z')}
+          isMmmDd={xData?.length < 365}
         />
       </Box>
     </CardWhiteShadow>

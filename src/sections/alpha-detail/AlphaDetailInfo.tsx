@@ -44,6 +44,7 @@ import { Box, Stack } from '@mui/system';
 import dayjs from 'dayjs';
 import { useTranslations } from 'next-intl';
 import { useContext, useMemo } from 'react';
+import { theme } from '../theme/theme';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit ? (
@@ -307,7 +308,7 @@ export function AlphaDetailInfo() {
 
         <AppGrid
           container
-          columnSpacing={{ xs: 0, sm: 5 }}
+          columnSpacing={{ xs: 2, sm: 5 }}
           rowGap={3}
           width='100%'
         >
@@ -375,7 +376,16 @@ export function AlphaDetailInfo() {
             </AppGrid>
           </Hidden>
           <AppGrid xs={6} sm={3.5}>
-            <Stack direction='column' spacing={0.5}>
+            <Stack
+              direction='column'
+              spacing={0.5}
+              sx={{
+                [theme.breakpoints.down('sm')]: {
+                  height: '100%',
+                  justifyContent: 'space-between',
+                },
+              }}
+            >
               <Typography variant={'body' as any}>{t('total_aum')}</Typography>
               <Typography variant={'title1Semi' as any}>
                 {`${FormatUtil.formatCurrency(alphaStatistic?.currentAum, 0)} USDT`}
@@ -413,7 +423,16 @@ export function AlphaDetailInfo() {
             </Stack>
           </AppGrid>
           <AppGrid xs={6} sm={3.5}>
-            <Stack direction='column' spacing={0.5}>
+            <Stack
+              direction='column'
+              spacing={0.5}
+              sx={{
+                [theme.breakpoints.down('sm')]: {
+                  height: '100%',
+                  justifyContent: 'space-between',
+                },
+              }}
+            >
               <Typography variant={'body' as any}>
                 {t('returns_since_dob')}
               </Typography>

@@ -122,6 +122,7 @@ export function AlphaDetailAumChart() {
           yAxisData={chartDataConvert?.yAxisData || []}
           lineColor={ChartUtils.pnlChartLineColor(false)}
           isShowNoData
+          isMmmDd={chartDataConvert?.xAxisData?.length < 365}
         />
       </Box>
     </CardWhiteShadow>

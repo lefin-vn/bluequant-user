@@ -59,4 +59,20 @@ export class FormatUtil {
     if (!value) return defaultValue;
     return `${Number(value).toFixed(fixed)}`;
   };
+
+  static formatShortCurrency = (
+    value: number,
+    defaultValue: any = 0
+  ): string => {
+    if (!value) return defaultValue;
+    const absValue = Math.abs(value);
+    if (absValue >= 1_000_000_000) {
+      return (value / 1_000_000_000).toFixed(0) + 'B';
+    } else if (absValue >= 1_000_000) {
+      return (value / 1_000_000).toFixed(0) + 'M';
+    } else if (absValue >= 1_000) {
+      return (value / 1_000).toFixed(0) + 'K';
+    }
+    return value.toString();
+  };
 }
