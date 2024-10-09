@@ -65,10 +65,12 @@ export function CreateBotSelectAlphasFooter({
   onReview,
   onSave,
   onCancel,
+  disabledNext = false,
 }: {
   onReview: any;
   onSave: any;
   onCancel: any;
+  disabledNext?: boolean;
 }) {
   const t = useTranslations('index');
   return (
@@ -129,7 +131,12 @@ export function CreateBotSelectAlphasFooter({
                 <Button variant='outlined' onClick={onReview}>
                   Review
                 </Button>
-                <Button className='custom' variant='contained' onClick={onSave}>
+                <Button
+                  className='custom'
+                  variant='contained'
+                  onClick={onSave}
+                  disabled={disabledNext}
+                >
                   Next
                 </Button>
               </StackBtnGroup>

@@ -227,7 +227,7 @@ export function BotCard({
             className='primary'
           >
             <BotValueTypography component='div'>
-              {`${FormatUtil.formatCurrency(botStatistic?.currentAum, 0)}$`}
+              {`${FormatUtil.formatShortCurrency(botStatistic?.currentAum, 0, 2)}`}
             </BotValueTypography>
           </AppTooltip>
 

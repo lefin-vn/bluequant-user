@@ -32,9 +32,9 @@ export const AlphaBodyStatisticInfo = ({
         >
           <Stack>
             <AlphaValueText component='div' className='ellipsis'>
-              {FormatUtil.formatCurrency(alphaStatistic?.currentAum, 0)}
+              {FormatUtil.formatShortCurrency(alphaStatistic?.currentAum, 0, 2)}
             </AlphaValueText>
-            <AlphaValueText
+            {/* <AlphaValueText
               component='div'
               style={{
                 color: 'rgb(0 0 0 / 77%)',
@@ -43,7 +43,7 @@ export const AlphaBodyStatisticInfo = ({
               }}
             >
               $
-            </AlphaValueText>
+            </AlphaValueText> */}
           </Stack>
         </AppTooltip>
 

@@ -61,18 +61,19 @@ export class FormatUtil {
   };
 
   static formatShortCurrency = (
-    value: number,
-    defaultValue: any = 0
+    value?: number,
+    defaultValue: any = 0,
+    fixed = 0
   ): string => {
     if (!value) return defaultValue;
     const absValue = Math.abs(value);
     if (absValue >= 1_000_000_000) {
-      return (value / 1_000_000_000).toFixed(0) + 'B';
+      return new BigNumber(value / 1_000_000_000).toFixed(fixed) + 'B';
     } else if (absValue >= 1_000_000) {
-      return (value / 1_000_000).toFixed(0) + 'M';
+      return BigNumber(value / 1_000_000).toFixed(fixed) + 'M';
     } else if (absValue >= 1_000) {
-      return (value / 1_000).toFixed(0) + 'K';
+      return BigNumber(value / 1_000).toFixed(fixed) + 'K';
     }
-    return value.toString();
+    return value.toString() + ' $';
   };
 }

@@ -101,7 +101,7 @@ export const CreateBotSetComposition = ({
         <ChildPaddingContainer>
           <Stack sx={{ mb: 4.25 }} flexDirection={'column'}>
             <Typography component='p' variant='h3'>
-              {t('create_bot')}
+              {t('submit_bot')}
             </Typography>
             <Typography
               component='div'

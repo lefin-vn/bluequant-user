@@ -98,7 +98,7 @@ export const UserBot = ({
                 maxWidth: '120px',
               }}
             >
-              {t('create_bot')}
+              {t('submit_bot')}
             </Button>
           )}
         </Stack>

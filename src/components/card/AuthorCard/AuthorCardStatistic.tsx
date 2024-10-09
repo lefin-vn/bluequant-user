@@ -4,6 +4,7 @@ import { FormatUtil } from '@/utils/format';
 import { Grid, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { StyleBoxStatistic } from './style';
+import { ValueDirectionChartShare } from '@/common/value-direction/ValueDirectionChart';
 
 export const AuthorCardStatistic = ({
   userStatistic,
@@ -19,15 +20,18 @@ export const AuthorCardStatistic = ({
         <AppTooltip title={`${currentAum} USDT`} className='primary' arrow>
           <Stack direction='row' justifyContent='center'>
             <Typography className='token ellipsis' sx={{ cursor: 'pointer' }}>
-              {`${currentAum}`}
+              {`${FormatUtil.formatShortCurrency(userStatistic?.currentAum, 0, 2)}`}
             </Typography>
-            <Typography className={'token'}>$</Typography>
           </Stack>
         </AppTooltip>
         {t('AUM')}
       </Grid>
       <Grid item xs={6} sx={{ textAlign: 'center' }}>
-        <p className='percent'>{`+${userStatistic?.rSinceDOB || '0'}%`}</p>
+        <p className='percent'>
+          <ValueDirectionChartShare
+            percentage={userStatistic?.rSinceDOB || 0}
+          />
+        </p>
         {t('return_since_dob')}
       </Grid>
     </StyleBoxStatistic>
