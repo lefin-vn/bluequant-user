@@ -16,6 +16,8 @@ class Constants {
   static GoldMedal = '/images/top1.png';
   static SilverMedal = '/images/top2.png';
   static BronzeMedal = '/images/top3.png';
+
+  static FIVE_MB_BY_BYTE = 5242880;
 }
 
 export default Constants;

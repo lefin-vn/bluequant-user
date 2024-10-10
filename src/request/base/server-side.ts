@@ -17,6 +17,7 @@ export class SSRequest {
   static algorithmUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/algorithm`;
   static apiKeyAuthUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/api_key-auth`;
   static apiKeyUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/api_key`;
+  static blogUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/blog`;
 
   // revalidate
   static reRenderExample = Number(process.env.REVALIDATE_ALPHA_LIST);
@@ -61,6 +62,17 @@ export class SSRequest {
   static getBotDetailById = async (id) => {
     return await this.get(
       `${this.botUrl}/${id}`,
+      {},
+      { cache: 'no-cache' }
+      // {
+      //   next: { revalidate: this.reRenderExample },
+      // }
+    );
+  };
+
+  static getBlogDetailById = async (id) => {
+    return await this.get(
+      `${this.blogUrl}/${id}`,
       {},
       { cache: 'no-cache' }
       // {
