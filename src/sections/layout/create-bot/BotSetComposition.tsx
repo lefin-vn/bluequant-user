@@ -57,9 +57,6 @@ export const BotSetComposition = ({
           <Select
             value={algorithm}
             onChange={handleSelect}
-            MenuProps={{
-              className: 'over-header app-select',
-            }}
             sx={{
               '& .MuiSelect-select': { backgroundColor: '#fff' },
             }}

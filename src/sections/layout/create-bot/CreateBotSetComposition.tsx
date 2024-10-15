@@ -34,28 +34,25 @@ const MainContainer = styled(AppContainer)(({ theme }) => ({
 }));
 
 const MainFooter = styled(Stack)(({ theme }) => ({
-  justifyContent: 'space-around',
   alignItems: 'center',
-  gap: '16px',
   position: 'fixed',
   bottom: 0,
   left: 0,
-  width: '100vw',
   backgroundColor: '#FFFFFF',
   height: 60,
-  paddingLeft: 64,
-  paddingRight: 64,
+  paddingLeft: 60,
+  paddingRight: 60,
+  width: '100%',
   [theme.breakpoints.down('sm')]: {
     flexDirection: 'column',
-    paddingLeft: 0,
-    paddingRight: 0,
     height: 'auto',
+    padding: 16,
   },
 }));
 
 type CreateBotSetCompositionProps = {
   handleCancel: () => void;
-  handleUpdateState: () => void;
+  handleUpdateState: (value?: any) => void;
   alphasChecked: AlphaDto[];
   stateComposition: CompositionState[];
   setStateComposition: (state: CompositionState[]) => void;
@@ -86,7 +83,7 @@ export const CreateBotSetComposition = ({
       setIsOverComposition(true);
       return;
     } else {
-      handleUpdateState();
+      handleUpdateState(algorithm);
     }
   };
 
@@ -95,6 +92,7 @@ export const CreateBotSetComposition = ({
     setStateComposition && setStateComposition(newComposition);
     isOverComposition && setIsOverComposition(false);
   };
+
   return (
     <MainComponent sx={{ position: 'relative' }}>
       <MainContainer maxWidth='xl'>
@@ -131,61 +129,76 @@ export const CreateBotSetComposition = ({
             />
           </CardWhiteShadow>
           <MainFooter>
-            <Stack gap={2} width={'100%'} px={2}>
-              <Button
-                variant='contained'
-                className='custom'
-                onClick={handleCalculateEqual}
-                sx={{ flex: '0 1 180px' }}
-              >
-                {t('equal_weight')}
-              </Button>
-              <Button
-                variant='contained'
-                color='secondary'
-                onClick={recalculatePercentages}
-                sx={{ flex: '0 1 180px' }}
-              >
-                {t('priority')}
-              </Button>
-            </Stack>
-            {isOverComposition && (
-              <Stack width={'100%'} px={2} justifyContent={'end'}>
-                <Alert
-                  variant='filled'
-                  severity='error'
-                  sx={{
-                    padding: '0 20px',
-                    width: {
-                      xs: '100%',
-                      sm: 'fit-content',
-                    },
-                  }}
-                >
-                  {t('total_composition_over_val', { value: '100%' })}
-                </Alert>
-              </Stack>
-            )}
-            <Stack gap={2} width={'100%'} px={2}>
-              <Button
-                variant='outlined'
-                color='primary'
-                sx={{ flex: '0 1 180px' }}
-                onClick={handleCancel}
-              >
-                {t('back')}
-              </Button>
-              <Button
-                className='custom'
-                variant='contained'
-                sx={{
-                  flex: '0 1 180px',
+            <ChildPaddingContainer width={'100%'}>
+              <Stack
+                justifyContent={'space-between'}
+                flexDirection={{
+                  xs: 'column',
+                  sm: 'row',
                 }}
-                onClick={confirmChangeComposition}
+                gap={2}
               >
-                {t('next')}
-              </Button>
-            </Stack>
+                <Stack gap={2} width={'100%'}>
+                  <Button
+                    variant='contained'
+                    className='custom'
+                    onClick={handleCalculateEqual}
+                    sx={{ flex: '0 1 150px' }}
+                  >
+                    {t('equal_weight')}
+                  </Button>
+                  <Button
+                    variant='contained'
+                    color='secondary'
+                    onClick={recalculatePercentages}
+                    sx={{ flex: '0 1 150px' }}
+                  >
+                    {t('priority')}
+                  </Button>
+                </Stack>
+                {isOverComposition && (
+                  <Stack width={'100%'} justifyContent={'end'}>
+                    <Alert
+                      variant='filled'
+                      severity='error'
+                      sx={{
+                        padding: '0 20px',
+                        width: {
+                          xs: '100%',
+                          sm: 'fit-content',
+                        },
+                      }}
+                    >
+                      {t('total_composition_over_val', { value: '100%' })}
+                    </Alert>
+                  </Stack>
+                )}
+                <Stack
+                  gap={2}
+                  width={'100%'}
+                  justifyContent={{ xs: 'start', sm: 'end' }}
+                >
+                  <Button
+                    variant='outlined'
+                    color='primary'
+                    sx={{ flex: '0 1 150px' }}
+                    onClick={handleCancel}
+                  >
+                    {t('back')}
+                  </Button>
+                  <Button
+                    className='custom'
+                    variant='contained'
+                    sx={{
+                      flex: '0 1 150px',
+                    }}
+                    onClick={confirmChangeComposition}
+                  >
+                    {`${t('run_backtest')}`}
+                  </Button>
+                </Stack>
+              </Stack>
+            </ChildPaddingContainer>
           </MainFooter>
         </ChildPaddingContainer>
       </MainContainer>

@@ -26,9 +26,7 @@ import { CreateBotSetComposition } from './CreateBotSetComposition';
 
 export function CreateBotComponent() {
   useFetchAlgorithm();
-  const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [isShowChart, setIsShowChart] = useState(false);
   const router = useIntlRouter();
 
   const [stateComposition, setStateComposition] = useState<CompositionState[]>(
@@ -51,23 +49,6 @@ export function CreateBotComponent() {
     CreateBotState.SELECT_ALPHAS
   );
 
-  const formik = useFormik<BotDto>({
-    initialValues: {
-      name: '',
-      description: '',
-      price: 0,
-      alphaIds: [],
-      algorithmId: 1,
-    },
-    validationSchema: Yup.object({
-      name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')).max(50),
-      price: Yup.string().required(GenerateUtil.requireMsg(t, 'price')).min(1),
-      description: Yup.string().max(200),
-    }),
-    onSubmit: (values) => {},
-    validateOnBlur: false,
-  });
-
   const handleCancel = (value: CreateBotState) => {
     if (createBotState === CreateBotState.SELECT_ALPHAS) {
       router.push('/');
@@ -83,7 +64,7 @@ export function CreateBotComponent() {
       setIsLoading(false);
       await router.push('/bot/' + res.slug + '_' + res.id);
     } catch (error: any) {
-      setErrorMessage(error.data.message);
+      toast.error(error?.data?.message);
       setIsLoading(false);
     }
   };
@@ -101,24 +82,16 @@ export function CreateBotComponent() {
       return;
     }
     if (createBotState === CreateBotState.SET_COMPOSITION) {
-      setCreateBotState(CreateBotState.FORM_INPUT);
-      return;
-    }
-    if (createBotState === CreateBotState.FORM_INPUT) {
       const alphaIds = alphasChecked.map((i) => i.id);
       const compositions = stateComposition.map((i) => i.percent);
       const dataPost = {
-        ...value,
+        algorithmId: value,
         alphaIds,
         compositions,
       };
       handleCreateBot(dataPost);
     }
   };
-
-  useEffect(() => {
-    errorMessage && setErrorMessage('');
-  }, [createBotState]);
 
   const onCheckSelect = (alpha: AlphaDto, isChecked) => {
     isChecked
@@ -139,20 +112,6 @@ export function CreateBotComponent() {
     } else {
       setAlphasChecked([]);
     }
-  };
-
-  const handleRunBacktest = () => {
-    setIsLoading(true);
-    setTimeout(() => {
-      setIsLoading(false);
-      setIsShowChart(true);
-      setTimeout(() => {
-        window.scrollTo({
-          top: 0,
-          behavior: 'smooth',
-        });
-      }, 200);
-    }, 2000);
   };
 
   const renderMainContent = () => {
@@ -179,19 +138,6 @@ export function CreateBotComponent() {
             alphasChecked={alphasChecked}
             stateComposition={stateComposition}
             setStateComposition={setStateComposition}
-          />
-        );
-      case CreateBotState.FORM_INPUT:
-        return (
-          <UserFormCreateBot
-            handleBack={() => handleCancel(CreateBotState.SET_COMPOSITION)}
-            handleSubmit={(value) => handleNext(value)}
-            errorMessage={errorMessage}
-            formik={formik}
-            alphasChecked={alphasChecked}
-            handleRunBacktest={handleRunBacktest}
-            isShowChart={isShowChart}
-            stateComposition={stateComposition}
           />
         );
       default:

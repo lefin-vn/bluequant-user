@@ -76,7 +76,7 @@ export function CreateBotSelectAlphasFooter({
   return (
     <MainComponent>
       <AppContainer maxWidth='xl'>
-        <ChildPaddingContainer>
+        <ChildPaddingContainer width={'100%'}>
           <Stack
             justifyContent='space-between'
             flexDirection={{ xs: 'column', sm: 'row' }}

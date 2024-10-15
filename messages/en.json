@@ -361,7 +361,7 @@
     "setting_composition": "Setting composition",
     "equal_weight": "Equal weight",
     "priority": "Priority",
-    "total_composition_over_val": "Total composition over {value}",
+    "total_composition_over_val": "Total composition must be {value}",
     "custom_val": "Custom {value}",
     "change_avatar_val": "Change avatar {value}",
     "copy_successfully": "Copy successfully",
@@ -374,6 +374,10 @@
     "edit_bot": "Edit bot",
     "no_data_yet": "No data yet",
     "submit_val": "Submit {value}",
-    "binance": "Binance"
+    "binance": "Binance",
+    "more_from_bluequant": "More from BlueQuant",
+    "recommend_for_you": "Recommend for you",
+    "content": "Content",
+    "submit_success_val": "Submit {value} successfully"
   }
 }
