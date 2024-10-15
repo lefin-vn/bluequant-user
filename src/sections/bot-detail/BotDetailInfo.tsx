@@ -382,7 +382,7 @@ export const BotDetailInfo = ({
           </AppGrid>
           {bot?.status === BotStatus.TEMPORARY && isCreatedBot && (
             <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
-              <Button
+              {/* <Button
                 variant='contained'
                 className='custom'
                 onClick={() => {
@@ -394,14 +394,13 @@ export const BotDetailInfo = ({
                 }}
               >
                 {t('push_on_market')}
-              </Button>
+              </Button> */}
               <Button
                 startIcon={<BlackEditIconSvg />}
                 variant='outlined'
                 sx={{
                   px: 2,
                   py: 1.5,
-                  ml: 2,
                   color: '#000000 ',
                   background: '#FFFFFF',
                   '&:hover': {

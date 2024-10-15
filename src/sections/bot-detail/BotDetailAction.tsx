@@ -107,7 +107,7 @@ export function BotDetailAction({
   const isActionStop = action === BotAction.STOP_BOT;
 
   const renderBotAction = () => {
-    if (isBotTemporary && isCreatedBot && false) {
+    if (isBotTemporary && isCreatedBot) {
       return (
         <>
           <Stack justifyContent='space-between' spacing={3}>

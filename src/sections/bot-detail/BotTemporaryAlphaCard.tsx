@@ -51,7 +51,7 @@ export function BotTemporaryAlphaCardComponent({
     handleChangeComposition &&
       handleChangeComposition({
         id: alpha?.id as number,
-        percent: compositionVal,
+        percent: Number(compositionVal),
       });
   };
 
@@ -96,6 +96,7 @@ export function BotTemporaryAlphaCardComponent({
             onChange={(e: any) => setCompositionVal(e.target.value as number)}
             value={compositionVal}
             onBlur={calculate}
+            type='number'
             endAdornment={<InputAdornment position='end'>%</InputAdornment>}
             className='input-adornment'
           />
@@ -105,10 +106,4 @@ export function BotTemporaryAlphaCardComponent({
   );
 }
 
-const areEqual = (prevProps, nextProps) => {
-  return prevProps.structureVal === nextProps.structureVal;
-};
-export const BotTemporaryAlphaCard = React.memo(
-  BotTemporaryAlphaCardComponent,
-  areEqual
-);
+export const BotTemporaryAlphaCard = React.memo(BotTemporaryAlphaCardComponent);
