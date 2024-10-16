@@ -65,7 +65,7 @@ export const BlogDetailComponent = () => {
                     background: '#FFFFFF',
                   }}
                   color='inherit'
-                  onClick={() => router.push(`${pathname}/edit`)}
+                  onClick={() => router.push(`blog/edit/1`)}
                 >
                   {t('edit')}
                 </Button>

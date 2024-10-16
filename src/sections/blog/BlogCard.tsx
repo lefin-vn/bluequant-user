@@ -14,7 +14,7 @@ export const BlogCard = () => {
     <CardWhiteShadow className='cm-hv-card'>
       <ImgBlogCard src='/images/blog_temp.png' alt='blog main image' />
       <NavigationLink
-        href={'/blog-list/1'}
+        href={'/blog/1'}
         style={{ textDecoration: 'none', color: 'unset' }}
       >
         <Typography variant='h5' mt={2}>
