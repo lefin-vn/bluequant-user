@@ -33,8 +33,8 @@ export function UpdateBotSelectAlphasFooter({
     <MainComponent>
       <AppContainer maxWidth='xl'>
         <ChildPaddingContainer>
-          <Stack justifyContent='space-between'>
-            <Stack alignItems='center' spacing={2}>
+          <Stack justifyContent='space-between' gap={2}>
+            <Stack alignItems='center' spacing={{ xs: 0.5, sm: 2 }}>
               <Button variant='outlined' onClick={onCancel}>
                 {t('cancel')}
               </Button>
@@ -42,7 +42,7 @@ export function UpdateBotSelectAlphasFooter({
                 {t('delete_val', { value: '' })}
               </Button>
             </Stack>
-            <Stack spacing={2} alignItems='center'>
+            <Stack spacing={{ xs: 0.5, sm: 2 }} alignItems='center'>
               <Button variant='outlined' onClick={onReview}>
                 {`${t('review_val', { value: '' })}`}
               </Button>

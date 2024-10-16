@@ -78,3 +78,9 @@ export type AppCreate<T1, T2> = {
 export interface RootProps {
   children: React.ReactElement;
 }
+
+export enum IRequestStatus {
+  SUCCESS = 'SUCCESS',
+  REJECTED = 'REJECTED',
+  PENDING = 'PENDING',
+}

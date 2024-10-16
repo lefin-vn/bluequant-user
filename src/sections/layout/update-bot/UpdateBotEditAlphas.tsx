@@ -8,8 +8,6 @@ import {
 import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { AppGrid } from '@/components/Grid';
 import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlpha';
-import { ModalUpdateInformationBot } from '@/components/modal/ModalUpdateInformationBot';
-import { BlueEditIconSvg } from '@/components/svgs/BlueEditIcon';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import {
   AlphaStatus,
@@ -22,7 +20,6 @@ import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { UpdateBotState } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
 import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import {
   Button,
   buttonBaseClasses,
@@ -31,7 +28,9 @@ import {
   Stack,
   styled,
   SxProps,
+  Theme,
   Typography,
+  useMediaQuery,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
@@ -57,7 +56,7 @@ const MainContainer = styled(AppContainer)(({ theme }) => ({
   paddingTop: 80,
   paddingBottom: 160,
   [theme.breakpoints.down('sm')]: {
-    paddingTop: 140,
+    paddingTop: 58,
   } as SxProps,
 }));
 
@@ -92,11 +91,6 @@ export function UpdateBotEditAlphasComponent({
     open: visibleModalReviewSelectAlpha,
     handleOpen: openModalReviewSelectAlpha,
     handleClose: closeModalReviewSelectAlpha,
-  } = useVisible();
-  const {
-    open: visibleModalUpdateInformationBot,
-    handleOpen: openModalUpdateInformationBot,
-    handleClose: closeModalUpdateInformationBot,
   } = useVisible();
 
   useEffect(() => {
@@ -155,15 +149,6 @@ export function UpdateBotEditAlphasComponent({
                   {t('select_alphas')}
                 </Typography>
               </Stack>
-              <ButtonAdd
-                onClick={openModalUpdateInformationBot}
-                variant='outlined'
-                size='small'
-                className='custom'
-                startIcon={<BlueEditIconSvg />}
-              >
-                {t('change_val', { value: 'Information' })}
-              </ButtonAdd>
               {/* <ButtonAdd
                 onClick={() => handleUpdateState(UpdateBotState.ADD_MORE_ALPHA)}
                 variant='outlined'
@@ -226,6 +211,8 @@ export function UpdateBotEditAlphasComponent({
           sortValue={
             paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
           }
+          handleSelectAll={handleSelectAll}
+          isChecked={isChecked()}
           totalAlpha={alphaMarketplace?.meta?.itemCount || 0}
           callBackSortSelect={handleChangeSort}
         />
@@ -243,13 +230,6 @@ export function UpdateBotEditAlphasComponent({
         onClose={closeModalReviewSelectAlpha}
         alphas={alphasChecked}
         handleSaveChange={setAlphasChecked}
-      />
-
-      <ModalUpdateInformationBot
-        open={visibleModalUpdateInformationBot}
-        onClose={closeModalUpdateInformationBot}
-        bot={bot}
-        setBot={setBot}
       />
     </MainComponent>
   );
