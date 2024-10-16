@@ -15,23 +15,24 @@ const MainComponent = styled(Stack)(({ theme }) => ({
   backgroundColor: '#FFFFFF',
   width: '100%',
   alignItems: 'center',
+  [`${theme.breakpoints.down('sm')}`]: {
+    height: 'auto',
+    paddingTop: 16,
+    paddingBottom: 16,
+  },
 }));
 
 export function UpdateBotSetCompositionFooter({
-  onRunBacktest,
   onCancel,
   onConfirm,
   isOverComposition,
   recalculatePercentages,
-  disabledConfirm,
   onCalculateEqual,
 }: {
-  onRunBacktest: any;
   onCancel: any;
   onConfirm: () => void;
   recalculatePercentages: () => void;
   isOverComposition?: boolean;
-  disabledConfirm?: boolean;
   onCalculateEqual?: () => void;
 }) {
   const t = useTranslations('index');
@@ -39,24 +40,24 @@ export function UpdateBotSetCompositionFooter({
     <MainComponent>
       <AppContainer maxWidth='xl'>
         <ChildPaddingContainer>
-          <Stack justifyContent='space-between'>
-            <Stack alignItems='center' spacing={2}>
-              <Button variant='outlined' onClick={onCancel}>
-                {t('cancel')}
-              </Button>
-              <Button
-                variant='outlined'
-                className='custom'
-                onClick={onRunBacktest}
-              >
-                {t('run_backtest')}
-              </Button>
-            </Stack>
-            <Stack spacing={2} alignItems='center'>
+          <Stack
+            justifyContent={'space-between'}
+            flexDirection={{
+              xs: 'column',
+              sm: 'row',
+            }}
+            gap={1}
+          >
+            <Stack
+              gap={2}
+              width={'100%'}
+              justifyContent={{ xs: 'space-between', sm: 'start' }}
+            >
               <Button
                 variant='contained'
                 className='custom'
                 onClick={onCalculateEqual}
+                sx={{ flex: '0 1 150px' }}
               >
                 {t('equal_weight')}
               </Button>
@@ -64,25 +65,50 @@ export function UpdateBotSetCompositionFooter({
                 variant='contained'
                 color='secondary'
                 onClick={recalculatePercentages}
+                sx={{ flex: '0 1 150px' }}
               >
                 {t('priority')}
               </Button>
-              {isOverComposition && (
+            </Stack>
+            {isOverComposition && (
+              <Stack width={'100%'} justifyContent={'end'}>
                 <Alert
                   variant='filled'
                   severity='error'
-                  sx={{ mt: 2, padding: '0 20px' }}
+                  sx={{
+                    padding: '0 20px',
+                    width: {
+                      xs: '100%',
+                      sm: 'fit-content',
+                    },
+                  }}
                 >
                   {t('total_composition_over_val', { value: '100%' })}
                 </Alert>
-              )}
+              </Stack>
+            )}
+            <Stack
+              gap={2}
+              width={'100%'}
+              justifyContent={{ xs: 'space-between', sm: 'end' }}
+            >
               <Button
-                disabled={disabledConfirm}
                 variant='outlined'
-                onClick={onConfirm}
-                className='custom'
+                color='primary'
+                sx={{ flex: '0 1 150px' }}
+                onClick={onCancel}
               >
-                {t('confirm')}
+                {t('back')}
+              </Button>
+              <Button
+                className='custom'
+                variant='contained'
+                sx={{
+                  flex: '0 1 150px',
+                }}
+                onClick={onConfirm}
+              >
+                {`${t('run_backtest')}`}
               </Button>
             </Stack>
           </Stack>

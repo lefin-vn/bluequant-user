@@ -11,6 +11,7 @@ import { BotDetailTemporaryMoreInfoPopover } from '@/components/popover/BotDetai
 import { Info24Svg } from '@/components/svgs/Info24';
 import { BotDto, BotUserStatistics } from '@/dto/bot-dto/bot-dto';
 import { BotAction, BotStatus } from '@/dto/bot-dto/bot.enum';
+import { IRequestStatus } from '@/dto/common.dto';
 import { useVisible } from '@/hooks/use-visible';
 import { HelperUtil } from '@/utils/helper';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
@@ -160,6 +161,9 @@ export function BotDetailAction({
       );
     }
   };
+  if (bot?.jobSimulationStatus === IRequestStatus.PENDING) {
+    return null;
+  }
 
   return (
     <CardWhiteShadow>

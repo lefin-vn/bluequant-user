@@ -43,7 +43,7 @@ export function ModalBackTest({
   const t = useTranslations('index');
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = async (value) => {
+  const handleSubmit = async () => {
     try {
       setIsLoading(true);
       const response = await botAuthRequest.update(bot?.id, {
@@ -108,7 +108,7 @@ export function ModalBackTest({
           style={{ padding: 0 }}
           onClick={handleSubmit}
         >
-          {t('run_bot')}
+          {t('run_backtest')}
         </ButtonSave>
       </Stack>
     </AppModal>

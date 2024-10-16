@@ -138,7 +138,11 @@ export const CreateBotSetComposition = ({
                 }}
                 gap={2}
               >
-                <Stack gap={2} width={'100%'}>
+                <Stack
+                  gap={2}
+                  width={'100%'}
+                  justifyContent={{ xs: 'space-between', sm: 'start' }}
+                >
                   <Button
                     variant='contained'
                     className='custom'
@@ -176,7 +180,7 @@ export const CreateBotSetComposition = ({
                 <Stack
                   gap={2}
                   width={'100%'}
-                  justifyContent={{ xs: 'start', sm: 'end' }}
+                  justifyContent={{ xs: 'space-between', sm: 'end' }}
                 >
                   <Button
                     variant='outlined'

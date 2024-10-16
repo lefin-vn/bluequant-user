@@ -8,15 +8,15 @@ import {
 import { IThemeCustom } from '@/sections/theme/theme';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { Box, Stack, Typography, styled } from '@mui/material';
-import { ButtonAdd } from './UpdateBotEditAlphas';
-import { UpdateBotState } from '@/redux/slices/bot-slice';
+import { useTranslations } from 'next-intl';
 
 const MainComponent = styled(Box)(({ theme }) => ({
   position: 'fixed',
   background: 'white',
-  top: 0,
+  top: 80,
   padding: 16,
   width: '100vw',
+  [(theme as IThemeCustom).breakpoints.down('sm')]: { top: 0, zIndex: 11 },
 }));
 
 const TextSelectAlpha = styled(Typography)(({ theme }) => ({
@@ -26,11 +26,19 @@ const TextSelectAlpha = styled(Typography)(({ theme }) => ({
 export function UpdateBotSelectAlphasHeader({
   onBack,
   handleUpdateState,
+  handleSelectAll,
+  isChecked = false,
   ...props
 }: {
   handleUpdateState: any;
   onBack: any;
 } & IAlphaListMobileHeader) {
+  const t = useTranslations('index');
+
+  const handleCheck = (value) => {
+    handleSelectAll && handleSelectAll(value);
+  };
+
   return (
     <MainComponent>
       <Stack alignItems='center' justifyContent='space-between' spacing={2}>
@@ -38,24 +46,16 @@ export function UpdateBotSelectAlphasHeader({
           <ArrowBackIcon className='hv' onClick={onBack} />
           <TextSelectAlpha component='div'>Edit Bot</TextSelectAlpha>
         </Stack>
-        <ButtonAdd
-          onClick={() => handleUpdateState(UpdateBotState.ADD_MORE_ALPHA)}
-          variant='outlined'
-          size='small'
-          className='custom'
-        >
-          + Add new alpha
-        </ButtonAdd>
       </Stack>
       <AlphaListMobileHeader isFormBotProcess {...props} />
       <Box mt={2}>
-        <AppCheckbox partChecked />
+        <AppCheckbox isChecked={isChecked} onChange={handleCheck} />
         <Typography
           variant={'body' as any}
           color={'body' as any}
           component='span'
         >
-          total 46 alphas
+          {t('total_alphas_val', { value: props.totalAlpha })}
         </Typography>
       </Box>
     </MainComponent>

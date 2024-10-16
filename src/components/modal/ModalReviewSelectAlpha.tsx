@@ -39,6 +39,9 @@ const BoxNav = styled(Stack)(({ theme }) => ({
   padding: '0px 24px',
   alignItems: 'center',
   zIndex: 1,
+  [theme.breakpoints.down('sm')]: {
+    padding: '0px 12px',
+  },
 }));
 
 export function ModalReviewSelectAlpha({
@@ -117,7 +120,7 @@ export function ModalReviewSelectAlpha({
             {t('close')}
           </CloseBtn>
         </BoxNav>
-        <Box paddingBottom={2} paddingX={3}>
+        <Box paddingBottom={2} paddingX={{ xs: 1.5, sm: 3 }}>
           {setAlgorithm && (
             <Grid item xs={6}>
               <Typography

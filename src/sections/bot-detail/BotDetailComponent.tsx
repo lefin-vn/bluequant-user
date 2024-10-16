@@ -23,7 +23,9 @@ import {
   CircularProgress,
   Hidden,
   Stack,
+  styled,
   Theme,
+  Typography,
   useMediaQuery,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
@@ -38,9 +40,23 @@ import { BotDetailPnlChart } from './BotDetailPnlChart';
 import { BotDetailStats } from './BotDetailStats';
 import { BotDetailStructure } from './BotDetailStructure';
 import { BotDetailTab } from './BotDetailTab';
-import { BotTemporaryDetailStructure } from './BotTemporaryDetailStructure';
 import { useAppSelector } from '@/redux/store';
 import { getUserSlice } from '@/redux/slices/user-slice';
+import { IRequestStatus } from '@/dto/common.dto';
+import { CardWhiteShadow } from '@/components/card/Card';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { Info24Svg } from '@/components/svgs/Info24';
+
+const MainBacktestProcess = styled(CardWhiteShadow)(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  '& svg,path': {
+    fill: `${theme.palette.primary.main} !important`,
+    width: 48,
+    height: 48,
+  },
+}));
 
 // #RESPONSIVE
 export const BotDetailComponent = () => {
@@ -125,14 +141,29 @@ export const BotDetailComponent = () => {
               </Hidden>
               <AppGrid xs={12} sm={8} sx={{ ...(isSmDown && { pt: 3 }) }}>
                 <BotDetailTab />
-                <Box pt={0.25} pb={{ xs: 0, sm: 20 }}>
-                  {tab === BotTabName.CHART && (
-                    <Fragment>
-                      <BotDetailPnlChart isShowSinceDOB id={Number(bot?.id)} />
-                      <BotDetailFeesChart />
-                      <BotDetailAumChart bot={bot as BotDto} />
-                    </Fragment>
-                  )}
+                <Box pt={1} pb={{ xs: 0, sm: 20 }}>
+                  {tab === BotTabName.CHART &&
+                    (bot?.jobSimulationStatus === IRequestStatus.SUCCESS ? (
+                      <Fragment>
+                        <BotDetailPnlChart
+                          isShowSinceDOB
+                          id={Number(bot?.id)}
+                        />
+                        <BotDetailFeesChart />
+                        <BotDetailAumChart bot={bot as BotDto} />
+                      </Fragment>
+                    ) : (
+                      <MainBacktestProcess>
+                        <AppSvgIcon
+                          icon={<Info24Svg />}
+                          width={24}
+                          height={24}
+                        />
+                        <Typography sx={{ p: 2 }}>
+                          {t('backtest_in_process')}
+                        </Typography>
+                      </MainBacktestProcess>
+                    ))}
                   {tab === BotTabName.BOT_STRUCTURE && (
                     <BotDetailStructure
                       bot={bot}

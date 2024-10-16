@@ -34,7 +34,7 @@ const MainContainer = styled(AppContainer)(({ theme }) => ({
   paddingTop: 80,
   paddingBottom: 160,
   [theme.breakpoints.down('sm')]: {
-    paddingTop: 140,
+    paddingTop: 30,
   } as SxProps,
 }));
 type UpdateBotSetCompositionProps = {
@@ -55,14 +55,14 @@ export const UpdateBotSetComposition = ({
   setIsLoading,
 }: UpdateBotSetCompositionProps) => {
   const t = useTranslations('index');
-  const defaultStateComposition: CompositionState[] = alphasChecked.map(
-    (item) => ({ id: item.id as number, percent: 100 / alphasChecked.length })
-  );
+  const defaultStateComposition: any = bot?.compositions?.map((item) => ({
+    id: item.alphaId as number,
+    percent: item.value as number,
+  }));
   const [stateComposition, setStateComposition] = useState<CompositionState[]>(
     defaultStateComposition
   );
   const [isOverComposition, setIsOverComposition] = useState(false);
-  const [isShowChart, setIsShowChart] = useState(false);
   const [algorithm, setAlgorithm] = useState(bot?.algorithmId || 0);
   const route = useIntlRouter();
   const dispatch = useAppDispatch();
@@ -74,13 +74,6 @@ export const UpdateBotSetComposition = ({
     isOverComposition && setIsOverComposition(false);
   };
 
-  const handleRunBacktest = () => {
-    setIsLoading && setIsLoading(true);
-    setTimeout(() => {
-      setIsLoading && setIsLoading(false);
-      setIsShowChart(true);
-    }, 1500);
-  };
   const onConfirm = () => {
     const totalValue = CompositionUtil.sumPercentages(stateComposition);
     if (totalValue !== 100) {
@@ -135,22 +128,18 @@ export const UpdateBotSetComposition = ({
               {t('setting_composition')}
             </Typography>
           </Stack>
-          <CardWhiteShadow sx={{ marginBottom: 2.5, p: 1, mt: 4.25 }}>
-            {isShowChart && (
-              <Box>
-                <Typography sx={{ marginY: 1, marginX: 3 }} component={'p'}>
-                  Backtest
-                </Typography>
-                <AppGrid container spacing={2} sx={{ marginX: 2 }}>
-                  <AppGrid xs={12} sm={8}>
-                    <BackTestChart />
-                  </AppGrid>
-                  <AppGrid xs={12} sm={4}>
-                    <BotDetailStats />
-                  </AppGrid>
-                </AppGrid>
-              </Box>
-            )}
+          <CardWhiteShadow
+            sx={(theme) => ({
+              marginBottom: 2.5,
+              p: 1,
+              mt: 4.25,
+              [theme.breakpoints.down('sm')]: {
+                padding: 0,
+                background: 'unset',
+                boxShadow: 'unset',
+              },
+            })}
+          >
             <Box>
               <BotSetComposition
                 alphas={alphasChecked}
@@ -164,12 +153,10 @@ export const UpdateBotSetComposition = ({
         </ChildPaddingContainer>
       </MainContainer>
       <UpdateBotSetCompositionFooter
-        onRunBacktest={handleRunBacktest}
         onCancel={handleCancel}
         onConfirm={onConfirm}
         isOverComposition={isOverComposition}
         recalculatePercentages={recalculatePercentages}
-        disabledConfirm={!isShowChart}
         onCalculateEqual={handleCalculateEqual}
       />
     </MainComponent>
