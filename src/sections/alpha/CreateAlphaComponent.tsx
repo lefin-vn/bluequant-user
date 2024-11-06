@@ -66,10 +66,8 @@ export const CreateAlphaComponent = () => {
   const router = useIntlRouter();
   const { paramsGetAlphaMarketplace } = useAppSelector(getAlphaSlice);
   const dispatch = useDispatch();
-  const handleCreateAlpha = () => {
-    formik.handleSubmit();
-  };
-  const handleUpdateProfile = async (data: AlphaDto) => {
+
+  const handleCreateAlpha = async (data: AlphaDto) => {
     const postData = { ...data };
     try {
       setIsLoading(true);
@@ -141,13 +139,12 @@ export const CreateAlphaComponent = () => {
           }
         ),
     }),
-    onSubmit: handleUpdateProfile,
+    onSubmit: handleCreateAlpha,
     validateOnBlur: false,
   });
   const handleUploadFile = (e: any, fieldType: UploadAlphaType) => {
     const files = e.target.files;
     const formData = new FormData();
-    formik.handleChange(e);
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
       formData.append('uploadFiles', file);
@@ -344,7 +341,6 @@ export const CreateAlphaComponent = () => {
                                   'post_alpha_code'
                                 )}
                                 onChange={(e) => {
-                                  formik.handleChange(e);
                                   handleUploadFile(
                                     e,
                                     UploadAlphaType.alphaCode
@@ -391,7 +387,7 @@ export const CreateAlphaComponent = () => {
                         className='custom'
                         sx={{ width: '100px' }}
                         variant='contained'
-                        onClick={handleCreateAlpha}
+                        onClick={() => formik.handleSubmit()}
                       >
                         {t('submit')}
                       </Button>

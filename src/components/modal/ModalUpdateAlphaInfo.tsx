@@ -295,7 +295,7 @@ export const ModalUpdateAlphaInfo = ({
                             )}
                           </Box>
                         </Grid>
-                        {alpha?.status !== AlphaStatus.APPROVE && (
+                        {/* {alpha?.status !== AlphaStatus.APPROVE && (
                           <>
                             <Grid item xs={12}>
                               <Box>
@@ -444,7 +444,7 @@ export const ModalUpdateAlphaInfo = ({
                                   Current Alpha Code
                                 </Button>
 
-                                {/* {errorMessage && (
+                                 {errorMessage && (
                           <Alert
                             variant='filled'
                             severity='error'
@@ -452,11 +452,11 @@ export const ModalUpdateAlphaInfo = ({
                           >
                             {errorMessage}
                           </Alert>
-                        )} */}
+                        )} 
                               </Box>
                             </Grid>
                           </>
-                        )}
+                        )} */}
 
                         <Grid item xs={12}>
                           <Box mt={{ xs: 0, sm: 1 }}>
