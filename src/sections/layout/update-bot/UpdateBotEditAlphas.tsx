@@ -84,7 +84,6 @@ export function UpdateBotEditAlphasComponent({
   const { handleChangeSort, formik } = useFetchAlphaList({
     take: 10000,
     status: AlphaStatus.APPROVE,
-    isSelling: true,
   });
 
   const {
