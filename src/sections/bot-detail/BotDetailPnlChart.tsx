@@ -6,16 +6,15 @@ import { CardWhiteShadow } from '@/components/card/Card';
 import { PnlChartTrading } from '@/components/chart/PnlChartTrading';
 import { AppGrid } from '@/components/Grid';
 import { ServerSideContext } from '@/context/ServerSideContext';
-import { botStatisticData, pnlBotDetailData } from '@/data/bot-detail-data';
-import { listChartData, startTime } from '@/data/chartdata';
-import { PnlChartInterface } from '@/dto/chart';
+import { botStatisticData } from '@/data/bot-detail-data';
 import { ITime } from '@/dto/storage-dto/storage.enum';
 import { ChartUtils } from '@/utils/chart';
-import { StorageUtils } from '@/utils/storage';
+import { GenerateUtil } from '@/utils/generate';
 import { Box, Theme, Typography, useMediaQuery } from '@mui/material';
+import axios from 'axios';
 import dayjs from 'dayjs';
 import { useTranslations } from 'next-intl';
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 
 type PnlChartProps = {
   isShowSinceDOB?: boolean;
@@ -29,77 +28,74 @@ export const BotDetailPnlChartComponent = ({
 }: PnlChartProps) => {
   const t = useTranslations('index');
   const { bot } = useContext(ServerSideContext);
+  const [pnlData, setPnlData] = useState<any>([]);
+  const [xData, setXData] = useState<string[]>([]);
+  const [yData, setYData] = useState<string[]>([]);
+  const maxPoints = 500; // Số lượng điểm muốn vẽ
 
-  const originalChartData = StorageUtils.CSVContentToJSON(
-    pnlBotDetailData
-  ) as PnlChartInterface[];
-  // const oXAxisData = originalChartData.map((item) => item.timestamp);
-  // const oYAxisData = originalChartData.map((item) => item.profit_and_loss);
-  // const lastMonthChartData = ChartUtils.getChartData(
-  //   ITime.ONE_MONTH,
-  //   oXAxisData,
-  //   oYAxisData
-  // );
-  // const [xData, setXData] = useState<string[]>(lastMonthChartData.xAxisData);
-  // const [yData, setYData] = useState<string[]>(lastMonthChartData.yAxisData);
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const pnlPath = GenerateUtil.url(bot?.pnlPath);
+        const response = await axios.get(pnlPath);
+        let pnlValue = 0;
+        const convertList = response.data
+          .split('\n')
+          .slice(0, -1)
+          .map((item) => {
+            const listItem = item.split(',');
+            if (!listItem || listItem.length == 0) return;
+            const timestamp = dayjs(listItem[0])
+              .format('YYYY-MM-DDTHH:mm:ss[Z]')
+              .toString();
+            if (timestamp == 'Invalid Date') return;
+            const profit_and_loss = listItem[listItem.length - 1];
+            pnlValue = pnlValue + Number(profit_and_loss || 0);
+            return {
+              timestamp,
+              profit_and_loss: pnlValue,
+            };
+          });
 
-  const indexData = Number(id) % 5;
-  const listTime = listChartData[indexData]?.data?.map((item, index) => {
-    {
-      const count = index + 1;
-      const newTime = dayjs(startTime)
-        .add(count, 'day')
-        .format('YYYY-MM-DDTHH:mm:ss[Z]')
-        .toString();
-      return newTime;
-    }
-  });
+        const oXAxisData = convertList.map((item) => item.timestamp);
+        const oYAxisData = convertList.map((item) => item.profit_and_loss);
+        setXData(downSampleData(oXAxisData, maxPoints));
+        setYData(downSampleData(oYAxisData, maxPoints));
+        setPnlData(convertList);
+      } catch (err: any) {
+        console.log(err);
+      }
+    };
 
-  const oXAxisData = listTime?.map((item) => item).slice(0, 380);
-  const oYAxisData = listChartData[indexData]?.data.slice(0, oXAxisData.length);
-
-  const [xData, setXData] = useState<string[]>(oXAxisData || []);
-  const [yData, setYData] = useState<string[]>(oYAxisData || []);
-
-  const isSmDown = useMediaQuery((theme: Theme) =>
-    theme.breakpoints.down('sm')
-  );
+    fetchData();
+  }, []);
 
   const updateChartData = (cTime: ITime) => {
+    const oXAxisData = pnlData.map((item) => item?.timestamp);
+    const oYAxisData = pnlData.map((item) => item?.profit_and_loss);
     const chartData = ChartUtils.getChartData(
       cTime,
       oXAxisData,
       oYAxisData,
-      bot?.dob || new Date()
+      bot?.dob
     );
-    setXData(chartData.xAxisData);
-    setYData(chartData.yAxisData);
+    if (cTime === ITime.ALL || cTime === ITime.SINCE_DOB) {
+      setXData(downSampleData(chartData.xAxisData, maxPoints));
+      setYData(downSampleData(chartData.yAxisData, maxPoints));
+    } else {
+      setXData(chartData.xAxisData);
+      setYData(chartData.yAxisData);
+    }
   };
 
-  // Hàm để sinh dữ liệu ngẫu nhiên
-  const generateData = () => {
-    setYData((yData) => {
-      const newValue = listChartData[indexData]?.data[yData.length];
-      setXData((xData) => {
-        const lastTime = xData[xData.length - 1];
-        const newTime = dayjs(lastTime)
-          .add(1, 'day')
-          .format('YYYY-MM-DDTHH:mm:ss[Z]')
-          .toString();
-        return newValue ? [...xData, newTime] : [...xData];
-      });
-      return newValue ? [...yData, newValue] : [...yData];
-    });
+  const downSampleData = (data, maxPoints) => {
+    const step = Math.ceil(data.length / maxPoints);
+    return data.filter((_, index) => index % step === 0);
   };
 
-  // Cập nhật dữ liệu mỗi giây
-  // useEffect(() => {
-  //   const interval = setInterval(() => {
-  //     generateData();
-  //   }, 1000);
-
-  //   return () => clearInterval(interval);
-  // }, []);
+  const isSmDown = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down('sm')
+  );
 
   return (
     <CardWhiteShadow>

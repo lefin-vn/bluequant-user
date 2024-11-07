@@ -1,5 +1,9 @@
 import { AlphaDto, AlphaStatisticDto } from '../alpha-dto/alpha-dto';
-import { AbstractTimeEntityDto, IRequestStatus, QueryListDto } from '../common.dto';
+import {
+  AbstractTimeEntityDto,
+  IRequestStatus,
+  QueryListDto,
+} from '../common.dto';
 import { UserDto } from '../user-dto/user-dto';
 import { BotStatus, BotTransactionStatus } from './bot.enum';
 
@@ -23,6 +27,7 @@ export interface BotDto {
   createdAt?: string;
   compositions?: BotCompositions[];
   botUserStatistics?: BotUserStatistics[];
+  pnlPath?: string;
 }
 
 export interface BotCompositions extends AbstractTimeEntityDto {
