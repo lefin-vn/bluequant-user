@@ -379,6 +379,10 @@
     "recommend_for_you": "Recommend for you",
     "content": "Content",
     "submit_success_val": "Submit {value} successfully",
-    "backtest_in_process": "Your backtest request is being processed. The system will complete it as soon as possible. Please check back later to view the performance statistics charts of the bot"
+    "backtest_in_process": "Your backtest request is being processed. The system will complete it as soon as possible. Please check back later to view the performance statistics charts of the bot",
+    "blog": "Blog",
+    "estimated_profit": "\r\nEstimated profit",
+    "profit_rate": "Profit rate",
+    "total_transaction_fees": "\nTotal transaction fees"
   }
 }

@@ -16,7 +16,10 @@ import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { getBotSlice, getBotTransactionStart } from '@/redux/slices/bot-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
-import { getWalletSlice } from '@/redux/slices/wallet-slice';
+import {
+  getUsdtExchangeStart,
+  getWalletSlice,
+} from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
 import { FormatUtil } from '@/utils/format';
@@ -97,7 +100,7 @@ export function ModalRunBot({
   const t = useTranslations('index');
   const [amount, setAmount] = useState<number>();
   const [isLoading, setIsLoading] = useState(false);
-  const { usdtBalance } = useAppSelector(getWalletSlice);
+  const { usdtExchange } = useAppSelector(getWalletSlice);
   const { paramsGetBotTransaction } = useAppSelector(getBotSlice);
   const { myProfile } = useAppSelector(getUserSlice);
   const { setBot } = useContext(ServerSideContext);
@@ -115,6 +118,7 @@ export function ModalRunBot({
       } else {
         dispatch(getBotTransactionStart(paramsGetBotTransaction));
       }
+      dispatch(getUsdtExchangeStart());
       setIsLoading(false);
       handleClose();
     } catch (e: any) {
@@ -166,7 +170,7 @@ export function ModalRunBot({
           <b>{t('deposit_val', { value: t('more') })}</b>
         </LabelAmount>
         <BalanceLabelValue
-          balance={usdtBalance}
+          balance={usdtExchange?.free || 0}
           sx={{
             marginTop: '24px',
           }}

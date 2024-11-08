@@ -84,3 +84,9 @@ export enum IRequestStatus {
   REJECTED = 'REJECTED',
   PENDING = 'PENDING',
 }
+
+export interface IBalanceExchange {
+  asset: string;
+  free: string;
+  locked: string;
+}
