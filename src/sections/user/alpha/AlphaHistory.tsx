@@ -77,7 +77,7 @@ export function AlphaHistory({ userInfo }) {
                   <TitleTableCell sx={{ textAlign: 'center' }}>
                     {t('date')}
                   </TitleTableCell>
-                  <TitleTableCell sx={{}}>{t('fee')}</TitleTableCell>
+                  <TitleTableCell>{t('fee')}(ETH)</TitleTableCell>
                   <TitleTableCell sx={{ textAlign: 'center' }}>
                     {t('status')}
                   </TitleTableCell>
