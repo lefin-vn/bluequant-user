@@ -26,7 +26,6 @@ import { BotTemporaryAlphaCard } from '@/sections/bot-detail/BotTemporaryAlphaCa
 import { CompositionState } from '@/utils/composition';
 import React from 'react';
 import LazyLoad from 'react-lazyload';
-import { LivePnlChart } from '@/components/chart/LivePnlChart';
 import { BackTestChart } from '@/components/chart/BackTestChart';
 
 interface ICreateBot {

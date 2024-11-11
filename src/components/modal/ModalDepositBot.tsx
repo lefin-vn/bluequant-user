@@ -23,7 +23,7 @@ import { useTranslations } from 'next-intl';
 import { useContext, useState } from 'react';
 import { toast } from 'react-toastify';
 import { AppBackdrop } from '../AppBackdrop';
-import { LivePnlChart } from '../chart/LivePnlChart';
+import { UserPnlChart } from '../chart/UserPnlChart';
 import { AppModal } from './AppModal';
 
 const BoxBotName = styled(Stack)(({ theme }) => ({
@@ -138,7 +138,7 @@ export const ModalDepositBot = ({
               ></CapitalModalInput>
             </Stack>
           </Stack>
-          <LivePnlChart id={bot?.id as number} />
+          <UserPnlChart dataFilePath={bot?.pnlPath} />
         </Stack>
       </Box>
       <Stack mt={2} gap={2} justifyContent='center'>

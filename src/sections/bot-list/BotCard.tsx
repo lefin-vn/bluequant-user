@@ -46,6 +46,7 @@ import { AppGrid } from '../../components/Grid';
 import { IThemeCustom } from '../theme/theme';
 import { IconFavoriteBot } from './IconFarvoiteBot';
 import { AppTooltip } from '@/components/tooltip/AppTooltip';
+import { useIntlRouter } from '@/navigation';
 
 const StyleBotCard = styled(CardWhiteShadow)(({ theme }) => ({
   height: '100%',
@@ -183,6 +184,7 @@ export function BotCard({
   const { myProfile } = useAppSelector(getUserSlice);
 
   const dispatch = useAppDispatch();
+  const router = useIntlRouter();
 
   const haveCopied = !!botUserStatistic;
 
@@ -312,7 +314,7 @@ export function BotCard({
                 sx={{ height: 30 }}
                 className='custom'
                 variant='contained'
-                onClick={() => HelperUtil.checkLogin(openModalCopyBot)}
+                onClick={() => router.push(`/bot/${bot?.id}`)}
               >
                 {t('copy')}
               </Button>

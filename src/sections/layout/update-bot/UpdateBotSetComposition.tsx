@@ -3,26 +3,20 @@ import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
-import { LivePnlChart } from '@/components/chart/LivePnlChart';
-import { AppGrid } from '@/components/Grid';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
+import { useIntlRouter } from '@/navigation';
 import { changeUpdateBotState, UpdateBotState } from '@/redux/slices/bot-slice';
-import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 import { useAppDispatch } from '@/redux/store';
-import { botAuthRequest, botRequest } from '@/request/bot.request';
-import { BotDetailStats } from '@/sections/bot-detail/BotDetailStats';
+import { botAuthRequest } from '@/request/bot.request';
 import { CompositionState, CompositionUtil } from '@/utils/composition';
 import { GenerateUtil } from '@/utils/generate';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { Box, Stack, styled, SxProps, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { BotSetComposition } from '../create-bot/BotSetComposition';
 import { UpdateBotSetCompositionFooter } from './UpdateBotSetCompositionFooter';
-import { BackTestChart } from '@/components/chart/BackTestChart';
-import { useIntlRouter } from '@/navigation';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',
@@ -55,12 +49,16 @@ export const UpdateBotSetComposition = ({
   setIsLoading,
 }: UpdateBotSetCompositionProps) => {
   const t = useTranslations('index');
-  const defaultStateComposition: any = bot?.compositions?.map((item) => ({
-    id: item.alphaId as number,
-    percent: item.value as number,
-  }));
   const [stateComposition, setStateComposition] = useState<CompositionState[]>(
-    defaultStateComposition
+    bot?.compositions?.length === alphasChecked.length
+      ? bot.compositions.map((item) => ({
+          id: item.alphaId as number,
+          percent: item.value as number,
+        }))
+      : alphasChecked.map((item) => ({
+          id: item.id as number,
+          percent: 100 / alphasChecked.length,
+        }))
   );
   const [isOverComposition, setIsOverComposition] = useState(false);
   const [algorithm, setAlgorithm] = useState(bot?.algorithmId || 0);
