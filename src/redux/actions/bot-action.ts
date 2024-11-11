@@ -1,4 +1,5 @@
 import {
+  BotAlgorithm,
   BotDto,
   BotUserStatistics,
   GetBotPStatisticsDto,
@@ -6,7 +7,6 @@ import {
 } from '@/dto/bot-dto/bot-dto';
 import { PageDto, PayloadName } from '@/dto/common.dto';
 import { CreateBotState, UpdateBotState } from '../slices/bot-slice';
-import { BotAlgorithm } from '@/dto/algorithm';
 
 export type GetBotPStatisticsStart = Record<PayloadName, GetBotPStatisticsDto>;
 

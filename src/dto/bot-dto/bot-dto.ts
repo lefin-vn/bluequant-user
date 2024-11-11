@@ -146,3 +146,8 @@ export interface GetBotTransactionDto extends QueryListDto {
   status?: BotTransactionStatus;
   userId?: number;
 }
+
+export interface BotAlgorithm {
+  id: number;
+  name: string;
+}

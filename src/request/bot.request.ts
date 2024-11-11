@@ -1,5 +1,9 @@
-import { BotDto, GetBotTransactionDto } from '@/dto/bot-dto/bot-dto';
-import { GetBotPStatisticsDto } from '@/dto/bot-dto/bot-dto';
+import {
+  BotAlgorithm,
+  BotDto,
+  GetBotPStatisticsDto,
+  GetBotTransactionDto,
+} from '@/dto/bot-dto/bot-dto';
 import { PageDto } from '@/dto/common.dto';
 import { AxiosCSRequest } from './base/axios';
 import { SSRequest } from './base/server-side';
@@ -13,6 +17,10 @@ class BotRequest extends AxiosCSRequest {
 
   getAll = async (params: GetBotPStatisticsDto): Promise<PageDto<BotDto>> => {
     return await this.get('/all', params);
+  };
+
+  getAllAlgorithm = async (): Promise<BotAlgorithm[]> => {
+    return await this.get('/all-algorithm');
   };
 
   getDetail = async (id: number): Promise<any> => {

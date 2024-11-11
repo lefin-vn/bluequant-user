@@ -1,5 +1,5 @@
-import { BotAlgorithm } from '@/dto/algorithm';
 import {
+  BotAlgorithm,
   BotDto,
   GetBotPStatisticsDto,
   GetBotTransactionDto,

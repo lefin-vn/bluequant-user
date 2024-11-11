@@ -1,6 +1,6 @@
 import { getAlgorithms, getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { algorithmRequest } from '@/request/algorithm.request';
+import { botRequest } from '@/request/bot.request';
 import { useEffect } from 'react';
 
 export const useFetchAlgorithm = () => {
@@ -10,7 +10,7 @@ export const useFetchAlgorithm = () => {
   const fetchAlgorithm = async () => {
     if (algorithms.length > 0) return;
 
-    const response = await algorithmRequest.getAll();
+    const response = await botRequest.getAllAlgorithm();
     dispatch(getAlgorithms(response));
   };
 
