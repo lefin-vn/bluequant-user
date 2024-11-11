@@ -2,7 +2,7 @@
 
 import { Stack, Typography } from '@mui/material';
 
-export default function NotFondPage() {
+export default function NotFoundPage() {
   return (
     <Stack
       sx={{ height: '100vh' }}
