@@ -75,7 +75,7 @@ export function UserWalletTable() {
                   <TitleTableCell sx={{ textAlign: 'center' }}>
                     {t('to')}
                   </TitleTableCell>
-                  <TitleTableCell sx={{}}>{t('fee')}</TitleTableCell>
+                  <TitleTableCell sx={{}}>{t('fee')}(ETH)</TitleTableCell>
                   <TitleTableCell sx={{ textAlign: 'center' }}>
                     {t('status')}
                   </TitleTableCell>
