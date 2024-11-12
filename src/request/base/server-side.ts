@@ -33,7 +33,7 @@ export class SSRequest {
     }
   };
 
-  static getAlphaDetailById = async (id): Promise<AlphaDto> => {
+  static getAlphaDetailById = async (id): Promise<any> => {
     // console.log(process.env.NODE_ENV);
     return await this.get(
       `${this.alphaUrl}/${id}`,

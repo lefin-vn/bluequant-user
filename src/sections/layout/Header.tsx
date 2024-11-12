@@ -4,18 +4,11 @@ import { IconButtonSvg } from '@/components/button/IconButtonSvg';
 import { AppContainer } from '@/components/card/Container';
 import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
-import {
-  InputIconSearch,
-  InputSearch,
-  SearchIconWrapper,
-} from '@/components/input/InputSearch';
 import { NavigationLink } from '@/components/NavigationLink';
 
 import { HeaderMenuSvg } from '@/components/svgs/HeaderMenu';
 import { MetamaskLogoSvg } from '@/components/svgs/Metamask';
 import { ProfileSvg } from '@/components/svgs/Profile';
-import { SearchSvg } from '@/components/svgs/Search';
-import { SettingSvg } from '@/components/svgs/Setting';
 import { useVisible } from '@/hooks/use-visible';
 import { IntLink } from '@/navigation';
 import { getUserSlice } from '@/redux/slices/user-slice';
@@ -25,21 +18,19 @@ import {
   WalletStatus,
 } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
-import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
 import { HelperUtil } from '@/utils/helper';
+import CurrencyExchangeIcon from '@mui/icons-material/CurrencyExchange';
 import InsertChartIcon from '@mui/icons-material/InsertChart';
+import KeyIcon from '@mui/icons-material/Key';
 import SmartToyIcon from '@mui/icons-material/SmartToy';
 import WalletIcon from '@mui/icons-material/Wallet';
 import {
-  Badge,
-  badgeClasses,
   Box,
   Button,
   Divider,
   Hidden,
-  inputBaseClasses,
   ListItemButton,
   ListItemIcon,
   listItemIconClasses,
@@ -57,8 +48,6 @@ import { useState } from 'react';
 import { IThemeCustom } from '../theme/theme';
 import { UserAvatar } from '../user/styles/user-component-style';
 import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
-import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
-
 const NavLinkTopTypography = styled(NavigationLink)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
   color: (theme as IThemeCustom).palette.neutral['600'],
@@ -395,15 +384,31 @@ export function Header({ height }) {
                               </ListItemIcon>
                               <ListItemText>{t('wallet')}</ListItemText>
                             </PopoverUserMenuItem>
-                            <PopoverUserMenuItem onClick={handleClose}>
+                            <PopoverUserMenuItem
+                              LinkComponent={IntLink}
+                              href='/my-profile?tab=INVESTMENT'
+                            >
                               <ListItemIcon>
                                 <AppSvgIcon
                                   width={24}
                                   height={24}
-                                  icon={<SettingSvg />}
+                                  icon={<CurrencyExchangeIcon />}
                                 />
                               </ListItemIcon>
-                              <ListItemText>{t('setting')}</ListItemText>
+                              <ListItemText>{t('investment')}</ListItemText>
+                            </PopoverUserMenuItem>
+                            <PopoverUserMenuItem
+                              LinkComponent={IntLink}
+                              href='/my-profile?tab=API'
+                            >
+                              <ListItemIcon>
+                                <AppSvgIcon
+                                  width={24}
+                                  height={24}
+                                  icon={<KeyIcon />}
+                                />
+                              </ListItemIcon>
+                              <ListItemText>{t('api_key')}</ListItemText>
                             </PopoverUserMenuItem>
                             <Divider />
                             <PopoverUserMenuItem onClick={handleClose}>

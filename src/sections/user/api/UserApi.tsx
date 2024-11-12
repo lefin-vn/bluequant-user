@@ -52,6 +52,7 @@ export const UserApi = ({
   userInfo: UserDto;
   isMyProfile?: boolean;
 }) => {
+  const [visibleApiKey, setVisibleApiKey] = useState<number[]>([]);
   const [visibleSecretRows, setVisibleSecretRows] = useState<number[]>([]);
   const [visiblePassphrases, setVisiblePassphrases] = useState<number[]>([]);
 
@@ -83,6 +84,12 @@ export const UserApi = ({
     handleChangePage(page);
   };
   const alignNumber = isSmDown ? 'left' : 'right';
+
+  const toggleShowApiKey = (id: number) => {
+    if (visibleApiKey.includes(id))
+      setVisibleApiKey(visibleApiKey.filter((rowId) => rowId !== id));
+    else setVisibleApiKey([...visibleApiKey, id]);
+  };
 
   const toggleShowSecret = (id: number) => {
     if (visibleSecretRows.includes(id))
@@ -276,11 +283,39 @@ export const UserApi = ({
                           scope='row'
                           sx={{ width: '15%' }}
                         >
-                          <Box style={{ paddingBottom: '20px' }}>
-                            <Typography variant={'body2Semi' as any}>
-                              {FormatUtil.ellipsisAddress(row.apiKey)}
+                          <Stack
+                            style={{ paddingBottom: '20px' }}
+                            alignItems='center'
+                          >
+                            <Typography
+                              variant={'body2Semi' as any}
+                              minWidth={50}
+                              maxWidth={130}
+                              sx={{
+                                wordWrap: 'break-word',
+                                overflowWrap: 'break-word',
+                              }}
+                            >
+                              {visibleApiKey.includes(row.id)
+                                ? FormatUtil.ellipsisAddress(row.apiKey)
+                                : '******'}
                             </Typography>
-                          </Box>
+                            <IconButton
+                              onClick={() => toggleShowApiKey(row.id)}
+                              sx={{ marginLeft: '7px' }}
+                            >
+                              {visibleApiKey.includes(row.id) ? (
+                                <VisibilityOff sx={{ fontSize: '17px' }} />
+                              ) : (
+                                <Visibility
+                                  sx={{
+                                    fontSize: '17px',
+                                    paddingBottom: '2px',
+                                  }}
+                                />
+                              )}
+                            </IconButton>
+                          </Stack>
                         </TableCell>
 
                         <TableCell
@@ -295,6 +330,11 @@ export const UserApi = ({
                             <Typography
                               variant={'body2Semi' as any}
                               minWidth={50}
+                              maxWidth={130}
+                              sx={{
+                                wordWrap: 'break-word',
+                                overflowWrap: 'break-word',
+                              }}
                             >
                               {visibleSecretRows.includes(row.id)
                                 ? row.secretKey
@@ -343,6 +383,11 @@ export const UserApi = ({
                             <Typography
                               variant={'body2Semi' as any}
                               minWidth={50}
+                              maxWidth={130}
+                              sx={{
+                                wordWrap: 'break-word',
+                                overflowWrap: 'break-word',
+                              }}
                             >
                               {visiblePassphrases.includes(row.id)
                                 ? row.passphrase
