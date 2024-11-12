@@ -43,6 +43,7 @@ import {
   TitleTableCell,
 } from '../styles/user-investment-table-style';
 import { RenderStatusContent } from './UserInvestmentStatusContent';
+import { ModalDepositBot } from '@/components/modal/ModalDepositBot';
 
 export function UserInvestmentTable({
   data,
@@ -51,17 +52,12 @@ export function UserInvestmentTable({
   data: BotUserStatistics[];
   isMyProfile?: boolean;
 }) {
-  const [inputValueCapital, setInputValueCapital] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  const { usdtBalance } = useAppSelector(getWalletSlice);
-  const [bot, setBot] = useState<BotUserStatistics>();
-  const dispatch = useAppDispatch();
-  const { paramsGetBotTransaction } = useAppSelector(getBotSlice);
+  const [botStatistics, setBotStatistics] = useState<BotUserStatistics>();
 
   const {
-    open: editCapital,
-    handleOpen: handleOpenEditCapital,
-    handleClose: handleCloseEditCapital,
+    open: visibleModalDepositBot,
+    handleOpen: handleOpenModalDepositBot,
+    handleClose: handleCloseModalDepositBot,
   } = useVisible();
 
   const {
@@ -78,30 +74,8 @@ export function UserInvestmentTable({
 
   const t = useTranslations('index');
 
-  const handleChangeCapital = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setInputValueCapital(event.target.value);
-  };
-
-  const handleDeposit = async () => {
-    try {
-      setIsLoading(true);
-      await botAuthRequest.deposit(bot?.bot?.id, {
-        amount: Number(inputValueCapital),
-      });
-      toast.success(t('deposit_successfully'));
-      setIsLoading(false);
-      handleCloseEditCapital();
-      dispatch(getBotTransactionStart(paramsGetBotTransaction));
-    } catch (error: any) {
-      toast.error(error.data.message);
-      setIsLoading(false);
-    } finally {
-      setInputValueCapital('');
-    }
-  };
-
   const handleUpdateStatus = async (bot, value) => {
-    setBot(bot);
+    setBotStatistics(bot);
     if (value === BotTransactionStatus.RUNNING) {
       handleOpenModalRunBot();
     } else {
@@ -110,12 +84,11 @@ export function UserInvestmentTable({
   };
 
   const handleOpenAjustInvestment = (bot: BotUserStatistics) => {
-    handleOpenEditCapital();
-    setBot(bot);
+    handleOpenModalDepositBot();
+    setBotStatistics(bot);
   };
   return (
     <Box marginTop={3}>
-      <AppBackdrop isLoading={isLoading} />
       <TableContainer className='app-table' component={Paper}>
         <Table sx={{ minWidth: 900 }} aria-label='simple table'>
           {data && data?.length > 0 ? (
@@ -230,73 +203,27 @@ export function UserInvestmentTable({
           )}
         </Table>
       </TableContainer>
-      <AppModal open={editCapital} onClose={handleCloseEditCapital}>
-        <Box px={2}>
-          <Stack flexDirection='column' gap={3}>
-            <Typography variant={'h5' as any} component='p' align='center'>
-              {t('adjust_investment')}
-            </Typography>
-            <Stack flexDirection='column' gap={3}>
-              <LabelNameBot>{bot?.bot?.name}</LabelNameBot>
-              <Stack flexDirection='column' gap={1.5}>
-                <Stack justifyContent='space-between'>
-                  <LabelMount>{`${t('total_invest')}`}:</LabelMount>
-                  <Typography
-                    color={'rgb(25, 118, 210)'}
-                    fontWeight={700}
-                    fontSize={20}
-                  >
-                    {`${FormatUtil.formatCurrency(bot?.totalDeposit, 0)} `}
-                    <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
-                  </Typography>
-                </Stack>
-                <Stack justifyContent='space-between'>
-                  <LabelMount>{t('amount')}</LabelMount>
-                  <BalanceLabelValue balance={usdtBalance} />
-                </Stack>
-                <Stack
-                  borderRadius={1.5}
-                  border='2px solid rgba(42, 133, 255, 0.25)'
-                >
-                  <LabelModalInput>USDT</LabelModalInput>
-                  <CapitalModalInput
-                    value={inputValueCapital}
-                    onChange={handleChangeCapital}
-                  ></CapitalModalInput>
-                </Stack>
-              </Stack>
-            </Stack>
-            <Stack gap={2} justifyContent='center'>
-              <BtnModalCancel
-                variant='outlined'
-                onClick={handleCloseEditCapital}
-              >
-                {t('cancel')}
-              </BtnModalCancel>
-              <BtnModalSave
-                className='custom'
-                variant='contained'
-                disabled={!inputValueCapital}
-                onClick={handleDeposit}
-              >
-                {t('save')}
-              </BtnModalSave>
-            </Stack>
-          </Stack>
-        </Box>
-      </AppModal>
+      <ModalDepositBot
+        open={visibleModalDepositBot}
+        handleClose={handleCloseModalDepositBot}
+        bot={botStatistics?.bot as any}
+        totalDeposit={botStatistics?.totalDeposit}
+        isOnProfile
+      />
       <ModalRunBot
         open={visibleModalRunBot}
         handleClose={closeModalRunBot}
-        bot={bot?.bot as any}
-        totalInvest={bot?.totalDeposit}
+        bot={botStatistics?.bot as any}
+        totalInvest={botStatistics?.totalDeposit}
       />
-      <ModalStopBot
-        bot={bot?.bot as any}
-        open={visibleModalStopBot}
-        handleClose={closeModalStopBot}
-        totalInvest={bot?.totalDeposit}
-      />
+      {visibleModalStopBot && (
+        <ModalStopBot
+          bot={botStatistics?.bot as any}
+          open={visibleModalStopBot}
+          handleClose={closeModalStopBot}
+          totalInvest={botStatistics?.totalDeposit}
+        />
+      )}
     </Box>
   );
 }

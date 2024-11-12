@@ -1,5 +1,10 @@
 'use client';
 import { CardWhiteShadow } from '@/components/card/Card';
+import {
+  getUsdtExchangeStart,
+  getWalletSlice,
+} from '@/redux/slices/wallet-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { IThemeCustom } from '@/sections/theme/theme';
 import { FormatUtil } from '@/utils/format';
 import {
@@ -11,8 +16,7 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { Fragment, useEffect, useState } from 'react';
-import { userAuthRequest } from '../../../request/user.request';
+import { Fragment, useEffect } from 'react';
 
 const LabelAmount = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -28,23 +32,15 @@ const BoxTotal = styled(Box)(({ theme }) => ({
 }));
 
 export const BinanceBalance = () => {
-  const [balanceUSDT, setBalanceUSDT] = useState<any>();
-
+  const { usdtExchange } = useAppSelector(getWalletSlice);
   const t = useTranslations('index');
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
+  const dispatch = useAppDispatch();
 
-  const fetBalance = async () => {
-    try {
-      const response = await userAuthRequest.getExchangeBinance();
-      setBalanceUSDT(response);
-    } catch (e: any) {
-      console.log(e);
-    }
-  };
   useEffect(() => {
-    fetBalance();
+    dispatch(getUsdtExchangeStart());
   }, []);
 
   return (
@@ -60,7 +56,7 @@ export const BinanceBalance = () => {
               component='span'
             >
               <span style={{ color: 'rgb(25, 118, 210)' }}>
-                {` ${FormatUtil.formatCurrency(balanceUSDT?.free, 0)} `}
+                {` ${FormatUtil.formatCurrency(usdtExchange?.free, 0)} `}
               </span>
               <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
             </Typography>

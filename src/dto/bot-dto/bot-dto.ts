@@ -75,6 +75,7 @@ export interface GetBotPStatisticsDto extends QueryListDto {
   botIds?: number[];
 
   userCopiedId?: number;
+  jobSimulationStatus?: IRequestStatus;
 
   // AUM
   fromAum?: number;

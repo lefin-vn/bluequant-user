@@ -85,7 +85,6 @@ export function ModalSubmitBot({
     try {
       setIsLoading(true);
       const data = {
-        ...bot,
         ...value,
         status: BotStatus.REGULAR,
       };

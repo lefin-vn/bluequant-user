@@ -4,6 +4,7 @@ import { CardWhiteShadow } from '@/components/card/Card';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { ModalBackTest } from '@/components/modal/ModalBackTest';
 import { ModalCopyBot } from '@/components/modal/ModalCopyBot';
+import { ModalDepositBot } from '@/components/modal/ModalDepositBot';
 import { ModalRunBot } from '@/components/modal/ModalRunBot';
 import { ModalStopBot } from '@/components/modal/ModalStopBot';
 import { ModalSubmitBot } from '@/components/modal/ModalSubmitBot';
@@ -13,6 +14,8 @@ import { BotDto, BotUserStatistics } from '@/dto/bot-dto/bot-dto';
 import { BotAction, BotStatus } from '@/dto/bot-dto/bot.enum';
 import { IRequestStatus } from '@/dto/common.dto';
 import { useVisible } from '@/hooks/use-visible';
+import { getUsdtExchangeStart } from '@/redux/slices/wallet-slice';
+import { useAppDispatch } from '@/redux/store';
 import { HelperUtil } from '@/utils/helper';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import {
@@ -25,8 +28,7 @@ import {
   styled,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useSearchParams } from 'next/navigation';
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 
 const PopoverInfoAnchor = styled(Popover)(({ theme }) => ({
   [`& .${popoverClasses.paper}`]: {
@@ -86,6 +88,12 @@ export function BotDetailAction({
     handleClose: closeModalRunBot,
   } = useVisible();
 
+  const {
+    open: visibleModalDepositBot,
+    handleOpen: handleOpenModalDepositBot,
+    handleClose: handleCloseModalDepositBot,
+  } = useVisible();
+
   const t = useTranslations('index');
 
   const isBotTemporary = bot.status === BotStatus.TEMPORARY;
@@ -100,6 +108,11 @@ export function BotDetailAction({
   const handleClick = (event: any) => {
     setOpenDrawer(event.currentTarget);
   };
+
+  const dispatch = useAppDispatch();
+  useEffect(() => {
+    dispatch(getUsdtExchangeStart());
+  }, []);
 
   const handleClose = () => {
     setOpenDrawer(null);
@@ -129,11 +142,11 @@ export function BotDetailAction({
       );
     } else {
       return (
-        <Stack justifyContent='space-between' alignItems='center'>
+        <Stack justifyContent='space-between' alignItems='center' gap={1.5}>
           <Button
             className={!isActionStop ? 'custom' : ''}
             variant='contained'
-            sx={{ maxWidth: 269, width: '100%', marginRight: 1.5 }}
+            sx={{ maxWidth: 269, width: '100%' }}
             color={isActionStop ? 'error' : 'inherit'}
             onClick={() => {
               if (action === BotAction.COPY_BOT) {
@@ -151,6 +164,17 @@ export function BotDetailAction({
             {action === BotAction.RUN_BOT && t('run_bot')}
             {action === BotAction.STOP_BOT && t('stop')}
           </Button>
+
+          {action === BotAction.STOP_BOT && t('stop') && (
+            <Button
+              sx={{ width: '100%' }}
+              variant='contained'
+              className='custom'
+              onClick={handleOpenModalDepositBot}
+            >
+              {t('invest_more')}
+            </Button>
+          )}
           <AppSvgIcon
             onClick={handleClick}
             height={24}
@@ -228,6 +252,12 @@ export function BotDetailAction({
           />
         </Fragment>
       )}
+      <ModalDepositBot
+        open={visibleModalDepositBot}
+        handleClose={handleCloseModalDepositBot}
+        bot={bot as any}
+        totalDeposit={myBotTransaction?.totalDeposit}
+      />
       <ModalCopyBot
         totalAlpha={0}
         open={visibleModalCopyBot}
@@ -235,13 +265,15 @@ export function BotDetailAction({
         bot={bot}
         isOnDetail
       />
-      <ModalStopBot
-        bot={bot}
-        open={visibleModalStopBot}
-        handleClose={closeModalStopBot}
-        isOnDetail
-        totalInvest={myBotTransaction?.totalDeposit}
-      />
+      {visibleModalStopBot && (
+        <ModalStopBot
+          bot={bot}
+          open={visibleModalStopBot}
+          handleClose={closeModalStopBot}
+          isOnDetail
+          totalInvest={myBotTransaction?.totalDeposit}
+        />
+      )}
       <ModalRunBot
         open={visibleModalRunBot}
         handleClose={closeModalRunBot}

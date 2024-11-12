@@ -29,6 +29,7 @@ import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { BotListByStatistic } from './BotListByPerformanceStatistics';
 import { BotListMobileHeader } from './BotListMobileHeader';
 import { BotListTopWrap } from './BotListTopWrap';
+import { IRequestStatus } from '@/dto/common.dto';
 
 const TextTitle = styled(Typography)(({ theme }) => ({
   marginBottom: 24,
@@ -51,6 +52,7 @@ export const BotListComponent = () => {
   const { handleChangePage, handleChangeSort, formik } = useFetchBotList({
     take: 12,
     status: BotStatus.REGULAR,
+    jobSimulationStatus: IRequestStatus.SUCCESS,
     orderBy: searchParamsSortBy ? searchParamsSortBy : '',
   });
 

@@ -24,6 +24,10 @@ import {
   loginByWalletError,
   loginByWalletSuccess,
 } from '../slices/auth-slice';
+import {
+  getUsdtExchangeStart,
+  getUsdtExchangeSuccess,
+} from '../slices/wallet-slice';
 
 function* watchLoginByWallet({ payload }: LoginByWallet) {
   try {
@@ -69,6 +73,14 @@ function* watchGetUserStatistic({ payload }: GetUserStatisticStart) {
     yield put(getUserStatisticError(error));
   }
 }
+function* watchUsdtExchange({ payload }: any) {
+  try {
+    const response = yield userAuthRequest.getExchangeBinance();
+    yield put(getUsdtExchangeSuccess(response));
+  } catch (error: any) {
+    console.log(error);
+  }
+}
 
 export default function* userSaga() {
   yield takeLatest(loginByWallet, watchLoginByWallet);
@@ -76,4 +88,5 @@ export default function* userSaga() {
   yield takeLatest(getAuthorListStart, watchGetAuthorList);
   yield takeLatest(getTopAuthorListStart, watchGetTopAuthorList);
   yield takeLatest(getUserStatisticStart, watchGetUserStatistic);
+  yield takeLatest(getUsdtExchangeStart, watchUsdtExchange);
 }

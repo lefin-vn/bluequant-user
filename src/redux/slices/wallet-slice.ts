@@ -7,6 +7,7 @@ import {
 } from '../actions/wallet-action';
 import { getPersistConfig } from '../storage';
 import { RootState } from '../store';
+import { IBalanceExchange } from '@/dto/common.dto';
 
 export enum WalletStatus {
   LOADING = 'LOADING',
@@ -22,6 +23,7 @@ export type IWalletSlice = {
   usdtBalance: string | null;
   chainId: string | null;
   redirectUrl: string | null;
+  usdtExchange: IBalanceExchange | null;
 };
 
 const initialState: IWalletSlice = {
@@ -32,6 +34,7 @@ const initialState: IWalletSlice = {
   usdtBalance: null,
   chainId: null,
   redirectUrl: null,
+  usdtExchange: null,
 };
 
 const sliceName = 'walletSlice';
@@ -84,6 +87,12 @@ const walletSlice = createSlice({
     idleWallet: (state: IWalletSlice) => {
       state.status = WalletStatus.IDLE;
     },
+    getUsdtExchangeStart: (state: IWalletSlice) => {
+      state.usdtExchange = null;
+    },
+    getUsdtExchangeSuccess: (state: IWalletSlice, { payload }) => {
+      state.usdtExchange = payload;
+    },
   },
 });
 
@@ -100,6 +109,8 @@ export const {
   idleWallet,
   changNetwork,
   getProfileBalanceSuccess,
+  getUsdtExchangeStart,
+  getUsdtExchangeSuccess,
 } = walletSlice.actions;
 
 export default persistReducer(

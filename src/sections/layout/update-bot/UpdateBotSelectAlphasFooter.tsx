@@ -38,9 +38,9 @@ export function UpdateBotSelectAlphasFooter({
               <Button variant='outlined' onClick={onCancel}>
                 {t('cancel')}
               </Button>
-              <Button variant='contained' color='error' onClick={onDelete}>
+              {/* <Button variant='contained' color='error' onClick={onDelete}>
                 {t('delete_val', { value: '' })}
-              </Button>
+              </Button> */}
             </Stack>
             <Stack spacing={{ xs: 0.5, sm: 2 }} alignItems='center'>
               <Button variant='outlined' onClick={onReview}>

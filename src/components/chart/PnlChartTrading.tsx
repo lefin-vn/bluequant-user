@@ -29,6 +29,7 @@ export function PnlChartTradingComponent({
   colorBefore = '#D2311B',
   colorAfter = '#0F8A6F',
   isMmmDd = false,
+  isAnimation = false,
 }: {
   xAxisData: string[];
   yAxisData: string[];
@@ -46,6 +47,7 @@ export function PnlChartTradingComponent({
   colorBefore?: string;
   colorAfter?: string;
   isMmmDd?: boolean;
+  isAnimation?: boolean;
 }) {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
@@ -89,13 +91,13 @@ export function PnlChartTradingComponent({
       options={{
         chart: {
           // id: 'realtime',
-          // animations: {
-          //   enabled: true,
-          //   easing: 'linear',
-          //   dynamicAnimation: {
-          //     speed: 1000,
-          //   },
-          // },
+          animations: {
+            enabled: isAnimation,
+            easing: 'linear',
+            dynamicAnimation: {
+              speed: 1000,
+            },
+          },
           sparkline: {
             enabled: enableSparkline,
           },
