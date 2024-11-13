@@ -24,6 +24,7 @@ export type IWalletSlice = {
   chainId: string | null;
   redirectUrl: string | null;
   usdtExchange: IBalanceExchange | null;
+  isConnectExchange: boolean;
 };
 
 const initialState: IWalletSlice = {
@@ -35,6 +36,7 @@ const initialState: IWalletSlice = {
   chainId: null,
   redirectUrl: null,
   usdtExchange: null,
+  isConnectExchange: false,
 };
 
 const sliceName = 'walletSlice';
@@ -92,6 +94,11 @@ const walletSlice = createSlice({
     },
     getUsdtExchangeSuccess: (state: IWalletSlice, { payload }) => {
       state.usdtExchange = payload;
+      state.isConnectExchange = true;
+    },
+    disconnectExchange: (state: IWalletSlice) => {
+      state.usdtExchange = null;
+      state.isConnectExchange = false;
     },
   },
 });
@@ -111,6 +118,7 @@ export const {
   getProfileBalanceSuccess,
   getUsdtExchangeStart,
   getUsdtExchangeSuccess,
+  disconnectExchange,
 } = walletSlice.actions;
 
 export default persistReducer(

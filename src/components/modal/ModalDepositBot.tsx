@@ -18,13 +18,15 @@ import {
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
-import { Avatar, Box, Stack, styled, Typography } from '@mui/material';
+import { Alert, Avatar, Box, Stack, styled, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { AppBackdrop } from '../AppBackdrop';
 import { UserPnlChart } from '../chart/UserPnlChart';
 import { AppModal } from './AppModal';
+import { useConnectExchange } from '@/hooks/fetch/use-connect-exchange';
+import AdbIcon from '@mui/icons-material/Adb';
 
 const BoxBotName = styled(Stack)(({ theme }) => ({
   width: '100%',
@@ -52,7 +54,7 @@ export const ModalDepositBot = ({
   const { setBot } = useContext(ServerSideContext);
   const [inputValueCapital, setInputValueCapital] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const { usdtExchange } = useAppSelector(getWalletSlice);
+  const { usdtExchange, isConnectExchange } = useAppSelector(getWalletSlice);
   const dispatch = useAppDispatch();
   const { paramsGetBotTransaction } = useAppSelector(getBotSlice);
   const handleDeposit = async () => {
@@ -81,6 +83,14 @@ export const ModalDepositBot = ({
     setInputValueCapital(event.target.value);
   };
   const t = useTranslations('index');
+
+  useConnectExchange();
+
+  useEffect(() => {
+    if (open && !isConnectExchange) {
+      dispatch(getUsdtExchangeStart());
+    }
+  }, [open]);
   return (
     <AppModal open={open} onClose={handleClose} width={800}>
       <AppBackdrop isLoading={isLoading} />
@@ -141,19 +151,26 @@ export const ModalDepositBot = ({
           <UserPnlChart dataFilePath={bot?.pnlPath} />
         </Stack>
       </Box>
-      <Stack mt={2} gap={2} justifyContent='center'>
-        <BtnModalCancel variant='outlined' onClick={handleClose}>
-          {t('cancel')}
-        </BtnModalCancel>
-        <BtnModalSave
-          className='custom'
-          variant='contained'
-          disabled={!inputValueCapital}
-          onClick={handleDeposit}
-        >
-          {t('save')}
-        </BtnModalSave>
-      </Stack>
+      <Box>
+        {!isConnectExchange && (
+          <Alert color='error' variant='filled' icon={<AdbIcon />}>
+            {t('error_connect_exchange')}
+          </Alert>
+        )}
+        <Stack mt={2} gap={2} justifyContent='center'>
+          <BtnModalCancel variant='outlined' onClick={handleClose}>
+            {t('cancel')}
+          </BtnModalCancel>
+          <BtnModalSave
+            className='custom'
+            variant='contained'
+            disabled={!inputValueCapital}
+            onClick={handleDeposit}
+          >
+            {t('save')}
+          </BtnModalSave>
+        </Stack>
+      </Box>
     </AppModal>
   );
 };
