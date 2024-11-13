@@ -1,7 +1,9 @@
 import { AppModal } from '@/components/modal/AppModal';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import {
+  Alert,
   Backdrop,
+  Box,
   Checkbox,
   CircularProgress,
   FormControlLabel,
@@ -18,14 +20,20 @@ import { IconArrowRightSvg } from '../svgs/IconArrowRight';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { getBotListStart, getBotSlice } from '@/redux/slices/bot-slice';
-import { getWalletSlice } from '@/redux/slices/wallet-slice';
+import {
+  getUsdtExchangeStart,
+  getWalletSlice,
+} from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
 import { FormatUtil } from '@/utils/format';
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { NavigationLink } from '../NavigationLink';
 import { useIntlRouter } from '@/navigation';
+import { useConnectExchange } from '@/hooks/fetch/use-connect-exchange';
+import AdbIcon from '@mui/icons-material/Adb';
+
 const LabelRental = styled('div')(({ theme }) => ({
   fontSize: 14,
   marginTop: 26,
@@ -115,13 +123,19 @@ export function ModalCopyBot({
   const t = useTranslations('index');
   const [isLoading, setIsLoading] = useState(false);
   const [amount, setAmount] = useState<number>();
-  const { usdtBalance } = useAppSelector(getWalletSlice);
-  const { paramsGetBotList } = useAppSelector(getBotSlice);
+  const { usdtBalance, isConnectExchange } = useAppSelector(getWalletSlice);
   const { setBot } = useContext(ServerSideContext);
   const [checked, setChecked] = useState(false);
   const router = useIntlRouter();
 
   const dispatch = useAppDispatch();
+  useConnectExchange();
+
+  useEffect(() => {
+    if (open && !isConnectExchange) {
+      dispatch(getUsdtExchangeStart());
+    }
+  }, [open]);
   const handleRental = async () => {
     try {
       setIsLoading(true);
@@ -302,22 +316,29 @@ export function ModalCopyBot({
           </span>
         }
       ></FormControlLabel>
-      <Stack
-        justifyContent='center'
-        alignItems='center'
-        spacing={2}
-        style={{ marginTop: 24 }}
-      >
-        <ButtonBack onClick={handleClose}>{t('back')}</ButtonBack>
-        <ButtonConfirm
-          className='custom'
-          variant='contained'
-          onClick={handleRental}
-          disabled={Number(amount) <= 0 || !checked}
+      <Box>
+        {!isConnectExchange && (
+          <Alert color='error' variant='filled' icon={<AdbIcon />}>
+            {t('error_connect_exchange')}
+          </Alert>
+        )}
+        <Stack
+          justifyContent='center'
+          alignItems='center'
+          spacing={2}
+          style={{ marginTop: 24 }}
         >
-          {t('confirm_&_copy')}
-        </ButtonConfirm>
-      </Stack>
+          <ButtonBack onClick={handleClose}>{t('back')}</ButtonBack>
+          <ButtonConfirm
+            className='custom'
+            variant='contained'
+            onClick={handleRental}
+            disabled={Number(amount) <= 0 || !checked}
+          >
+            {t('confirm_&_copy')}
+          </ButtonConfirm>
+        </Stack>
+      </Box>
     </AppModal>
   );
 }

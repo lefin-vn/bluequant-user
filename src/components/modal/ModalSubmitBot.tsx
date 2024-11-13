@@ -122,7 +122,7 @@ export function ModalSubmitBot({
           placeholder={t('placeholder_common', { field: t('bot_name') })}
         />
       </InputBox>
-      <Typography marginTop={1.5} variant='body2'>
+      {/* <Typography marginTop={1.5} variant='body2'>
         <b>{t('price')}</b>
       </Typography>
       <InputBox>
@@ -133,7 +133,7 @@ export function ModalSubmitBot({
           inputField={InputBase}
           placeholder={t('placeholder_common', { field: t('price') })}
         />
-      </InputBox>
+      </InputBox> */}
       <LabelAlgorithm>
         <b>{t('algorithm')}</b>
       </LabelAlgorithm>

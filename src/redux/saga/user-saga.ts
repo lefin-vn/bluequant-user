@@ -25,6 +25,7 @@ import {
   loginByWalletSuccess,
 } from '../slices/auth-slice';
 import {
+  disconnectExchange,
   getUsdtExchangeStart,
   getUsdtExchangeSuccess,
 } from '../slices/wallet-slice';
@@ -78,6 +79,7 @@ function* watchUsdtExchange({ payload }: any) {
     const response = yield userAuthRequest.getExchangeBinance();
     yield put(getUsdtExchangeSuccess(response));
   } catch (error: any) {
+    yield put(disconnectExchange(error));
     console.log(error);
   }
 }

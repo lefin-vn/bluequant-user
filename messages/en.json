@@ -383,6 +383,7 @@
     "blog": "Blog",
     "estimated_profit": "\r\nEstimated profit",
     "profit_rate": "Profit rate",
-    "total_transaction_fees": "\nTotal transaction fees"
+    "total_transaction_fees": "\nTotal transaction fees",
+    "error_connect_exchange": "Error connecting to the exchange, Please check your apikey again"
   }
 }

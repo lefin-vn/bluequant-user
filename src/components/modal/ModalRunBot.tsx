@@ -1,6 +1,8 @@
 import { AppModal } from '@/components/modal/AppModal';
 import {
+  Alert,
   Backdrop,
+  Box,
   Checkbox,
   CircularProgress,
   FormControlLabel,
@@ -12,10 +14,11 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useTranslations } from 'next-intl';
 
+import { BalanceLabelValue } from '@/common/info/BalanceLabelValue';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
+import { useConnectExchange } from '@/hooks/fetch/use-connect-exchange';
 import { getBotSlice, getBotTransactionStart } from '@/redux/slices/bot-slice';
-import { getUserSlice } from '@/redux/slices/user-slice';
 import {
   getUsdtExchangeStart,
   getWalletSlice,
@@ -23,11 +26,11 @@ import {
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
 import { FormatUtil } from '@/utils/format';
+import AdbIcon from '@mui/icons-material/Adb';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { NavigationLink } from '../NavigationLink';
-import { BalanceLabelValue } from '@/common/info/BalanceLabelValue';
 
 const LabelAmount = styled(Stack)(({ theme }) => ({
   fontSize: 14,
@@ -100,9 +103,8 @@ export function ModalRunBot({
   const t = useTranslations('index');
   const [amount, setAmount] = useState<number>();
   const [isLoading, setIsLoading] = useState(false);
-  const { usdtExchange } = useAppSelector(getWalletSlice);
+  const { usdtExchange, isConnectExchange } = useAppSelector(getWalletSlice);
   const { paramsGetBotTransaction } = useAppSelector(getBotSlice);
-  const { myProfile } = useAppSelector(getUserSlice);
   const { setBot } = useContext(ServerSideContext);
   const [checked, setChecked] = useState(false);
   const dispatch = useAppDispatch();
@@ -128,6 +130,13 @@ export function ModalRunBot({
       setAmount(undefined);
     }
   };
+  useConnectExchange();
+
+  useEffect(() => {
+    if (open && !isConnectExchange) {
+      dispatch(getUsdtExchangeStart());
+    }
+  }, [open]);
 
   return (
     <AppModal open={open} onClose={handleClose}>
@@ -243,22 +252,29 @@ export function ModalRunBot({
           </span>
         }
       ></FormControlLabel>
-      <Stack
-        justifyContent='center'
-        alignItems='center'
-        spacing={2}
-        style={{ marginTop: 24 }}
-      >
-        <ButtonBack onClick={handleClose}>{t('back')}</ButtonBack>
-        <ButtonConfirm
-          className='custom'
-          variant='contained'
-          onClick={handleRunBot}
-          disabled={!checked}
+      <Box>
+        {!isConnectExchange && (
+          <Alert color='error' variant='filled' icon={<AdbIcon />}>
+            {t('error_connect_exchange')}
+          </Alert>
+        )}
+        <Stack
+          justifyContent='center'
+          alignItems='center'
+          spacing={2}
+          style={{ marginTop: 24 }}
         >
-          {t('confirm')}
-        </ButtonConfirm>
-      </Stack>
+          <ButtonBack onClick={handleClose}>{t('back')}</ButtonBack>
+          <ButtonConfirm
+            className='custom'
+            variant='contained'
+            onClick={handleRunBot}
+            disabled={!checked}
+          >
+            {t('confirm')}
+          </ButtonConfirm>
+        </Stack>
+      </Box>
     </AppModal>
   );
 }
