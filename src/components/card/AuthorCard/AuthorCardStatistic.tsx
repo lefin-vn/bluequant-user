@@ -15,7 +15,11 @@ export const AuthorCardStatistic = ({
   const currentAum = FormatUtil.formatCurrency(userStatistic?.currentAum, 0);
 
   return (
-    <StyleBoxStatistic container spacing='16px'>
+    <StyleBoxStatistic
+      container
+      spacing='16px'
+      sx={{ display: 'flex', alignItems: 'center' }}
+    >
       <Grid item xs={6} sx={{ textAlign: 'center' }}>
         <AppTooltip title={`${currentAum} USDT`} className='primary' arrow>
           <Stack direction='row' justifyContent='center'>
@@ -28,9 +32,15 @@ export const AuthorCardStatistic = ({
       </Grid>
       <Grid item xs={6} sx={{ textAlign: 'center' }}>
         <p className='percent'>
-          <ValueDirectionChartShare
-            percentage={userStatistic?.rSinceDOB || 0}
-          />
+          {userStatistic?.rSinceDOB || 0 >= 0 ? (
+            <Typography variant={'h7' as any} sx={{ color: '#0F8A6F' }}>
+              {`+${userStatistic?.rSinceDOB || 0}%`}
+            </Typography>
+          ) : (
+            <Typography variant={'h7' as any} sx={{ color: '#D2311B' }}>
+              {`${userStatistic?.rSinceDOB || 0}%`}
+            </Typography>
+          )}
         </p>
         {t('return_since_dob')}
       </Grid>

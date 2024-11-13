@@ -39,7 +39,7 @@ export enum IUserPageTab {
   WALLET = 'WALLET',
   INVESTMENT = 'INVESTMENT',
   API = 'API',
-  HISTORY = 'HISTORY',
+  // HISTORY = 'HISTORY',
 }
 
 export enum IExchangeTYPE {

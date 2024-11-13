@@ -72,7 +72,7 @@ class UserAuthRequest extends AxiosCSRequest {
   };
 
   getUserTransactionHistories = async (params: QueryListDto): Promise<any> => {
-    return await this.get(`/transaction-histories`, params);
+    return await this.get(`/deposit-histories`, params);
   };
 }
 
