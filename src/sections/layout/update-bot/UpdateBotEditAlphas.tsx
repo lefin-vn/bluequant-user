@@ -138,7 +138,7 @@ export function UpdateBotEditAlphasComponent({
             <Stack alignItems='center' justifyContent='space-between'>
               <Stack flexDirection='column'>
                 <Typography component='p' variant='h3'>
-                  {t('edit_bot')}
+                  {t('submit_bot')}
                 </Typography>
                 <Typography
                   component='div'

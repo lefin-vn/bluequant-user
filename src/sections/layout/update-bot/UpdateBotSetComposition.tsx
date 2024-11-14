@@ -73,12 +73,16 @@ export const UpdateBotSetComposition = ({
   };
 
   const onConfirm = () => {
+    if (!!algorithm) {
+      handleUpdateBot(algorithm);
+      return;
+    }
     const totalValue = CompositionUtil.sumPercentages(stateComposition);
     if (totalValue !== 100) {
       setIsOverComposition(true);
       return;
     } else {
-      handleUpdateBot();
+      handleUpdateBot(algorithm);
     }
   };
 
@@ -88,19 +92,26 @@ export const UpdateBotSetComposition = ({
     isOverComposition && setIsOverComposition(false);
   };
 
-  const handleUpdateBot = async () => {
+  const handleUpdateBot = async (algorithm) => {
     try {
       setIsLoading(true);
-      const alphaIds = alphasChecked.map((i) => i.id);
-      const compositions = stateComposition.map((i) => i.percent);
-      const postData = {
-        ...bot,
-        algorithmId: algorithm,
-        alphaIds,
-        compositions,
-      };
-      await botAuthRequest.update(bot?.id, postData);
-      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'temporary_bot'));
+      let postData = {};
+      if (algorithm) {
+        postData = {
+          algorithmId: algorithm,
+        };
+      } else {
+        const alphaIds = alphasChecked.map((i) => i.id);
+        const compositions = stateComposition.map((i) => i.percent);
+        postData = {
+          algorithmId: '',
+          alphaIds,
+          compositions,
+        };
+      }
+
+      await botAuthRequest.updateBotTemporary(bot?.id, postData);
+      toast.success(t('submit_success_val', { value: 'bot' }));
       route.push('/bot/' + bot?.slug + '_' + bot?.id);
       dispatch(changeUpdateBotState(UpdateBotState.UPDATE_LIST_ALPHAS));
       setIsLoading(false);
@@ -116,7 +127,7 @@ export const UpdateBotSetComposition = ({
         <ChildPaddingContainer>
           <Stack flexDirection='column'>
             <Typography component='p' variant='h3'>
-              {t('edit_bot')}
+              {`${t('submit_bot')} - Bot Temporary ${bot?.id}`}
             </Typography>
             <Typography
               component='div'
@@ -156,6 +167,7 @@ export const UpdateBotSetComposition = ({
         isOverComposition={isOverComposition}
         recalculatePercentages={recalculatePercentages}
         onCalculateEqual={handleCalculateEqual}
+        algorithm={algorithm}
       />
     </MainComponent>
   );

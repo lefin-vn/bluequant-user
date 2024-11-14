@@ -9,6 +9,8 @@ import { NavigationLink } from '@/components/NavigationLink';
 import { HeaderMenuSvg } from '@/components/svgs/HeaderMenu';
 import { MetamaskLogoSvg } from '@/components/svgs/Metamask';
 import { ProfileSvg } from '@/components/svgs/Profile';
+import { AppTooltip } from '@/components/tooltip/AppTooltip';
+import { useFetchBotTemporary } from '@/hooks/fetch/use-fetch-bot-temporary';
 import { useVisible } from '@/hooks/use-visible';
 import { IntLink } from '@/navigation';
 import { getUserSlice } from '@/redux/slices/user-slice';
@@ -22,6 +24,7 @@ import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
 import { HelperUtil } from '@/utils/helper';
 import CurrencyExchangeIcon from '@mui/icons-material/CurrencyExchange';
+import InfoIcon from '@mui/icons-material/Info';
 import InsertChartIcon from '@mui/icons-material/InsertChart';
 import KeyIcon from '@mui/icons-material/Key';
 import SmartToyIcon from '@mui/icons-material/SmartToy';
@@ -31,6 +34,7 @@ import {
   Button,
   Divider,
   Hidden,
+  IconButton,
   ListItemButton,
   ListItemIcon,
   listItemIconClasses,
@@ -144,6 +148,8 @@ export function Header({ height }) {
   const open = Boolean(openAccountMenu);
   const id = open ? 'account-popover' : undefined;
 
+  const { botTemporaries } = useFetchBotTemporary();
+
   return (
     <>
       <HeaderApp>
@@ -245,21 +251,34 @@ export function Header({ height }) {
                             {t('submit_val', { value: 'alpha' })}
                           </ListItemText>
                         </PopoverUserMenuItem>
-                        <PopoverUserMenuItem
-                          LinkComponent={IntLink}
-                          href='/create-bot'
-                        >
-                          <ListItemIcon>
-                            <AppSvgIcon
-                              width={24}
-                              height={24}
-                              icon={<SmartToyIcon />}
-                            />
-                          </ListItemIcon>
-                          <ListItemText>
-                            {t('submit_val', { value: 'bot' })}
-                          </ListItemText>
-                        </PopoverUserMenuItem>
+
+                        <Stack justifyContent={'space-between'}>
+                          <PopoverUserMenuItem
+                            LinkComponent={IntLink}
+                            href='/create-bot'
+                            disabled={botTemporaries.length >= 3}
+                          >
+                            <ListItemIcon>
+                              <AppSvgIcon
+                                width={24}
+                                height={24}
+                                icon={<SmartToyIcon />}
+                              />
+                            </ListItemIcon>
+                            <ListItemText>
+                              {t('submit_val', { value: 'bot' })}
+                            </ListItemText>
+                          </PopoverUserMenuItem>
+                          <AppTooltip
+                            title={t('warning_max_temporary')}
+                            className='white-color'
+                            arrow
+                          >
+                            <IconButton>
+                              <InfoIcon />
+                            </IconButton>
+                          </AppTooltip>
+                        </Stack>
                       </Box>
                     </PopoverUserAnchor>
                   </Hidden>

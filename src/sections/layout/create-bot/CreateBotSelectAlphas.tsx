@@ -29,6 +29,7 @@ import {
   styled,
   useMediaQuery,
   Theme,
+  Alert,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
@@ -36,6 +37,8 @@ import { CreateBotSelectAlphasFooter } from './CreateBotSelectAlphasFooter';
 import { CreateBotSelectAlphasHeader } from './CreateBotSelectAlphasHeader';
 import { DefaultLayout } from '../DefaultLayout';
 import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
+import { useFetchBotTemporary } from '@/hooks/fetch/use-fetch-bot-temporary';
+import { NavigationLink } from '@/components/NavigationLink';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',
@@ -74,6 +77,7 @@ export function CreateBotSelectAlphas({
 }) {
   const { alphaMarketplace, loadingGetAlphaList } =
     useAppSelector(getAlphaSlice);
+  const { botTemporaries } = useFetchBotTemporary();
 
   const { paramsGetAlphaMarketplace } = useAppSelector(getAlphaSlice);
 
@@ -124,6 +128,14 @@ export function CreateBotSelectAlphas({
               >
                 {t('select_alphas')}
               </Typography>
+              {botTemporaries.length >= 3 && (
+                <Alert severity='warning' variant='filled'>
+                  {`${t('warning_max_temporary')} `}
+                  <NavigationLink href='/bot-detail?bot_temporary=example'>
+                    {t('click_back_home')}
+                  </NavigationLink>
+                </Alert>
+              )}
             </Stack>
           </Hidden>
           <AppGrid container spacing={2.5} mt={3}>

@@ -62,7 +62,7 @@ export function CreateBotComponent() {
       const res = await botAuthRequest.create(data);
       await toast.success(GenerateUtil.CreateSuccessMsg(t, 'temporary_bot'));
       setIsLoading(false);
-      await router.push('/bot/' + res.slug + '_' + res.id);
+      await router.push(`/submit-bot/${res.id}?isPrevCreate=true`);
     } catch (error: any) {
       toast.error(error?.data?.message);
       setIsLoading(false);
@@ -71,14 +71,11 @@ export function CreateBotComponent() {
 
   const handleNext = (value?: any) => {
     if (createBotState === CreateBotState.SELECT_ALPHAS) {
-      const defaultStateComposition: CompositionState[] = alphasChecked.map(
-        (item) => ({
-          id: item.id as number,
-          percent: 100 / alphasChecked.length,
-        })
-      );
-      setStateComposition(defaultStateComposition);
-      setCreateBotState(CreateBotState.SET_COMPOSITION);
+      const alphaIds = alphasChecked.map((i) => i.id);
+      const dataPost = {
+        alphaIds,
+      };
+      handleCreateBot(dataPost);
       return;
     }
     if (createBotState === CreateBotState.SET_COMPOSITION) {

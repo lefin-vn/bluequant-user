@@ -83,7 +83,7 @@ export function CreateBotSelectAlphasFooter({
           >
             <Hidden smDown>
               <Button variant='outlined' onClick={onCancel}>
-                Cancel
+                {t('cancel')}
               </Button>
             </Hidden>
             <Stack
@@ -125,19 +125,22 @@ export function CreateBotSelectAlphasFooter({
               <StackBtnGroup alignItems='center' gap={1}>
                 <Hidden smUp>
                   <Button variant='outlined' onClick={onCancel}>
-                    Cancel
+                    {t('cancel')}
                   </Button>
                 </Hidden>
                 <Button variant='outlined' onClick={onReview}>
-                  Review
+                  {t('review_val', { value: '' })}
                 </Button>
                 <Button
                   className='custom'
                   variant='contained'
                   onClick={onSave}
                   disabled={disabledNext}
+                  sx={{
+                    width: 'max-content',
+                  }}
                 >
-                  Next
+                  {t('save_and_next')}
                 </Button>
               </StackBtnGroup>
             </Stack>

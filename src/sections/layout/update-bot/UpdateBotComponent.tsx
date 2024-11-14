@@ -18,6 +18,7 @@ import { toast } from 'react-toastify';
 import { botRequest } from '@/request/bot.request';
 import { useIntlRouter } from '@/navigation';
 import { DefaultLayout } from '../DefaultLayout';
+import { useSearchParams } from 'next/navigation';
 
 export function UpdateBotComponent() {
   const { updateBotState } = useAppSelector(getBotSlice);
@@ -26,6 +27,14 @@ export function UpdateBotComponent() {
   const [alphasChecked, setAlphasChecked] = useState<AlphaDto[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const router = useIntlRouter();
+  const search = useSearchParams();
+  const isPrevCreate = search?.get('isPrevCreate');
+
+  useEffect(() => {
+    if (isPrevCreate) {
+      handleUpdateState(UpdateBotState.SET_COMPOSITION);
+    }
+  }, [isPrevCreate]);
 
   useEffect(() => {
     if (bot) {

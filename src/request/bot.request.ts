@@ -67,6 +67,10 @@ class BotAuthRequest extends AxiosCSRequest {
   getProfit = async (id): Promise<any> => {
     return await this.get(`/${id}/profit`);
   };
+
+  updateBotTemporary = async (id, data): Promise<any> => {
+    return await this.put(`/${id}/update-temporary`, data);
+  };
 }
 
 export const botRequest = new BotRequest(SSRequest.botUrl);
