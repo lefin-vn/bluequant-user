@@ -2,7 +2,6 @@
 
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
-import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { useFetchAlgorithm } from '@/hooks/fetch/use-fetch-algorithm';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { useIntlRouter } from '@/navigation';
@@ -10,28 +9,20 @@ import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { CreateBotState } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
 import { botAuthRequest } from '@/request/bot.request';
-import { UserFormCreateBot } from '@/sections/user/modal-create-alpha/UserFormCreateBot';
 import { CompositionState } from '@/utils/composition';
 import { GenerateUtil } from '@/utils/generate';
 import { CircularProgress, Stack } from '@mui/material';
 import Backdrop from '@mui/material/Backdrop';
-import { useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { toast } from 'react-toastify';
-import * as Yup from 'yup';
 import { DefaultLayout } from '../DefaultLayout';
 import { CreateBotSelectAlphas } from './CreateBotSelectAlphas';
-import { CreateBotSetComposition } from './CreateBotSetComposition';
 
 export function CreateBotComponent() {
   useFetchAlgorithm();
   const [isLoading, setIsLoading] = useState(false);
   const router = useIntlRouter();
-
-  const [stateComposition, setStateComposition] = useState<CompositionState[]>(
-    []
-  );
 
   const [alphasChecked, setAlphasChecked] = useState<AlphaDto[]>([]);
   const t = useTranslations('index');
@@ -69,76 +60,34 @@ export function CreateBotComponent() {
     }
   };
 
-  const handleNext = (value?: any) => {
-    if (createBotState === CreateBotState.SELECT_ALPHAS) {
-      const alphaIds = alphasChecked.map((i) => i.id);
-      const dataPost = {
-        alphaIds,
-      };
-      handleCreateBot(dataPost);
-      return;
-    }
-    if (createBotState === CreateBotState.SET_COMPOSITION) {
-      const alphaIds = alphasChecked.map((i) => i.id);
-      const compositions = stateComposition.map((i) => i.percent);
-      const dataPost = {
-        algorithmId: value,
-        alphaIds,
-        compositions,
-      };
-      handleCreateBot(dataPost);
-    }
+  const handleNext = () => {
+    const alphaIds = alphasChecked.map((i) => i.id);
+    const dataPost = {
+      alphaIds,
+    };
+    handleCreateBot(dataPost);
+    return;
   };
 
   const onCheckSelect = (alpha: AlphaDto, isChecked) => {
-    isChecked
-      ? setAlphasChecked((alphasChecked) => [...alphasChecked, alpha])
-      : setAlphasChecked((alphasChecked) =>
-          alphasChecked.filter((a) => a.id !== alpha.id)
-        );
+    setAlphasChecked((prev) =>
+      isChecked ? [...prev, alpha] : prev.filter((item) => item.id !== alpha.id)
+    );
   };
 
-  // save oldAlphasSelected before select all & save newalphasSlected = join all alphas searched & current selected in one array
-  const handleSelectAll = (value) => {
-    if (value) {
+  /**
+   * Hàm chọn tất cả Alpha có trong kết quả tìm kiếm và danh sách hiện tại
+   */
+  const handleSelectAll = (isSelected) => {
+    if (isSelected) {
       const combinedArray = [...alphaMarketplace.data, ...alphasChecked];
+      // Loại bỏ các Alpha trùng lặp dựa trên ID
       const uniqueArray = combinedArray.filter(
         (obj, index, self) => index === self.findIndex((t) => t.id === obj.id)
       );
       setAlphasChecked(uniqueArray);
     } else {
       setAlphasChecked([]);
-    }
-  };
-
-  const renderMainContent = () => {
-    switch (createBotState) {
-      case CreateBotState.SELECT_ALPHAS:
-        return (
-          <CreateBotSelectAlphas
-            handleCancel={() => handleCancel(CreateBotState.SELECT_ALPHAS)}
-            handleUpdateState={handleNext}
-            alphasChecked={alphasChecked}
-            setAlphasChecked={setAlphasChecked}
-            handleChangePage={handleChangePage}
-            handleChangeSort={handleChangeSort}
-            formik={formikUseFetch}
-            onCheckSelect={onCheckSelect}
-            handleSelectAll={handleSelectAll}
-          />
-        );
-      case CreateBotState.SET_COMPOSITION:
-        return (
-          <CreateBotSetComposition
-            handleCancel={() => handleCancel(CreateBotState.SELECT_ALPHAS)}
-            handleUpdateState={handleNext}
-            alphasChecked={alphasChecked}
-            stateComposition={stateComposition}
-            setStateComposition={setStateComposition}
-          />
-        );
-      default:
-        return <></>;
     }
   };
 
@@ -152,7 +101,17 @@ export function CreateBotComponent() {
           <CircularProgress />
         </Stack>
       </Backdrop>
-      {renderMainContent()}
+      <CreateBotSelectAlphas
+        handleCancel={() => handleCancel(CreateBotState.SELECT_ALPHAS)}
+        handleUpdateState={handleNext}
+        alphasChecked={alphasChecked}
+        setAlphasChecked={setAlphasChecked}
+        handleChangePage={handleChangePage}
+        handleChangeSort={handleChangeSort}
+        formik={formikUseFetch}
+        onCheckSelect={onCheckSelect}
+        handleSelectAll={handleSelectAll}
+      />
     </DefaultLayout>
   );
 }

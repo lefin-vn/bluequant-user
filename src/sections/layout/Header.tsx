@@ -269,15 +269,17 @@ export function Header({ height }) {
                               {t('submit_val', { value: 'bot' })}
                             </ListItemText>
                           </PopoverUserMenuItem>
-                          <AppTooltip
-                            title={t('warning_max_temporary')}
-                            className='white-color'
-                            arrow
-                          >
-                            <IconButton>
-                              <InfoIcon />
-                            </IconButton>
-                          </AppTooltip>
+                          {botTemporaries.length >= 3 && (
+                            <AppTooltip
+                              title={t('warning_max_temporary')}
+                              className='white-color'
+                              arrow
+                            >
+                              <IconButton>
+                                <InfoIcon />
+                              </IconButton>
+                            </AppTooltip>
+                          )}
                         </Stack>
                       </Box>
                     </PopoverUserAnchor>

@@ -387,6 +387,7 @@
     "error_connect_exchange": "Error connecting to the exchange, Please check your apikey again",
     "save_and_next": "Save and next",
     "click_back_home": "Click here to return to home page",
-    "warning_max_temporary": "You reach limit create bot temporary"
+    "warning_max_temporary": "You reach limit create bot temporary",
+    "avatar": "Avatar"
   }
 }

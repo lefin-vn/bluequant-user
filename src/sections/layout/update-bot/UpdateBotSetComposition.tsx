@@ -92,32 +92,30 @@ export const UpdateBotSetComposition = ({
     isOverComposition && setIsOverComposition(false);
   };
 
-  const handleUpdateBot = async (algorithm) => {
+  const handleUpdateBot = async (algorithmId) => {
     try {
       setIsLoading(true);
-      let postData = {};
-      if (algorithm) {
+      const alphaIds = alphasChecked.map((i) => i.id);
+      const compositions = stateComposition.map((i) => i.percent);
+      let postData: any = {
+        alphaIds,
+        compositions,
+      };
+      if (algorithmId) {
         postData = {
-          algorithmId: algorithm,
-        };
-      } else {
-        const alphaIds = alphasChecked.map((i) => i.id);
-        const compositions = stateComposition.map((i) => i.percent);
-        postData = {
-          algorithmId: '',
-          alphaIds,
-          compositions,
+          ...postData,
+          algorithmId,
         };
       }
 
-      await botAuthRequest.updateBotTemporary(bot?.id, postData);
+      await botAuthRequest.submit(bot?.id, postData);
       toast.success(t('submit_success_val', { value: 'bot' }));
       route.push('/bot/' + bot?.slug + '_' + bot?.id);
       dispatch(changeUpdateBotState(UpdateBotState.UPDATE_LIST_ALPHAS));
-      setIsLoading(false);
     } catch (error: any) {
-      setIsLoading(false);
       toast.error(error.data.message);
+    } finally {
+      setIsLoading(false);
     }
   };
 

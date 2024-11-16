@@ -23,6 +23,7 @@ import {
   SxProps,
   listItemIconClasses,
   typographyClasses,
+  IconButton,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import SmartToyIcon from '@mui/icons-material/SmartToy';
@@ -31,6 +32,9 @@ import { IntLink } from '@/navigation';
 import InsertChartIcon from '@mui/icons-material/InsertChart';
 import { IThemeCustom } from '../theme/theme';
 import AddIcon from '@mui/icons-material/Add';
+import { AppTooltip } from '@/components/tooltip/AppTooltip';
+import { useFetchBotTemporary } from '@/hooks/fetch/use-fetch-bot-temporary';
+import InfoIcon from '@mui/icons-material/Info';
 
 const BoxFour = styled('div')(({ theme }) => ({
   borderRadius: 16,
@@ -89,6 +93,7 @@ const PopoverUserAnchor = styled(Popover)(({ theme }) => ({
 
 export function HeaderExpandMenu({ visible, onClose }) {
   const t = useTranslations('index');
+  const { botTemporaries } = useFetchBotTemporary();
 
   const [openCreateMenu, setOpenCreateDrawer] =
     useState<HTMLButtonElement | null>(null);
@@ -248,12 +253,29 @@ export function HeaderExpandMenu({ visible, onClose }) {
               </ListItemIcon>
               <ListItemText>{t('submit_val', { value: 'alpha' })}</ListItemText>
             </PopoverUserMenuItem>
-            <PopoverUserMenuItem LinkComponent={IntLink} href='/create-bot'>
-              <ListItemIcon>
-                <AppSvgIcon width={24} height={24} icon={<SmartToyIcon />} />
-              </ListItemIcon>
-              <ListItemText>{t('submit_val', { value: 'bot' })}</ListItemText>
-            </PopoverUserMenuItem>
+            <Stack justifyContent={'space-between'}>
+              <PopoverUserMenuItem
+                LinkComponent={IntLink}
+                href='/create-bot'
+                disabled={botTemporaries.length >= 3}
+              >
+                <ListItemIcon>
+                  <AppSvgIcon width={24} height={24} icon={<SmartToyIcon />} />
+                </ListItemIcon>
+                <ListItemText>{t('submit_val', { value: 'bot' })}</ListItemText>
+              </PopoverUserMenuItem>
+              {botTemporaries.length >= 3 && (
+                <AppTooltip
+                  title={t('warning_max_temporary')}
+                  className='white-color'
+                  arrow
+                >
+                  <IconButton>
+                    <InfoIcon />
+                  </IconButton>
+                </AppTooltip>
+              )}
+            </Stack>
           </Box>
         </PopoverUserAnchor>
       </BoxFour>

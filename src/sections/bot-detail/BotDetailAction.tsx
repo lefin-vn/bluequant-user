@@ -12,8 +12,9 @@ import { BotDetailTemporaryMoreInfoPopover } from '@/components/popover/BotDetai
 import { Info24Svg } from '@/components/svgs/Info24';
 import { BotDto, BotUserStatistics } from '@/dto/bot-dto/bot-dto';
 import { BotAction, BotStatus } from '@/dto/bot-dto/bot.enum';
-import { IRequestStatus } from '@/dto/common.dto';
+import { IAppStatus, IRequestStatus } from '@/dto/common.dto';
 import { useVisible } from '@/hooks/use-visible';
+import { useIntlRouter } from '@/navigation';
 import { getUsdtExchangeStart } from '@/redux/slices/wallet-slice';
 import { useAppDispatch } from '@/redux/store';
 import { HelperUtil } from '@/utils/helper';
@@ -94,6 +95,8 @@ export function BotDetailAction({
     handleClose: handleCloseModalDepositBot,
   } = useVisible();
 
+  const router = useIntlRouter();
+
   const t = useTranslations('index');
 
   const isBotTemporary = bot.status === BotStatus.TEMPORARY;
@@ -125,14 +128,14 @@ export function BotDetailAction({
       return (
         <>
           <Stack justifyContent='space-between' spacing={3}>
-            <ButtonRunBacktest fullWidth onClick={openModalBackTest}>
+            {/* <ButtonRunBacktest fullWidth onClick={openModalBackTest}>
               {t('run_backtest')}
-            </ButtonRunBacktest>
+            </ButtonRunBacktest> */}
             <Button
               fullWidth
               className='custom'
               variant='contained'
-              onClick={openModalSubmitBot}
+              onClick={() => router.push(`/submit-bot/${bot.slug}_${bot.id}`)}
             >
               {t('submit_bot')}
             </Button>
@@ -185,7 +188,7 @@ export function BotDetailAction({
       );
     }
   };
-  if (bot?.jobSimulationStatus === IRequestStatus.PENDING) {
+  if (bot?.approveStatus !== IAppStatus.APPROVED && !isBotTemporary) {
     return null;
   }
 

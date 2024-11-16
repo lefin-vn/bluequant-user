@@ -90,3 +90,9 @@ export interface IBalanceExchange {
   free: string;
   locked: string;
 }
+
+export enum IAppStatus {
+  APPROVED = 'APPROVED',
+  PENDING = 'PENDING',
+  REJECTED = 'REJECTED',
+}

@@ -42,7 +42,7 @@ import { BotDetailStructure } from './BotDetailStructure';
 import { BotDetailTab } from './BotDetailTab';
 import { useAppSelector } from '@/redux/store';
 import { getUserSlice } from '@/redux/slices/user-slice';
-import { IRequestStatus } from '@/dto/common.dto';
+import { IAppStatus, IRequestStatus } from '@/dto/common.dto';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { Info24Svg } from '@/components/svgs/Info24';
@@ -143,16 +143,8 @@ export const BotDetailComponent = () => {
                 <BotDetailTab />
                 <Box pt={1} pb={{ xs: 0, sm: 20 }}>
                   {tab === BotTabName.CHART &&
-                    (bot?.jobSimulationStatus === IRequestStatus.SUCCESS ? (
-                      <Fragment>
-                        <BotDetailPnlChart
-                          isShowSinceDOB
-                          id={Number(bot?.id)}
-                        />
-                        <BotDetailFeesChart />
-                        <BotDetailAumChart bot={bot as BotDto} />
-                      </Fragment>
-                    ) : (
+                    (bot?.approveStatus !== IAppStatus.APPROVED &&
+                    !isBotTemporary ? (
                       <MainBacktestProcess>
                         <AppSvgIcon
                           icon={<Info24Svg />}
@@ -163,7 +155,17 @@ export const BotDetailComponent = () => {
                           {t('backtest_in_process')}
                         </Typography>
                       </MainBacktestProcess>
+                    ) : (
+                      <Fragment>
+                        <BotDetailPnlChart
+                          isShowSinceDOB
+                          id={Number(bot?.id)}
+                        />
+                        <BotDetailFeesChart />
+                        <BotDetailAumChart bot={bot as BotDto} />
+                      </Fragment>
                     ))}
+
                   {tab === BotTabName.BOT_STRUCTURE && (
                     <BotDetailStructure
                       bot={bot}
