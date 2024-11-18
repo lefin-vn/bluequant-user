@@ -308,9 +308,11 @@ export const BotDetailInfo = ({
                 <Typography variant={'h4' as any}>
                   {bot?.name || 'Bot name'}
                 </Typography>
-                <Stack spacing={{ xs: 1 }} sx={{ mt: 1.5 }}>
-                  <BotCreatorInfo botCreatorInfo={bot?.creator as UserDto} />
-                </Stack>
+                {bot?.status == BotStatus.REGULAR && (
+                  <Stack spacing={{ xs: 1 }} sx={{ mt: 1.5 }}>
+                    <BotCreatorInfo botCreatorInfo={bot?.creator as UserDto} />
+                  </Stack>
+                )}
                 <Stack
                   flexDirection={'row'}
                   gap={1}
