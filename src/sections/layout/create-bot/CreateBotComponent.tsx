@@ -2,14 +2,18 @@
 
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
+import { BotStatus } from '@/dto/bot-dto/bot.enum';
+import { Sort } from '@/dto/common.dto';
 import { useFetchAlgorithm } from '@/hooks/fetch/use-fetch-algorithm';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { useIntlRouter } from '@/navigation';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
-import { CreateBotState } from '@/redux/slices/bot-slice';
-import { useAppSelector } from '@/redux/store';
+import {
+  CreateBotState,
+  getBotTemporariesStart,
+} from '@/redux/slices/bot-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { botAuthRequest } from '@/request/bot.request';
-import { CompositionState } from '@/utils/composition';
 import { GenerateUtil } from '@/utils/generate';
 import { CircularProgress, Stack } from '@mui/material';
 import Backdrop from '@mui/material/Backdrop';
@@ -23,6 +27,7 @@ export function CreateBotComponent() {
   useFetchAlgorithm();
   const [isLoading, setIsLoading] = useState(false);
   const router = useIntlRouter();
+  const dispatch = useAppDispatch();
 
   const [alphasChecked, setAlphasChecked] = useState<AlphaDto[]>([]);
   const t = useTranslations('index');
@@ -51,9 +56,18 @@ export function CreateBotComponent() {
     try {
       setIsLoading(true);
       const res = await botAuthRequest.create(data);
-      await toast.success(GenerateUtil.CreateSuccessMsg(t, 'temporary_bot'));
+      toast.success(GenerateUtil.CreateSuccessMsg(t, 'temporary_bot'));
       setIsLoading(false);
-      await router.push(`/submit-bot/${res.id}?isPrevCreate=true`);
+      router.push(`/submit-bot/${res.id}?isPrevCreate=true`);
+      dispatch(
+        getBotTemporariesStart({
+          page: 0,
+          take: 10,
+          orderBy: 'createdAt',
+          sortBy: Sort.DESC,
+          status: BotStatus.TEMPORARY,
+        })
+      );
     } catch (error: any) {
       toast.error(error?.data?.message);
       setIsLoading(false);

@@ -1,29 +1,25 @@
-import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { BotStatus } from '@/dto/bot-dto/bot.enum';
 import { Sort } from '@/dto/common.dto';
-import { botAuthRequest, botRequest } from '@/request/bot.request';
-import { useEffect, useState } from 'react';
+import { getBotSlice, getBotTemporariesStart } from '@/redux/slices/bot-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { useEffect } from 'react';
 
 export const useFetchBotTemporary = () => {
-  const [botTemporaries, setBotTemporaries] = useState<BotDto[]>([]);
+  const { botTemporaries } = useAppSelector(getBotSlice);
+  const dispatch = useAppDispatch();
 
   const fetchData = async () => {
-    const response = await botRequest.getAll({
+    const params = {
       page: 0,
       take: 10,
       orderBy: 'createdAt',
       sortBy: Sort.DESC,
       status: BotStatus.TEMPORARY,
-    });
-
-    setBotTemporaries(response.data as BotDto[]);
+    };
+    dispatch(getBotTemporariesStart(params));
   };
 
   useEffect(() => {
-    fetchData();
+    if (botTemporaries.length === 0) fetchData();
   }, []);
-
-  return {
-    botTemporaries,
-  };
 };

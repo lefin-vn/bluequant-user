@@ -13,7 +13,7 @@ import { CompositionState, CompositionUtil } from '@/utils/composition';
 import { GenerateUtil } from '@/utils/generate';
 import { Box, Stack, styled, SxProps, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { BotSetComposition } from '../create-bot/BotSetComposition';
 import { UpdateBotSetCompositionFooter } from './UpdateBotSetCompositionFooter';
@@ -50,15 +50,7 @@ export const UpdateBotSetComposition = ({
 }: UpdateBotSetCompositionProps) => {
   const t = useTranslations('index');
   const [stateComposition, setStateComposition] = useState<CompositionState[]>(
-    bot?.compositions?.length === alphasChecked.length
-      ? bot.compositions.map((item) => ({
-          id: item.alphaId as number,
-          percent: item.value as number,
-        }))
-      : alphasChecked.map((item) => ({
-          id: item.id as number,
-          percent: 100 / alphasChecked.length,
-        }))
+    []
   );
   const [isOverComposition, setIsOverComposition] = useState(false);
   const [algorithm, setAlgorithm] = useState(bot?.algorithmId || 0);
@@ -118,6 +110,19 @@ export const UpdateBotSetComposition = ({
       setIsLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (alphasChecked.length === 0) {
+      setStateComposition([]);
+      return;
+    }
+    const state = alphasChecked.map((item) => ({
+      id: item.id as number,
+      percent: 100 / alphasChecked.length,
+    }));
+
+    setStateComposition(state);
+  }, [bot, alphasChecked]);
 
   return (
     <MainComponent sx={{ position: 'relative' }}>

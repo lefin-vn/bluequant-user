@@ -35,6 +35,7 @@ import AddIcon from '@mui/icons-material/Add';
 import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import { useFetchBotTemporary } from '@/hooks/fetch/use-fetch-bot-temporary';
 import InfoIcon from '@mui/icons-material/Info';
+import { getBotSlice } from '@/redux/slices/bot-slice';
 
 const BoxFour = styled('div')(({ theme }) => ({
   borderRadius: 16,
@@ -93,8 +94,8 @@ const PopoverUserAnchor = styled(Popover)(({ theme }) => ({
 
 export function HeaderExpandMenu({ visible, onClose }) {
   const t = useTranslations('index');
-  const { botTemporaries } = useFetchBotTemporary();
-
+  useFetchBotTemporary();
+  const { botTemporaries } = useAppSelector(getBotSlice);
   const [openCreateMenu, setOpenCreateDrawer] =
     useState<HTMLButtonElement | null>(null);
 

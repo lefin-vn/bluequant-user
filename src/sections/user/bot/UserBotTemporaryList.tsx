@@ -20,7 +20,7 @@ export function UserBotTemporaryList({
   userInfo: UserDto;
   isMyProfile?: boolean;
 }) {
-  const { botList } = useAppSelector(getBotSlice);
+  const { botList, botTemporaries } = useAppSelector(getBotSlice);
   useFetchBotList({
     status: BotStatus.TEMPORARY,
     creatorId: userInfo.id,
@@ -53,9 +53,11 @@ export function UserBotTemporaryList({
               </AppGrid>
             ))
           )}
-          <AppGrid xs={12} sm={3}>
-            <EmptyCard onClick={() => route.push('/create-bot', {})} />
-          </AppGrid>
+          {botTemporaries.length < 3 && (
+            <AppGrid xs={12} sm={3}>
+              <EmptyCard onClick={() => route.push('/create-bot', {})} />
+            </AppGrid>
+          )}
         </AppGrid>
       ) : (
         <Stack flexDirection={'column'}>

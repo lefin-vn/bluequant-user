@@ -8,6 +8,8 @@ import {
   getBotListError,
   getBotListStart,
   getBotListSuccess,
+  getBotTemporariesStart,
+  getBotTemporariesSuccess,
   getBotTransactionStart,
   getBotTransactionSuccess,
 } from '../slices/bot-slice';
@@ -30,7 +32,18 @@ function* watchGetBotTransactionStart({ payload }: GetBotTransactionStart) {
   }
 }
 
+function* watchGetBotTemporariesStart({ payload }: GetBotPStatisticsStart) {
+  try {
+    const response = yield botRequest.getAll(payload);
+
+    yield put(getBotTemporariesSuccess(response.data));
+  } catch (error: any) {
+    yield console.log(error);
+  }
+}
+
 export default function* botSaga() {
   yield takeLatest(getBotListStart, watchGetBotList);
   yield takeLatest(getBotTransactionStart, watchGetBotTransactionStart);
+  yield takeLatest(getBotTemporariesStart, watchGetBotTemporariesStart);
 }

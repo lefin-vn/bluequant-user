@@ -52,6 +52,7 @@ import { useState } from 'react';
 import { IThemeCustom } from '../theme/theme';
 import { UserAvatar } from '../user/styles/user-component-style';
 import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
+import { getBotSlice } from '@/redux/slices/bot-slice';
 const NavLinkTopTypography = styled(NavigationLink)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
   color: (theme as IThemeCustom).palette.neutral['600'],
@@ -118,6 +119,8 @@ export function Header({ height }) {
   const [openCreateMenu, setOpenCreateDrawer] =
     useState<HTMLButtonElement | null>(null);
 
+  const { botTemporaries } = useAppSelector(getBotSlice);
+
   const {
     open: visibleExpandMenuMobile,
     handleOpen: openExpandMenuMobile,
@@ -148,7 +151,7 @@ export function Header({ height }) {
   const open = Boolean(openAccountMenu);
   const id = open ? 'account-popover' : undefined;
 
-  const { botTemporaries } = useFetchBotTemporary();
+  useFetchBotTemporary();
 
   return (
     <>
