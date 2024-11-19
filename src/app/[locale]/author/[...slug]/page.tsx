@@ -11,7 +11,7 @@ export default async function AuthorPage({
   const arrSlug = params.slug.join('').split('_');
   const id = arrSlug[arrSlug.length - 1];
   const user = await SSRequest.getUserById(id);
-  if (!user || user?.status === 404) {
+  if (!user || user?.status === 404 || !id || id == 'undefined') {
     return <NotFoundPage />;
   }
   return (

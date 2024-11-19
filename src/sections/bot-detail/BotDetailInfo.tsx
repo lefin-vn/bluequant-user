@@ -43,12 +43,12 @@ import {
   Typography,
   useMediaQuery,
 } from '@mui/material';
+import BorderColorIcon from '@mui/icons-material/BorderColor';
 import { Stack } from '@mui/system';
 import dayjs from 'dayjs';
 import { useTranslations } from 'next-intl';
 import { Fragment, useContext } from 'react';
 import { toast } from 'react-toastify';
-
 const BotDetailSvg = ({
   id,
   myProfile,
@@ -79,7 +79,13 @@ const BotDetailSvg = ({
   );
 };
 
-const BotCreatorInfo = ({ botCreatorInfo }: { botCreatorInfo: UserDto }) => {
+const BotCreatorInfo = ({
+  botCreatorInfo,
+  status,
+}: {
+  botCreatorInfo: UserDto;
+  status: BotStatus;
+}) => {
   const { myProfile } = useAppSelector(getUserSlice);
 
   return (
@@ -92,15 +98,21 @@ const BotCreatorInfo = ({ botCreatorInfo }: { botCreatorInfo: UserDto }) => {
       style={{ textDecoration: 'none', color: 'unset' }}
     >
       <Stack alignItems='center'>
-        <img
-          src='/images/robot-avatar.png'
-          width={27}
-          height={27}
-          alt='creator avatar'
-        />
+        {status == BotStatus.REGULAR && (
+          <img
+            src='/images/robot-avatar.png'
+            width={27}
+            height={27}
+            alt='creator avatar'
+          />
+        )}
+
         <Typography
           variant={'body1Medium' as any}
-          sx={{ cursor: 'pointer', marginLeft: '10px' }}
+          sx={{
+            cursor: 'pointer',
+            ...(status == BotStatus.REGULAR && { marginLeft: '10px' }),
+          }}
         >
           {botCreatorInfo?.name}
         </Typography>
@@ -272,7 +284,10 @@ export const BotDetailInfo = ({
                 {bot?.name || 'Bot name'}
               </Typography>
               <Stack direction='row' alignItems='center' spacing={1}>
-                <BotCreatorInfo botCreatorInfo={bot?.creator as UserDto} />
+                <BotCreatorInfo
+                  botCreatorInfo={bot?.creator as UserDto}
+                  status={bot?.status as BotStatus}
+                />
               </Stack>
               <Stack
                 flexDirection={'row'}
@@ -308,11 +323,12 @@ export const BotDetailInfo = ({
                 <Typography variant={'h4' as any}>
                   {bot?.name || 'Bot name'}
                 </Typography>
-                {bot?.status == BotStatus.REGULAR && (
-                  <Stack spacing={{ xs: 1 }} sx={{ mt: 1.5 }}>
-                    <BotCreatorInfo botCreatorInfo={bot?.creator as UserDto} />
-                  </Stack>
-                )}
+                <Stack spacing={{ xs: 1 }} sx={{ mt: 1.5 }}>
+                  <BotCreatorInfo
+                    botCreatorInfo={bot?.creator as UserDto}
+                    status={bot?.status as BotStatus}
+                  />
+                </Stack>
                 <Stack
                   flexDirection={'row'}
                   gap={1}
@@ -398,16 +414,12 @@ export const BotDetailInfo = ({
                 {t('push_on_market')}
               </Button> */}
               <Button
-                startIcon={<BlackEditIconSvg />}
-                variant='outlined'
+                variant='contained'
+                className='custom'
                 sx={{
                   px: 2,
                   py: 1.5,
-                  color: '#000000 ',
-                  background: '#FFFFFF',
-                  '&:hover': {
-                    background: '#FFFFFF',
-                  },
+                  minWidth: '80px',
                 }}
                 onClick={() =>
                   HelperUtil.checkLogin(() =>
@@ -415,6 +427,9 @@ export const BotDetailInfo = ({
                   )
                 }
               >
+                <BorderColorIcon
+                  sx={{ fontSize: '17px', marginRight: '10px' }}
+                />
                 {t('edit')}
               </Button>
             </AppGrid>

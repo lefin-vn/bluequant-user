@@ -11,7 +11,7 @@ export default async function BotDetailPage({
   const arrSlug = params.slug.join('').split('_');
   const id = arrSlug[arrSlug.length - 1];
   const bot = await SSRequest.getBotDetailById(id);
-  if (!bot || bot?.status === 404) {
+  if (!bot || bot?.status === 404 || !id || id == 'undefined') {
     return <NotFoundPage />;
   }
   return (
