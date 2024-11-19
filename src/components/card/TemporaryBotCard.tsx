@@ -68,7 +68,7 @@ export function TemporaryBotCard({ bot }: { bot: BotDto }) {
     <StyleBotCard>
       <BotInfo bot={bot} />
       <Stack direction='column' sx={{ mt: 3, mb: 1.5 }}>
-        <Typography
+        {/* <Typography
           sx={{
             color: '#6F767E',
             fontWeight: 400,
@@ -77,7 +77,7 @@ export function TemporaryBotCard({ bot }: { bot: BotDto }) {
           }}
         >
           {t('composition_val', { value: 50 })}
-        </Typography>
+        </Typography> */}
         <Typography
           variant={'body' as any}
         >{`${bot?.compositions?.length} ${t('alpha')}`}</Typography>
@@ -88,16 +88,15 @@ export function TemporaryBotCard({ bot }: { bot: BotDto }) {
         id={bot?.id}
         dob={bot?.dob}
       />
-      <Stack justifyContent={'end'}>
-        <Button
-          sx={{ height: 36, mt: 1.5 }}
-          className='custom'
-          variant='contained'
-          onClick={() => router.push(`/submit-bot/${bot.slug}_${bot?.id}`)}
-        >
-          {t('submit_bot')}
-        </Button>
-      </Stack>
+      <Button
+        sx={{ height: 36, mt: 2 }}
+        className='custom'
+        variant='contained'
+        fullWidth
+        onClick={() => router.push(`/submit-bot/${bot.slug}_${bot?.id}`)}
+      >
+        {t('submit_bot')}
+      </Button>
     </StyleBotCard>
   );
 }

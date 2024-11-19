@@ -1,26 +1,24 @@
 'use client';
 
+import { AppBackdrop } from '@/components/AppBackdrop';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
+import { useFetchAlgorithm } from '@/hooks/fetch/use-fetch-algorithm';
+import { useIntlRouter } from '@/navigation';
 import {
   UpdateBotState,
   changeUpdateBotState,
   getBotSlice,
 } from '@/redux/slices/bot-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { useContext, useEffect, useState } from 'react';
-import { UpdateBotAddMoreAlphaComponent } from './UpdateBotAddAlphas';
-import { UpdateBotEditAlphasComponent } from './UpdateBotEditAlphas';
-import { useFetchAlgorithm } from '@/hooks/fetch/use-fetch-algorithm';
-import { UpdateBotSetComposition } from './UpdateBotSetComposition';
-import { AppBackdrop } from '@/components/AppBackdrop';
-import { toast } from 'react-toastify';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
-import { useIntlRouter } from '@/navigation';
-import { DefaultLayout } from '../DefaultLayout';
-import { useSearchParams } from 'next/navigation';
-import { GenerateUtil } from '@/utils/generate';
 import { useTranslations } from 'next-intl';
+import { useSearchParams } from 'next/navigation';
+import { useContext, useEffect, useState } from 'react';
+import { toast } from 'react-toastify';
+import { DefaultLayout } from '../DefaultLayout';
+import { UpdateBotEditAlphasComponent } from './UpdateBotEditAlphas';
+import { UpdateBotSetComposition } from './UpdateBotSetComposition';
 
 export function UpdateBotComponent() {
   const { updateBotState } = useAppSelector(getBotSlice);

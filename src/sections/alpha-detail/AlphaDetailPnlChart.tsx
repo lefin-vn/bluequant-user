@@ -149,7 +149,7 @@ export function AlphaDetailPnlChartComponent({
           yAxisData={yData}
           lineColor={ChartUtils.pnlChartLineColor(false)}
           isShowNoData
-          stokeWidth={4}
+          stokeWidth={1.5}
           DOB={alpha?.dob}
           isMmmDd={xData.length < 365}
         />

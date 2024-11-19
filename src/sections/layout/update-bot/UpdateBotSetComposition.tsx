@@ -6,7 +6,11 @@ import {
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { useIntlRouter } from '@/navigation';
-import { changeUpdateBotState, UpdateBotState } from '@/redux/slices/bot-slice';
+import {
+  changeUpdateBotState,
+  getBotTemporariesStart,
+  UpdateBotState,
+} from '@/redux/slices/bot-slice';
 import { useAppDispatch } from '@/redux/store';
 import { botAuthRequest } from '@/request/bot.request';
 import { CompositionState, CompositionUtil } from '@/utils/composition';
@@ -17,6 +21,8 @@ import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { BotSetComposition } from '../create-bot/BotSetComposition';
 import { UpdateBotSetCompositionFooter } from './UpdateBotSetCompositionFooter';
+import { Sort } from '@/dto/common.dto';
+import { BotStatus } from '@/dto/bot-dto/bot.enum';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',
@@ -99,11 +105,19 @@ export const UpdateBotSetComposition = ({
           algorithmId,
         };
       }
-
       await botAuthRequest.submit(bot?.id, postData);
       toast.success(t('submit_success_val', { value: 'bot' }));
       route.push('/bot/' + bot?.slug + '_' + bot?.id);
       dispatch(changeUpdateBotState(UpdateBotState.UPDATE_LIST_ALPHAS));
+      dispatch(
+        getBotTemporariesStart({
+          page: 0,
+          take: 10,
+          orderBy: 'createdAt',
+          sortBy: Sort.DESC,
+          status: BotStatus.TEMPORARY,
+        })
+      );
     } catch (error: any) {
       toast.error(error.data.message);
     } finally {

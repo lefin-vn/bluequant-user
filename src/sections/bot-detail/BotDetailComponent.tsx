@@ -143,8 +143,7 @@ export const BotDetailComponent = () => {
                 <BotDetailTab />
                 <Box pt={1} pb={{ xs: 0, sm: 20 }}>
                   {tab === BotTabName.CHART &&
-                    (bot?.approveStatus !== IAppStatus.APPROVED &&
-                    !isBotTemporary ? (
+                    (!bot?.pnlPath || isBotTemporary ? (
                       <MainBacktestProcess>
                         <AppSvgIcon
                           icon={<Info24Svg />}

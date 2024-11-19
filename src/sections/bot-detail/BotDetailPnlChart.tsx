@@ -135,8 +135,8 @@ export const BotDetailPnlChartComponent = ({
           yAxisData={yData}
           lineColor={ChartUtils.pnlChartLineColor(false)}
           isShowNoData
-          stokeWidth={4}
-          DOB={new Date('2024-09-20T07:00:00Z')}
+          stokeWidth={1.5}
+          DOB={bot?.dob}
           isMmmDd={xData?.length < 365}
         />
       </Box>
