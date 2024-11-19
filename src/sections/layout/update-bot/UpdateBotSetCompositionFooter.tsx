@@ -4,6 +4,8 @@ import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
+import { getBotSlice } from '@/redux/slices/bot-slice';
+import { useAppSelector } from '@/redux/store';
 
 import { Alert, Button, Stack, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
@@ -28,12 +30,14 @@ export function UpdateBotSetCompositionFooter({
   isOverComposition,
   recalculatePercentages,
   onCalculateEqual,
+  algorithm,
 }: {
   onCancel: any;
   onConfirm: () => void;
   recalculatePercentages: () => void;
   isOverComposition?: boolean;
   onCalculateEqual?: () => void;
+  algorithm?: number;
 }) {
   const t = useTranslations('index');
   return (
@@ -48,28 +52,30 @@ export function UpdateBotSetCompositionFooter({
             }}
             gap={1}
           >
-            <Stack
-              gap={2}
-              width={'100%'}
-              justifyContent={{ xs: 'space-between', sm: 'start' }}
-            >
-              <Button
-                variant='contained'
-                className='custom'
-                onClick={onCalculateEqual}
-                sx={{ flex: '0 1 150px' }}
+            {!algorithm && (
+              <Stack
+                gap={2}
+                width={'100%'}
+                justifyContent={{ xs: 'space-between', sm: 'start' }}
               >
-                {t('equal_weight')}
-              </Button>
-              <Button
-                variant='contained'
-                color='secondary'
-                onClick={recalculatePercentages}
-                sx={{ flex: '0 1 150px' }}
-              >
-                {t('priority')}
-              </Button>
-            </Stack>
+                <Button
+                  variant='contained'
+                  className='custom'
+                  onClick={onCalculateEqual}
+                  sx={{ flex: '0 1 150px' }}
+                >
+                  {t('equal_weight')}
+                </Button>
+                <Button
+                  variant='contained'
+                  color='secondary'
+                  onClick={recalculatePercentages}
+                  sx={{ flex: '0 1 150px' }}
+                >
+                  {t('priority')}
+                </Button>
+              </Stack>
+            )}
             {isOverComposition && (
               <Stack width={'100%'} justifyContent={'end'}>
                 <Alert

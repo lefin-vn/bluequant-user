@@ -61,11 +61,19 @@ class BotAuthRequest extends AxiosCSRequest {
   };
 
   updateBotTransaction = async (id, data): Promise<any> => {
-    return await this.put(`/bot-transaction/${id}`, data);
+    return await this.put(`/${id}/bot-transaction`, data);
   };
 
   getProfit = async (id): Promise<any> => {
     return await this.get(`/${id}/profit`);
+  };
+
+  updateBotTemporary = async (id, data): Promise<any> => {
+    return await this.put(`/${id}/update-temporary`, data);
+  };
+
+  submit = async (id, data): Promise<any> => {
+    return await this.put(`/${id}/submit-bot`, data);
   };
 }
 

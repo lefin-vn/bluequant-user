@@ -6,17 +6,23 @@ import {
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { useIntlRouter } from '@/navigation';
-import { changeUpdateBotState, UpdateBotState } from '@/redux/slices/bot-slice';
+import {
+  changeUpdateBotState,
+  getBotTemporariesStart,
+  UpdateBotState,
+} from '@/redux/slices/bot-slice';
 import { useAppDispatch } from '@/redux/store';
 import { botAuthRequest } from '@/request/bot.request';
 import { CompositionState, CompositionUtil } from '@/utils/composition';
 import { GenerateUtil } from '@/utils/generate';
 import { Box, Stack, styled, SxProps, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { BotSetComposition } from '../create-bot/BotSetComposition';
 import { UpdateBotSetCompositionFooter } from './UpdateBotSetCompositionFooter';
+import { Sort } from '@/dto/common.dto';
+import { BotStatus } from '@/dto/bot-dto/bot.enum';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',
@@ -50,15 +56,7 @@ export const UpdateBotSetComposition = ({
 }: UpdateBotSetCompositionProps) => {
   const t = useTranslations('index');
   const [stateComposition, setStateComposition] = useState<CompositionState[]>(
-    bot?.compositions?.length === alphasChecked.length
-      ? bot.compositions.map((item) => ({
-          id: item.alphaId as number,
-          percent: item.value as number,
-        }))
-      : alphasChecked.map((item) => ({
-          id: item.id as number,
-          percent: 100 / alphasChecked.length,
-        }))
+    []
   );
   const [isOverComposition, setIsOverComposition] = useState(false);
   const [algorithm, setAlgorithm] = useState(bot?.algorithmId || 0);
@@ -73,12 +71,16 @@ export const UpdateBotSetComposition = ({
   };
 
   const onConfirm = () => {
+    if (!!algorithm) {
+      handleUpdateBot(algorithm);
+      return;
+    }
     const totalValue = CompositionUtil.sumPercentages(stateComposition);
     if (totalValue !== 100) {
       setIsOverComposition(true);
       return;
     } else {
-      handleUpdateBot();
+      handleUpdateBot(algorithm);
     }
   };
 
@@ -88,27 +90,53 @@ export const UpdateBotSetComposition = ({
     isOverComposition && setIsOverComposition(false);
   };
 
-  const handleUpdateBot = async () => {
+  const handleUpdateBot = async (algorithmId) => {
     try {
       setIsLoading(true);
       const alphaIds = alphasChecked.map((i) => i.id);
       const compositions = stateComposition.map((i) => i.percent);
-      const postData = {
-        ...bot,
-        algorithmId: algorithm,
+      let postData: any = {
         alphaIds,
         compositions,
       };
-      await botAuthRequest.update(bot?.id, postData);
-      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'temporary_bot'));
+      if (algorithmId) {
+        postData = {
+          ...postData,
+          algorithmId,
+        };
+      }
+      await botAuthRequest.submit(bot?.id, postData);
+      toast.success(t('submit_success_val', { value: 'bot' }));
       route.push('/bot/' + bot?.slug + '_' + bot?.id);
       dispatch(changeUpdateBotState(UpdateBotState.UPDATE_LIST_ALPHAS));
-      setIsLoading(false);
+      dispatch(
+        getBotTemporariesStart({
+          page: 0,
+          take: 10,
+          orderBy: 'createdAt',
+          sortBy: Sort.DESC,
+          status: BotStatus.TEMPORARY,
+        })
+      );
     } catch (error: any) {
-      setIsLoading(false);
       toast.error(error.data.message);
+    } finally {
+      setIsLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (alphasChecked.length === 0) {
+      setStateComposition([]);
+      return;
+    }
+    const state = alphasChecked.map((item) => ({
+      id: item.id as number,
+      percent: 100 / alphasChecked.length,
+    }));
+
+    setStateComposition(state);
+  }, [bot, alphasChecked]);
 
   return (
     <MainComponent sx={{ position: 'relative' }}>
@@ -116,7 +144,7 @@ export const UpdateBotSetComposition = ({
         <ChildPaddingContainer>
           <Stack flexDirection='column'>
             <Typography component='p' variant='h3'>
-              {t('edit_bot')}
+              {`${t('submit_bot')} - Bot Temporary ${bot?.id}`}
             </Typography>
             <Typography
               component='div'
@@ -156,6 +184,7 @@ export const UpdateBotSetComposition = ({
         isOverComposition={isOverComposition}
         recalculatePercentages={recalculatePercentages}
         onCalculateEqual={handleCalculateEqual}
+        algorithm={algorithm}
       />
     </MainComponent>
   );

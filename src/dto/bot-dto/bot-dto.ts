@@ -1,6 +1,7 @@
 import { AlphaDto, AlphaStatisticDto } from '../alpha-dto/alpha-dto';
 import {
   AbstractTimeEntityDto,
+  IAppStatus,
   IRequestStatus,
   QueryListDto,
 } from '../common.dto';
@@ -15,7 +16,7 @@ export interface BotDto {
   ownerId?: number;
   owner?: UserDto;
   status?: BotStatus;
-  jobSimulationStatus?: IRequestStatus;
+  approveStatus?: IAppStatus;
   price?: number;
   dob?: Date;
   alphaIds?: number[];

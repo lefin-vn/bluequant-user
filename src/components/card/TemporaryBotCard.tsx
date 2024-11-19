@@ -6,7 +6,7 @@ import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { useIntlRouter } from '@/navigation';
 import Constants from '@/utils/constant';
 import { GenerateUtil } from '@/utils/generate';
-import { Avatar, Box, Stack, Typography, styled } from '@mui/material';
+import { Avatar, Box, Button, Stack, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { IThemeCustom } from '../../sections/theme/theme';
 import { NavigationLink } from '../NavigationLink';
@@ -48,7 +48,7 @@ export const BotInfo = ({ bot }: { bot: BotDto }) => {
             component='h2'
             sx={{ cursor: 'pointer' }}
           >
-            {bot?.name || 'Bot Temporary'}
+            {bot?.name || `Bot Temporary ${bot.id}`}
           </BotNameTypography>
         </NavigationLink>
         <OwnerNameTypography component='h3'>
@@ -63,11 +63,12 @@ export function TemporaryBotCard({ bot }: { bot: BotDto }) {
   const botStatistic = bot.botStatistic;
   const t = useTranslations('index');
   const isRedMode = Number(botStatistic?.rOneYear) < 0;
+  const router = useIntlRouter();
   return (
     <StyleBotCard>
       <BotInfo bot={bot} />
       <Stack direction='column' sx={{ mt: 3, mb: 1.5 }}>
-        <Typography
+        {/* <Typography
           sx={{
             color: '#6F767E',
             fontWeight: 400,
@@ -76,12 +77,26 @@ export function TemporaryBotCard({ bot }: { bot: BotDto }) {
           }}
         >
           {t('composition_val', { value: 50 })}
-        </Typography>
+        </Typography> */}
         <Typography
           variant={'body' as any}
         >{`${bot?.compositions?.length} ${t('alpha')}`}</Typography>
       </Stack>
-      <BotPnlChart isRedMode={isRedMode} dataFilePath={''} id={bot?.id} />
+      <BotPnlChart
+        isRedMode={isRedMode}
+        dataFilePath={bot?.pnlPath}
+        id={bot?.id}
+        dob={bot?.dob}
+      />
+      <Button
+        sx={{ height: 36, mt: 2 }}
+        className='custom'
+        variant='contained'
+        fullWidth
+        onClick={() => router.push(`/submit-bot/${bot.slug}_${bot?.id}`)}
+      >
+        {t('submit_bot')}
+      </Button>
     </StyleBotCard>
   );
 }

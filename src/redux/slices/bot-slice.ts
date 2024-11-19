@@ -39,6 +39,7 @@ export type IBotSlice = {
   algorithms: BotAlgorithm[];
   botTransactions: PageDto<BotUserStatistics>;
   paramsGetBotTransaction: GetBotTransactionDto;
+  botTemporaries: BotDto[];
 };
 
 const initialState: IBotSlice = {
@@ -50,6 +51,7 @@ const initialState: IBotSlice = {
   algorithms: [],
   botTransactions: {} as any,
   paramsGetBotTransaction: {},
+  botTemporaries: [],
 };
 
 const sliceName = 'botSlice';
@@ -104,6 +106,13 @@ const botSlice = createSlice({
       state.loadingGetBotList = false;
       state.botTransactions = payload;
     },
+    getBotTemporariesStart: (state: IBotSlice, { payload }) => {
+      state.loadingGetBotList = true;
+    },
+    getBotTemporariesSuccess: (state: IBotSlice, { payload }) => {
+      state.loadingGetBotList = false;
+      state.botTemporaries = payload;
+    },
   },
 });
 
@@ -118,6 +127,8 @@ export const {
   getAlgorithms,
   getBotTransactionStart,
   getBotTransactionSuccess,
+  getBotTemporariesStart,
+  getBotTemporariesSuccess,
 } = botSlice.actions;
 
 export default botSlice.reducer;

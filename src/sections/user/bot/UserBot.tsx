@@ -3,7 +3,8 @@ import { AppToggle } from '@/components/toggle/AppToggle';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { IUserBotBtn, IUserCreatedBotBtn } from '@/dto/user-dto/user.enum';
 import { useIntlRouter } from '@/navigation';
-import { useAppDispatch } from '@/redux/store';
+import { getBotSlice } from '@/redux/slices/bot-slice';
+import { useAppSelector } from '@/redux/store';
 import { Button, Stack } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
@@ -25,7 +26,7 @@ export const UserBot = ({
 }) => {
   const t = useTranslations('index');
   const searchParams = useSearchParams();
-
+  const { botTemporaries } = useAppSelector(getBotSlice);
   const botOwnerTabParams = searchParams?.get('botOwnerTab');
   const botStatusParams = searchParams?.get('botStatus');
 
@@ -39,7 +40,6 @@ export const UserBot = ({
   const onChangeBotStatusTab = (valueParam) => {
     window.location.href = `${relativePathUrl}?tab=BOT&botStatus=${valueParam}`;
   };
-  const dispatch = useAppDispatch();
 
   return (
     <Fragment>
@@ -87,7 +87,7 @@ export const UserBot = ({
               }}
             />
           )}
-          {isMyProfile && (
+          {isMyProfile && botTemporaries.length < 3 && (
             <Button
               className='custom'
               variant='outlined'

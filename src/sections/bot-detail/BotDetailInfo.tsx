@@ -6,6 +6,7 @@ import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import { ChipBotStatus } from '@/components/chip/AppChip';
 import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { ModalUpdateInformationBot } from '@/components/modal/ModalUpdateInformationBot';
 import { NavigationLink } from '@/components/NavigationLink';
 import { BadgeCameraSvg } from '@/components/svgs/BadgeCamera';
 import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';
@@ -216,6 +217,12 @@ export const BotDetailInfo = ({
     }
   };
 
+  const {
+    open: visibleEditInfoBot,
+    handleClose: closeEditInfoBot,
+    handleOpen: openEditInfoBot,
+  } = useVisible();
+
   return (
     <CardWhiteShadow sx={{ padding: 3 }}>
       <Stack
@@ -407,11 +414,7 @@ export const BotDetailInfo = ({
                     background: '#FFFFFF',
                   },
                 }}
-                onClick={() =>
-                  HelperUtil.checkLogin(() =>
-                    route.push(`/update-bot/${bot?.slug}_${bot?.id}`)
-                  )
-                }
+                onClick={openEditInfoBot}
               >
                 {t('edit')}
               </Button>
@@ -424,6 +427,12 @@ export const BotDetailInfo = ({
         onClose={closeChangeAvatar}
         handleConfirm={handleConfirmChangeAvatar}
         title={t('change_avatar_val', { value: 'bot' })}
+      />
+      <ModalUpdateInformationBot
+        bot={bot}
+        open={visibleEditInfoBot}
+        onClose={closeEditInfoBot}
+        setBot={setBot}
       />
     </CardWhiteShadow>
   );

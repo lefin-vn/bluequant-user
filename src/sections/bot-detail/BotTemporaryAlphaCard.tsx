@@ -74,10 +74,11 @@ export function BotTemporaryAlphaCardComponent({
         isRedMode={isRedMode}
         dataFilePath={alpha?.pnlPath}
         id={alpha?.id}
+        dob={alpha?.dob}
       />
       <BottomStatus status={alpha?.status} />
       <Divider sx={{ my: 1.5 }} />
-      {!!structureVal && (
+      {!!structureVal && showInputSetComposition && (
         <Stack>
           <Box
             sx={{ width: '6px', borderRadius: '2px', background: '#B1BCFF' }}

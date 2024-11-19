@@ -44,7 +44,6 @@ export function ModalUpdateInformationBot({
 
   const validationSchema = Yup.object({
     name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')).max(50),
-    price: Yup.string().required(GenerateUtil.requireMsg(t, 'price')),
     description: Yup.string().max(200),
   });
   if (!open) {
@@ -53,11 +52,8 @@ export function ModalUpdateInformationBot({
   const handleSubmit = async (value) => {
     try {
       setIsLoading(true);
-      const postData = {
-        ...value,
-      };
-      await botAuthRequest.update(bot?.id, postData);
-      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'temporary_bot'));
+      await botAuthRequest.update(bot?.id, value);
+      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'bot'));
       const response = await botRequest.getDetail(bot?.id as number);
       setBot && setBot(response);
       setIsLoading(false);
@@ -91,7 +87,6 @@ export function ModalUpdateInformationBot({
               initialValues={{
                 name: bot?.name,
                 description: bot?.description,
-                price: bot?.price,
               }}
               validationSchema={validationSchema}
               onSubmit={handleSubmit}
@@ -115,6 +110,10 @@ export function ModalUpdateInformationBot({
                           name: 'description',
                           label: t('description'),
                           gridItemProps: { xs: 12 },
+                          inputProps: {
+                            multiline: true,
+                            rows: 3,
+                          },
                         },
                       ]}
                     />

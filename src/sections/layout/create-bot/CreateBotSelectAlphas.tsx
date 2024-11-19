@@ -2,6 +2,7 @@
 
 import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import { AppGrid } from '@/components/Grid';
+import { NavigationLink } from '@/components/NavigationLink';
 import { AppPagination } from '@/components/Pagination';
 import { IAlphaCardProps } from '@/components/card/AlphaCard/interface';
 import {
@@ -14,42 +15,27 @@ import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { useVisible } from '@/hooks/use-visible';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
+import { getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
 import {
   AlphaListTopWrap,
   IAlphaListTopWarp,
 } from '@/sections/alpha-list/AlphaListTopWrap';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import {
+  Alert,
   Hidden,
   LinearProgress,
   Stack,
   SxProps,
+  Theme,
   Typography,
   styled,
   useMediaQuery,
-  Theme,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { CreateBotSelectAlphasFooter } from './CreateBotSelectAlphasFooter';
 import { CreateBotSelectAlphasHeader } from './CreateBotSelectAlphasHeader';
-import { DefaultLayout } from '../DefaultLayout';
-import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
-
-const MainComponent = styled('div')(({ theme }) => ({
-  background: '#F4F4F4',
-  minHeight: '100vh',
-  position: 'relative',
-}));
-
-const MainContainer = styled(AppContainer)(({ theme }) => ({
-  paddingTop: 80,
-  paddingBottom: 160,
-  [theme.breakpoints.down('sm')]: {
-    paddingTop: 140,
-  } as SxProps,
-}));
 
 export function CreateBotSelectAlphas({
   handleUpdateState,
@@ -75,6 +61,7 @@ export function CreateBotSelectAlphas({
   const { alphaMarketplace, loadingGetAlphaList } =
     useAppSelector(getAlphaSlice);
 
+  const { botTemporaries } = useAppSelector(getBotSlice);
   const { paramsGetAlphaMarketplace } = useAppSelector(getAlphaSlice);
 
   const {
@@ -124,6 +111,14 @@ export function CreateBotSelectAlphas({
               >
                 {t('select_alphas')}
               </Typography>
+              {botTemporaries.length >= 3 && (
+                <Alert severity='warning' variant='filled'>
+                  {`${t('warning_max_temporary')} `}
+                  <NavigationLink href='/bot-detail?bot_temporary=example'>
+                    {t('click_back_home')}
+                  </NavigationLink>
+                </Alert>
+              )}
             </Stack>
           </Hidden>
           <AppGrid container spacing={2.5} mt={3}>
@@ -188,7 +183,7 @@ export function CreateBotSelectAlphas({
         onSave={onSaveBot}
         onCancel={handleCancel}
         onReview={openModalReviewSelectAlpha}
-        disabledNext={alphasChecked.length === 0}
+        disabledNext={alphasChecked.length === 0 || botTemporaries.length >= 3}
       />
       <ModalReviewSelectAlpha
         open={visibleModalReviewSelectAlpha}

@@ -55,12 +55,14 @@ export const BotSetComposition = ({
         </Typography>
         <FormControl fullWidth>
           <Select
-            value={algorithm}
+            value={algorithm || ''}
+            displayEmpty
             onChange={handleSelect}
             sx={{
               '& .MuiSelect-select': { backgroundColor: '#fff' },
             }}
           >
+            <MenuItem value={''}>None</MenuItem>
             {React.Children.toArray(
               algorithms.map((item) => (
                 <MenuItem value={item.id}>{item.name}</MenuItem>
@@ -87,7 +89,7 @@ export const BotSetComposition = ({
                     alphaStatistic={item.alphaStatistic}
                     alpha={item}
                     structureVal={stateComposition[index]?.percent}
-                    showInputSetComposition
+                    showInputSetComposition={!algorithm}
                     handleChangeComposition={handleChangeComposition}
                   />
                 </LazyLoad>
