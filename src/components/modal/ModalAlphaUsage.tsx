@@ -77,16 +77,11 @@ export const AlphaUsageModal = ({
           </TableHead>
           <TableBody>
             {React.Children.toArray(
-              data?.map((row, index) => (
+              data?.map((row) => (
                 <TableRow>
                   <TableCell sx={{ borderBottom: 'none' }}>
                     <Stack alignItems='flex-start'>
-                      <BotAvatarName
-                        name={row.bot?.name}
-                        avatar={row.bot?.avatar}
-                        slug={row.bot?.slug}
-                        botId={row.bot?.id}
-                      />
+                      <BotAvatarName bot={row} />
                     </Stack>
                   </TableCell>
 

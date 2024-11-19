@@ -26,10 +26,8 @@ import {
   Hidden,
   LinearProgress,
   Stack,
-  SxProps,
   Theme,
   Typography,
-  styled,
   useMediaQuery,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';

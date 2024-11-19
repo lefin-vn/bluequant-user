@@ -21,7 +21,6 @@ import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFavoriteBot } from '@/hooks/use-favorite-bot';
 import { useVisible } from '@/hooks/use-visible';
 import { useIntlRouter } from '@/navigation';
-import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
@@ -128,7 +127,7 @@ const BotImage = ({ botDetailData, openChangeAvatar, canEdit }) => {
       onClick={openChangeAvatar}
     >
       <Avatar
-        alt={'alpha avatar'}
+        alt={'Bot avatar'}
         src={
           GenerateUtil.url(botDetailData?.avatar) || Constants.defaultAlphaImage
         }
@@ -276,7 +275,7 @@ export const BotDetailInfo = ({
             </AppGrid>
             <AppGrid xs={12}>
               <Typography variant={'h4' as any}>
-                {bot?.name || 'Bot name'}
+                {GenerateUtil.generateBotName(bot)}
               </Typography>
               <Stack direction='row' alignItems='center' spacing={1}>
                 <BotCreatorInfo botCreatorInfo={bot?.creator as UserDto} />
@@ -313,7 +312,7 @@ export const BotDetailInfo = ({
             <Hidden smDown>
               <AppGrid xs={4} sx={{ pl: 0 }}>
                 <Typography variant={'h4' as any}>
-                  {bot?.name || 'Bot name'}
+                  {GenerateUtil.generateBotName(bot)}
                 </Typography>
                 <Stack spacing={{ xs: 1 }} sx={{ mt: 1.5 }}>
                   <BotCreatorInfo botCreatorInfo={bot?.creator as UserDto} />

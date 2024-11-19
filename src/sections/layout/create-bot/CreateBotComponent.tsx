@@ -2,8 +2,6 @@
 
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
-import { BotStatus } from '@/dto/bot-dto/bot.enum';
-import { Sort } from '@/dto/common.dto';
 import { useFetchAlgorithm } from '@/hooks/fetch/use-fetch-algorithm';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { useIntlRouter } from '@/navigation';
@@ -59,15 +57,7 @@ export function CreateBotComponent() {
       toast.success(GenerateUtil.CreateSuccessMsg(t, 'temporary_bot'));
       setIsLoading(false);
       router.push(`/submit-bot/${res.id}?isPrevCreate=true`);
-      dispatch(
-        getBotTemporariesStart({
-          page: 0,
-          take: 10,
-          orderBy: 'createdAt',
-          sortBy: Sort.DESC,
-          status: BotStatus.TEMPORARY,
-        })
-      );
+      dispatch(getBotTemporariesStart());
     } catch (error: any) {
       toast.error(error?.data?.message);
       setIsLoading(false);

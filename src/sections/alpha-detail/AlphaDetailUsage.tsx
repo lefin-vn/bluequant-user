@@ -1,8 +1,8 @@
 'use client';
 
 import { BotAvatarName } from '@/common/bot/BotAvatarName';
-import { CardWhiteShadow } from '@/components/card/Card';
 import { EmptyData } from '@/components/EmptyData';
+import { CardWhiteShadow } from '@/components/card/Card';
 import { AlphaUsageModal } from '@/components/modal/ModalAlphaUsage';
 import { SwapArrow } from '@/components/svgs/SwapArrow';
 import { AppTooltip } from '@/components/tooltip/AppTooltip';
@@ -73,15 +73,12 @@ export const AlphaDetailUsage = () => {
           </TableHead>
           <TableBody>
             {React.Children.toArray(
-              dataAlphaUsage?.slice(0, 5).map((row, index) => (
+              dataAlphaUsage?.slice(0, 5).map((row) => (
                 <TableRow>
                   <TableCell>
                     <Stack alignItems='flex-start'>
                       <BotAvatarName
-                        name={row.bot?.name}
-                        avatar={row.bot?.avatar}
-                        slug={row.bot?.slug}
-                        botId={row.bot?.id}
+                        bot={row}
                         sizeAvatar={20}
                         fontSizeName={13}
                         maxWidthName={70}

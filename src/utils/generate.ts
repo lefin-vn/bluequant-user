@@ -1,4 +1,6 @@
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
+import { BotStatus } from '@/dto/bot-dto/bot.enum';
 import { ITime } from '@/dto/storage-dto/storage.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import dayjs from 'dayjs';
@@ -43,6 +45,18 @@ export class GenerateUtil {
   static genUserUrl = (user?: UserDto) => {
     if (user?.name) return `/author/${user?.name}_${user?.id}`;
     return `/author/${user?.evmAddress}_${user?.id}`;
+  };
+
+  static generateBotUrl = ({ slug, id }: BotDto) => {
+    return slug ? `/bot/${slug}_${id}` : `/bot/${id}`;
+  };
+
+  static generateBotName = (bot?: BotDto) => {
+    if (bot?.status === BotStatus.TEMPORARY) {
+      return bot?.name || `Bot Temporary ${bot?.id}`;
+    } else {
+      return bot?.name || `Bot ${bot?.id}`;
+    }
   };
 
   static getTimeBefore = (time: ITime, date?: Date) => {

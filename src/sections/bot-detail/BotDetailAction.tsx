@@ -12,7 +12,7 @@ import { BotDetailTemporaryMoreInfoPopover } from '@/components/popover/BotDetai
 import { Info24Svg } from '@/components/svgs/Info24';
 import { BotDto, BotUserStatistics } from '@/dto/bot-dto/bot-dto';
 import { BotAction, BotStatus } from '@/dto/bot-dto/bot.enum';
-import { IAppStatus, IRequestStatus } from '@/dto/common.dto';
+import { IAppStatus } from '@/dto/common.dto';
 import { useVisible } from '@/hooks/use-visible';
 import { useIntlRouter } from '@/navigation';
 import { getUsdtExchangeStart } from '@/redux/slices/wallet-slice';
@@ -41,11 +41,6 @@ const PopoverInfoAnchor = styled(Popover)(({ theme }) => ({
       right: 30,
     },
   } as SxProps,
-}));
-
-const ButtonRunBacktest = styled(Button)(({ theme }) => ({
-  border: '1px solid rgba(127, 133, 150, 0.3)',
-  color: '#22252D',
 }));
 
 export function BotDetailAction({
@@ -188,7 +183,12 @@ export function BotDetailAction({
       );
     }
   };
-  if (bot?.approveStatus !== IAppStatus.APPROVED && !isBotTemporary) {
+
+  if (
+    bot?.approveStatus === IAppStatus.REJECTED ||
+    (bot?.approveStatus === IAppStatus.PENDING &&
+      bot.status === BotStatus.REGULAR)
+  ) {
     return null;
   }
 

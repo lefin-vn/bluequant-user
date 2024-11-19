@@ -1,3 +1,5 @@
+import { BotStatus } from '@/dto/bot-dto/bot.enum';
+import { Sort } from '@/dto/common.dto';
 import { botRequest } from '@/request/bot.request';
 import { put, takeLatest } from 'redux-saga/effects';
 import {
@@ -13,6 +15,7 @@ import {
   getBotTransactionStart,
   getBotTransactionSuccess,
 } from '../slices/bot-slice';
+import { store } from '../store';
 
 function* watchGetBotList({ payload }: GetBotPStatisticsStart) {
   try {
@@ -32,11 +35,17 @@ function* watchGetBotTransactionStart({ payload }: GetBotTransactionStart) {
   }
 }
 
-function* watchGetBotTemporariesStart({ payload }: GetBotPStatisticsStart) {
+function* watchGetBotTemporariesStart() {
   try {
-    const response = yield botRequest.getAll(payload);
-
-    yield put(getBotTemporariesSuccess(response.data));
+    const response = yield botRequest.getAll({
+      page: 0,
+      take: 10,
+      orderBy: 'createdAt',
+      sortBy: Sort.DESC,
+      status: BotStatus.TEMPORARY,
+      creatorId: store.getState()?.userSlice?.myProfile?.id,
+    });
+    yield put(getBotTemporariesSuccess(response?.data));
   } catch (error: any) {
     yield console.log(error);
   }

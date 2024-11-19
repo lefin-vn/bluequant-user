@@ -1,5 +1,6 @@
 'use client';
 
+import NotFoundPage from '@/app/[locale]/[...notFound]/page';
 import { AppBackdrop } from '@/components/AppBackdrop';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
@@ -9,10 +10,11 @@ import {
   UpdateBotState,
   changeUpdateBotState,
   getBotSlice,
+  getBotTemporariesStart,
 } from '@/redux/slices/bot-slice';
+import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
-import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { useContext, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -22,13 +24,14 @@ import { UpdateBotSetComposition } from './UpdateBotSetComposition';
 
 export function UpdateBotComponent() {
   const { updateBotState } = useAppSelector(getBotSlice);
+  const { myProfile } = useAppSelector(getUserSlice);
+
   const { bot, setBot } = useContext(ServerSideContext);
   const [alphasChecked, setAlphasChecked] = useState<AlphaDto[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const router = useIntlRouter();
   const search = useSearchParams();
   const isPrevCreate = search?.get('isPrevCreate');
-  const t = useTranslations('index');
 
   useFetchAlgorithm();
 
@@ -79,7 +82,8 @@ export function UpdateBotComponent() {
       await botAuthRequest.updateBotTemporary(bot?.id, {
         alphaIds: alphasChecked.map((i) => i.id),
       });
-      toast.success(t('update_successfully_common', { field: 'alphaIds' }));
+      dispatch(getBotTemporariesStart());
+      // toast.success(t('update_successfully_common', { field: 'alphaIds' }));
     } catch (error: any) {
       toast.error(error.data.message);
     } finally {
@@ -114,6 +118,8 @@ export function UpdateBotComponent() {
         return <></>;
     }
   };
+
+  if (!myProfile || myProfile.id !== bot?.creator?.id) return <NotFoundPage />;
 
   return (
     <DefaultLayout>
