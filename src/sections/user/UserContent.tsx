@@ -42,6 +42,7 @@ import {
   useMediaQuery,
   useTheme,
 } from '@mui/material';
+import BorderColorIcon from '@mui/icons-material/BorderColor';
 import { useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
@@ -122,9 +123,9 @@ const UserChildContent = ({
   isMyProfile?: boolean;
 }) => {
   const {
-    open: visibleModalEditProflile,
-    handleOpen: openModalEditProflile,
-    handleClose: closeModalEditProflile,
+    open: visibleModalEditProfile,
+    handleOpen: openModalEditProfile,
+    handleClose: closeModalEditProfile,
   } = useVisible();
   const {
     open: visibleChangeAvatar,
@@ -156,7 +157,7 @@ const UserChildContent = ({
       });
       await dispatch(getMyProfileStart());
       toast.success(GenerateUtil.UpdateSuccessMsg(t, 'user_information'));
-      closeModalEditProflile();
+      closeModalEditProfile();
       setIsLoading(false);
     } catch (error: any) {
       toast.error(error.data.message);
@@ -206,7 +207,7 @@ const UserChildContent = ({
       }
     }
     errorMessage && setErrorMessage('');
-  }, [visibleModalEditProflile]);
+  }, [visibleModalEditProfile]);
   const cleanText = (text) => text.trimEnd();
   return (
     <ChildPaddingContainer>
@@ -342,17 +343,17 @@ const UserChildContent = ({
             />
             {isMyProfile && (
               <Button
-                variant='outlined'
-                startIcon={<BlackEditIconSvg />}
+                variant='contained'
+                className='custom'
                 sx={{
                   px: 2,
                   py: 1.5,
-                  color: '#000',
-                  background: '#FFFFFF',
                 }}
-                color='inherit'
-                onClick={openModalEditProflile}
+                onClick={openModalEditProfile}
               >
+                <BorderColorIcon
+                  sx={{ fontSize: '17px', marginRight: '10px' }}
+                />
                 {t('edit_profile')}
               </Button>
             )}
@@ -361,9 +362,9 @@ const UserChildContent = ({
       </Stack>
       <Box>{children}</Box>
       <Dialog
-        open={visibleModalEditProflile}
+        open={visibleModalEditProfile}
         keepMounted
-        onClose={closeModalEditProflile}
+        onClose={closeModalEditProfile}
         aria-describedby='alert-dialog-slide-description'
         sx={{
           '& .MuiPaper-root': {
@@ -543,7 +544,7 @@ const UserChildContent = ({
                 >
                   <Button
                     variant='text'
-                    onClick={closeModalEditProflile}
+                    onClick={closeModalEditProfile}
                     sx={{ width: '30%' }}
                     className='custom'
                   >

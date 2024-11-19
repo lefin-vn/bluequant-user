@@ -28,4 +28,7 @@ export class NumUtil {
     const num2 = new BigNumber(b);
     return num1.dividedBy(num2).toString();
   }
+  static isNumber(value) {
+    return typeof value === 'number' && !isNaN(value);
+  }
 }
