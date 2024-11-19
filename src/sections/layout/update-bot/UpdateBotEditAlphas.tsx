@@ -1,12 +1,12 @@
 'use client';
 
 import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
+import { AppGrid } from '@/components/Grid';
 import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
 import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
-import { AppGrid } from '@/components/Grid';
 import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlpha';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import {
@@ -22,20 +22,19 @@ import { useAppSelector } from '@/redux/store';
 import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
 import {
   Button,
-  buttonBaseClasses,
   Hidden,
   LinearProgress,
   Stack,
-  styled,
   SxProps,
-  Theme,
   Typography,
-  useMediaQuery,
+  buttonBaseClasses,
+  styled,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { UpdateBotSelectAlphasFooter } from './UpdateBotSelectAlphasFooter';
 import { UpdateBotSelectAlphasHeader } from './UpdateBotSelectAlphasHeader';
+import { GenerateUtil } from '@/utils/generate';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',
@@ -138,7 +137,7 @@ export function UpdateBotEditAlphasComponent({
             <Stack alignItems='center' justifyContent='space-between'>
               <Stack flexDirection='column'>
                 <Typography component='p' variant='h3'>
-                  {`${t('submit_bot')} - Bot Temporary ${bot?.id}`}
+                  {`${t('submit_bot')} - ${GenerateUtil.generateBotName(bot)}`}
                 </Typography>
                 <Typography
                   component='div'

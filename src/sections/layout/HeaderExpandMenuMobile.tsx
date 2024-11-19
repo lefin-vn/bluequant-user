@@ -1,41 +1,40 @@
 'use client';
-import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { NavigationLink } from '@/components/NavigationLink';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { Metamask20Svg } from '@/components/svgs/Metamask-20';
+import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import { useVisible } from '@/hooks/use-visible';
+import { IntLink } from '@/navigation';
+import { getBotSlice } from '@/redux/slices/bot-slice';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppSelector } from '@/redux/store';
 import { FormatUtil } from '@/utils/format';
 import { HelperUtil } from '@/utils/helper';
+import AddIcon from '@mui/icons-material/Add';
 import CloseIcon from '@mui/icons-material/Close';
+import InfoIcon from '@mui/icons-material/Info';
+import InsertChartIcon from '@mui/icons-material/InsertChart';
+import SmartToyIcon from '@mui/icons-material/SmartToy';
 import {
+  Box,
   Button,
   Drawer,
+  IconButton,
+  ListItemButton,
   ListItemIcon,
   ListItemText,
-  Stack,
-  drawerClasses,
-  styled,
-  Box,
-  popoverClasses,
   Popover,
-  ListItemButton,
+  Stack,
   SxProps,
+  drawerClasses,
   listItemIconClasses,
+  popoverClasses,
+  styled,
   typographyClasses,
-  IconButton,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import SmartToyIcon from '@mui/icons-material/SmartToy';
 import { useState } from 'react';
-import { IntLink } from '@/navigation';
-import InsertChartIcon from '@mui/icons-material/InsertChart';
 import { IThemeCustom } from '../theme/theme';
-import AddIcon from '@mui/icons-material/Add';
-import { AppTooltip } from '@/components/tooltip/AppTooltip';
-import { useFetchBotTemporary } from '@/hooks/fetch/use-fetch-bot-temporary';
-import InfoIcon from '@mui/icons-material/Info';
-import { getBotSlice } from '@/redux/slices/bot-slice';
 
 const BoxFour = styled('div')(({ theme }) => ({
   borderRadius: 16,
@@ -94,7 +93,6 @@ const PopoverUserAnchor = styled(Popover)(({ theme }) => ({
 
 export function HeaderExpandMenu({ visible, onClose }) {
   const t = useTranslations('index');
-  useFetchBotTemporary();
   const { botTemporaries } = useAppSelector(getBotSlice);
   const [openCreateMenu, setOpenCreateDrawer] =
     useState<HTMLButtonElement | null>(null);

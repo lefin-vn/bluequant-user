@@ -10,9 +10,9 @@ import { HeaderMenuSvg } from '@/components/svgs/HeaderMenu';
 import { MetamaskLogoSvg } from '@/components/svgs/Metamask';
 import { ProfileSvg } from '@/components/svgs/Profile';
 import { AppTooltip } from '@/components/tooltip/AppTooltip';
-import { useFetchBotTemporary } from '@/hooks/fetch/use-fetch-bot-temporary';
 import { useVisible } from '@/hooks/use-visible';
 import { IntLink } from '@/navigation';
+import { getBotSlice } from '@/redux/slices/bot-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import {
   disconnectWallet,
@@ -52,7 +52,6 @@ import { useState } from 'react';
 import { IThemeCustom } from '../theme/theme';
 import { UserAvatar } from '../user/styles/user-component-style';
 import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
-import { getBotSlice } from '@/redux/slices/bot-slice';
 const NavLinkTopTypography = styled(NavigationLink)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
   color: (theme as IThemeCustom).palette.neutral['600'],
@@ -151,8 +150,6 @@ export function Header({ height }) {
   const open = Boolean(openAccountMenu);
   const id = open ? 'account-popover' : undefined;
 
-  useFetchBotTemporary();
-
   return (
     <>
       <HeaderApp>
@@ -250,9 +247,7 @@ export function Header({ height }) {
                               icon={<InsertChartIcon />}
                             />
                           </ListItemIcon>
-                          <ListItemText>
-                            {t('submit_val', { value: 'alpha' })}
-                          </ListItemText>
+                          <ListItemText>{t('create_alpha')}</ListItemText>
                         </PopoverUserMenuItem>
 
                         <Stack justifyContent={'space-between'}>
@@ -268,9 +263,7 @@ export function Header({ height }) {
                                 icon={<SmartToyIcon />}
                               />
                             </ListItemIcon>
-                            <ListItemText>
-                              {t('submit_val', { value: 'bot' })}
-                            </ListItemText>
+                            <ListItemText>{t('create_bot')}</ListItemText>
                           </PopoverUserMenuItem>
                           {botTemporaries.length >= 3 && (
                             <AppTooltip

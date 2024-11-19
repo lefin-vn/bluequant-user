@@ -106,12 +106,12 @@ const botSlice = createSlice({
       state.loadingGetBotList = false;
       state.botTransactions = payload;
     },
-    getBotTemporariesStart: (state: IBotSlice, { payload }) => {
+    getBotTemporariesStart: (state: IBotSlice) => {
       state.loadingGetBotList = true;
     },
     getBotTemporariesSuccess: (state: IBotSlice, { payload }) => {
       state.loadingGetBotList = false;
-      state.botTemporaries = payload;
+      state.botTemporaries = payload || [];
     },
   },
 });

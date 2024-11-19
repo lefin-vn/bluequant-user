@@ -4,6 +4,7 @@ import { useAppDispatch } from '@/redux/store';
 import { uploadAuthAPI } from '@/request/upload.request';
 import { userAuthRequest } from '@/request/user.request';
 import { fileUtil } from '@/utils/file';
+import { GenerateUtil } from '@/utils/generate';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import { Button, DialogActions, Stack, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
@@ -13,7 +14,6 @@ import { useDropzone } from 'react-dropzone';
 import { toast } from 'react-toastify';
 import { AppDialog } from '../dialog/Dialog';
 import UploadPlaceholder from './UploadPlaceholder';
-import { GenerateUtil } from '@/utils/generate';
 
 const debounce = require('lodash.debounce');
 

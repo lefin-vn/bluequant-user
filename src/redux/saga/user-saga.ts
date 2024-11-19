@@ -5,8 +5,8 @@ import {
   getMyProfileError,
   getMyProfileStart,
   getMyProfileSuccess,
-  getTopAuthorListStart,
   getTopAuthorListError,
+  getTopAuthorListStart,
   getTopAuthorListSuccess,
   getUserStatisticError,
   getUserStatisticStart,
@@ -24,6 +24,7 @@ import {
   loginByWalletError,
   loginByWalletSuccess,
 } from '../slices/auth-slice';
+import { getBotTemporariesStart } from '../slices/bot-slice';
 import {
   disconnectExchange,
   getUsdtExchangeStart,
@@ -43,6 +44,7 @@ function* watchGetMyProfile() {
   try {
     const response = yield userAuthRequest.getMyProfile();
     yield put(getMyProfileSuccess(response));
+    yield put(getBotTemporariesStart());
   } catch (error: any) {
     yield put(getMyProfileError(error));
   }

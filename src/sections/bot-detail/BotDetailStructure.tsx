@@ -1,25 +1,20 @@
 'use client';
 
-import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
 import { AppBackdrop } from '@/components/AppBackdrop';
+import { AppGrid } from '@/components/Grid';
 import { CardTopItem } from '@/components/card/Card';
-import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
+import { ModalSetBotComposition } from '@/components/modal/ModalSetBotComposition';
+import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotCompositions, BotDto } from '@/dto/bot-dto/bot-dto';
+import { useVisible } from '@/hooks/use-visible';
+import { useAppDispatch } from '@/redux/store';
 import { botRequest } from '@/request/bot.request';
-import { Box, Button, Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useContext, useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import 'swiper/css';
 import { BotTemporaryAlphaCard } from './BotTemporaryAlphaCard';
-import { AppGrid } from '@/components/Grid';
-import React from 'react';
-import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
-import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
-import { useAppDispatch } from '@/redux/store';
-import { ServerSideContext } from '@/context/ServerSideContext';
-import { useVisible } from '@/hooks/use-visible';
-import { ModalSetBotComposition } from '@/components/modal/ModalSetBotComposition';
 
 type IBotDetailStructure = {
   bot?: BotDto;

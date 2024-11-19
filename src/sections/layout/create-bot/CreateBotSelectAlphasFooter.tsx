@@ -106,10 +106,10 @@ export function CreateBotSelectAlphasFooter({
                 </SelectTemporary>
               </StackSelectTemporary> */}
               <Alert
-                variant='filled'
+                // variant='filled'
                 severity='info'
                 sx={{
-                  height: 40,
+                  // height: 40,
                   padding: {
                     xs: '0 4px',
                     sm: '0 20px',

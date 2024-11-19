@@ -9,6 +9,7 @@ import {
   GetAuthorListStart,
   GetAuthorListSuccess,
   GetTopAuthorListStart,
+  GetUserProfileSuccess,
   GetUserStatisticStart,
   UpdateAuthorList,
 } from '../actions/user-action';
@@ -55,7 +56,7 @@ const userSlice = createSlice({
     },
     getMyProfileSuccess: (
       state: IUserSlice,
-      { payload }: { payload: UserDto }
+      { payload }: GetUserProfileSuccess
     ) => {
       state.loadingGetMyProfile = false;
       state.myProfile = payload;

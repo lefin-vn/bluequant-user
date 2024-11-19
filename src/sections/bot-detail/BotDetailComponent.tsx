@@ -69,10 +69,8 @@ export const BotDetailComponent = () => {
   const { myProfile } = useAppSelector(getUserSlice);
 
   const search = useSearchParams();
-  // const isBotTemporary =
-  //   botdetail?.bot?.status === BotStatus.TEMPORARY ||
-  //   !!search?.get('bot_temporary');
   const isBotTemporary = bot?.status === BotStatus.TEMPORARY;
+
   const tabSearch = search?.get('bot_tab');
   const tab = BotTabName[tabSearch || ''] || BotTabName.CHART;
   const handleEditBot = async (bot) => {

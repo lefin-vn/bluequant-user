@@ -33,6 +33,7 @@ export const UserBot = ({
   const botOwnerTab = botOwnerTabParams || IUserBotBtn.CREATED_BOT;
   const botStatus = botStatusParams || IUserCreatedBotBtn.REGULAR_BOT;
   const route = useIntlRouter();
+
   const onChangeBotOwnerTab = (valueParam) => {
     window.location.href = `${relativePathUrl}?tab=BOT&botOwnerTab=${valueParam}`;
   };
@@ -87,10 +88,11 @@ export const UserBot = ({
               }}
             />
           )}
-          {isMyProfile && botTemporaries.length < 3 && (
+          {isMyProfile && (
             <Button
               className='custom'
               variant='outlined'
+              disabled={botTemporaries.length >= 3}
               onClick={() => {
                 route.push('/create-bot');
               }}
@@ -98,7 +100,7 @@ export const UserBot = ({
                 maxWidth: '120px',
               }}
             >
-              {t('submit_bot')}
+              {t('create_bot')}
             </Button>
           )}
         </Stack>
@@ -117,10 +119,7 @@ export const UserBot = ({
 
         {botOwnerTab === IUserBotBtn.CREATED_BOT &&
           botStatus === IUserCreatedBotBtn.TEMPORARY_BOT && (
-            <UserBotTemporaryList
-              isMyProfile={isMyProfile}
-              userInfo={userInfo}
-            />
+            <UserBotTemporaryList isMyProfile={isMyProfile} />
           )}
         {botOwnerTab === IUserBotBtn.COPIED_BOT && (
           <BotListShare

@@ -1,30 +1,24 @@
 import { NavigationLink } from '@/components/NavigationLink';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
 import Constants from '@/utils/constant';
 import { GenerateUtil } from '@/utils/generate';
 import { Avatar, Stack, Typography } from '@mui/material';
 
 export const BotAvatarName = ({
-  slug,
-  name,
-  botId,
-  avatar,
+  bot,
   sizeAvatar,
   fontSizeName,
   maxWidthName,
 }: {
-  slug?: string;
-  name?: string;
-  botId?: number;
-  avatar?: string;
+  bot: BotDto;
   sizeAvatar?: number;
   fontSizeName?: number;
   maxWidthName?: number;
 }) => {
-  const linkToDetail = slug ? `/bot/${slug}_${botId}` : `/bot/${botId}`;
   return (
     <Stack justifyContent='center' alignItems='center'>
       <NavigationLink
-        href={linkToDetail}
+        href={GenerateUtil.generateBotUrl(bot)}
         style={{
           textDecoration: 'none',
           color: 'unset',
@@ -37,7 +31,7 @@ export const BotAvatarName = ({
               height: sizeAvatar ? sizeAvatar : 30,
             }}
             alt={'bot avatar'}
-            src={GenerateUtil.url(avatar) || Constants.defaultAlphaImage}
+            src={GenerateUtil.url(bot?.avatar) || Constants.defaultAlphaImage}
           />
           <Typography
             sx={{
@@ -49,7 +43,7 @@ export const BotAvatarName = ({
             }}
             className='ellipsis'
           >
-            {name}
+            {GenerateUtil.generateBotName(bot)}
           </Typography>
         </Stack>
       </NavigationLink>

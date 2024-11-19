@@ -43,11 +43,15 @@ export function UpdateBotSelectAlphasFooter({
               </Button> */}
             </Stack>
             <Stack spacing={{ xs: 0.5, sm: 2 }} alignItems='center'>
-              <Button variant='outlined' onClick={onReview}>
+              <Button variant='outlined' className='custom' onClick={onReview}>
                 {`${t('review_val', { value: '' })}`}
               </Button>
-              <Button variant='outlined' onClick={onConfirm} className='custom'>
-                {t('next')}
+              <Button
+                variant='contained'
+                className='custom'
+                onClick={onConfirm}
+              >
+                {t('save_and_next')}
               </Button>
             </Stack>
           </Stack>

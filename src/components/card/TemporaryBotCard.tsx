@@ -48,7 +48,7 @@ export const BotInfo = ({ bot }: { bot: BotDto }) => {
             component='h2'
             sx={{ cursor: 'pointer' }}
           >
-            {bot?.name || `Bot Temporary ${bot.id}`}
+            {GenerateUtil.generateBotName(bot)}
           </BotNameTypography>
         </NavigationLink>
         <OwnerNameTypography component='h3'>

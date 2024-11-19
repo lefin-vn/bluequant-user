@@ -7,22 +7,20 @@ import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { useIntlRouter } from '@/navigation';
 import {
+  UpdateBotState,
   changeUpdateBotState,
   getBotTemporariesStart,
-  UpdateBotState,
 } from '@/redux/slices/bot-slice';
 import { useAppDispatch } from '@/redux/store';
 import { botAuthRequest } from '@/request/bot.request';
 import { CompositionState, CompositionUtil } from '@/utils/composition';
 import { GenerateUtil } from '@/utils/generate';
-import { Box, Stack, styled, SxProps, Typography } from '@mui/material';
+import { Box, Stack, SxProps, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { BotSetComposition } from '../create-bot/BotSetComposition';
 import { UpdateBotSetCompositionFooter } from './UpdateBotSetCompositionFooter';
-import { Sort } from '@/dto/common.dto';
-import { BotStatus } from '@/dto/bot-dto/bot.enum';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',
@@ -109,15 +107,7 @@ export const UpdateBotSetComposition = ({
       toast.success(t('submit_success_val', { value: 'bot' }));
       route.push('/bot/' + bot?.slug + '_' + bot?.id);
       dispatch(changeUpdateBotState(UpdateBotState.UPDATE_LIST_ALPHAS));
-      dispatch(
-        getBotTemporariesStart({
-          page: 0,
-          take: 10,
-          orderBy: 'createdAt',
-          sortBy: Sort.DESC,
-          status: BotStatus.TEMPORARY,
-        })
-      );
+      dispatch(getBotTemporariesStart());
     } catch (error: any) {
       toast.error(error.data.message);
     } finally {
@@ -144,7 +134,7 @@ export const UpdateBotSetComposition = ({
         <ChildPaddingContainer>
           <Stack flexDirection='column'>
             <Typography component='p' variant='h3'>
-              {`${t('submit_bot')} - Bot Temporary ${bot?.id}`}
+              {`${t('submit_bot')} - ${GenerateUtil.generateBotName(bot)}`}
             </Typography>
             <Typography
               component='div'
