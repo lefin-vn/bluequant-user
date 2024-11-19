@@ -98,20 +98,23 @@ const BotCreatorInfo = ({
       style={{ textDecoration: 'none', color: 'unset' }}
     >
       <Stack alignItems='center'>
-        {status == BotStatus.REGULAR && (
-          <img
-            src='/images/robot-avatar.png'
-            width={27}
-            height={27}
-            alt='creator avatar'
-          />
-        )}
+        <Avatar
+          src={
+            GenerateUtil.url(botCreatorInfo?.avatar) ||
+            Constants.defaultAlphaImage
+          }
+          sx={{
+            width: 27,
+            height: 27,
+          }}
+          alt='creator avatar'
+        />
 
         <Typography
           variant={'body1Medium' as any}
           sx={{
             cursor: 'pointer',
-            ...(status == BotStatus.REGULAR && { marginLeft: '10px' }),
+            marginLeft: '10px',
           }}
         >
           {botCreatorInfo?.name}
