@@ -73,7 +73,6 @@ export function ModalCreateApi() {
     handleOpen: openModalCreateApi,
     handleClose: closeModalCreateApi,
   } = useVisible();
-  const { paramsGetApiKeyList } = useAppSelector(getApiKeySlice);
   const dispatch = useAppDispatch();
 
   return (
@@ -125,7 +124,7 @@ export function ModalCreateApi() {
               try {
                 await apiKeyAuthRequest.createApiKey(values);
                 toast.success('Create api key successfully');
-                dispatch(getApiKeyStart({ ...paramsGetApiKeyList }));
+                dispatch(getApiKeyStart());
                 closeModalCreateApi();
               } catch (error: any) {
                 toast.error(error?.data.message);

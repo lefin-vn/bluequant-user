@@ -6,10 +6,18 @@ import {
   getApiKeySuccess,
 } from '../slices/api-key-slice';
 import { SearchApiKeyDto } from '@/dto/api-key/search-api-key.dto';
+import { store } from '../store';
+import { Sort } from '@/dto/common.dto';
 
-function* watchGetApiKeyList({ payload }: { payload: SearchApiKeyDto }) {
+function* watchGetApiKeyList() {
   try {
-    const response = yield apiKeyRequest.search(payload);
+    const response = yield apiKeyRequest.search({
+      page: 0,
+      take: 10,
+      orderBy: 'createdAt',
+      sortBy: Sort.DESC,
+      userId: store.getState()?.userSlice?.myProfile?.id,
+    });
     yield put(getApiKeySuccess(response));
   } catch (error: any) {
     yield put(getApiKeyError(error));

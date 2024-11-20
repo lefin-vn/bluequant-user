@@ -1,23 +1,20 @@
-import React, { Fragment, useState } from 'react';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { EmptyData } from '@/components/EmptyData';
-import { FormikInputDate } from '@/components/formik/FormikInputDate';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { ConfirmModal } from '@/components/modal/ModalConfirm';
 import { ModalCreateApi } from '@/components/modal/ModalCreateApi';
-import { AppPagination } from '@/components/Pagination';
 import { DeleteIconSvg } from '@/components/svgs/DeleteIcon';
 import { UserDto } from '@/dto/user-dto/user-dto';
-import { useFetchApiKeyList } from '@/hooks/fetch/use-fetch-api-key-list';
+import { useVisible } from '@/hooks/use-visible';
 import { getApiKeySlice, getApiKeyStart } from '@/redux/slices/api-key-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { apiKeyAuthRequest } from '@/request/apiKey.request';
+import { FormatUtil } from '@/utils/format';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import {
   Box,
-  Button,
   IconButton,
-  MenuItem,
   Paper,
-  Select,
   Stack,
   Table,
   TableBody,
@@ -30,20 +27,14 @@ import {
   useMediaQuery,
   useTheme,
 } from '@mui/material';
-import { useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
-import { MainUserContentTab } from '../styles/user-component-style';
-import { RegexUtils } from '@/utils/regex';
-import { apiKeyAuthRequest } from '@/request/apiKey.request';
+import React, { useState } from 'react';
 import { toast } from 'react-toastify';
+import { MainUserContentTab } from '../styles/user-component-style';
 import {
   BtnRun,
   BtnStop,
 } from '../styles/user-investment-status-content-style';
-import dayjs from 'dayjs';
-import { useVisible } from '@/hooks/use-visible';
-import { ConfirmModal } from '@/components/modal/ModalConfirm';
-import { FormatUtil } from '@/utils/format';
 
 export const UserApi = ({
   userInfo,
@@ -62,7 +53,7 @@ export const UserApi = ({
     theme.breakpoints.down('sm')
   );
   const dispatch = useAppDispatch();
-  const { paramsGetApiKeyList, apiKeyList } = useAppSelector(getApiKeySlice);
+  const { apiKeyList } = useAppSelector(getApiKeySlice);
   const {
     open: visibleConfirmModal,
     handleClose: closeConfirmModal,
@@ -70,18 +61,8 @@ export const UserApi = ({
   } = useVisible();
   const deleteAPIkey = async (id: number) => {
     await apiKeyAuthRequest.deleteApiKey(id);
-    await dispatch(getApiKeyStart({ ...paramsGetApiKeyList }));
+    await dispatch(getApiKeyStart());
     toast.success('Delete Api key successfully');
-  };
-
-  const { handleChangePage, handleFilter } = useFetchApiKeyList({
-    ...paramsGetApiKeyList,
-    userId: userInfo.id,
-  });
-  const changePage = (page) => {
-    setVisibleSecretRows([]);
-    setVisiblePassphrases([]);
-    handleChangePage(page);
   };
   const alignNumber = isSmDown ? 'left' : 'right';
 
@@ -103,25 +84,6 @@ export const UserApi = ({
     else setVisiblePassphrases([...visiblePassphrases, id]);
   };
 
-  const formik = useFormik({
-    initialValues: {
-      startAt: '',
-      endAt: '',
-      isActive: 'ALL',
-    },
-    onSubmit: (values) => {
-      handleFilter({
-        startAt: values.startAt
-          ? dayjs(values.startAt).format('YYYY-MM-DD')
-          : undefined,
-        endAt: values.endAt
-          ? dayjs(values.endAt).format('YYYY-MM-DD')
-          : undefined,
-        isActive: values.isActive,
-      });
-    },
-  });
-
   const theme = useTheme();
   return (
     <MainUserContentTab>
@@ -138,85 +100,6 @@ export const UserApi = ({
             <ModalCreateApi />
           </Stack>
         )}
-        <Box sx={{ display: 'flex', marginBottom: '16px' }}>
-          <Box sx={{ flex: '1 1 500px' }}>
-            <form onSubmit={formik.handleSubmit}>
-              <Stack
-                spacing={{ xs: 1.5, sm: 1 }}
-                useFlexGap
-                flexDirection={isSmDown ? 'column' : 'row'}
-                mt={isSmDown ? 2 : 0}
-              >
-                <Box sx={{ flex: isSmDown ? '1' : '0 1 160px' }}>
-                  <Select
-                    sx={{
-                      flex: 1,
-                    }}
-                    name='isActive'
-                    value={formik.values.isActive}
-                    onChange={(e) => {
-                      formik.setFieldValue('isActive', e.target.value);
-                    }}
-                  >
-                    <MenuItem value='ALL'>{t('all')}</MenuItem>
-                    <MenuItem value='true'>{t('running')}</MenuItem>
-                    <MenuItem value='false'>{t('stop')}</MenuItem>
-                  </Select>
-                </Box>
-                <Stack gap={1} sx={{ flex: isSmDown ? '1' : '' }}>
-                  <Box sx={{ flex: '1 1 100px' }}>
-                    <FormikInputDate
-                      name='startAt'
-                      placeholder={t('from')}
-                      formik={formik}
-                      slotProps={{
-                        textField: {
-                          sx: {
-                            '& .MuiInputBase-root': {
-                              width: isSmDown ? '100%' : '150px',
-                              height: '40px !important',
-                            },
-                          },
-                        },
-                      }}
-                    />
-                  </Box>
-                  <Box sx={{ flex: '1 1 100px' }}>
-                    <FormikInputDate
-                      name='endAt'
-                      placeholder={t('to')}
-                      formik={formik}
-                      slotProps={{
-                        textField: {
-                          sx: {
-                            '& .MuiInputBase-root': {
-                              width: isSmDown ? '100%' : '150px',
-                              height: '40px !important',
-                            },
-                          },
-                        },
-                      }}
-                    />
-                  </Box>
-                </Stack>
-
-                <Button
-                  sx={{
-                    height: 40,
-                    fontWeight: 600,
-                    minWidth: '100px',
-                    mt: isSmDown ? 1 : 0,
-                  }}
-                  className='custom'
-                  variant='contained'
-                  type='submit'
-                >
-                  {t('search')}
-                </Button>
-              </Stack>
-            </form>
-          </Box>
-        </Box>
 
         <TableContainer className='app-table' component={Paper}>
           <Table sx={{ minWidth: 900 }} aria-label='simple table'>
@@ -495,15 +378,6 @@ export const UserApi = ({
             </Stack>
           </ConfirmModal>
         </TableContainer>
-        {!!apiKeyList?.meta?.itemCount && (
-          <Fragment>
-            <AppPagination
-              callbackChangePage={changePage}
-              count={apiKeyList.meta.pageCount}
-              page={apiKeyList.meta.page + 1}
-            />
-          </Fragment>
-        )}
       </CardWhiteShadow>
     </MainUserContentTab>
   );

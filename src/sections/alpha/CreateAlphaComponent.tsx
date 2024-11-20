@@ -108,7 +108,6 @@ export const CreateAlphaComponent = () => {
     initialValues: {
       name: '',
       description: '',
-      price: 0,
       codePath: undefined,
       configPath: undefined,
     },
@@ -117,7 +116,6 @@ export const CreateAlphaComponent = () => {
       description: Yup.string()
         .required(GenerateUtil.requireMsg(t, 'description'))
         .max(200),
-      price: Yup.string().required(GenerateUtil.requireMsg(t, 'price')).min(0),
       codePath: Yup.string()
         .required(GenerateUtil.requireMsg(t, 'alpha_code'))
         .test(
@@ -251,30 +249,6 @@ export const CreateAlphaComponent = () => {
                                   {String(formik.errors.description)}
                                 </FormHelperText>
                               )}
-                          </Box>
-                        </Grid>
-                        <Grid item xs={12}>
-                          <Box>
-                            <FilterLabel component='label'>
-                              {t('price')}
-                            </FilterLabel>
-                            <Stack spacing={1}>
-                              <FormikInputField
-                                name='price'
-                                type='number'
-                                placeholder={GenerateUtil.placeholder(
-                                  t,
-                                  'price'
-                                )}
-                                formik={formik}
-                                inputField={InputBase}
-                              />
-                            </Stack>
-                            {formik.touched.price && formik.errors.price && (
-                              <FormHelperText error id='helper-text-price'>
-                                {String(formik.errors.price)}
-                              </FormHelperText>
-                            )}
                           </Box>
                         </Grid>
                         <Grid item xs={12}>
