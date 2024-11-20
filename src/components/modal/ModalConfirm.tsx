@@ -58,7 +58,7 @@ export const ConfirmModal = ({
           </DialogTitle>
           <Box>{children}</Box>
           <Stack justifyContent='center' mt={3}>
-            <Button onClick={handleConfirm} sx={{ minWidth: '120px' }}>
+            <Button onClick={() => onClose()} sx={{ minWidth: '120px' }}>
               {t('cancel')}
             </Button>
 

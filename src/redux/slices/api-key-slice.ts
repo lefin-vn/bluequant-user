@@ -24,12 +24,8 @@ const apiKeySlice = createSlice({
   name: sliceName,
   initialState,
   reducers: {
-    getApiKeyStart: (
-      state: IApiKeySlice,
-      { payload }: { payload: SearchApiKeyDto }
-    ) => {
+    getApiKeyStart: (state: IApiKeySlice) => {
       state.loadingApiKeyList = true;
-      state.paramsGetApiKeyList = payload;
     },
     getApiKeySuccess: (
       state: IApiKeySlice,

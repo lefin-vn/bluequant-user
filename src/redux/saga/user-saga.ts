@@ -30,6 +30,7 @@ import {
   getUsdtExchangeStart,
   getUsdtExchangeSuccess,
 } from '../slices/wallet-slice';
+import { getApiKeyStart } from '../slices/api-key-slice';
 
 function* watchLoginByWallet({ payload }: LoginByWallet) {
   try {
@@ -45,6 +46,7 @@ function* watchGetMyProfile() {
     const response = yield userAuthRequest.getMyProfile();
     yield put(getMyProfileSuccess(response));
     yield put(getBotTemporariesStart());
+    yield put(getApiKeyStart());
   } catch (error: any) {
     yield put(getMyProfileError(error));
   }
