@@ -65,6 +65,7 @@ const alphaStatusColors = {
 const botStatusColors = {
   [BotStatus.TEMPORARY]: '#E45F35',
   [BotStatus.REGULAR]: '#0F8A6F',
+  [BotStatus.FAIL]: '#D2311B',
 };
 
 const userActionColors = {
