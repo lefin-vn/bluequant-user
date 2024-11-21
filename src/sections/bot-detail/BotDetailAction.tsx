@@ -20,6 +20,7 @@ import { useAppDispatch } from '@/redux/store';
 import { HelperUtil } from '@/utils/helper';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import {
+  Alert,
   Box,
   Button,
   Popover,
@@ -41,6 +42,18 @@ const PopoverInfoAnchor = styled(Popover)(({ theme }) => ({
       right: 30,
     },
   } as SxProps,
+}));
+
+const AlertApproveAmin = styled(Alert)(({ theme }) => ({
+  padding: '4px 16px',
+  borderRadius: '12px',
+  width: 'fit-content',
+  [`${theme.breakpoints.down('sm')}`]: {
+    width: '100%',
+  },
+  '& .MuiAlert-icon': {
+    alignItems: 'center',
+  },
 }));
 
 export function BotDetailAction({
@@ -183,6 +196,18 @@ export function BotDetailAction({
       );
     }
   };
+
+  if (
+    bot?.approveStatus === IAppStatus.PENDING &&
+    bot.status === BotStatus.REGULAR &&
+    bot?.pnlPath
+  ) {
+    return (
+      <AlertApproveAmin variant='filled' severity='info'>
+        {t('bot_waiting_admin_approval')}
+      </AlertApproveAmin>
+    );
+  }
 
   if (
     bot?.approveStatus === IAppStatus.REJECTED ||

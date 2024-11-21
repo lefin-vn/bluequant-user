@@ -25,6 +25,7 @@ export enum ActiveState {
 export enum BotStatus {
   REGULAR = 'REGULAR',
   TEMPORARY = 'TEMPORARY',
+  FAIL = 'FAIL',
 }
 
 export enum BotTransactionStatus {

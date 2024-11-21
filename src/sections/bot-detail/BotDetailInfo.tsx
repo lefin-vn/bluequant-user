@@ -49,6 +49,7 @@ import dayjs from 'dayjs';
 import { useTranslations } from 'next-intl';
 import { Fragment, useContext } from 'react';
 import { toast } from 'react-toastify';
+import { IAppStatus } from '@/dto/common.dto';
 const BotDetailSvg = ({
   id,
   myProfile,
@@ -298,19 +299,21 @@ export const BotDetailInfo = ({
                   status={bot?.status as BotStatus}
                 />
               </Stack>
-              <Stack
-                flexDirection={'row'}
-                gap={1}
-                alignItems={'center'}
-                mt={2}
-                flex={1}
-              >
-                <ChipBotStatus
-                  sx={{ padding: 1, width: '100%' }}
-                  label={bot?.status}
-                  className={bot?.status}
-                />
-              </Stack>
+              {bot?.status !== BotStatus.REGULAR && (
+                <Stack
+                  flexDirection={'row'}
+                  gap={1}
+                  alignItems={'center'}
+                  mt={2}
+                  flex={1}
+                >
+                  <ChipBotStatus
+                    sx={{ padding: 1, width: '100%' }}
+                    label={bot?.status}
+                    className={bot?.status}
+                  />
+                </Stack>
+              )}
             </AppGrid>
           </AppGrid>
         ) : (
@@ -338,19 +341,21 @@ export const BotDetailInfo = ({
                     status={bot?.status as BotStatus}
                   />
                 </Stack>
-                <Stack
-                  flexDirection={'row'}
-                  gap={1}
-                  alignItems={'center'}
-                  mt={2}
-                  flex={1}
-                >
-                  <ChipBotStatus
-                    sx={{ padding: 1, width: '100%' }}
-                    label={bot?.status}
-                    className={bot?.status}
-                  />
-                </Stack>
+                {bot?.status !== BotStatus.REGULAR && (
+                  <Stack
+                    flexDirection={'row'}
+                    gap={1}
+                    alignItems={'center'}
+                    mt={2}
+                    flex={1}
+                  >
+                    <ChipBotStatus
+                      sx={{ padding: 1, width: '100%' }}
+                      label={bot?.status}
+                      className={bot?.status}
+                    />
+                  </Stack>
+                )}
               </AppGrid>
             </Hidden>
             <AppGrid xs={6} sm={3.5}>
@@ -407,9 +412,11 @@ export const BotDetailInfo = ({
               </Typography>
             </CardDarkGrey>
           </AppGrid>
-          {bot?.status === BotStatus.TEMPORARY && isCreatedBot && (
-            <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
-              {/* <Button
+          {bot?.status !== BotStatus.FAIL &&
+            isCreatedBot &&
+            bot?.approveStatus !== IAppStatus.REJECTED && (
+              <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
+                {/* <Button
                 variant='contained'
                 className='custom'
                 onClick={() => {
@@ -422,23 +429,23 @@ export const BotDetailInfo = ({
               >
                 {t('push_on_market')}
               </Button> */}
-              <Button
-                variant='contained'
-                className='custom'
-                sx={{
-                  px: 2,
-                  py: 1.5,
-                  minWidth: '80px',
-                }}
-                onClick={openEditInfoBot}
-              >
-                <BorderColorIcon
-                  sx={{ fontSize: '17px', marginRight: '10px' }}
-                />
-                {t('edit')}
-              </Button>
-            </AppGrid>
-          )}
+                <Button
+                  variant='contained'
+                  className='custom'
+                  sx={{
+                    px: 2,
+                    py: 1.5,
+                    minWidth: '80px',
+                  }}
+                  onClick={openEditInfoBot}
+                >
+                  <BorderColorIcon
+                    sx={{ fontSize: '17px', marginRight: '10px' }}
+                  />
+                  {t('edit')}
+                </Button>
+              </AppGrid>
+            )}
         </AppGrid>
       </Stack>
       <ChangeAvatarComponent
