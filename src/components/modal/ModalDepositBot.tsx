@@ -1,4 +1,5 @@
 import { BalanceLabelValue } from '@/common/info/BalanceLabelValue';
+import { ValidateApiKey } from '@/common/user/ValidateApiKey';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { getBotSlice, getBotTransactionStart } from '@/redux/slices/bot-slice';
@@ -18,15 +19,13 @@ import {
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
-import { Alert, Avatar, Box, Stack, styled, Typography } from '@mui/material';
+import { Avatar, Box, Stack, styled, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useContext, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { AppBackdrop } from '../AppBackdrop';
 import { UserPnlChart } from '../chart/UserPnlChart';
 import { AppModal } from './AppModal';
-import { useConnectExchange } from '@/hooks/fetch/use-connect-exchange';
-import AdbIcon from '@mui/icons-material/Adb';
 
 const BoxBotName = styled(Stack)(({ theme }) => ({
   width: '100%',
@@ -84,13 +83,6 @@ export const ModalDepositBot = ({
   };
   const t = useTranslations('index');
 
-  useConnectExchange();
-
-  useEffect(() => {
-    if (open && !isConnectExchange) {
-      dispatch(getUsdtExchangeStart());
-    }
-  }, [open]);
   return (
     <AppModal open={open} onClose={handleClose} width={800}>
       <AppBackdrop isLoading={isLoading} />
@@ -98,6 +90,7 @@ export const ModalDepositBot = ({
       <Typography variant={'h5' as any} component='p' align='center' id='title'>
         {t('adjust_investment')}
       </Typography>
+      <ValidateApiKey />
       <Box
         sx={{
           maxHeight: 'calc(100vh - 200px)',
@@ -152,11 +145,6 @@ export const ModalDepositBot = ({
         </Stack>
       </Box>
       <Box>
-        {!isConnectExchange && (
-          <Alert color='error' variant='filled' icon={<AdbIcon />}>
-            {t('error_connect_exchange')}
-          </Alert>
-        )}
         <Stack mt={2} gap={2} justifyContent='center'>
           <BtnModalCancel variant='outlined' onClick={handleClose}>
             {t('cancel')}
@@ -164,7 +152,7 @@ export const ModalDepositBot = ({
           <BtnModalSave
             className='custom'
             variant='contained'
-            disabled={!inputValueCapital}
+            disabled={!inputValueCapital || !isConnectExchange}
             onClick={handleDeposit}
           >
             {t('save')}

@@ -21,7 +21,10 @@ import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
 import { getBotSlice, getBotTransactionStart } from '@/redux/slices/bot-slice';
-import { getUsdtExchangeStart } from '@/redux/slices/wallet-slice';
+import {
+  getUsdtExchangeStart,
+  getWalletSlice,
+} from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
 import Constants from '@/utils/constant';
@@ -32,6 +35,7 @@ import { useContext, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { Info24Svg } from '../svgs/Info24';
+import { ValidateApiKey } from '@/common/user/ValidateApiKey';
 
 const BoxBotName = styled(Stack)(({ theme }) => ({
   width: '100%',
@@ -96,6 +100,7 @@ export function ModalStopBot({
   const t = useTranslations('index');
   const [isLoading, setIsLoading] = useState(false);
   const { paramsGetBotTransaction } = useAppSelector(getBotSlice);
+  const { isConnectExchange } = useAppSelector(getWalletSlice);
   const [botProfit, setBotProfit] = useState<IProfitBot>();
   const { setBot } = useContext(ServerSideContext);
   const dispatch = useAppDispatch();
@@ -164,6 +169,7 @@ export function ModalStopBot({
           <CircularProgress />
         </Stack>
       </Backdrop>
+      <ValidateApiKey />
       <Typography
         id='title'
         variant='h5'
@@ -269,7 +275,12 @@ export function ModalStopBot({
         style={{ marginTop: 24 }}
       >
         <ButtonBack onClick={handleClose}>{t('back')}</ButtonBack>
-        <ButtonConfirm color='error' variant='contained' onClick={handleStop}>
+        <ButtonConfirm
+          color='error'
+          variant='contained'
+          onClick={handleStop}
+          disabled={!isConnectExchange}
+        >
           {t('stop')}
         </ButtonConfirm>
       </Stack>

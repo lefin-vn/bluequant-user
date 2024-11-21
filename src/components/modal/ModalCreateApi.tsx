@@ -22,6 +22,8 @@ import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { AppScroll } from '../Scroll';
 import { IExchangeTYPE } from '@/dto/user-dto/user.enum';
+import { useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 
 const TitleCreateApi = styled('h1')(({ theme }) => ({
   fontSize: 24,
@@ -67,6 +69,9 @@ const TitleInput = styled(InputLabel)(({ theme }) => ({
 
 export function ModalCreateApi() {
   const t = useTranslations('index');
+  const searchParams = useSearchParams();
+
+  const openCreateModal = searchParams?.get('openCreate');
 
   const {
     open: visibleModalCreateApi,
@@ -74,6 +79,12 @@ export function ModalCreateApi() {
     handleClose: closeModalCreateApi,
   } = useVisible();
   const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    if (openCreateModal) {
+      openModalCreateApi();
+    }
+  }, []);
 
   return (
     <div>

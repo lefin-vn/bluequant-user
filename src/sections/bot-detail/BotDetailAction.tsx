@@ -15,8 +15,6 @@ import { BotAction, BotStatus } from '@/dto/bot-dto/bot.enum';
 import { IAppStatus } from '@/dto/common.dto';
 import { useVisible } from '@/hooks/use-visible';
 import { useIntlRouter } from '@/navigation';
-import { getUsdtExchangeStart } from '@/redux/slices/wallet-slice';
-import { useAppDispatch } from '@/redux/store';
 import { HelperUtil } from '@/utils/helper';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import {
@@ -30,7 +28,7 @@ import {
   styled,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, useState } from 'react';
 
 const PopoverInfoAnchor = styled(Popover)(({ theme }) => ({
   [`& .${popoverClasses.paper}`]: {
@@ -119,11 +117,6 @@ export function BotDetailAction({
   const handleClick = (event: any) => {
     setOpenDrawer(event.currentTarget);
   };
-
-  const dispatch = useAppDispatch();
-  useEffect(() => {
-    dispatch(getUsdtExchangeStart());
-  }, []);
 
   const handleClose = () => {
     setOpenDrawer(null);
