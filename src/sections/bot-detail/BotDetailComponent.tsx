@@ -97,6 +97,33 @@ export const BotDetailComponent = () => {
       : BotAction.RUN_BOT;
 
   const isCreatedBot = bot?.creator?.id === myProfile?.id;
+  const renderChartContent = () => {
+    if (isBotTemporary) {
+      return (
+        <MainBacktestProcess>
+          <AppSvgIcon icon={<Info24Svg />} width={24} height={24} />
+          <Typography sx={{ p: 2 }}>{t('please_submit_bot')}</Typography>
+        </MainBacktestProcess>
+      );
+    }
+
+    if (!bot?.pnlPath) {
+      return (
+        <MainBacktestProcess>
+          <AppSvgIcon icon={<Info24Svg />} width={24} height={24} />
+          <Typography sx={{ p: 2 }}>{t('backtest_in_process')}</Typography>
+        </MainBacktestProcess>
+      );
+    }
+
+    return (
+      <Fragment>
+        <BotDetailPnlChart isShowSinceDOB id={Number(bot?.id)} />
+        <BotDetailFeesChart />
+        <BotDetailAumChart bot={bot as BotDto} />
+      </Fragment>
+    );
+  };
 
   return (
     <DefaultLayout>
@@ -140,28 +167,7 @@ export const BotDetailComponent = () => {
               <AppGrid xs={12} sm={8} sx={{ ...(isSmDown && { pt: 3 }) }}>
                 <BotDetailTab />
                 <Box pt={1} pb={{ xs: 0, sm: 20 }}>
-                  {tab === BotTabName.CHART &&
-                    (!bot?.pnlPath || isBotTemporary ? (
-                      <MainBacktestProcess>
-                        <AppSvgIcon
-                          icon={<Info24Svg />}
-                          width={24}
-                          height={24}
-                        />
-                        <Typography sx={{ p: 2 }}>
-                          {t('backtest_in_process')}
-                        </Typography>
-                      </MainBacktestProcess>
-                    ) : (
-                      <Fragment>
-                        <BotDetailPnlChart
-                          isShowSinceDOB
-                          id={Number(bot?.id)}
-                        />
-                        <BotDetailFeesChart />
-                        <BotDetailAumChart bot={bot as BotDto} />
-                      </Fragment>
-                    ))}
+                  {tab === BotTabName.CHART && renderChartContent()}
 
                   {tab === BotTabName.BOT_STRUCTURE && (
                     <BotDetailStructure

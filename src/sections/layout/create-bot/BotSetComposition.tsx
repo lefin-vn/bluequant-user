@@ -91,6 +91,7 @@ export const BotSetComposition = ({
                     structureVal={stateComposition[index]?.percent}
                     showInputSetComposition={!algorithm}
                     handleChangeComposition={handleChangeComposition}
+                    isShowCompositionVal={!algorithm}
                   />
                 </LazyLoad>
               </AppGrid>
