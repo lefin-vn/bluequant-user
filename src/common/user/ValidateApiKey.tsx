@@ -1,16 +1,16 @@
-import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { NavigationLink } from '@/components/NavigationLink';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { IconArrowRightSvg } from '@/components/svgs/IconArrowRight';
 import { IExchangeTYPE } from '@/dto/user-dto/user.enum';
 import { getApiKeySlice } from '@/redux/slices/api-key-slice';
-import { useAppSelector, useAppDispatch } from '@/redux/store';
-import { Alert, Stack } from '@mui/material';
-import { useTranslations } from 'next-intl';
-import AdbIcon from '@mui/icons-material/Adb';
 import {
   getUsdtExchangeStart,
   getWalletSlice,
 } from '@/redux/slices/wallet-slice';
+import { useAppDispatch, useAppSelector } from '@/redux/store';
+import AdbIcon from '@mui/icons-material/Adb';
+import { Alert, Stack } from '@mui/material';
+import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 
 type ValidateApiKeyProps = {
@@ -24,7 +24,7 @@ export const ValidateApiKey = ({
   const dispatch = useAppDispatch();
 
   const t = useTranslations('index');
-  const apiKey = apiKeyList.data.find(
+  const apiKey = apiKeyList?.data?.find(
     (item) => item.exchangeType === exchangeType
   );
 
@@ -64,7 +64,7 @@ export const ValidateApiKey = ({
       </Alert>
     );
   }
-  if (!isConnectExchange) {
+  if (!isConnectExchange && isConnectExchange !== undefined) {
     return (
       <Alert
         color='error'
@@ -79,4 +79,5 @@ export const ValidateApiKey = ({
       </Alert>
     );
   }
+  return <></>;
 };

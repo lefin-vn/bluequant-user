@@ -1,31 +1,23 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/card/Card';
-import { ChipInvestmentStatus } from '@/components/chip/AppChip';
-import { AppSvgIcon } from '@/components/icon/SvgIcon';
-import { ModalCopyBot } from '@/components/modal/ModalCopyBot';
 import { NavigationLink } from '@/components/NavigationLink';
-import { HeartBorderSvg } from '@/components/svgs/HeartBorder';
+import { CardWhiteShadow } from '@/components/card/Card';
+import { ModalCopyBot } from '@/components/modal/ModalCopyBot';
+import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import {
   BotDto,
   BotStatisticDto,
   BotUserStatistics,
 } from '@/dto/bot-dto/bot-dto';
 import { BotStatus, BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
-import { UserDto } from '@/dto/user-dto/user-dto';
 import { useVisible } from '@/hooks/use-visible';
-import {
-  SnackBarMessage,
-  setSnackBarMessage,
-} from '@/redux/slices/layout-slice';
+import { useIntlRouter } from '@/navigation';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
-import { HelperUtil } from '@/utils/helper';
 import CheckIcon from '@mui/icons-material/Check';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import CloseIcon from '@mui/icons-material/Close';
 import {
   Avatar,
@@ -33,20 +25,14 @@ import {
   Button,
   Chip,
   Stack,
-  SxProps,
   Typography,
   styled,
-  svgIconClasses,
-  typographyClasses,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
-import { BotPnlChart } from '../../components/chart/BotPnlChart';
 import { AppGrid } from '../../components/Grid';
+import { BotPnlChart } from '../../components/chart/BotPnlChart';
 import { IThemeCustom } from '../theme/theme';
 import { IconFavoriteBot } from './IconFarvoiteBot';
-import { AppTooltip } from '@/components/tooltip/AppTooltip';
-import { useIntlRouter } from '@/navigation';
 
 const StyleBotCard = styled(CardWhiteShadow)(({ theme }) => ({
   height: '100%',
@@ -82,42 +68,13 @@ const BotValueDesTypography = styled(Typography)(({ theme }) => ({
   display: 'block',
 })) as typeof Typography;
 
-const HaveOwnerBox = styled(Box)(({ theme }) => ({
-  width: 'max-content',
-  margin: 'auto',
-  marginTop: 20,
-  [`& .${typographyClasses.root}`]: {
-    color: '#0F8A6F',
-  } as SxProps,
-
-  [`& .${svgIconClasses.root}`]: {
-    fontSize: 16,
-    color: '#0F8A6F',
-  } as SxProps,
-}));
-
-const ChipStatus = styled(ChipInvestmentStatus)(({ theme }) => ({
-  borderRadius: 4,
-}));
-
 export const BotInfo = ({ bot }: { bot?: BotDto }) => {
-  const [owner, setOwner] = useState<UserDto>();
   const { myProfile } = useAppSelector(getUserSlice);
 
-  // const getOwner = async (ownerId: number) => {
-  //   const user = await userRequest.getInfoById(ownerId);
-  //   setOwner(user);
-  // };
-
-  // useEffect(() => {
-  //   if (bot?.ownerId && !bot?.owner) {
-  //     getOwner(bot?.ownerId);
-  //   }
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [bot?.ownerId]);
   const linkToDetail = bot?.slug
     ? `/bot/${bot?.slug}_${bot?.id}`
     : `/bot/${bot?.id}`;
+
   return (
     <Stack alignItems='center' spacing={1}>
       <Avatar
@@ -238,7 +195,6 @@ export function BotCard({
           </BotValueDesTypography>
         </AppGrid>
       </AppGrid>
-
       {(haveOwned || haveCopied) && isMyProfile && !isOverview && (
         <AppGrid mb={2} container>
           <AppGrid xs={6}>
@@ -295,39 +251,21 @@ export function BotCard({
         dataFilePath={bot.pnlPath}
         id={bot.id}
         dob={bot.dob}
-      />
-      {!isOverview && (
-        <>
-          {haveCopied && !haveOwned && (
-            <HaveOwnerBox>
-              <Stack alignItems='center' spacing={0.5}>
-                <CheckCircleIcon />
-                <Typography variant='body2' component='span'>
-                  Have copied
-                </Typography>
-              </Stack>
-            </HaveOwnerBox>
-          )}
-          {!haveCopied && !haveOwned && (
-            <Stack justifyContent='end' sx={{ width: '100%', mt: 1.8 }}>
-              {/* <Typography variant={'body' as any} component='div'>
-            <span>{t('price')}: </span>
-            {FormatUtil.formatCurrency(bot?.price)} USDT
-          </Typography> */}
-
-              <Button
-                sx={{ height: 30 }}
-                className='custom'
-                variant='contained'
-                onClick={() => router.push(`/bot/${bot?.id}`)}
-              >
-                {t('copy')}
-              </Button>
-            </Stack>
-          )}
-        </>
-      )}
-
+      />{' '}
+      <Button
+        sx={{
+          height: 32,
+          display: 'block',
+          width: '80%',
+          margin: 'auto',
+          mt: 1.5,
+        }}
+        className='custom'
+        variant='contained'
+        onClick={() => router.push(`/bot/${bot?.id}`)}
+      >
+        {t('copy')}
+      </Button>
       <ModalCopyBot
         totalAlpha={0}
         open={visibleModalCopyBot}

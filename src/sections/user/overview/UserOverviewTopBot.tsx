@@ -16,11 +16,11 @@ import {
 import { useTranslations } from 'next-intl';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
+import { EmptyData } from '@/components/EmptyData';
 import { BoxSwiperHorizontal } from '@/components/swiper/BoxSwiper';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useDispatch } from 'react-redux';
 import 'swiper/css';
-import { EmptyData } from '@/components/EmptyData';
 
 export function UserOverviewTopBot({ isMyProfile }) {
   const { botList } = useAppSelector(getBotSlice);
