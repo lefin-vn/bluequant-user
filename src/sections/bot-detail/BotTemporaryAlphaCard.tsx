@@ -31,6 +31,7 @@ type ICompositionProps = {
   structureVal?: number;
   showInputSetComposition?: boolean;
   handleChangeComposition?: (newItem: CompositionState) => void;
+  isShowCompositionVal?: boolean;
 };
 export function BotTemporaryAlphaCardComponent({
   alphaStatistic,
@@ -39,6 +40,7 @@ export function BotTemporaryAlphaCardComponent({
   unCheckedRed = false,
   structureVal,
   showInputSetComposition,
+  isShowCompositionVal = true,
   handleChangeComposition,
 }: IAlphaCardProps & ICompositionProps) {
   const [compositionVal, setCompositionVal] = useState(structureVal || 0);
@@ -78,7 +80,7 @@ export function BotTemporaryAlphaCardComponent({
       />
       <BottomStatus status={alpha?.status} />
       <Divider sx={{ my: 1.5 }} />
-      {!!structureVal && showInputSetComposition && (
+      {!!structureVal && isShowCompositionVal && (
         <Stack>
           <Box
             sx={{ width: '6px', borderRadius: '2px', background: '#B1BCFF' }}

@@ -389,6 +389,7 @@
     "click_back_home": "Click here to return to home page",
     "warning_max_temporary": "You reach limit create bot temporary",
     "avatar": "Avatar",
-    "bot_waiting_admin_approval": "Bot is currently waiting for admin approval. You can perform copy action immediately after that."
+    "bot_waiting_admin_approval": "Bot is currently waiting for admin approval. You can perform copy action immediately after that.",
+    "please_submit_bot": "Please proceed to submit bot"
   }
 }
