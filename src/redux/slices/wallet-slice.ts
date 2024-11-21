@@ -1,3 +1,4 @@
+import { IBalanceExchange } from '@/dto/common.dto';
 import { createSlice } from '@reduxjs/toolkit';
 import { persistReducer } from 'redux-persist';
 import {
@@ -7,7 +8,6 @@ import {
 } from '../actions/wallet-action';
 import { getPersistConfig } from '../storage';
 import { RootState } from '../store';
-import { IBalanceExchange } from '@/dto/common.dto';
 
 export enum WalletStatus {
   LOADING = 'LOADING',
@@ -24,7 +24,7 @@ export type IWalletSlice = {
   chainId: string | null;
   redirectUrl: string | null;
   usdtExchange: IBalanceExchange | null;
-  isConnectExchange: boolean;
+  isConnectExchange?: boolean;
 };
 
 const initialState: IWalletSlice = {
@@ -36,7 +36,6 @@ const initialState: IWalletSlice = {
   chainId: null,
   redirectUrl: null,
   usdtExchange: null,
-  isConnectExchange: false,
 };
 
 const sliceName = 'walletSlice';

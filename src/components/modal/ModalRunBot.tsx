@@ -34,10 +34,7 @@ const LabelAmount = styled(Stack)(({ theme }) => ({
   fontSize: 14,
   marginTop: 24,
 }));
-const LabelBalance = styled('div')(({ theme }) => ({
-  fontSize: 14,
-  marginTop: 24,
-}));
+
 const Box1 = styled('div')(({ theme }) => ({
   overflow: 'hidden',
   width: '100%',
@@ -106,6 +103,7 @@ export function ModalRunBot({
   const { setBot } = useContext(ServerSideContext);
   const [checked, setChecked] = useState(false);
   const dispatch = useAppDispatch();
+
   const handleRunBot = async () => {
     try {
       setIsLoading(true);

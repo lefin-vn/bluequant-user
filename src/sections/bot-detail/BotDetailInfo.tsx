@@ -1,28 +1,27 @@
 'use client';
 
 import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDirectionMonthLabel';
+import { AppGrid } from '@/components/Grid';
+import { NavigationLink } from '@/components/NavigationLink';
 import { ChangeAvatarComponent } from '@/components/avatar/ChangeAvatarComponent';
 import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
-import { ChipBotStatus } from '@/components/chip/AppChip';
-import { AppGrid } from '@/components/Grid';
+import { ChipBotApproveStatus, ChipBotStatus } from '@/components/chip/AppChip';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { ModalUpdateInformationBot } from '@/components/modal/ModalUpdateInformationBot';
-import { NavigationLink } from '@/components/NavigationLink';
 import { BadgeCameraSvg } from '@/components/svgs/BadgeCamera';
 import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';
 import { BiggerRedHeartBorder } from '@/components/svgs/BiggerRedHeartBorder';
-import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { botStatisticData } from '@/data/bot-detail-data';
 import { AvatarType } from '@/dto/avatar';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { BotStatus } from '@/dto/bot-dto/bot.enum';
+import { IAppStatus } from '@/dto/common.dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFavoriteBot } from '@/hooks/use-favorite-bot';
 import { useVisible } from '@/hooks/use-visible';
-import { useIntlRouter } from '@/navigation';
 import { getUserSlice } from '@/redux/slices/user-slice';
-import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { useAppSelector } from '@/redux/store';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
 import { uploadAuthAPI } from '@/request/upload.request';
 import Constants from '@/utils/constant';
@@ -30,26 +29,26 @@ import { fileUtil } from '@/utils/file';
 import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
 import { HelperUtil } from '@/utils/helper';
+import BorderColorIcon from '@mui/icons-material/BorderColor';
 import {
   Avatar,
-  avatarClasses,
   Badge,
   Box,
-  boxClasses,
   Button,
   Divider,
   Hidden,
   Theme,
   Typography,
+  avatarClasses,
+  boxClasses,
   useMediaQuery,
 } from '@mui/material';
-import BorderColorIcon from '@mui/icons-material/BorderColor';
 import { Stack } from '@mui/system';
 import dayjs from 'dayjs';
 import { useTranslations } from 'next-intl';
 import { Fragment, useContext } from 'react';
 import { toast } from 'react-toastify';
-import { IAppStatus } from '@/dto/common.dto';
+
 const BotDetailSvg = ({
   id,
   myProfile,
@@ -80,30 +79,21 @@ const BotDetailSvg = ({
   );
 };
 
-const BotCreatorInfo = ({
-  botCreatorInfo,
-  status,
-}: {
-  botCreatorInfo: UserDto;
-  status: BotStatus;
-}) => {
+const BotCreatorInfo = ({ creator }: { creator: UserDto }) => {
   const { myProfile } = useAppSelector(getUserSlice);
 
   return (
     <NavigationLink
       href={
-        GenerateUtil.isMyProfile(myProfile?.id, botCreatorInfo?.id)
+        GenerateUtil.isMyProfile(myProfile?.id, creator?.id)
           ? `/my-profile`
-          : GenerateUtil.genUserUrl(botCreatorInfo)
+          : GenerateUtil.genUserUrl(creator)
       }
       style={{ textDecoration: 'none', color: 'unset' }}
     >
       <Stack alignItems='center'>
         <Avatar
-          src={
-            GenerateUtil.url(botCreatorInfo?.avatar) ||
-            Constants.defaultAlphaImage
-          }
+          src={GenerateUtil.url(creator?.avatar) || Constants.defaultAlphaImage}
           sx={{
             width: 27,
             height: 27,
@@ -118,7 +108,7 @@ const BotCreatorInfo = ({
             marginLeft: '10px',
           }}
         >
-          {botCreatorInfo?.name}
+          {creator?.name}
         </Typography>
       </Stack>
     </NavigationLink>
@@ -186,26 +176,21 @@ const BotImage = ({ botDetailData, openChangeAvatar, canEdit }) => {
 
 type IBotDetailInfo = {
   bot?: BotDto;
-  handleEditBot?: (bot: BotDto) => void;
-  isCreatedBot?: boolean;
 };
 
 // #RESPONSIVE
-export const BotDetailInfo = ({
-  bot,
-  handleEditBot,
-  isCreatedBot,
-}: IBotDetailInfo) => {
+export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
   const t = useTranslations('index');
   const { myProfile } = useAppSelector(getUserSlice);
-  const dispatch = useAppDispatch();
-  const canEdit = bot?.creator?.id === myProfile?.id;
+  const canEdit =
+    bot?.approveStatus !== IAppStatus.REJECTED &&
+    myProfile &&
+    myProfile?.id === bot?.creator?.id;
   const { setBot } = useContext(ServerSideContext);
+
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
-
-  const route = useIntlRouter();
 
   const {
     open: visibleChangeAvatar,
@@ -238,6 +223,43 @@ export const BotDetailInfo = ({
     handleOpen: openEditInfoBot,
   } = useVisible();
 
+  const BotAvatar = (
+    <Avatar
+      src={GenerateUtil.url(bot?.avatar) || Constants.defaultAlphaImage}
+      sx={{
+        width: 80,
+        height: 80,
+      }}
+      alt='bot detail avatar'
+    />
+  );
+
+  const BotAllStatus = (
+    <>
+      {bot?.status !== BotStatus.REGULAR && (
+        <ChipBotStatus
+          sx={{ padding: 1, width: '100%', my: 1 }}
+          label={bot?.status}
+          className={bot?.status}
+        />
+      )}
+      {bot?.status !== BotStatus.FAIL &&
+        bot?.approveStatus === IAppStatus.REJECTED && (
+          <ChipBotApproveStatus
+            sx={{ padding: 1, width: '100%', my: 1 }}
+            label={bot?.approveStatus}
+            className={bot?.approveStatus}
+          />
+        )}
+    </>
+  );
+
+  const botName = (
+    <Typography variant={'h1' as any} fontSize={24} lineHeight='24px'>
+      {GenerateUtil.generateBotName(bot)}
+    </Typography>
+  );
+
   return (
     <CardWhiteShadow sx={{ padding: 3 }}>
       <Stack
@@ -261,59 +283,21 @@ export const BotDetailInfo = ({
                   onClick={openChangeAvatar}
                   sx={{ cursor: 'pointer' }}
                 >
-                  <Avatar
-                    src={
-                      GenerateUtil.url(bot?.avatar) ||
-                      Constants.defaultAlphaImage
-                    }
-                    sx={{
-                      width: 80,
-                      height: 80,
-                    }}
-                    alt='bot detail avatar'
-                  />
+                  {BotAvatar}
                 </Badge>
               ) : (
-                <Avatar
-                  src={
-                    GenerateUtil.url(bot?.avatar) || Constants.defaultAlphaImage
-                  }
-                  sx={{
-                    width: 80,
-                    height: 80,
-                  }}
-                  alt='bot detail avatar'
-                />
+                BotAvatar
               )}
             </AppGrid>
             <AppGrid xs={6} sx={{ pr: 0, textAlign: 'end' }}>
               <BotDetailSvg id={bot?.id} myProfile={myProfile} />
             </AppGrid>
             <AppGrid xs={12}>
-              <Typography variant={'h4' as any}>
-                {GenerateUtil.generateBotName(bot)}
-              </Typography>
+              {botName}
               <Stack direction='row' alignItems='center' spacing={1}>
-                <BotCreatorInfo
-                  botCreatorInfo={bot?.creator as UserDto}
-                  status={bot?.status as BotStatus}
-                />
+                <BotCreatorInfo creator={bot?.creator as UserDto} />
               </Stack>
-              {bot?.status !== BotStatus.REGULAR && (
-                <Stack
-                  flexDirection={'row'}
-                  gap={1}
-                  alignItems={'center'}
-                  mt={2}
-                  flex={1}
-                >
-                  <ChipBotStatus
-                    sx={{ padding: 1, width: '100%' }}
-                    label={bot?.status}
-                    className={bot?.status}
-                  />
-                </Stack>
-              )}
+              {BotAllStatus}
             </AppGrid>
           </AppGrid>
         ) : (
@@ -332,30 +316,11 @@ export const BotDetailInfo = ({
           <Fragment>
             <Hidden smDown>
               <AppGrid xs={4} sx={{ pl: 0 }}>
-                <Typography variant={'h4' as any}>
-                  {GenerateUtil.generateBotName(bot)}
-                </Typography>
+                {botName}
                 <Stack spacing={{ xs: 1 }} sx={{ mt: 1.5 }}>
-                  <BotCreatorInfo
-                    botCreatorInfo={bot?.creator as UserDto}
-                    status={bot?.status as BotStatus}
-                  />
+                  <BotCreatorInfo creator={bot?.creator as UserDto} />
                 </Stack>
-                {bot?.status !== BotStatus.REGULAR && (
-                  <Stack
-                    flexDirection={'row'}
-                    gap={1}
-                    alignItems={'center'}
-                    mt={2}
-                    flex={1}
-                  >
-                    <ChipBotStatus
-                      sx={{ padding: 1, width: '100%' }}
-                      label={bot?.status}
-                      className={bot?.status}
-                    />
-                  </Stack>
-                )}
+                {BotAllStatus}
               </AppGrid>
             </Hidden>
             <AppGrid xs={6} sm={3.5}>
@@ -412,40 +377,25 @@ export const BotDetailInfo = ({
               </Typography>
             </CardDarkGrey>
           </AppGrid>
-          {bot?.status !== BotStatus.FAIL &&
-            isCreatedBot &&
-            bot?.approveStatus !== IAppStatus.REJECTED && (
-              <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
-                {/* <Button
+          {canEdit && (
+            <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
+              <Button
                 variant='contained'
                 className='custom'
-                onClick={() => {
-                  handleEditBot &&
-                    handleEditBot({
-                      ...bot,
-                      status: BotStatus.REGULAR,
-                    });
+                sx={{
+                  px: 2,
+                  py: 1.5,
+                  minWidth: '80px',
                 }}
+                onClick={openEditInfoBot}
               >
-                {t('push_on_market')}
-              </Button> */}
-                <Button
-                  variant='contained'
-                  className='custom'
-                  sx={{
-                    px: 2,
-                    py: 1.5,
-                    minWidth: '80px',
-                  }}
-                  onClick={openEditInfoBot}
-                >
-                  <BorderColorIcon
-                    sx={{ fontSize: '17px', marginRight: '10px' }}
-                  />
-                  {t('edit')}
-                </Button>
-              </AppGrid>
-            )}
+                <BorderColorIcon
+                  sx={{ fontSize: '17px', marginRight: '10px' }}
+                />
+                {t('edit')}
+              </Button>
+            </AppGrid>
+          )}
         </AppGrid>
       </Stack>
       <ChangeAvatarComponent

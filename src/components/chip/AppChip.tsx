@@ -1,15 +1,17 @@
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import {
-  ActiveState,
   BotStatus,
   BotTransactionAction,
   BotTransactionStatus,
 } from '@/dto/bot-dto/bot.enum';
+import { IAppStatus } from '@/dto/common.dto';
 import {
   NetworkTxStatus,
   TransactionTableType,
 } from '@/dto/transaction-dto/transaction.enum';
-import { Chip, styled } from '@mui/material';
+import { Chip, SxProps, styled } from '@mui/material';
+
+export const defaultStyleChipStatus: SxProps = {};
 
 // Hàm tạo Chip tùy chỉnh dựa trên trạng thái
 const createStatusChip = (
@@ -21,7 +23,7 @@ const createStatusChip = (
       fontWeight: '600 ',
       height: 'unset',
       color: '#fff',
-      borderRadius: '6px ',
+      borderRadius: '6px',
       padding: '1px 12px',
     };
 
@@ -68,6 +70,10 @@ const botStatusColors = {
   [BotStatus.FAIL]: '#D2311B',
 };
 
+const BotApproveStatusColors = {
+  [IAppStatus.REJECTED]: '#D2311B',
+};
+
 const userActionColors = {
   [BotTransactionAction.WITHDRAW]: '#E45F35',
   [BotTransactionAction.DEPOSIT]: '#0F8A6F',
@@ -76,6 +82,10 @@ const userActionColors = {
 export const ChipAlphaMarket = createStatusChip(AlphaStatus, alphaStatusColors);
 
 export const ChipBotStatus = createStatusChip(BotStatus, botStatusColors);
+export const ChipBotApproveStatus = createStatusChip(
+  IAppStatus,
+  BotApproveStatusColors
+);
 
 export const ChipAlphaStatus = createStatusChip(
   NetworkTxStatus,

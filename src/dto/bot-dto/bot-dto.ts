@@ -71,6 +71,7 @@ export interface BotStatisticDto extends AbstractTimeEntityDto {
 export interface GetBotPStatisticsDto extends QueryListDto {
   botName?: string;
   status?: BotStatus;
+  isApproved?: boolean;
   creatorId?: number;
 
   botIds?: number[];

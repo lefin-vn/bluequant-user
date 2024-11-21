@@ -1,11 +1,14 @@
 'use client';
 
 import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
+import { AppGrid } from '@/components/Grid';
+import { CardWhiteShadow } from '@/components/card/Card';
 import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
-import { AppGrid } from '@/components/Grid';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { Info24Svg } from '@/components/svgs/Info24';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotDto, BotUserStatistics } from '@/dto/bot-dto/bot-dto';
 import {
@@ -14,6 +17,8 @@ import {
   BotTabName,
   BotTransactionStatus,
 } from '@/dto/bot-dto/bot.enum';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppSelector } from '@/redux/store';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
 import { GenerateUtil } from '@/utils/generate';
@@ -23,9 +28,9 @@ import {
   CircularProgress,
   Hidden,
   Stack,
-  styled,
   Theme,
   Typography,
+  styled,
   useMediaQuery,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
@@ -40,12 +45,6 @@ import { BotDetailPnlChart } from './BotDetailPnlChart';
 import { BotDetailStats } from './BotDetailStats';
 import { BotDetailStructure } from './BotDetailStructure';
 import { BotDetailTab } from './BotDetailTab';
-import { useAppSelector } from '@/redux/store';
-import { getUserSlice } from '@/redux/slices/user-slice';
-import { IAppStatus, IRequestStatus } from '@/dto/common.dto';
-import { CardWhiteShadow } from '@/components/card/Card';
-import { AppSvgIcon } from '@/components/icon/SvgIcon';
-import { Info24Svg } from '@/components/svgs/Info24';
 
 const MainBacktestProcess = styled(CardWhiteShadow)(({ theme }) => ({
   display: 'flex',
@@ -96,7 +95,8 @@ export const BotDetailComponent = () => {
       ? BotAction.STOP_BOT
       : BotAction.RUN_BOT;
 
-  const isCreatedBot = bot?.creator?.id === myProfile?.id;
+  const isCreatedBot = myProfile && bot?.creator?.id === myProfile?.id;
+
   const renderChartContent = () => {
     if (isBotTemporary) {
       return (
@@ -141,11 +141,7 @@ export const BotDetailComponent = () => {
         </Hidden>
         <AppContainer sx={{ pt: isSmDown ? 2 : 10, pb: 20 }} maxWidth='xl'>
           <ChildPaddingContainer>
-            <BotDetailInfo
-              bot={bot}
-              handleEditBot={handleEditBot}
-              isCreatedBot={isCreatedBot}
-            />
+            <BotDetailInfo bot={bot} />
             <AppGrid container sx={{ pt: 3 }} columnSpacing={1}>
               <Hidden smUp>
                 <AppGrid xs={12}>

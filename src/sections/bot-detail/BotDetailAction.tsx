@@ -129,9 +129,6 @@ export function BotDetailAction({
       return (
         <>
           <Stack justifyContent='space-between' spacing={3}>
-            {/* <ButtonRunBacktest fullWidth onClick={openModalBackTest}>
-              {t('run_backtest')}
-            </ButtonRunBacktest> */}
             <Button
               fullWidth
               className='custom'
@@ -196,7 +193,7 @@ export function BotDetailAction({
     bot?.pnlPath
   ) {
     return (
-      <AlertApproveAmin variant='filled' severity='info'>
+      <AlertApproveAmin variant='filled' severity='warning'>
         {t('bot_waiting_admin_approval')}
       </AlertApproveAmin>
     );

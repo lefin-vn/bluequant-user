@@ -1,13 +1,14 @@
 'use client';
 
+import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
+import { AppGrid } from '@/components/Grid';
+import { AppPagination } from '@/components/Pagination';
 import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
-import { AppGrid } from '@/components/Grid';
-import { AppPagination } from '@/components/Pagination';
 import { FormSearchBots } from '@/components/form/FormSearchBot';
-import { BotStatus, GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
+import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
 import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
 import { getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
@@ -22,14 +23,11 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
-import { useEffect } from 'react';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { IThemeCustom } from '../theme/theme';
-import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { BotListByStatistic } from './BotListByPerformanceStatistics';
 import { BotListMobileHeader } from './BotListMobileHeader';
 import { BotListTopWrap } from './BotListTopWrap';
-import { IRequestStatus } from '@/dto/common.dto';
 
 const TextTitle = styled(Typography)(({ theme }) => ({
   marginBottom: 24,
@@ -51,8 +49,7 @@ export const BotListComponent = () => {
   const searchParamsSortBy = searchParams?.get('sortBy');
   const { handleChangePage, handleChangeSort, formik } = useFetchBotList({
     take: 12,
-    status: BotStatus.REGULAR,
-    jobSimulationStatus: IRequestStatus.SUCCESS,
+    isApproved: true,
     orderBy: searchParamsSortBy ? searchParamsSortBy : '',
   });
 
