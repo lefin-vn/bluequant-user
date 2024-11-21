@@ -1,7 +1,6 @@
 import { AppModal } from '@/components/modal/AppModal';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import {
-  Alert,
   Backdrop,
   Box,
   Checkbox,
@@ -14,25 +13,18 @@ import {
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useTranslations } from 'next-intl';
-import { AppSvgIcon } from '../icon/SvgIcon';
-import { IconArrowRightSvg } from '../svgs/IconArrowRight';
 
+import { ValidateApiKey } from '@/common/user/ValidateApiKey';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
-import { getBotListStart, getBotSlice } from '@/redux/slices/bot-slice';
-import {
-  getUsdtExchangeStart,
-  getWalletSlice,
-} from '@/redux/slices/wallet-slice';
+import { useIntlRouter } from '@/navigation';
+import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
 import { FormatUtil } from '@/utils/format';
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useState } from 'react';
 import { toast } from 'react-toastify';
 import { NavigationLink } from '../NavigationLink';
-import { useIntlRouter } from '@/navigation';
-import { useConnectExchange } from '@/hooks/fetch/use-connect-exchange';
-import AdbIcon from '@mui/icons-material/Adb';
 
 const LabelRental = styled('div')(({ theme }) => ({
   fontSize: 14,
@@ -129,13 +121,7 @@ export function ModalCopyBot({
   const router = useIntlRouter();
 
   const dispatch = useAppDispatch();
-  useConnectExchange();
 
-  useEffect(() => {
-    if (open && !isConnectExchange) {
-      dispatch(getUsdtExchangeStart());
-    }
-  }, [open]);
   const handleRental = async () => {
     try {
       setIsLoading(true);
@@ -226,6 +212,7 @@ export function ModalCopyBot({
         <MenuItem value={GetAlphaPStatisticsSort.topPrice}>DDD</MenuItem>
         <MenuItem value={GetAlphaPStatisticsSort.topGeneratedFee}>E</MenuItem>
       </Select> */}
+      <ValidateApiKey />
       <Stack justifyContent='space-between'>
         <LabelAmount>
           <b>{t('amount')}</b>
@@ -247,7 +234,7 @@ export function ModalCopyBot({
           ></PlaceholderUsdt>
         </Stack>
       </Box1>
-      <BoxFour>
+      {/* <BoxFour>
         <Stack alignItems='center' justifyContent='space-between'>
           <LabelThere style={{ fontWeight: 'bold', textAlign: 'center' }}>
             {t('there_is_no_api_available')}
@@ -259,7 +246,7 @@ export function ModalCopyBot({
             <AppSvgIcon width={24} height={24} icon={<IconArrowRightSvg />} />
           </Stack>
         </Stack>
-      </BoxFour>
+      </BoxFour> */}
       <div style={{ marginTop: 48 }}>
         <b>{t('performance_fee_val', { value: 20 })}</b>
         <div>({t('only_if_positive_returns')})</div>
@@ -317,11 +304,6 @@ export function ModalCopyBot({
         }
       ></FormControlLabel>
       <Box>
-        {!isConnectExchange && (
-          <Alert color='error' variant='filled' icon={<AdbIcon />}>
-            {t('error_connect_exchange')}
-          </Alert>
-        )}
         <Stack
           justifyContent='center'
           alignItems='center'
@@ -333,7 +315,7 @@ export function ModalCopyBot({
             className='custom'
             variant='contained'
             onClick={handleRental}
-            disabled={Number(amount) <= 0 || !checked}
+            disabled={Number(amount) <= 0 || !checked || !isConnectExchange}
           >
             {t('confirm_&_copy')}
           </ButtonConfirm>

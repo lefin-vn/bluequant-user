@@ -1,6 +1,5 @@
 import { AppModal } from '@/components/modal/AppModal';
 import {
-  Alert,
   Backdrop,
   Box,
   Checkbox,
@@ -15,9 +14,9 @@ import Typography from '@mui/material/Typography';
 import { useTranslations } from 'next-intl';
 
 import { BalanceLabelValue } from '@/common/info/BalanceLabelValue';
+import { ValidateApiKey } from '@/common/user/ValidateApiKey';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
-import { useConnectExchange } from '@/hooks/fetch/use-connect-exchange';
 import { getBotSlice, getBotTransactionStart } from '@/redux/slices/bot-slice';
 import {
   getUsdtExchangeStart,
@@ -26,9 +25,8 @@ import {
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
 import { FormatUtil } from '@/utils/format';
-import AdbIcon from '@mui/icons-material/Adb';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useState } from 'react';
 import { toast } from 'react-toastify';
 import { NavigationLink } from '../NavigationLink';
 
@@ -130,13 +128,6 @@ export function ModalRunBot({
       setAmount(undefined);
     }
   };
-  useConnectExchange();
-
-  useEffect(() => {
-    if (open && !isConnectExchange) {
-      dispatch(getUsdtExchangeStart());
-    }
-  }, [open]);
 
   return (
     <AppModal open={open} onClose={handleClose}>
@@ -156,6 +147,7 @@ export function ModalRunBot({
       >
         <b>{t('run_bot')}</b>
       </Typography>
+      <ValidateApiKey />
       <Stack justifyContent='space-between' flexDirection='column'>
         <BoxBotName>
           <LabelBotName>
@@ -253,11 +245,6 @@ export function ModalRunBot({
         }
       ></FormControlLabel>
       <Box>
-        {!isConnectExchange && (
-          <Alert color='error' variant='filled' icon={<AdbIcon />}>
-            {t('error_connect_exchange')}
-          </Alert>
-        )}
         <Stack
           justifyContent='center'
           alignItems='center'
@@ -269,7 +256,7 @@ export function ModalRunBot({
             className='custom'
             variant='contained'
             onClick={handleRunBot}
-            disabled={!checked}
+            disabled={!checked || !isConnectExchange}
           >
             {t('confirm')}
           </ButtonConfirm>
