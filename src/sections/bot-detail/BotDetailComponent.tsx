@@ -19,9 +19,7 @@ import {
 } from '@/dto/bot-dto/bot.enum';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
-import { botAuthRequest, botRequest } from '@/request/bot.request';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
-import { GenerateUtil } from '@/utils/generate';
 import {
   Backdrop,
   Box,
@@ -36,7 +34,6 @@ import {
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { Fragment, useContext, useState } from 'react';
-import { toast } from 'react-toastify';
 import { BotDetailAction } from './BotDetailAction';
 import { BotDetailAumChart } from './BotDetailAumChart';
 import { BotDetailFeesChart } from './BotDetailFeesChart';
@@ -72,19 +69,6 @@ export const BotDetailComponent = () => {
 
   const tabSearch = search?.get('bot_tab');
   const tab = BotTabName[tabSearch || ''] || BotTabName.CHART;
-  const handleEditBot = async (bot) => {
-    try {
-      setIsLoading(true);
-      await botAuthRequest.update(bot?.id, bot);
-      toast.success(GenerateUtil.UpdateSuccessMsg(t, 'temporary_bot'));
-      const response = await botRequest.getDetail(bot?.id as number);
-      setBot && setBot(response);
-      setIsLoading(false);
-    } catch (error: any) {
-      setIsLoading(false);
-      toast.error(error.data.message);
-    }
-  };
 
   const haveCopied = bot?.botUserStatistics?.find(
     (item) => item.userId === myProfile?.id

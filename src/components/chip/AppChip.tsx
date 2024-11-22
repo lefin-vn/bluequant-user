@@ -9,9 +9,15 @@ import {
   NetworkTxStatus,
   TransactionTableType,
 } from '@/dto/transaction-dto/transaction.enum';
-import { Chip, SxProps, styled } from '@mui/material';
+import { Chip, styled } from '@mui/material';
 
-export const defaultStyleChipStatus: SxProps = {};
+export const defaultStyleChipStatus: any = {
+  fontWeight: '600',
+  height: 'unset',
+  color: '#fff',
+  borderRadius: '6px',
+  padding: '1px 12px',
+};
 
 // Hàm tạo Chip tùy chỉnh dựa trên trạng thái
 const createStatusChip = (
@@ -19,13 +25,7 @@ const createStatusChip = (
   colorMap: Record<string, string>
 ) => {
   return styled(Chip)(({ theme }) => {
-    const styles = {
-      fontWeight: '600 ',
-      height: 'unset',
-      color: '#fff',
-      borderRadius: '6px',
-      padding: '1px 12px',
-    };
+    const styles = defaultStyleChipStatus;
 
     // Thêm kiểu nền cho từng trạng thái
     Object.keys(statusMap).forEach((key) => {
@@ -79,7 +79,7 @@ const userActionColors = {
   [BotTransactionAction.DEPOSIT]: '#0F8A6F',
 };
 
-export const ChipAlphaMarket = createStatusChip(AlphaStatus, alphaStatusColors);
+export const ChipAlphaStatus = createStatusChip(AlphaStatus, alphaStatusColors);
 
 export const ChipBotStatus = createStatusChip(BotStatus, botStatusColors);
 export const ChipBotApproveStatus = createStatusChip(
@@ -87,7 +87,7 @@ export const ChipBotApproveStatus = createStatusChip(
   BotApproveStatusColors
 );
 
-export const ChipAlphaStatus = createStatusChip(
+export const ChipNetworkTxStatus = createStatusChip(
   NetworkTxStatus,
   networkTxColors
 );

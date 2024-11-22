@@ -1,4 +1,5 @@
 import { AlphaListShare } from '@/common/alpha/AlphaListShare';
+import { NavigationLink } from '@/components/NavigationLink';
 import { AppToggle } from '@/components/toggle/AppToggle';
 import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
@@ -12,7 +13,6 @@ import {
   UserSubTabContainer,
 } from '../styles/user-component-style';
 import { AlphaHistory } from './AlphaHistory';
-import { NavigationLink } from '@/components/NavigationLink';
 
 export const UserAlpha = ({
   userInfo,
@@ -75,7 +75,7 @@ export const UserAlpha = ({
       <MainUserContentTab>
         {(alphaOwnerTab === IUserAlphaBtn.CREATED_ALPHA ||
           alphaOwnerTab === IUserAlphaBtn.OWNED_ALPHA) && (
-          <AlphaListShare params={query} tab={alphaOwnerTab} isOnProfile />
+          <AlphaListShare params={query} isOnProfile />
         )}
         {alphaOwnerTab === IUserAlphaBtn.ALPHA_HISTORY && (
           <AlphaHistory userInfo={userInfo} />

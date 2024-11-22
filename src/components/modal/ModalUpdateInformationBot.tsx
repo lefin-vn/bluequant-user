@@ -46,9 +46,11 @@ export function ModalUpdateInformationBot({
     name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')).max(50),
     description: Yup.string().max(200),
   });
+
   if (!open) {
     return <></>;
   }
+
   const handleSubmit = async (value) => {
     try {
       setIsLoading(true);
@@ -78,15 +80,12 @@ export function ModalUpdateInformationBot({
         <>
           <Stack justifyContent='center' alignItems='center' width={'100%'}>
             <Typography variant={'h6' as any}>{t('edit_bot')}</Typography>
-            {/* <CloseBtn onClick={onClose}>
-          <AppSvgIcon width={24} height={24} icon={<CloseSquareSvg />} />
-        </CloseBtn> */}
           </Stack>
           <Box mt={3}>
             <Formik
               initialValues={{
                 name: bot?.name,
-                description: bot?.description,
+                description: bot?.description || '',
               }}
               validationSchema={validationSchema}
               onSubmit={handleSubmit}

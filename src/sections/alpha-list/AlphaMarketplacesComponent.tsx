@@ -1,6 +1,7 @@
 'use client';
 
 import { AlphaListShare } from '@/common/alpha/AlphaListShare';
+import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import {
   AppContainer,
   ChildPaddingContainer,
@@ -9,13 +10,12 @@ import {
   AlphaStatus,
   GetAlphaPStatisticsSort,
 } from '@/dto/alpha-dto/alpha.enum';
+import { Sort } from '@/dto/common.dto';
 import { SxProps, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useSearchParams } from 'next/navigation';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { IThemeCustom } from '../theme/theme';
-import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
-import { Sort } from '@/dto/common.dto';
-import { useSearchParams } from 'next/navigation';
 
 const TextTitle = styled(Typography)(({ theme }) => ({
   marginBottom: 24,
@@ -44,7 +44,7 @@ export const AlphaMarketplacesComponent = () => {
           </TextTitle>
           <AlphaListShare
             params={{
-              // status: undefined,
+              status: AlphaStatus.APPROVE,
               page: 0,
               take: 12,
               orderBy: orderBy,
@@ -52,8 +52,9 @@ export const AlphaMarketplacesComponent = () => {
               creatorId: undefined,
               ownerId: undefined,
               isSelling: true,
-              // isMinted: true,
+              isMinted: true,
             }}
+            enableFilterStatus={false}
           />
         </ChildPaddingContainer>
       </AppContainer>

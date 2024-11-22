@@ -373,7 +373,7 @@ export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
                 >{`${dayjs(bot?.createdAt).format('MM-DD-YYYY')}`}</Typography>
               </Stack>
               <Typography variant={'body2' as any}>
-                {` ${bot?.description}`}
+                {bot?.description || ''}
               </Typography>
             </CardDarkGrey>
           </AppGrid>

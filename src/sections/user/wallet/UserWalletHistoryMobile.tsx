@@ -1,7 +1,7 @@
 import { AppPagination } from '@/components/Pagination';
 import { CardWhiteShadow } from '@/components/card/Card';
 import {
-  ChipAlphaStatus,
+  ChipNetworkTxStatus,
   ChipTransactionTableType,
 } from '@/components/chip/AppChip';
 import { AppTooltip } from '@/components/tooltip/AppTooltip';
@@ -21,7 +21,7 @@ const DividerWallet = styled(Divider)(({ theme }) => ({
   marginTop: 24,
   marginBottom: 24,
 }));
-const ChipStatus = styled(ChipAlphaStatus)(({ theme }) => ({
+const ChipStatus = styled(ChipNetworkTxStatus)(({ theme }) => ({
   borderRadius: '6px ',
   padding: '1px 12px',
 }));

@@ -1,9 +1,8 @@
-import { AppBackdrop } from '@/components/AppBackdrop';
 import { EmptyData } from '@/components/EmptyData';
 import { NavigationLink } from '@/components/NavigationLink';
 import { AppPagination } from '@/components/Pagination';
 import { CardWhiteShadow } from '@/components/card/Card';
-import { ChipAlphaStatus, UserActionChip } from '@/components/chip/AppChip';
+import { ChipNetworkTxStatus, UserActionChip } from '@/components/chip/AppChip';
 import { useFetchUserTransactionHistories } from '@/hooks/fetch/use-fetch-user-transaction-histories';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
@@ -117,7 +116,7 @@ export function UserActionHistories() {
                             </Typography>
                           </TableCell>
                           <TableCell>
-                            <ChipAlphaStatus
+                            <ChipNetworkTxStatus
                               label={row.status}
                               className={row.status}
                             />
