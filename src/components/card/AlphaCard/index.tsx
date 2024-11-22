@@ -5,6 +5,9 @@ import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import { GenerateUtil } from '@/utils/generate';
+import { Skeleton } from '@mui/material';
+import React from 'react';
+import LazyLoad from 'react-lazyload';
 import { AlphaBodyStatisticInfo } from './AlphaBodyStatisticInfo';
 import { AlphaStateInfoStack } from './AlphaStateInfoStack';
 import { AlphaTopInfo } from './AlphaTopInfo';
@@ -12,9 +15,6 @@ import { BottomStatus } from './BottomStatus';
 import { BuyInfoStack } from './BuyInfoStack';
 import { IAlphaCardProps } from './interface';
 import { StyleAlphaCard } from './style';
-import React from 'react';
-import LazyLoad from 'react-lazyload';
-import { Skeleton } from '@mui/material';
 export function AlphaCardComponent({
   alphaStatistic,
   alpha,
@@ -31,7 +31,6 @@ export function AlphaCardComponent({
   isMonthDataPnl = false,
 }: IAlphaCardProps) {
   const isRedMode = (alphaStatistic?.rOneYear as number) < 0;
-  console.log('re-render: ', alpha.id);
 
   const { myProfile } = useAppSelector(getUserSlice);
   const isOwner = GenerateUtil.isOwnerAlpha(myProfile?.id, alpha);

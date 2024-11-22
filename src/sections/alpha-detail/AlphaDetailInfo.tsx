@@ -5,7 +5,10 @@ import { AppGrid } from '@/components/Grid';
 import { NavigationLink } from '@/components/NavigationLink';
 import { DialogChangeAlphaAvatar } from '@/components/avatar/ChangeAlphaAvatar';
 import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
-import { ChipAlphaMarket } from '@/components/chip/AppChip';
+import {
+  ChipAlphaStatus,
+  defaultStyleChipStatus,
+} from '@/components/chip/AppChip';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { ModalMintAlpha } from '@/components/modal/ModalMintAlpha';
 import { ModalUpdateAlphaInfo } from '@/components/modal/ModalUpdateAlphaInfo';
@@ -27,6 +30,8 @@ import { GenerateUtil } from '@/utils/generate';
 import { HelperUtil } from '@/utils/helper';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
+import RemoveShoppingCartIcon from '@mui/icons-material/RemoveShoppingCart';
+import SellIcon from '@mui/icons-material/Sell';
 import {
   Avatar,
   Badge,
@@ -38,6 +43,7 @@ import {
   Typography,
   avatarClasses,
   boxClasses,
+  svgIconClasses,
   useMediaQuery,
 } from '@mui/material';
 import { Box, Stack } from '@mui/system';
@@ -168,16 +174,72 @@ export function AlphaDetailInfo() {
     handleClose: closeModalUpdateOnchain,
     handleOpen: openModalUpdateOnchain,
   } = useVisible();
+
   const { myProfile } = useAppSelector(getUserSlice);
   const { alpha, setAlpha } = useContext(ServerSideContext);
   const alphaStatistic = alpha?.alphaStatistic;
   const { handleFavoriteAlpha } = useFavoriteAlpha();
   const canEdit = HelperUtil.isOwnerAlpha(myProfile?.id, alpha as any);
+
   const isFavorite = useMemo(() => {
     return !alpha?.id
       ? false
       : (myProfile?.userFavorite?.alphaIds || []).includes(alpha?.id);
   }, [alpha?.id, myProfile?.userFavorite?.alphaIds]);
+
+  const AlphaName = (
+    <Typography variant={'h1' as any} fontSize={24} lineHeight='24px'>
+      {alpha?.name}
+    </Typography>
+  );
+
+  const ChipCreatorOwnerAlpha = (
+    <Stack direction='column'>
+      <Stack alignItems='center' mt={1.5}>
+        <Chip
+          label='Creator'
+          color='primary'
+          sx={{
+            '& .MuiChip-label': {
+              padding: '0 8px',
+            },
+            height: '20px',
+            fontSize: '12px',
+            marginRight: '5px',
+          }}
+        />
+        <UserAvatar
+          alpha={alpha}
+          myProfileId={myProfile?.id}
+          name={alpha?.creator?.name}
+          nameId={alpha?.creator?.id}
+        />
+      </Stack>
+      {alpha?.owner && (
+        <Stack alignItems='center' mt={1.5}>
+          <Chip
+            label='Owner'
+            color='warning'
+            sx={{
+              '& .MuiChip-label': {
+                padding: '0 11px',
+              },
+              height: '20px',
+              fontSize: '12px',
+              marginRight: '5px',
+            }}
+          />
+          <UserAvatar
+            alpha={alpha}
+            myProfileId={myProfile?.id}
+            name={alpha?.owner?.name}
+            nameId={alpha?.owner?.id}
+            isOwner={true}
+          />
+        </Stack>
+      )}
+    </Stack>
+  );
 
   return (
     <CardWhiteShadow sx={{ padding: 3 }}>
@@ -249,53 +311,8 @@ export function AlphaDetailInfo() {
               />
             </AppGrid>
             <AppGrid xs={12}>
-              <Typography variant={'h5' as any}>{alpha?.name}</Typography>
-
-              <Stack direction='column'>
-                <Stack alignItems='center' mt={1.5}>
-                  <Chip
-                    label='Creator'
-                    color='primary'
-                    sx={{
-                      '& .MuiChip-label': {
-                        padding: '0 8px',
-                      },
-                      height: '20px',
-                      fontSize: '12px',
-                      marginRight: '5px',
-                    }}
-                  />
-                  <UserAvatar
-                    alpha={alpha}
-                    myProfileId={myProfile?.id}
-                    name={alpha?.creator?.name}
-                    nameId={alpha?.creator?.id}
-                  />
-                </Stack>
-                {alpha?.owner && (
-                  <Stack alignItems='center' mt={1.5}>
-                    <Chip
-                      label='Owner'
-                      color='warning'
-                      sx={{
-                        '& .MuiChip-label': {
-                          padding: '0 11px',
-                        },
-                        height: '20px',
-                        fontSize: '12px',
-                        marginRight: '5px',
-                      }}
-                    />
-                    <UserAvatar
-                      alpha={alpha}
-                      myProfileId={myProfile?.id}
-                      name={alpha?.owner?.name}
-                      nameId={alpha?.owner?.id}
-                      isOwner={true}
-                    />
-                  </Stack>
-                )}
-              </Stack>
+              {AlphaName}
+              {ChipCreatorOwnerAlpha}
             </AppGrid>
           </AppGrid>
         ) : (
@@ -314,64 +331,29 @@ export function AlphaDetailInfo() {
         >
           <Hidden smDown>
             <AppGrid xs={4} sx={{ pl: 0 }}>
-              <Typography variant={'h4' as any}>{alpha?.name}</Typography>
-              <Stack direction='column'>
-                <Stack alignItems='center' mt={1.5}>
-                  <Chip
-                    label='Creator'
-                    color='primary'
-                    sx={{
-                      '& .MuiChip-label': {
-                        padding: '0 8px',
-                      },
-                      height: '20px',
-                      fontSize: '12px',
-                      marginRight: '5px',
-                    }}
-                  />
-                  <UserAvatar
-                    alpha={alpha}
-                    myProfileId={myProfile?.id}
-                    name={alpha?.creator?.name}
-                    nameId={alpha?.creator?.id}
-                  />
-                </Stack>
-                {alpha?.owner && (
-                  <Stack alignItems='center' mt={1.5}>
-                    <Chip
-                      label='Owner'
-                      color='warning'
-                      sx={{
-                        '& .MuiChip-label': {
-                          padding: '0 11px',
-                        },
-                        height: '20px',
-                        fontSize: '12px',
-                        marginRight: '5px',
-                      }}
-                    />
-                    <UserAvatar
-                      alpha={alpha}
-                      myProfileId={myProfile?.id}
-                      name={alpha?.owner?.name}
-                      nameId={alpha?.owner?.id}
-                      isOwner={true}
-                    />
-                  </Stack>
-                )}
-              </Stack>
-              <Stack
-                flexDirection={'row'}
-                gap={1}
-                alignItems={'center'}
-                mt={2}
-                flex={1}
-              >
-                <ChipAlphaMarket
-                  sx={{ padding: 1, width: '100%' }}
+              {AlphaName}
+              {ChipCreatorOwnerAlpha}
+              <Stack direction='row' mt={1.5} gap={1}>
+                <ChipAlphaStatus
+                  sx={{ width: 'max-content', padding: 0.5 }}
                   label={alpha?.status}
                   className={alpha?.status}
                 />
+                <Chip
+                  sx={{
+                    ...defaultStyleChipStatus,
+                    [`& > .${svgIconClasses.root}`]: {
+                      fontSize: 14,
+                    },
+                  }}
+                  label={alpha?.isSelling ? t('is_selling') : t('not_for_sale')}
+                  color={alpha?.isSelling ? 'primary' : 'warning'}
+                  icon={
+                    alpha?.isSelling ? <SellIcon /> : <RemoveShoppingCartIcon />
+                  }
+                />
+
+                {/* TO DO show is Selling status */}
               </Stack>
             </AppGrid>
           </Hidden>
@@ -499,7 +481,7 @@ export function AlphaDetailInfo() {
                 >{`${dayjs(alpha?.alphaStatistic?.createdAt).format('MM-DD-YYYY')}`}</Typography>
               </Stack>
               <Typography variant={'body2' as any}>
-                {`${alpha?.description}`}
+                {alpha?.description || ''}
               </Typography>
             </CardDarkGrey>
           </AppGrid>

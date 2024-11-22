@@ -114,12 +114,3 @@ export const CardAlphaGridShare = ({
     </AppGrid>
   );
 };
-
-// const areEqual = (prevProps, nextProps) => {
-//   return (
-//     prevProps.alphas === nextProps.alphas &&
-//     prevProps.alphasChecked === nextProps.alphasChecked
-//   );
-// };
-
-// export const CardAlphaGridShare = React.memo(CardAlphaGridShareLazy);

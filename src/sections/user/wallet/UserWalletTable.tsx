@@ -1,19 +1,18 @@
+import { UserAddress } from '@/common/user/UserAddress';
 import { EmptyData } from '@/components/EmptyData';
 import { AppPagination } from '@/components/Pagination';
 import {
-  ChipAlphaStatus,
+  ChipNetworkTxStatus,
   ChipTransactionTableType,
 } from '@/components/chip/AppChip';
-import { CopyIcon } from '@/components/icon/CopyIcon';
-import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import { NetworkTxStatus } from '@/dto/transaction-dto/transaction.enum';
 import { useFetchTransaction } from '@/hooks/fetch/use-fetch-transaction';
 import { getTransactionSlice } from '@/redux/slices/transaction-slice';
 import { useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
+import { WalletTransactionUtil } from '@/utils/walletTransaction';
 import {
-  Box,
   Paper,
   Stack,
   Table,
@@ -29,8 +28,6 @@ import { useTranslations } from 'next-intl';
 import React, { Fragment } from 'react';
 import { IThemeCustom } from '../../theme/theme';
 import { BtnEdit } from '../styles/user-investment-status-content-style';
-import { UserAddress } from '@/common/user/UserAddress';
-import { WalletTransactionUtil } from '@/utils/walletTransaction';
 
 const TitleTableCell = styled(TableCell)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2,
@@ -42,7 +39,7 @@ const TitleAmount = styled(TableCell)(({ theme }) => ({
   fontWeight: '600 !important',
 }));
 
-const ChipStatus = styled(ChipAlphaStatus)(({ theme }) => ({
+const ChipStatus = styled(ChipNetworkTxStatus)(({ theme }) => ({
   borderRadius: '6px ',
   padding: '1px 12px',
 }));

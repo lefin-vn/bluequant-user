@@ -2,7 +2,6 @@
 
 import { NavigationLink } from '@/components/NavigationLink';
 import { CardWhiteShadow } from '@/components/card/Card';
-import { ModalCopyBot } from '@/components/modal/ModalCopyBot';
 import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import {
   BotDto,
@@ -10,10 +9,9 @@ import {
   BotUserStatistics,
 } from '@/dto/bot-dto/bot-dto';
 import { BotStatus, BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
-import { useVisible } from '@/hooks/use-visible';
 import { useIntlRouter } from '@/navigation';
 import { getUserSlice } from '@/redux/slices/user-slice';
-import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
@@ -131,16 +129,10 @@ export function BotCard({
 }) {
   const t = useTranslations('index');
   const botStatistic = bot?.botStatistic as BotStatisticDto;
-  const {
-    open: visibleModalCopyBot,
-    handleOpen: openModalCopyBot,
-    handleClose: closeModalCopyBot,
-  } = useVisible();
 
   const isRedMode = Number(botStatistic?.rOneYear) < 0;
   const { myProfile } = useAppSelector(getUserSlice);
 
-  const dispatch = useAppDispatch();
   const router = useIntlRouter();
 
   const haveCopied = !!botUserStatistic;
@@ -266,12 +258,6 @@ export function BotCard({
       >
         {t('copy')}
       </Button>
-      <ModalCopyBot
-        totalAlpha={0}
-        open={visibleModalCopyBot}
-        handleClose={closeModalCopyBot}
-        bot={bot}
-      />
     </StyleBotCard>
   );
 }

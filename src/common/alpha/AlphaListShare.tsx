@@ -22,14 +22,14 @@ import { CardAlphaGridShare } from './CardAlphaGrid';
 
 export const AlphaListShare = ({
   params = {},
-  tab,
   isOnProfile,
   apiType = ALPHA_LIST_TYPE.SEARCH,
+  enableFilterStatus = true,
 }: {
   params?: GetAlphaListDto;
-  tab?: string;
   isOnProfile?: boolean;
   apiType?: ALPHA_LIST_TYPE;
+  enableFilterStatus?: boolean;
 }) => {
   const { alphaMarketplace, loadingGetAlphaList, paramsGetAlphaMarketplace } =
     useAppSelector(getAlphaSlice);
@@ -61,6 +61,7 @@ export const AlphaListShare = ({
           <AlphaListTopWrap
             {...alphaListHeaderProps}
             enableCheckSelectAlpha={false}
+            enableFilterStatus={enableFilterStatus}
           />
         </Hidden>
         {loadingGetAlphaList && <LinearProgress sx={{ marginBottom: 2 }} />}

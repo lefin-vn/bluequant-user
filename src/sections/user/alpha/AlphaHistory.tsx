@@ -1,6 +1,6 @@
 import { UserAddress } from '@/common/user/UserAddress';
 import { UserAvatarAddress } from '@/common/user/UserAvatarAddress';
-import { ChipAlphaStatus } from '@/components/chip/AppChip';
+import { ChipNetworkTxStatus } from '@/components/chip/AppChip';
 import { EmptyData } from '@/components/EmptyData';
 import { NavigationLink } from '@/components/NavigationLink';
 import { AppPagination } from '@/components/Pagination';
@@ -46,7 +46,7 @@ const TitleAmount = styled(TableCell)(({ theme }) => ({
   fontWeight: '600 !important',
 }));
 
-const ChipStatus = styled(ChipAlphaStatus)(({ theme }) => ({
+const ChipStatus = styled(ChipNetworkTxStatus)(({ theme }) => ({
   borderRadius: '6px ',
   padding: '1px 12px',
 }));

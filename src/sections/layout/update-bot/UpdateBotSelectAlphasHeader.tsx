@@ -44,7 +44,7 @@ export function UpdateBotSelectAlphasHeader({
       <Stack alignItems='center' justifyContent='space-between' spacing={2}>
         <Stack alignItems='center' spacing={2}>
           <ArrowBackIcon className='hv' onClick={onBack} />
-          <TextSelectAlpha component='div'>Edit Bot</TextSelectAlpha>
+          <TextSelectAlpha component='div'>{t('edit_bot')}</TextSelectAlpha>
         </Stack>
       </Stack>
       <AlphaListMobileHeader isFormBotProcess {...props} />

@@ -15,7 +15,6 @@ import {
   Typography,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
 
 export interface IAlphaListTopWarp {
   totalAlpha: number;
@@ -24,6 +23,7 @@ export interface IAlphaListTopWarp {
   isChecked?: boolean;
   enableSelectOwner?: boolean;
   enableCheckSelectAlpha?: boolean;
+  enableFilterStatus?: boolean;
   callBackSortSelect: (value: GetAlphaPStatisticsSort) => void;
   callbackChangeStatus?: (status: AlphaStatus) => void;
   callBackSelect?: (value: boolean) => void;
@@ -36,6 +36,7 @@ export function AlphaListTopWrap({
   isChecked = false,
   enableSelectOwner = false,
   enableCheckSelectAlpha = false,
+  enableFilterStatus = true,
   callbackChangeStatus,
   callBackSortSelect,
   callBackSelect,
@@ -69,7 +70,7 @@ export function AlphaListTopWrap({
           </Typography>
         </Box>
         <Stack spacing={2} alignItems='center'>
-          {callbackChangeStatus && (
+          {callbackChangeStatus && enableFilterStatus && (
             <>
               <Typography
                 variant={'body' as any}
