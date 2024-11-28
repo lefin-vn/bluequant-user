@@ -33,6 +33,7 @@ import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import RemoveShoppingCartIcon from '@mui/icons-material/RemoveShoppingCart';
 import SellIcon from '@mui/icons-material/Sell';
 import {
+  Alert,
   Avatar,
   Badge,
   Button,
@@ -51,6 +52,7 @@ import dayjs from 'dayjs';
 import { useTranslations } from 'next-intl';
 import { useContext, useMemo } from 'react';
 import { theme } from '../theme/theme';
+import { CustomTooltip } from '@/components/card/AlphaCard/CustomTooltip';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit ? (
@@ -334,24 +336,54 @@ export function AlphaDetailInfo() {
               {AlphaName}
               {ChipCreatorOwnerAlpha}
               <Stack direction='row' mt={1.5} gap={1}>
-                <ChipAlphaStatus
-                  sx={{ width: 'max-content', padding: 0.5 }}
-                  label={alpha?.status}
-                  className={alpha?.status}
-                />
-                <Chip
-                  sx={{
-                    ...defaultStyleChipStatus,
-                    [`& > .${svgIconClasses.root}`]: {
-                      fontSize: 14,
-                    },
-                  }}
-                  label={alpha?.isSelling ? t('is_selling') : t('not_for_sale')}
-                  color={alpha?.isSelling ? 'primary' : 'warning'}
-                  icon={
-                    alpha?.isSelling ? <SellIcon /> : <RemoveShoppingCartIcon />
+                {alpha?.status === AlphaStatus.PENDING ? (
+                  <CustomTooltip title='Alpha waiting for approve'>
+                    <ChipAlphaStatus
+                      sx={{
+                        width: 'max-content',
+                        padding: 0.5,
+                        cursor: 'pointer',
+                      }}
+                      label={alpha?.status}
+                      className={alpha?.status}
+                    />
+                  </CustomTooltip>
+                ) : (
+                  <ChipAlphaStatus
+                    sx={{ width: 'max-content', padding: 0.5 }}
+                    label={alpha?.status}
+                    className={alpha?.status}
+                  />
+                )}
+
+                <CustomTooltip
+                  title={
+                    alpha?.isSelling
+                      ? 'Currently being sold'
+                      : 'Please update the selling status'
                   }
-                />
+                >
+                  <Chip
+                    sx={{
+                      cursor: 'pointer',
+                      ...defaultStyleChipStatus,
+                      [`& > .${svgIconClasses.root}`]: {
+                        fontSize: 14,
+                      },
+                    }}
+                    label={
+                      alpha?.isSelling ? t('is_selling') : t('not_for_sale')
+                    }
+                    color={alpha?.isSelling ? 'primary' : 'warning'}
+                    icon={
+                      alpha?.isSelling ? (
+                        <SellIcon />
+                      ) : (
+                        <RemoveShoppingCartIcon />
+                      )
+                    }
+                  />
+                </CustomTooltip>
 
                 {/* TO DO show is Selling status */}
               </Stack>
@@ -485,6 +517,15 @@ export function AlphaDetailInfo() {
               </Typography>
             </CardDarkGrey>
           </AppGrid>
+          {!alpha?.tokenId && (
+            <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
+              <Alert severity='warning' sx={{ padding: '3px 16px' }}>
+                {!alpha?.price
+                  ? ' Please add the price of alpha before minting'
+                  : 'Alpha needs to be minted to trade on the market'}
+              </Alert>
+            </AppGrid>
+          )}
           {canEdit && (
             <>
               <Button
@@ -507,7 +548,10 @@ export function AlphaDetailInfo() {
                       variant='contained'
                       className='custom'
                       sx={{ width: '120px', marginLeft: '10px' }}
-                      disabled={alpha?.status !== AlphaStatus.APPROVE}
+                      disabled={
+                        alpha?.price == null ||
+                        alpha?.status !== AlphaStatus.APPROVE
+                      }
                       onClick={openModalMintAlpha}
                     >
                       {t('mint_alpha')}
