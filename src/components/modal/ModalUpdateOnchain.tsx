@@ -30,6 +30,7 @@ import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { ModalAlphaSuccessfully } from './ModalAlphaSuccessfully';
 import { useVisible } from '@/hooks/use-visible';
+import { AppModal } from './AppModal';
 
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -109,20 +110,8 @@ export const ModalUpdateOnchain = ({ open, handleClose, alpha, setAlpha }) => {
   }, [open]);
   return (
     <>
-      <Dialog
-        open={open}
-        keepMounted
-        onClose={handleClose}
-        aria-describedby='alert-dialog-slide-description'
-      >
-        <Box
-          sx={{
-            p: 0.5,
-            py: 0.5,
-            width: { xs: '100%', sm: 510 },
-            minHeight: { xs: 100, sm: 290 },
-          }}
-        >
+      <AppModal open={open} onClose={handleClose}>
+        <Box>
           {loading ? (
             <Box
               sx={{
@@ -239,7 +228,7 @@ export const ModalUpdateOnchain = ({ open, handleClose, alpha, setAlpha }) => {
             </>
           )}
         </Box>
-      </Dialog>
+      </AppModal>
       <ModalAlphaSuccessfully
         handleClose={closeModalUpdateOnChainSuccessfully}
         open={visibleModalUpdateOnChainSuccessfully}

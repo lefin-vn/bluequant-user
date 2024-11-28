@@ -34,6 +34,7 @@ import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { saveAs } from 'file-saver';
 import { fileUtil } from '@/utils/file';
+import { AppModal } from './AppModal';
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
   color: (theme as IThemeCustom).palette.body,
@@ -173,11 +174,9 @@ export const ModalUpdateAlphaInfo = ({
     }
   }, [open]);
   return (
-    <Dialog
+    <AppModal
       open={open}
-      keepMounted
       onClose={handleClose}
-      aria-describedby='alert-dialog-slide-description'
       sx={{
         '& .MuiPaper-root': {
           margin: {
@@ -186,14 +185,7 @@ export const ModalUpdateAlphaInfo = ({
         },
       }}
     >
-      <Box
-        sx={{
-          p: 0.5,
-          py: 0.5,
-          width: { xs: '100%', sm: 510 },
-          minHeight: { xs: 100, sm: 300 },
-        }}
-      >
+      <Box>
         {loading ? (
           <Box
             sx={{
@@ -515,6 +507,6 @@ export const ModalUpdateAlphaInfo = ({
           </>
         )}
       </Box>
-    </Dialog>
+    </AppModal>
   );
 };

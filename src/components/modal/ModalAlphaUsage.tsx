@@ -48,93 +48,85 @@ export const AlphaUsageModal = ({
   };
 
   return (
-    <AppModal onClose={onClose} open={visible} width={600}>
+    <AppModal onClose={onClose} open={visible} width={700}>
       <DialogTitle textAlign={'center'} sx={{ padding: 0 }}>
         <Typography variant='h5'>{t('alpha_usage')}</Typography>
       </DialogTitle>
-      <AppScroll
-        sx={{
-          maxHeight: '300px',
-          overflowY: 'auto',
-          paddingRight: '16px',
-          marginTop: '16px',
-        }}
-      >
-        <Table aria-label='simple table' sx={{ borderCollapse: 'collapse' }}>
-          <TableHead sx={{ marginBottom: '16px !important' }}>
-            <TableRow sx={{ borderBottom: 'none !important' }}>
-              <TableCell width={'50%'}>{t('bot_name')}</TableCell>
-              <TableCell sx={{ textAlign: 'center' }}>
-                <Stack>
-                  <Typography variant={'sub' as any} component='span'>
-                    {t('aum_usdt')}
-                  </Typography>
-                  <SwapArrow />
-                </Stack>
-              </TableCell>
-              <TableCell sx={{ textAlign: 'center' }}>{t('usage')}</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {React.Children.toArray(
-              data?.map((row) => (
-                <TableRow>
-                  <TableCell sx={{ borderBottom: 'none' }}>
-                    <Stack alignItems='flex-start'>
-                      <BotAvatarName bot={row} />
-                    </Stack>
-                  </TableCell>
 
-                  <TableCell sx={{ borderBottom: 'none' }}>
-                    <Stack alignItems='center' justifyContent='center'>
-                      <Typography
-                        sx={{
-                          textAlign: 'center',
-                          fontSize: '15px',
-                          fontWeight: '600 !important',
-                          maxWidth: '100px',
-                          cursor: 'pointer',
-                        }}
-                        className='ellipsis'
-                      >
-                        {row?.aum ? `${FormatUtil.formatCurrency(row.aum)}` : 0}
-                      </Typography>
-                      <span
-                        style={{
-                          color: 'rgb(0 0 0 / 77%)',
-                          fontWeight: 'normal',
-                          marginLeft: '3px',
-                        }}
-                      >
-                        $
-                      </span>
-                    </Stack>
-                  </TableCell>
-                  <TableCell sx={{ borderBottom: 'none' }}>
+      <Table aria-label='simple table' sx={{ borderCollapse: 'collapse' }}>
+        <TableHead sx={{ marginBottom: '16px !important' }}>
+          <TableRow sx={{ borderBottom: 'none !important' }}>
+            <TableCell width={'50%'}>{t('bot_name')}</TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>
+              <Stack>
+                <Typography variant={'sub' as any} component='span'>
+                  {t('aum_usdt')}
+                </Typography>
+                <SwapArrow />
+              </Stack>
+            </TableCell>
+            <TableCell sx={{ textAlign: 'center' }}>{t('usage')}</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {React.Children.toArray(
+            data?.map((row) => (
+              <TableRow>
+                <TableCell sx={{ borderBottom: 'none' }}>
+                  <Stack alignItems='flex-start'>
+                    <BotAvatarName bot={row} />
+                  </Stack>
+                </TableCell>
+
+                <TableCell sx={{ borderBottom: 'none' }}>
+                  <Stack alignItems='center' justifyContent='center'>
                     <Typography
                       sx={{
                         textAlign: 'center',
                         fontSize: '15px',
-                        fontWeight: '600',
+                        fontWeight: '600 !important',
+                        maxWidth: '100px',
+                        cursor: 'pointer',
+                      }}
+                      className='ellipsis'
+                    >
+                      {row?.aum ? `${FormatUtil.formatCurrency(row.aum)}` : 0}
+                    </Typography>
+                    <span
+                      style={{
+                        color: 'rgb(0 0 0 / 77%)',
+                        fontWeight: 'normal',
+                        marginLeft: '3px',
                       }}
                     >
-                      {`${row.value}%`}
-                    </Typography>
-                  </TableCell>
-                </TableRow>
-              ))
-            )}
-          </TableBody>
-        </Table>
-        {loading && <SkeletonComponent />}
-        {loadMore && (
-          <Stack alignItems='center' justifyContent='center'>
-            <Button onClick={handleLoadMore} disabled={loading}>
-              {loading ? 'Loading...' : 'Load More'}
-            </Button>
-          </Stack>
-        )}
-      </AppScroll>
+                      $
+                    </span>
+                  </Stack>
+                </TableCell>
+                <TableCell sx={{ borderBottom: 'none' }}>
+                  <Typography
+                    sx={{
+                      textAlign: 'center',
+                      fontSize: '15px',
+                      fontWeight: '600',
+                    }}
+                  >
+                    {`${row.value}%`}
+                  </Typography>
+                </TableCell>
+              </TableRow>
+            ))
+          )}
+        </TableBody>
+      </Table>
+      {loading && <SkeletonComponent />}
+      {loadMore && (
+        <Stack alignItems='center' justifyContent='center'>
+          <Button onClick={handleLoadMore} disabled={loading}>
+            {loading ? 'Loading...' : 'Load More'}
+          </Button>
+        </Stack>
+      )}
     </AppModal>
   );
 };
