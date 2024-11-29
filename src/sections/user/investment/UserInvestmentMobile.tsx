@@ -19,6 +19,7 @@ import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
 import {
+  Avatar,
   Box,
   MenuItem,
   Select,
@@ -51,6 +52,7 @@ import {
 import { RenderStatusContent } from './UserInvestmentStatusContent';
 import { BinanceBalance } from '../history/BinanceBalance';
 import { CustomTooltip } from '@/components/card/AlphaCard/CustomTooltip';
+import { NavigationLink } from '@/components/NavigationLink';
 
 const LabelLastSevenDay = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.title2Semi,
@@ -234,47 +236,49 @@ export function UserInvestmentMobile({
                       flexDirection='column'
                       justifyContent='space-between'
                     >
-                      <Typography variant={'body2Semi' as any} component='span'>
-                        {item.bot?.name}
-                      </Typography>
-                      <AppTooltip title={t('last_run')}>
+                      <NavigationLink
+                        href={`/bot/${item?.bot?.id}`}
+                        style={{
+                          textDecoration: 'none',
+                          color: 'unset',
+                        }}
+                      >
+                        <Stack spacing={2} alignItems={'center'}>
+                          <Avatar
+                            src={
+                              GenerateUtil.url(item?.bot?.avatar) ||
+                              Constants.defaultAlphaImage
+                            }
+                            sx={{
+                              width: 25,
+                              height: 25,
+                            }}
+                            alt='robot avatar'
+                          />
+                          <Typography
+                            variant={'body2Semi' as any}
+                            component='span'
+                          >
+                            {item.bot?.name}
+                          </Typography>
+                        </Stack>
+                      </NavigationLink>
+
+                      <Stack alignItems='center'>
+                        <Typography
+                          sx={{ fontSize: '15px', marginRight: '5px' }}
+                        >
+                          {t('last_run')}:
+                        </Typography>
                         <Typography variant={'body2' as any} component='span'>
                           {`${FormatUtil.formatDate(
                             item.lastDateRun,
                             Constants.formatDateTime
                           )}`}
                         </Typography>
-                      </AppTooltip>
+                      </Stack>
                     </Stack>
                     <Stack gap={1} flexDirection='column'>
-                      <Stack>
-                        <TitleAmount
-                          sx={{ marginRight: '6px' }}
-                        >{`(USDT) ${item.totalDeposit}`}</TitleAmount>
-
-                        <CustomTooltip title='Amount used'>
-                          <Typography
-                            sx={{
-                              cursor: 'pointer',
-                              fontSize: '14px',
-                              color: 'purple',
-                              fontWeight: 600,
-                            }}
-                          >
-                            {`${FormatUtil.formatCurrency(18000, 0)} `}
-                          </Typography>
-                        </CustomTooltip>
-
-                        <span
-                          style={{
-                            color: 'rgb(69,100,132)',
-                            fontSize: '14px',
-                            marginLeft: '5px',
-                          }}
-                        >
-                          {`(60%)`}
-                        </span>
-                      </Stack>
                       <Stack justifyContent='flex-end'>
                         <ChipStatus
                           label={item.status}
@@ -283,21 +287,68 @@ export function UserInvestmentMobile({
                       </Stack>
                     </Stack>
                   </Stack>
-                  <AppTooltip title={t('last_7_days')}>
-                    <LabelLastSevenDay
-                      variant={'body2' as any}
-                      component='div'
-                      color={
-                        Number(item.lastSevenDays) < 0 ? '#D2311B' : '#0F8A6F'
-                      }
-                    >
-                      {Number(item.lastSevenDays) < 0
-                        ? `-${Math.abs(Number(item.lastSevenDays || 0))}%`
-                        : `+${Math.abs(Number(item.lastSevenDays || 0))}%`}
-                    </LabelLastSevenDay>
-                  </AppTooltip>
+                  <Stack flexDirection='column'>
+                    <Stack>
+                      <Typography sx={{ fontSize: '15px', marginRight: '4px' }}>
+                        {`${t('investment')} (USDT)`}:
+                      </Typography>
+                      <TitleAmount
+                        sx={{ marginRight: '6px', color: '#1976d2' }}
+                      >{` ${item.totalDeposit}`}</TitleAmount>
+                    </Stack>
+                    <Stack>
+                      <CustomTooltip title='Amount of investment used (USDT)'>
+                        <Typography
+                          sx={{
+                            fontSize: '15px',
+                            marginRight: '4px',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          {`AOIU (USDT)`}:
+                        </Typography>
+                      </CustomTooltip>
+
+                      <Typography
+                        sx={{
+                          cursor: 'pointer',
+                          fontSize: '14px',
+                          color: 'purple',
+                          fontWeight: 600,
+                        }}
+                      >
+                        {`${FormatUtil.formatCurrency(18000, 0)} `}
+                      </Typography>
+
+                      <span
+                        style={{
+                          color: 'rgb(69,100,132)',
+                          fontSize: '15px',
+                          marginLeft: '5px',
+                        }}
+                      >
+                        {`(60%)`}
+                      </span>
+                    </Stack>
+                    <Stack alignItems='center' sx={{ height: '22px' }}>
+                      <Typography sx={{ fontSize: '15px', marginRight: '5px' }}>
+                        {t('last_7_days')}:
+                      </Typography>
+                      <LabelLastSevenDay
+                        variant={'body2' as any}
+                        component='div'
+                        color={
+                          Number(item.lastSevenDays) < 0 ? '#D2311B' : '#0F8A6F'
+                        }
+                      >
+                        {Number(item.lastSevenDays) < 0
+                          ? `-${Math.abs(Number(item.lastSevenDays || 0))}%`
+                          : `+${Math.abs(Number(item.lastSevenDays || 0))}%`}
+                      </LabelLastSevenDay>
+                    </Stack>
+                  </Stack>
                   {isMyProfile && (
-                    <Stack gap={1.2}>
+                    <Stack gap={1.2} mt={1}>
                       <RenderStatusContent
                         status={item.status}
                         t={t}
