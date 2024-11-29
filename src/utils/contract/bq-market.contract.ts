@@ -9,6 +9,10 @@ export class BQMarketContract extends ContractService {
     super(library, contractAddress, ABI);
   }
 
+  public alphaMarketMap = async (tokenId: number): Promise<any> => {
+    return await this.instance.alphaMarketMap(tokenId);
+  };
+
   public updateAlphaMarket = async (
     tokenId: number,
     isSelling: boolean,

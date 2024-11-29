@@ -278,6 +278,7 @@
     "approval": "Approval",
     "created": "Created",
     "reject": "Reject",
+    "wait_loading": "wait for loading data",
     "wait_accept_transaction": "accept your transaction",
     "confirm_accept_transaction": "wait for transaction confirmation",
     "wait_update_alpha": "wait for update alpha",
@@ -355,6 +356,7 @@
     "invest_more": "Invest More",
     "since_trading": "Since Trading",
     "return_from_trading": "Return from trading",
+    "view_on_metamask": "View On Metamask",
     "go_to_login": "Go to login page",
     "please_wait_a_moment": "Please wait a moment",
     "save_to_the_bot_as_temporary": "Save to the bot as temporary",
@@ -391,6 +393,11 @@
     "warning_max_temporary": "You reach limit create bot temporary",
     "avatar": "Avatar",
     "bot_waiting_admin_approval": "Bot is currently waiting for admin approval. You can perform copy action immediately after that.",
-    "please_submit_bot": "Please proceed to submit bot"
+    "please_submit_bot": "Please proceed to submit bot",
+    "total_balance": "Total Balance",
+    "total_used": "Total used",
+    "total_pnl": "Total PNL",
+    "backtest_alpha_in_process": "Your backtest request is being processed. The system will complete it as soon as possible. Please check back later to view the performance statistics charts of the alpha",
+    "error_not_enough_balance_buy_alpha": "Insufficient funds in the account for buy this alpha"
   }
 }

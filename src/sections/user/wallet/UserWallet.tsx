@@ -11,6 +11,7 @@ import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { FormatUtil } from '@/utils/format';
 import {
   Box,
+  Button,
   Divider,
   Hidden,
   SelectChangeEvent,
@@ -22,7 +23,7 @@ import {
   useMediaQuery,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { IThemeCustom } from '../../theme/theme';
 import { MainUserContentTab } from '../styles/user-component-style';
 import { TransactionSelectStatus } from './TransactionSelectStatus';
@@ -125,34 +126,66 @@ export function UserWallet({
     });
   };
 
+  const addBuyToken = async () => {
+    try {
+      // wasAdded is a boolean. Like any RPC method, an error may be thrown.
+      await (window as any).ethereum.request({
+        method: 'wallet_watchAsset',
+        params: {
+          type: 'ERC20', // Initially only supports ERC20, but eventually more!
+          options: {
+            address: process.env.NEXT_PUBLIC_ERC20_TOKEN_ADDRESS, // The address that the token is at.
+            image: process.env.NEXT_PUBLIC_ERC20_TOKEN_URL, // A string url of the token logo
+          },
+        },
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   return (
     <MainUserContentTab>
       <WalletContainer maxWidth='xl'>
         <AppGrid container spacing={1}>
           <AppGrid xs={12}>
             <CardWhiteShadow height='100%'>
-              <Stack gap={1} alignItems='center' p={0.4}>
-                <LabelAmount variant={'body' as any} component='span'>
-                  {t('total_amount')}
-                </LabelAmount>
-                <BoxTotal>
-                  <AppSvgIcon
-                    width={20}
-                    height={18}
-                    icon={<UserWalletMetamask />}
-                  />
-                  <Divider orientation='vertical' flexItem />
-                  <Typography
-                    variant={isSmDown ? 'h5' : ('h2' as any)}
-                    component='span'
-                  >
-                    <span style={{ color: '#1976d2' }}>
-                      {FormatUtil.formatCurrency(usdtBalance, 0)}
-                    </span>
-                    {isSmDown && <br />}
-                    <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
-                  </Typography>
-                </BoxTotal>
+              <Stack
+                gap={1}
+                alignItems='center'
+                justifyContent='space-between'
+                width='100%'
+              >
+                <Stack alignItems='center' p={0.4} gap={1}>
+                  <LabelAmount variant={'body' as any} component='span'>
+                    {t('total_amount')}
+                  </LabelAmount>
+                  <BoxTotal>
+                    <AppSvgIcon
+                      width={20}
+                      height={18}
+                      icon={<UserWalletMetamask />}
+                    />
+                    <Divider orientation='vertical' flexItem />
+                    <Typography
+                      variant={isSmDown ? 'h5' : ('h3' as any)}
+                      component='span'
+                    >
+                      <span style={{ color: '#1976d2' }}>
+                        {FormatUtil.formatCurrency(usdtBalance, 0)}
+                      </span>
+                      {isSmDown && <br />}
+                      <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
+                    </Typography>
+                  </BoxTotal>
+                </Stack>
+                <Button
+                  variant='contained'
+                  className='custom'
+                  onClick={addBuyToken}
+                >
+                  {t('view_on_metamask')}
+                </Button>
               </Stack>
             </CardWhiteShadow>
           </AppGrid>

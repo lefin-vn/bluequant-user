@@ -31,6 +31,7 @@ import { AppGrid } from '../../components/Grid';
 import { BotPnlChart } from '../../components/chart/BotPnlChart';
 import { IThemeCustom } from '../theme/theme';
 import { IconFavoriteBot } from './IconFarvoiteBot';
+import { IAppStatus } from '@/dto/common.dto';
 
 const StyleBotCard = styled(CardWhiteShadow)(({ theme }) => ({
   height: '100%',
@@ -143,6 +144,10 @@ export function BotCard({
     ? botUserStatistic?.status || BotTransactionStatus.STOPPED
     : botUserStatistic?.status;
 
+  const enableCopy =
+    bot.status === BotStatus.REGULAR &&
+    bot.approveStatus === IAppStatus.APPROVED;
+
   return (
     <StyleBotCard className='cm-hv-card'>
       <Stack justifyContent='space-between'>
@@ -243,21 +248,23 @@ export function BotCard({
         dataFilePath={bot.pnlPath}
         id={bot.id}
         dob={bot.dob}
-      />{' '}
-      <Button
-        sx={{
-          height: 32,
-          display: 'block',
-          width: '80%',
-          margin: 'auto',
-          mt: 1.5,
-        }}
-        className='custom'
-        variant='contained'
-        onClick={() => router.push(`/bot/${bot?.id}`)}
-      >
-        {t('copy')}
-      </Button>
+      />
+      {enableCopy && (
+        <Button
+          sx={{
+            height: 32,
+            display: 'block',
+            width: '80%',
+            margin: 'auto',
+            mt: 1.5,
+          }}
+          className='custom'
+          variant='contained'
+          onClick={() => router.push(`/bot/${bot?.id}`)}
+        >
+          {t('copy')}
+        </Button>
+      )}
     </StyleBotCard>
   );
 }

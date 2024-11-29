@@ -52,6 +52,7 @@ export function BotDetailAumChart({ bot }: Props) {
         bot.id as number,
         requestParams
       );
+      console.log('data: ', data);
       const fillMissingDays = ChartUtils.fillMissingDays(data);
       setChartData(fillMissingDays);
       const chartDataConvert = extractChartData(fillMissingDays, iTime);

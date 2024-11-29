@@ -52,6 +52,7 @@ export const AlphaDetailUsage = () => {
     setLoading: setLoadingAlphaUsage,
     loading: loadingAlphaUsage,
   } = useAlphaUsage(alpha?.id as number);
+
   return (
     <CardWhiteShadow sx={{ padding: 2 }}>
       <Typography variant={'body' as any}>{t('alpha_usage')}</Typography>

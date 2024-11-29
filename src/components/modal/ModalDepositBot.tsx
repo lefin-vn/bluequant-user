@@ -19,9 +19,9 @@ import {
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
-import { Avatar, Box, Stack, styled, Typography } from '@mui/material';
+import { Avatar, Box, Stack, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useState } from 'react';
 import { toast } from 'react-toastify';
 import { AppBackdrop } from '../AppBackdrop';
 import { UserPnlChart } from '../chart/UserPnlChart';
@@ -86,19 +86,11 @@ export const ModalDepositBot = ({
   return (
     <AppModal open={open} onClose={handleClose} width={800}>
       <AppBackdrop isLoading={isLoading} />
-
       <Typography variant={'h5' as any} component='p' align='center' id='title'>
         {t('adjust_investment')}
       </Typography>
-      <ValidateApiKey />
-      <Box
-        sx={{
-          maxHeight: 'calc(100vh - 200px)',
-          overflow: 'auto',
-          paddingX: 2,
-          mt: 2,
-        }}
-      >
+      <Box className='main-modal-content'>
+        <ValidateApiKey />
         <Stack flexDirection='column' gap={3}>
           <BoxBotName spacing={2}>
             <Avatar
