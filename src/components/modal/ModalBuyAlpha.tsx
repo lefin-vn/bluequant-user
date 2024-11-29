@@ -303,7 +303,7 @@ export function ModalBuyAlpha({
                 <Button sx={{ width: 110 }} onClick={handleClose}>
                   {t('cancel')}
                 </Button>
-                {errorLoadData && (
+                {!errorLoadData && (
                   <Button
                     sx={{ width: 110 }}
                     className='custom'
