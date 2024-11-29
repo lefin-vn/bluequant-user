@@ -17,6 +17,7 @@ import { useTranslations } from 'next-intl';
 
 import { BalanceLabelValue } from '@/common/info/BalanceLabelValue';
 import { PercentValue } from '@/common/info/PercentValue';
+import { ValidateApiKey } from '@/common/user/ValidateApiKey';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
@@ -35,7 +36,6 @@ import { useContext, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { AppSvgIcon } from '../icon/SvgIcon';
 import { Info24Svg } from '../svgs/Info24';
-import { ValidateApiKey } from '@/common/user/ValidateApiKey';
 
 const BoxBotName = styled(Stack)(({ theme }) => ({
   width: '100%',
@@ -47,10 +47,6 @@ const BoxBotName = styled(Stack)(({ theme }) => ({
 const LabelBotName = styled('div')(({ theme }) => ({
   fontSize: 20,
   alignSelf: 'center',
-}));
-const LabelBalance = styled('div')(({ theme }) => ({
-  fontSize: 14,
-  marginTop: 24,
 }));
 
 const ButtonBack = styled(Button)(({ theme }) => ({
@@ -161,113 +157,115 @@ export function ModalStopBot({
 
   return (
     <AppModal open={open} onClose={handleClose} width={600}>
-      <Backdrop
-        sx={{ color: '#fff', zIndex: (theme) => theme.zIndex.drawer + 1 }}
-        open={isLoading}
-      >
-        <Stack justifyContent='center' alignItems='center' height='100vh'>
-          <CircularProgress />
-        </Stack>
-      </Backdrop>
-      <ValidateApiKey />
-      <Typography
-        id='title'
-        variant='h5'
-        component='h1'
-        style={{ textAlign: 'center' }}
-      >
-        <BoxBotName spacing={2}>
-          <Avatar
-            src={GenerateUtil.url(bot?.avatar) || Constants.defaultAlphaImage}
-            sx={{
-              width: 38,
-              height: 38,
-            }}
-            alt='robot avatar'
-          />
-          <LabelBotName>
-            <b>{bot?.name}</b>
-          </LabelBotName>
-        </BoxBotName>
-      </Typography>
-
-      <Stack
-        flexDirection={'column'}
-        gap={2}
-        overflow={'auto'}
-        maxHeight={'80vh'}
-        mt={2}
-      >
-        <BalanceLabelValue
-          balance={totalInvest}
-          label={t('total_investment')}
-          fontSizeLabel={18}
-          fontSize={22}
-          sx={{
-            justifyContent: 'space-between',
-          }}
-        />
-        <PercentValue
-          sx={{
-            justifyContent: 'space-between',
-            mt: 2,
-          }}
-          label={t('estimated_profit')}
-          value={botProfit?.profit || 0}
-          fontSizeLabel={14}
-          fontSize={18}
-          type='USDT'
-        />
-        <PercentValue
-          sx={{
-            justifyContent: 'space-between',
-          }}
-          label={t('profit_rate')}
-          value={botProfit?.profitRate || 0}
-          fontSizeLabel={14}
-          fontSize={18}
-        />
-        <Stack gap={1} alignItems={'center'} justifyContent={'space-between'}>
-          <Stack alignItems={'center'}>
-            <Typography
-              component='span'
+      <Box className='main-content-modal'>
+        <Backdrop
+          sx={{ color: '#fff', zIndex: (theme) => theme.zIndex.drawer + 1 }}
+          open={isLoading}
+        >
+          <Stack justifyContent='center' alignItems='center' height='100vh'>
+            <CircularProgress />
+          </Stack>
+        </Backdrop>
+        <ValidateApiKey />
+        <Typography
+          id='title'
+          variant='h5'
+          component='h1'
+          style={{ textAlign: 'center' }}
+        >
+          <BoxBotName spacing={2}>
+            <Avatar
+              src={GenerateUtil.url(bot?.avatar) || Constants.defaultAlphaImage}
               sx={{
-                fontSize: 14,
-                mr: 1,
+                width: 38,
+                height: 38,
+              }}
+              alt='robot avatar'
+            />
+            <LabelBotName>
+              <b>{bot?.name}</b>
+            </LabelBotName>
+          </BoxBotName>
+        </Typography>
+
+        <Stack
+          flexDirection={'column'}
+          gap={2}
+          overflow={'auto'}
+          maxHeight={'80vh'}
+          mt={2}
+        >
+          <BalanceLabelValue
+            balance={totalInvest}
+            label={t('total_investment')}
+            fontSizeLabel={18}
+            fontSize={22}
+            sx={{
+              justifyContent: 'space-between',
+            }}
+          />
+          <PercentValue
+            sx={{
+              justifyContent: 'space-between',
+              mt: 2,
+            }}
+            label={t('estimated_profit')}
+            value={botProfit?.profit || 0}
+            fontSizeLabel={14}
+            fontSize={18}
+            type='USDT'
+          />
+          <PercentValue
+            sx={{
+              justifyContent: 'space-between',
+            }}
+            label={t('profit_rate')}
+            value={botProfit?.profitRate || 0}
+            fontSizeLabel={14}
+            fontSize={18}
+          />
+          <Stack gap={1} alignItems={'center'} justifyContent={'space-between'}>
+            <Stack alignItems={'center'}>
+              <Typography
+                component='span'
+                sx={{
+                  fontSize: 14,
+                  mr: 1,
+                }}
+              >
+                {t('total_transaction_fees')}
+              </Typography>
+              <AppSvgIcon
+                onClick={OpenDrawer}
+                height={24}
+                width={24}
+                icon={<Info24Svg />}
+              />
+            </Stack>
+            <Typography
+              sx={{
+                fontWeight: 700,
+                fontSize: 18,
+                color: 'rgb(25,118,210)',
               }}
             >
-              {t('total_transaction_fees')}
+              {`${FormatUtil.formatCurrency(botProfit?.totalFee, 0, 2)} `}
+              <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
             </Typography>
-            <AppSvgIcon
-              onClick={OpenDrawer}
-              height={24}
-              width={24}
-              icon={<Info24Svg />}
-            />
           </Stack>
-          <Typography
-            sx={{
-              fontWeight: 700,
-              fontSize: 18,
-              color: 'rgb(25,118,210)',
-            }}
-          >
-            {`${FormatUtil.formatCurrency(botProfit?.totalFee, 0, 2)} `}
-            <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
-          </Typography>
-        </Stack>
 
-        <Divider />
-        <BalanceLabelValue
-          sx={{
-            justifyContent: 'space-between',
-          }}
-          label={t('total')}
-          balance={botProfit?.total || 0}
-          fontSizeLabel={18}
-          fontSize={22}
-        />
-      </Stack>
+          <Divider />
+          <BalanceLabelValue
+            sx={{
+              justifyContent: 'space-between',
+            }}
+            label={t('total')}
+            balance={botProfit?.total || 0}
+            fontSizeLabel={18}
+            fontSize={22}
+          />
+        </Stack>
+      </Box>
       <Stack
         justifyContent='center'
         alignItems='center'
@@ -284,7 +282,6 @@ export function ModalStopBot({
           {t('stop')}
         </ButtonConfirm>
       </Stack>
-
       <PopoverInfoAnchor
         id={id}
         className='over-header'

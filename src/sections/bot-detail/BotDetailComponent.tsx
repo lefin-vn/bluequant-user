@@ -21,11 +21,8 @@ import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
 import {
-  Backdrop,
   Box,
-  CircularProgress,
   Hidden,
-  Stack,
   Theme,
   Typography,
   styled,
@@ -33,7 +30,7 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
-import { Fragment, useContext, useState } from 'react';
+import { Fragment, useContext } from 'react';
 import { BotDetailAction } from './BotDetailAction';
 import { BotDetailAumChart } from './BotDetailAumChart';
 import { BotDetailFeesChart } from './BotDetailFeesChart';
@@ -57,8 +54,7 @@ const MainBacktestProcess = styled(CardWhiteShadow)(({ theme }) => ({
 // #RESPONSIVE
 export const BotDetailComponent = () => {
   const t = useTranslations('index');
-  const { bot, setBot } = useContext(ServerSideContext);
-  const [isLoading, setIsLoading] = useState(false);
+  const { bot } = useContext(ServerSideContext);
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
@@ -111,57 +107,28 @@ export const BotDetailComponent = () => {
 
   return (
     <DefaultLayout>
-      <Backdrop
+      {/* <Backdrop
         sx={{ color: '#fff', zIndex: (theme) => theme.zIndex.drawer + 1 }}
         open={isLoading}
       >
         <Stack justifyContent='center' alignItems='center' height='100vh'>
           <CircularProgress />
         </Stack>
-      </Backdrop>
+      </Backdrop> */}
       <Box>
         <Hidden smDown>
           <BreadCrumbsNav />
         </Hidden>
-        <AppContainer sx={{ pt: isSmDown ? 2 : 10, pb: 20 }} maxWidth='xl'>
-          <ChildPaddingContainer>
-            <BotDetailInfo bot={bot} />
-            <AppGrid container sx={{ pt: 3 }} columnSpacing={1}>
-              <Hidden smUp>
-                <AppGrid xs={12}>
-                  <BotDetailStats />
-                </AppGrid>
-                <AppGrid xs={12} sx={{ pt: 1 }}>
-                  <BotDetailAction
-                    action={
-                      !!haveCopied || isCreatedBot
-                        ? botAction
-                        : BotAction.COPY_BOT
-                    }
-                    bot={bot as BotDto}
-                    isCreatedBot={isCreatedBot}
-                    myBotTransaction={haveCopied as BotUserStatistics}
-                  />
-                </AppGrid>
-              </Hidden>
-              <AppGrid xs={12} sm={8} sx={{ ...(isSmDown && { pt: 3 }) }}>
-                <BotDetailTab />
-                <Box pt={1} pb={{ xs: 0, sm: 20 }}>
-                  {tab === BotTabName.CHART && renderChartContent()}
-
-                  {tab === BotTabName.BOT_STRUCTURE && (
-                    <BotDetailStructure
-                      bot={bot}
-                      isBotTemporary={isBotTemporary}
-                      isCreatedBot={isCreatedBot}
-                    />
-                  )}
-                </Box>
-              </AppGrid>
-              <Hidden smDown>
-                <AppGrid xs={4}>
-                  <BotDetailStats />
-                  <Box sx={{ mt: 1 }}>
+        {bot && (
+          <AppContainer sx={{ pt: isSmDown ? 2 : 10, pb: 20 }} maxWidth='xl'>
+            <ChildPaddingContainer>
+              <BotDetailInfo bot={bot} />
+              <AppGrid container sx={{ pt: 3 }} columnSpacing={1}>
+                <Hidden smUp>
+                  <AppGrid xs={12}>
+                    <BotDetailStats />
+                  </AppGrid>
+                  <AppGrid xs={12} sx={{ pt: 1 }}>
                     <BotDetailAction
                       action={
                         !!haveCopied || isCreatedBot
@@ -172,12 +139,43 @@ export const BotDetailComponent = () => {
                       isCreatedBot={isCreatedBot}
                       myBotTransaction={haveCopied as BotUserStatistics}
                     />
+                  </AppGrid>
+                </Hidden>
+                <AppGrid xs={12} sm={8} sx={{ ...(isSmDown && { pt: 3 }) }}>
+                  <BotDetailTab />
+                  <Box pt={1} pb={{ xs: 0, sm: 20 }}>
+                    {tab === BotTabName.CHART && renderChartContent()}
+
+                    {tab === BotTabName.BOT_STRUCTURE && (
+                      <BotDetailStructure
+                        bot={bot}
+                        isBotTemporary={isBotTemporary}
+                        isCreatedBot={isCreatedBot}
+                      />
+                    )}
                   </Box>
                 </AppGrid>
-              </Hidden>
-            </AppGrid>
-          </ChildPaddingContainer>
-        </AppContainer>
+                <Hidden smDown>
+                  <AppGrid xs={4}>
+                    <BotDetailStats />
+                    <Box sx={{ mt: 1 }}>
+                      <BotDetailAction
+                        action={
+                          !!haveCopied || isCreatedBot
+                            ? botAction
+                            : BotAction.COPY_BOT
+                        }
+                        bot={bot as BotDto}
+                        isCreatedBot={isCreatedBot}
+                        myBotTransaction={haveCopied as BotUserStatistics}
+                      />
+                    </Box>
+                  </AppGrid>
+                </Hidden>
+              </AppGrid>
+            </ChildPaddingContainer>
+          </AppContainer>
+        )}
       </Box>
     </DefaultLayout>
   );

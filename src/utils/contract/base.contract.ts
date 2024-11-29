@@ -60,6 +60,9 @@ export class ContractService {
   protected isRevert = (error: any) =>
     error?.toString()?.indexOf('execution reverted: ') !== -1;
 
+  protected isReject = (error: any) =>
+    error?.toString()?.indexOf('user rejected action') !== -1;
+
   protected handleVerifyTransaction = async (hash, type) => {
     await transactionAuthAPI.verifyTransaction({
       txHash: hash,
@@ -96,14 +99,13 @@ export class ContractService {
       await this.handleVerifyTransaction(transaction.hash, type);
       return receipt;
     } catch (error: any) {
-      console.log('error: ', error);
       await this.handleWriteErrorLog({
         type: TransactionType.BUY_ALPHA,
         error: error?.toString(),
       });
       if (this.isRevert(error)) {
         toast.warning(this.renderRevertMessage(error));
-      } else {
+      } else if (!this.isReject(error)) {
         toast.error('Please try again or contact admin');
       }
       throw error;

@@ -16,6 +16,7 @@ export enum AlphaStatus {
 }
 
 export enum BuyAlphaStatus {
+  WAIT_LOADING = 'wait_loading',
   WAIT_ACCEPT_TRANSACTION = 'wait_accept_transaction',
   CONFIRM_ACCEPT_TRANSACTION = 'confirm_accept_transaction',
   UPDATE_ALPHA = 'wait_update_alpha',

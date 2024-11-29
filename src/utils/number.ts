@@ -1,6 +1,9 @@
 const BigNumber = require('bignumber.js');
 
 export class NumUtil {
+  static isGreaterThanOrEqual = (a: any, b: any) =>
+    new BigNumber(a).isGreaterThanOrEqualTo(b);
+
   static getRandomInteger = (min: number, max: number) => {
     return Math.floor(Math.random() * (max - min + 1)) + min;
   };
@@ -28,6 +31,7 @@ export class NumUtil {
     const num2 = new BigNumber(b);
     return num1.dividedBy(num2).toString();
   }
+
   static isNumber(value) {
     return typeof value === 'number' && !isNaN(value);
   }

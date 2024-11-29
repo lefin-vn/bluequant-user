@@ -2,7 +2,7 @@ import { theme } from '@/sections/theme/theme';
 import { SxProps } from '@mui/material';
 import Box from '@mui/material/Box';
 import Modal from '@mui/material/Modal';
-import React, { ForwardedRef, forwardRef } from 'react';
+import { forwardRef } from 'react';
 
 type Props = {
   open: boolean;
@@ -26,8 +26,6 @@ export const AppModal = forwardRef<Ref, Props>(
       border: '2px solid F4F4F4',
       boxShadow: 24,
       padding: '20px',
-      maxHeight: '90vh',
-      overflow: 'auto',
       borderRadius: '12px',
       [theme.breakpoints.down('sm')]: {
         maxWidth: 'calc(100vw - 32px)',
@@ -41,6 +39,12 @@ export const AppModal = forwardRef<Ref, Props>(
           sx={{
             ...style,
             maxWidth: width || 500,
+            '& .main-modal-content': {
+              maxHeight: 'calc(100vh - 200px)',
+              overflow: 'auto',
+              paddingX: 2,
+              mt: 2,
+            },
           }}
           ref={ref}
         >

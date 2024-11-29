@@ -17,10 +17,6 @@ export class ERC20Contract extends ContractService {
     return await this.instance.allowance(account, spender);
   };
 
-  getSymbol = async (): Promise<string> => {
-    return await this.instance.symbol();
-  };
-
   approve = async ({
     spender,
     amount,
