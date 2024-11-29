@@ -40,7 +40,7 @@ import { BotDetailStats } from './BotDetailStats';
 import { BotDetailStructure } from './BotDetailStructure';
 import { BotDetailTab } from './BotDetailTab';
 
-const MainBacktestProcess = styled(CardWhiteShadow)(({ theme }) => ({
+export const MainBacktestProcess = styled(CardWhiteShadow)(({ theme }) => ({
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',

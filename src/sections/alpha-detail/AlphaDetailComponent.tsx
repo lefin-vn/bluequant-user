@@ -6,6 +6,10 @@ import {
   ChildPaddingContainer,
 } from '@/components/card/Container';
 import { AppGrid } from '@/components/Grid';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { Info24Svg } from '@/components/svgs/Info24';
+import { ServerSideContext } from '@/context/ServerSideContext';
+import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { AlphaDetailAumChart } from '@/sections/alpha-detail/AlphaDetailAumChart';
 import { AlphaDetailCorrelation } from '@/sections/alpha-detail/AlphaDetailCorrelation';
@@ -15,8 +19,10 @@ import { AlphaDetailPnlChart } from '@/sections/alpha-detail/AlphaDetailPnlChart
 import { AlphaDetailPrice } from '@/sections/alpha-detail/AlphaDetailPrice';
 import { AlphaDetailStatistics } from '@/sections/alpha-detail/AlphaDetailStatistics';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
-import { Hidden, SxProps, Typography, alpha, styled } from '@mui/material';
+import { Hidden, SxProps, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
+import { useContext } from 'react';
+import { MainBacktestProcess } from '../bot-detail/BotDetailComponent';
 import { AlphaDetailHistory } from './AlphaDetailHistory';
 import { AlphaDetailUsage } from './AlphaDetailUsage';
 
@@ -35,6 +41,7 @@ export function AlphaDetailComponent({
 }) {
   const t = useTranslations('index');
   useFetchAlphaList({ take: 8 });
+  const { alpha } = useContext(ServerSideContext);
 
   return (
     <DefaultLayout>
@@ -56,11 +63,24 @@ export function AlphaDetailComponent({
                 {isNotOwned && <AlphaDetailPrice />}
               </AppGrid>
             </Hidden>
-            <AppGrid xs={12} sm={8}>
-              <AlphaDetailPnlChart isShowSinceDOB />
-              <AlphaDetailFeesChart />
-              <AlphaDetailAumChart />
-            </AppGrid>
+
+            {alpha?.status == AlphaStatus.PENDING && !alpha.pnlPath ? (
+              <AppGrid xs={12} sm={8}>
+                <MainBacktestProcess>
+                  <AppSvgIcon icon={<Info24Svg />} width={24} height={24} />
+                  <Typography sx={{ p: 2 }}>
+                    {t('backtest_alpha_in_process')}
+                  </Typography>
+                </MainBacktestProcess>
+              </AppGrid>
+            ) : (
+              <AppGrid xs={12} sm={8}>
+                <AlphaDetailPnlChart isShowSinceDOB />
+                <AlphaDetailFeesChart />
+                <AlphaDetailAumChart />
+              </AppGrid>
+            )}
+
             <Hidden smDown>
               <AppGrid xs={4}>
                 <AlphaDetailUsage />

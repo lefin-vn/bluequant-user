@@ -127,9 +127,9 @@ export function ModalCreateApi() {
             secretKey: Yup.string().required(
               GenerateUtil.requireMsg(t, 'api_secret')
             ),
-            passphrase: Yup.string().required(
-              GenerateUtil.requireMsg(t, 'passphrase')
-            ),
+            // passphrase: Yup.string().required(
+            //   GenerateUtil.requireMsg(t, 'passphrase')
+            // ),
           })}
           onSubmit={async (values) => {
             try {
