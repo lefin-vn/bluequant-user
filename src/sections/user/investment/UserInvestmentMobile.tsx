@@ -49,6 +49,8 @@ import {
   TitleTotal,
 } from '../styles/user-investment-mobile-style';
 import { RenderStatusContent } from './UserInvestmentStatusContent';
+import { BinanceBalance } from '../history/BinanceBalance';
+import { CustomTooltip } from '@/components/card/AlphaCard/CustomTooltip';
 
 const LabelLastSevenDay = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.title2Semi,
@@ -166,13 +168,38 @@ export function UserInvestmentMobile({
       <MainUserContentTab>
         <AppBackdrop isLoading={isLoading} />
 
-        <CardWhiteShadow py={3}>
-          <Stack flexDirection='column' gap={3}>
-            <TitleTotal component='span'>{t('total_invest')}</TitleTotal>
-            <LabelAmount>
+        <BinanceBalance />
+        <CardWhiteShadow py={3} mt={2}>
+          <Stack flexDirection='column' gap={1}>
+            <TitleTotal component='span'>{t('total_invest')} (USDT)</TitleTotal>
+            <Typography
+              sx={{
+                fontWeight: 500,
+                fontSize: 26,
+                lineHeight: '38px',
+                color: 'rgb(25, 118, 210)',
+              }}
+            >
               {FormatUtil.convertCurrency(totalInvest, 0)}
-              <span style={{ color: 'rgb(69,100,132)' }}>{`  USDT`}</span>
-            </LabelAmount>
+            </Typography>
+          </Stack>
+          <Stack flexDirection='column' mt={1}>
+            <TitleTotal component='span'>{t('total_used')} (USDT)</TitleTotal>
+            <Stack flexDirection='column' gap={1}>
+              <Typography
+                sx={{ fontWeight: 600, fontSize: '26px', color: 'purple' }}
+              >
+                {`${FormatUtil.formatCurrency(28000, 0)} `}
+                <span
+                  style={{
+                    color: 'rgb(69,100,132)',
+                    fontSize: '17px',
+                  }}
+                >
+                  {`(60%)`}
+                </span>
+              </Typography>
+            </Stack>
           </Stack>
         </CardWhiteShadow>
         <Typography mt={3} variant={'h5' as any}>
@@ -220,13 +247,40 @@ export function UserInvestmentMobile({
                       </AppTooltip>
                     </Stack>
                     <Stack gap={1} flexDirection='column'>
-                      <TitleAmount>{`(USDT) ${item.totalDeposit}`}</TitleAmount>
-                      <Box>
+                      <Stack>
+                        <TitleAmount
+                          sx={{ marginRight: '6px' }}
+                        >{`(USDT) ${item.totalDeposit}`}</TitleAmount>
+
+                        <CustomTooltip title='Amount used'>
+                          <Typography
+                            sx={{
+                              cursor: 'pointer',
+                              fontSize: '14px',
+                              color: 'purple',
+                              fontWeight: 600,
+                            }}
+                          >
+                            {`${FormatUtil.formatCurrency(18000, 0)} `}
+                          </Typography>
+                        </CustomTooltip>
+
+                        <span
+                          style={{
+                            color: 'rgb(69,100,132)',
+                            fontSize: '14px',
+                            marginLeft: '5px',
+                          }}
+                        >
+                          {`(60%)`}
+                        </span>
+                      </Stack>
+                      <Stack justifyContent='flex-end'>
                         <ChipStatus
                           label={item.status}
                           className={item.status}
                         />
-                      </Box>
+                      </Stack>
                     </Stack>
                   </Stack>
                   <AppTooltip title={t('last_7_days')}>

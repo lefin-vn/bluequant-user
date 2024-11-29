@@ -52,7 +52,7 @@ export const BinanceBalance = () => {
           </LabelAmount>
           <BoxTotal>
             <Typography
-              variant={isSmDown ? 'h7' : ('h4' as any)}
+              variant={isSmDown ? 'h5' : ('h4' as any)}
               component='span'
             >
               <span style={{ color: 'rgb(25, 118, 210)' }}>
