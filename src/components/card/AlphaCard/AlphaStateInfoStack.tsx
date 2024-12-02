@@ -1,10 +1,8 @@
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
-import { FormatUtil } from '@/utils/format';
-import { Chip, Stack, Typography } from '@mui/material';
+import { Chip, Stack, svgIconClasses } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { CustomTooltip } from './CustomTooltip';
-import CheckIcon from '@mui/icons-material/Check';
-import CloseIcon from '@mui/icons-material/Close';
+import { defaultStyleChipStatus } from '@/components/chip/AppChip';
 
 export const AlphaStateInfoStack = ({ alpha }) => {
   const t = useTranslations('index');
@@ -32,51 +30,64 @@ export const AlphaStateInfoStack = ({ alpha }) => {
   return (
     <Stack justifyContent='space-between' mb={2}>
       <Stack direction='column' alignItems='center'>
-        <Typography sx={{ fontWeight: 400, fontSize: '12px' }}>
-          {t('status')}
-        </Typography>
         <CustomTooltip title={titleStatusTooltip(alpha?.status)}>
           <Chip
             label={alpha?.status}
             color={colorStatus(alpha?.status as string)}
-            variant='outlined'
             sx={{
+              ...defaultStyleChipStatus,
               cursor: 'pointer',
               fontSize: 10,
-              height: 15,
               marginTop: '2px',
-              borderRadius: 1,
-              '& .MuiChip-label': {
-                padding: '0 5px',
-              },
+              padding: '1px 0',
             }}
           />
         </CustomTooltip>
       </Stack>
 
       <Stack direction='column' alignItems='center'>
-        <Typography
-          sx={{ fontWeight: 400, fontSize: '12px', marginBottom: '2px' }}
+        <CustomTooltip
+          title={
+            alpha?.isSelling
+              ? 'Currently being sold'
+              : 'Please update the selling status'
+          }
         >
-          {FormatUtil.capitalizeFirstLetter(t('is_selling'))}
-        </Typography>
-        {alpha?.isSelling ? (
-          <CheckIcon sx={{ color: '#66aee3', fontSize: '15px' }} />
-        ) : (
-          <CloseIcon sx={{ color: '#ff00009e', fontSize: '15px' }} />
-        )}
+          <Chip
+            sx={{
+              cursor: 'pointer',
+              ...defaultStyleChipStatus,
+              [`& > .${svgIconClasses.root}`]: {
+                fontSize: 10,
+              },
+              fontSize: '10px',
+              padding: '1px 0',
+              marginTop: '2px',
+            }}
+            label={alpha?.isSelling ? t('is_selling') : t('not_for_sale')}
+            color={alpha?.isSelling ? 'primary' : 'warning'}
+          />
+        </CustomTooltip>
       </Stack>
       <Stack direction='column' alignItems='center'>
-        <Typography
-          sx={{ fontWeight: 400, fontSize: '12px', marginBottom: '2px' }}
+        <CustomTooltip
+          title={alpha?.tokenId ? 'Minted' : 'Alpha needs to be minted'}
         >
-          {FormatUtil.capitalizeFirstLetter(t('is_minted'))}
-        </Typography>
-        {alpha?.tokenId ? (
-          <CheckIcon sx={{ color: '#66aee3', fontSize: '15px' }} />
-        ) : (
-          <CloseIcon sx={{ color: '#ff00009e', fontSize: '15px' }} />
-        )}
+          <Chip
+            sx={{
+              cursor: 'pointer',
+              ...defaultStyleChipStatus,
+              [`& > .${svgIconClasses.root}`]: {
+                fontSize: 10,
+              },
+              fontSize: '10px',
+              marginTop: '2px',
+              padding: '1px 0',
+            }}
+            label={alpha?.tokenId ? 'Minted' : 'Not mint'}
+            color={alpha?.tokenId ? 'primary' : 'warning'}
+          />
+        </CustomTooltip>
       </Stack>
     </Stack>
   );

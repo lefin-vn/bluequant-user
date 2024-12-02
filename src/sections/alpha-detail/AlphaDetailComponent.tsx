@@ -19,7 +19,15 @@ import { AlphaDetailPnlChart } from '@/sections/alpha-detail/AlphaDetailPnlChart
 import { AlphaDetailPrice } from '@/sections/alpha-detail/AlphaDetailPrice';
 import { AlphaDetailStatistics } from '@/sections/alpha-detail/AlphaDetailStatistics';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
-import { Hidden, SxProps, Typography, styled } from '@mui/material';
+import {
+  Alert,
+  CircularProgress,
+  Hidden,
+  Stack,
+  SxProps,
+  Typography,
+  styled,
+} from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useContext } from 'react';
 import { MainBacktestProcess } from '../bot-detail/BotDetailComponent';
@@ -66,12 +74,33 @@ export function AlphaDetailComponent({
 
             {alpha?.status == AlphaStatus.PENDING && !alpha.pnlPath ? (
               <AppGrid xs={12} sm={8}>
-                <MainBacktestProcess>
-                  <AppSvgIcon icon={<Info24Svg />} width={24} height={24} />
-                  <Typography sx={{ p: 2 }}>
+                <Stack
+                  sx={{
+                    background: '#ffffff',
+                    padding: 4,
+                    borderRadius: 4,
+                    boxShadow: 'rgba(0, 0, 0, 0.08) 0px 4px 15px',
+                  }}
+                >
+                  <Alert
+                    severity='info'
+                    icon={
+                      <CircularProgress
+                        sx={{
+                          width: '30px !important',
+                          height: '30px !important',
+                          marginRight: '10px',
+                        }}
+                      />
+                    }
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                    }}
+                  >
                     {t('backtest_alpha_in_process')}
-                  </Typography>
-                </MainBacktestProcess>
+                  </Alert>
+                </Stack>
               </AppGrid>
             ) : (
               <AppGrid xs={12} sm={8}>

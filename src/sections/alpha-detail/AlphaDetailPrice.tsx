@@ -1,7 +1,7 @@
 'use client';
 
 import { CardWhiteShadow } from '@/components/card/Card';
-import { Button, Typography } from '@mui/material';
+import { Alert, Button, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useContext } from 'react';
 import { ModalBuyAlpha } from '@/components/modal/ModalBuyAlpha';
@@ -35,10 +35,17 @@ export function AlphaDetailPrice() {
         {t('price')}
         {` (USDT)`}
       </Typography>
-      <Typography variant={'h4' as any} sx={{ mt: 0.5 }}>
-        {`${alpha?.price} USDT`}
-      </Typography>
-      {showBtnBuy() && (
+      {alpha?.price ? (
+        <Typography variant={'h4' as any} sx={{ mt: 0.5 }}>
+          {`${alpha?.price} USDT`}
+        </Typography>
+      ) : (
+        <Alert severity='warning' sx={{ padding: '0 10px', marginTop: '6px' }}>
+          Price is currently not available
+        </Alert>
+      )}
+
+      {showBtnBuy() && alpha?.tokenId && (
         <Button
           className='custom'
           variant='contained'
@@ -48,11 +55,13 @@ export function AlphaDetailPrice() {
           {t('buy_alpha')}
         </Button>
       )}
-      <ModalBuyAlpha
-        open={openModalPrice}
-        handleClose={handleCloseModalPrice}
-        alpha={alpha}
-      />
+      {alpha?.tokenId && (
+        <ModalBuyAlpha
+          open={openModalPrice}
+          handleClose={handleCloseModalPrice}
+          alpha={alpha}
+        />
+      )}
     </CardWhiteShadow>
   );
 }

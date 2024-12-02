@@ -21,8 +21,11 @@ import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
 import {
+  Alert,
   Box,
+  CircularProgress,
   Hidden,
+  Stack,
   Theme,
   Typography,
   styled,
@@ -89,10 +92,33 @@ export const BotDetailComponent = () => {
 
     if (!bot?.pnlPath) {
       return (
-        <MainBacktestProcess>
-          <AppSvgIcon icon={<Info24Svg />} width={24} height={24} />
-          <Typography sx={{ p: 2 }}>{t('backtest_in_process')}</Typography>
-        </MainBacktestProcess>
+        <Stack
+          sx={{
+            background: '#ffffff',
+            padding: 4,
+            borderRadius: 4,
+            boxShadow: 'rgba(0, 0, 0, 0.08) 0px 4px 15px',
+          }}
+        >
+          <Alert
+            severity='info'
+            icon={
+              <CircularProgress
+                sx={{
+                  width: '30px !important',
+                  height: '30px !important',
+                  marginRight: '10px',
+                }}
+              />
+            }
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+            }}
+          >
+            {t('backtest_in_process')}
+          </Alert>
+        </Stack>
       );
     }
 
