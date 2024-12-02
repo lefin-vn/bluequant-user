@@ -127,7 +127,7 @@ export function BotDetailStats() {
         </AppGrid>
         <AppGrid xs={6}>
           <Typography
-            sx={{ textAlign: 'end' }}
+            sx={{ textAlign: 'end', fontWeight: 600 }}
           >{`${botStatistic[rangeStats].return}%`}</Typography>
         </AppGrid>
         <AppGrid xs={6}>
@@ -137,7 +137,7 @@ export function BotDetailStats() {
         </AppGrid>
         <AppGrid xs={6}>
           <Typography
-            sx={{ textAlign: 'end' }}
+            sx={{ textAlign: 'end', fontWeight: 600 }}
           >{`${botStatistic[rangeStats].sharpe}%`}</Typography>
         </AppGrid>
         <AppGrid xs={6}>
@@ -147,7 +147,7 @@ export function BotDetailStats() {
         </AppGrid>
         <AppGrid xs={6}>
           <Typography
-            sx={{ textAlign: 'end' }}
+            sx={{ textAlign: 'end', fontWeight: 600 }}
           >{`${botStatistic[rangeStats].turnover}%`}</Typography>
         </AppGrid>
         <AppGrid xs={6}>
@@ -157,7 +157,7 @@ export function BotDetailStats() {
         </AppGrid>
         <AppGrid xs={6}>
           <Typography
-            sx={{ textAlign: 'end' }}
+            sx={{ textAlign: 'end', fontWeight: 600 }}
           >{`${botStatistic[rangeStats].dd}%`}</Typography>
         </AppGrid>
       </AppGrid>

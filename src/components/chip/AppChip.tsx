@@ -62,6 +62,7 @@ const alphaStatusColors = {
   [AlphaStatus.PENDING]: '#E45F35',
   [AlphaStatus.APPROVE]: '#0F8A6F',
   [AlphaStatus.REJECT]: '#D2311B',
+  [AlphaStatus.FAIL]: '#D2311B',
 };
 
 const botStatusColors = {

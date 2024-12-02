@@ -194,7 +194,7 @@ export function AlphaDetailStatistics() {
         </AppGrid>
         <AppGrid xs={6}>
           <Typography
-            sx={{ textAlign: 'end' }}
+            sx={{ textAlign: 'end', fontWeight: 600 }}
           >{`${FormatUtil.formatPercentage(alphaStatisticByRange[rangeStats].return)}%`}</Typography>
         </AppGrid>
         <AppGrid xs={6}>
@@ -204,7 +204,7 @@ export function AlphaDetailStatistics() {
         </AppGrid>
         <AppGrid xs={6}>
           <Typography
-            sx={{ textAlign: 'end' }}
+            sx={{ textAlign: 'end', fontWeight: 600 }}
           >{`${FormatUtil.formatPercentage(alphaStatisticByRange[rangeStats].sharpe)}%`}</Typography>
         </AppGrid>
         <AppGrid xs={6}>
@@ -214,7 +214,7 @@ export function AlphaDetailStatistics() {
         </AppGrid>
         <AppGrid xs={6}>
           <Typography
-            sx={{ textAlign: 'end' }}
+            sx={{ textAlign: 'end', fontWeight: 600 }}
           >{`${FormatUtil.formatPercentage(alphaStatisticByRange[rangeStats].turnover)}%`}</Typography>
         </AppGrid>
         <AppGrid xs={6}>
@@ -224,7 +224,7 @@ export function AlphaDetailStatistics() {
         </AppGrid>
         <AppGrid xs={6}>
           <Typography
-            sx={{ textAlign: 'end' }}
+            sx={{ textAlign: 'end', fontWeight: 600 }}
           >{`${FormatUtil.formatPercentage(alphaStatisticByRange[rangeStats].dd)}%`}</Typography>
         </AppGrid>
       </AppGrid>

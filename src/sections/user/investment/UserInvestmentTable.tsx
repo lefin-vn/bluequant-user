@@ -1,17 +1,12 @@
-import { BalanceLabelValue } from '@/common/info/BalanceLabelValue';
-import { AppBackdrop } from '@/components/AppBackdrop';
 import { EmptyData } from '@/components/EmptyData';
 import { NavigationLink } from '@/components/NavigationLink';
-import { AppModal } from '@/components/modal/AppModal';
+import { CustomTooltip } from '@/components/card/AlphaCard/CustomTooltip';
+import { ModalDepositBot } from '@/components/modal/ModalDepositBot';
 import { ModalRunBot } from '@/components/modal/ModalRunBot';
 import { ModalStopBot } from '@/components/modal/ModalStopBot';
 import { BotUserStatistics } from '@/dto/bot-dto/bot-dto';
 import { BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
 import { useVisible } from '@/hooks/use-visible';
-import { getBotSlice, getBotTransactionStart } from '@/redux/slices/bot-slice';
-import { getWalletSlice } from '@/redux/slices/wallet-slice';
-import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { botAuthRequest } from '@/request/bot.request';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
@@ -30,20 +25,12 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
-import { toast } from 'react-toastify';
 import {
-  BtnModalCancel,
-  BtnModalSave,
-  CapitalModalInput,
   ChipStatus,
-  LabelModalInput,
-  LabelMount,
-  LabelNameBot,
   TitleAmount,
   TitleTableCell,
 } from '../styles/user-investment-table-style';
 import { RenderStatusContent } from './UserInvestmentStatusContent';
-import { ModalDepositBot } from '@/components/modal/ModalDepositBot';
 
 export function UserInvestmentTable({
   data,
@@ -95,7 +82,7 @@ export function UserInvestmentTable({
             <>
               <TableHead>
                 <TableRow>
-                  <TitleTableCell sx={{ width: '15%' }}>
+                  <TitleTableCell sx={{ width: '25%' }}>
                     {t('bot_name')}
                   </TitleTableCell>
                   <TitleTableCell sx={{ width: '15%' }} align='right'>
@@ -107,11 +94,11 @@ export function UserInvestmentTable({
                   <TitleTableCell sx={{ width: '10%' }}>
                     {t('status')}
                   </TitleTableCell>
-                  <TitleTableCell sx={{ width: '15%' }}>
+                  <TitleTableCell sx={{ width: '10%' }}>
                     {t('last_7_days')}
                   </TitleTableCell>
                   {isMyProfile && (
-                    <TitleTableCell sx={{ width: '30%' }}>
+                    <TitleTableCell sx={{ width: '20%' }}>
                       {t('actions')}
                     </TitleTableCell>
                   )}
@@ -152,7 +139,30 @@ export function UserInvestmentTable({
                           fontWeight: 'bold !important',
                         }}
                       >
-                        {`${FormatUtil.formatCurrency(row.totalDeposit) || 0} USDT`}
+                        {`${FormatUtil.formatCurrency(row.totalDeposit) || 0}`}
+                        <Stack justifyContent='flex-end'>
+                          <CustomTooltip title='Amount used'>
+                            <Typography
+                              sx={{
+                                cursor: 'pointer',
+                                fontSize: '14px',
+                                color: 'purple',
+                                fontWeight: 600,
+                              }}
+                            >
+                              {`${FormatUtil.formatCurrency(18000, 0)} `}
+                            </Typography>
+                          </CustomTooltip>
+                          <span
+                            style={{
+                              color: 'rgb(69,100,132)',
+                              fontSize: '14px',
+                              marginLeft: '5px',
+                            }}
+                          >
+                            {`(60%)`}
+                          </span>
+                        </Stack>
                       </TableCell>
                       <TableCell>
                         {FormatUtil.formatDate(

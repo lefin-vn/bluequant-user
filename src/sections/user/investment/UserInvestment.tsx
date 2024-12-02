@@ -7,6 +7,7 @@ import { getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
 import { FormatUtil } from '@/utils/format';
 import {
+  Box,
   MenuItem,
   Select,
   SelectChangeEvent,
@@ -35,7 +36,7 @@ const TitleTotal = styled(Typography)(({ theme }) => ({
 })) as typeof Typography;
 const LabelAmount = styled(Typography)(() => ({
   fontWeight: 700,
-  fontSize: 32,
+  fontSize: 28,
   lineHeight: '38px',
   color: 'rgb(25, 118, 210)',
 }));
@@ -132,12 +133,38 @@ export function UserInvestment({
                 </MenuItem>
               </Select>
             </Stack>
-            <Stack flexDirection='column' gap={0.5}>
-              <TitleTotal component='span'>{t('total_investment')}</TitleTotal>
-              <LabelAmount>
-                {`${FormatUtil.formatCurrency(totalInvest, 0)} `}
-                <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
-              </LabelAmount>
+            <Stack>
+              <Stack flexDirection='column' gap={0.5}>
+                <TitleTotal component='span'>
+                  {t('total_investment')} (USDT)
+                </TitleTotal>
+                <Stack flexDirection='column' gap={0.5}>
+                  <LabelAmount>
+                    {`${FormatUtil.formatCurrency(totalInvest, 0)} `}
+                  </LabelAmount>
+                </Stack>
+              </Stack>
+              <Box margin='0 7px'>|</Box>
+              <Stack flexDirection='column' gap={0.5}>
+                <TitleTotal component='span'>
+                  {t('total_used')} (USDT)
+                </TitleTotal>
+                <Stack flexDirection='column' gap={0.5}>
+                  <Typography
+                    sx={{ fontWeight: 600, fontSize: '26px', color: 'purple' }}
+                  >
+                    {`${FormatUtil.formatCurrency(28000, 0)} `}
+                    <span
+                      style={{
+                        color: 'rgb(69,100,132)',
+                        fontSize: '17px',
+                      }}
+                    >
+                      {`(60%)`}
+                    </span>
+                  </Typography>
+                </Stack>
+              </Stack>
             </Stack>
           </Stack>
           <UserInvestmentTable

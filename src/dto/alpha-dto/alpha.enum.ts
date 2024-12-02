@@ -13,6 +13,7 @@ export enum AlphaStatus {
   PENDING = 'PENDING',
   APPROVE = 'APPROVE',
   REJECT = 'REJECT',
+  FAIL = 'FAIL',
 }
 
 export enum BuyAlphaStatus {
