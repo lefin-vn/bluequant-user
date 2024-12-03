@@ -1,7 +1,7 @@
 import {
   BotAlgorithm,
   BotDto,
-  BotUserStatistics,
+  BotUserStatistic,
   GetBotPStatisticsDto,
   GetBotTransactionDto,
 } from '@/dto/bot-dto/bot-dto';
@@ -22,5 +22,5 @@ export type GetBotTransactionStart = Record<PayloadName, GetBotTransactionDto>;
 
 export type GetBotTransactionSuccess = Record<
   PayloadName,
-  PageDto<BotUserStatistics>
+  PageDto<BotUserStatistic>
 >;

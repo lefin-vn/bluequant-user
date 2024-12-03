@@ -96,3 +96,7 @@ export enum IAppStatus {
   PENDING = 'PENDING',
   REJECTED = 'REJECTED',
 }
+
+export enum IExchangeType {
+  BINANCE = 'BINANCE',
+}

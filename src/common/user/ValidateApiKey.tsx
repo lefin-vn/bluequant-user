@@ -1,7 +1,7 @@
 import { NavigationLink } from '@/components/NavigationLink';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { IconArrowRightSvg } from '@/components/svgs/IconArrowRight';
-import { IExchangeTYPE } from '@/dto/user-dto/user.enum';
+import { IExchangeType } from '@/dto/common.dto';
 import { getApiKeySlice } from '@/redux/slices/api-key-slice';
 import {
   getUsdtExchangeStart,
@@ -13,12 +13,11 @@ import { Alert, Stack } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 
-type ValidateApiKeyProps = {
-  exchangeType?: IExchangeTYPE;
-};
 export const ValidateApiKey = ({
-  exchangeType = IExchangeTYPE.BINANCE,
-}: ValidateApiKeyProps) => {
+  exchangeType = IExchangeType.BINANCE,
+}: {
+  exchangeType?: IExchangeType;
+}) => {
   const { apiKeyList } = useAppSelector(getApiKeySlice);
   const { isConnectExchange } = useAppSelector(getWalletSlice);
   const dispatch = useAppDispatch();

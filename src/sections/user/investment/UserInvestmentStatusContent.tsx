@@ -8,14 +8,14 @@ import {
 
 export const RenderStatusContent = ({
   status,
-  handleOpenAjustInvestment,
+  openInvestMore,
   t,
-  handleUpdateStatus,
+  onUpdateStatus,
 }: {
   status: string;
-  handleOpenAjustInvestment: (value) => void;
+  openInvestMore: (value) => void;
   t: any;
-  handleUpdateStatus: (value) => void;
+  onUpdateStatus: (value) => void;
 }) => {
   switch (status) {
     case BotTransactionStatus.RUNNING:
@@ -23,14 +23,14 @@ export const RenderStatusContent = ({
         <Fragment>
           <BtnStop
             variant='contained'
-            onClick={() => handleUpdateStatus(BotTransactionStatus.STOPPED)}
+            onClick={() => onUpdateStatus(BotTransactionStatus.STOPPED)}
           >
             {t('stop')}
           </BtnStop>
           <BtnEdit
             className='custom'
             variant='contained'
-            onClick={handleOpenAjustInvestment}
+            onClick={openInvestMore}
           >
             {t('invest_more')}
           </BtnEdit>
@@ -41,7 +41,7 @@ export const RenderStatusContent = ({
         <Fragment>
           <BtnRun
             variant='contained'
-            onClick={() => handleUpdateStatus(BotTransactionStatus.RUNNING)}
+            onClick={() => onUpdateStatus(BotTransactionStatus.RUNNING)}
           >
             {t('run_bot')}
           </BtnRun>

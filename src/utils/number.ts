@@ -35,4 +35,7 @@ export class NumUtil {
   static isNumber(value) {
     return typeof value === 'number' && !isNaN(value);
   }
+
+  static percentage = (part, total) =>
+    total ? ((part / total) * 100).toFixed(2) : 0;
 }

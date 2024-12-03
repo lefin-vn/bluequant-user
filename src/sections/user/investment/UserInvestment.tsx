@@ -1,34 +1,28 @@
 import { CardWhiteShadow } from '@/components/card/Card';
-import { AppPagination } from '@/components/Pagination';
+import { AppToggle } from '@/components/toggle/AppToggle';
 import { BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
+import { IExchangeType } from '@/dto/common.dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
-import { useFetchBotTransaction } from '@/hooks/fetch/use-fetch-bot-transaction';
-import { getBotSlice } from '@/redux/slices/bot-slice';
-import { useAppSelector } from '@/redux/store';
+import { useInvestmentPage } from '@/hooks/user-investment-page';
 import { FormatUtil } from '@/utils/format';
+import { NumUtil } from '@/utils/number';
 import {
   Box,
   MenuItem,
   Select,
-  SelectChangeEvent,
   Stack,
   Typography,
   styled,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React, { Fragment } from 'react';
+import { Fragment } from 'react';
 import { IThemeCustom } from '../../theme/theme';
+import { BinanceBalance } from '../history/BinanceBalance';
 import {
   MainUserContentTab,
   UserSubTabContainer,
 } from '../styles/user-component-style';
 import { UserInvestmentTable } from './UserInvestmentTable';
-import { AppToggle } from '@/components/toggle/AppToggle';
-import { useIntlRouter } from '@/navigation';
-import { useSearchParams } from 'next/navigation';
-import { IExchangeTYPE } from '@/dto/user-dto/user.enum';
-import { BinanceBalance } from '../history/BinanceBalance';
-import { GenerateUtil } from '@/utils/generate';
 
 const TitleTotal = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -52,49 +46,22 @@ export function UserInvestment({
   userInfo: UserDto;
   isMyProfile?: boolean;
 }) {
-  const [status, setStatus] = React.useState<BotTransactionStatus | 'all'>(
-    'all'
-  );
-
-  const route = useIntlRouter();
-  const searchParams = useSearchParams();
-
-  const exchangeTabParams = searchParams?.get('exchangeTab');
-  const exchangeTab = exchangeTabParams || IExchangeTYPE.BINANCE;
-
   const t = useTranslations('index');
-  const { botTransactions, paramsGetBotTransaction } =
-    useAppSelector(getBotSlice);
-  const { handleFilter, handleChangePage } = useFetchBotTransaction({
-    ...paramsGetBotTransaction,
-    userId: userInfo.id,
+
+  const {
+    onChangeExchangeTab,
+    exchangeTab,
+    handleChangeSelectStatus,
+    status,
+    totalInvest,
+    totalPnl,
+    botTransactions,
+    totalTrade,
+  } = useInvestmentPage({
+    userInfo,
+    isMyProfile,
   });
 
-  const handleChangeSelectStatus = (event: SelectChangeEvent) => {
-    setStatus(event.target.value as any);
-    const status =
-      event.target.value === 'all' ? '' : (event.target.value as any);
-    handleFilter({
-      ...paramsGetBotTransaction,
-      status,
-    });
-  };
-
-  const totalInvest = botTransactions.data?.reduce(
-    (total, item) => total + Number(item.totalDeposit) || 0,
-    0
-  );
-
-  const relativePathUrl = isMyProfile
-    ? `/my-profile`
-    : `${GenerateUtil.genUserUrl(userInfo)}`;
-
-  const onChangeExchangeTab = (valueParam) => {
-    route.push(
-      `${relativePathUrl}?tab=INVESTMENT&exchangeTab=${valueParam}`,
-      {}
-    );
-  };
   return (
     <Fragment>
       <UserSubTabContainer gap={2}>
@@ -104,12 +71,12 @@ export function UserInvestment({
           defaultValue={exchangeTab}
           data={{
             ariaLabel: 'user alpha tab toggle',
-            options: [{ value: IExchangeTYPE.BINANCE, label: t('binance') }],
+            options: [{ value: IExchangeType.BINANCE, label: t('binance') }],
           }}
         />
       </UserSubTabContainer>
       <MainUserContentTab>
-        <BinanceBalance />
+        <BinanceBalance pnl={totalPnl} />
         <InvestmentCardWhiteShadow sx={{ marginTop: 1 }}>
           <Stack justifyContent='space-between' alignItems='center'>
             <Stack flexDirection='column' gap={3}>
@@ -140,7 +107,7 @@ export function UserInvestment({
                 </TitleTotal>
                 <Stack flexDirection='column' gap={0.5}>
                   <LabelAmount>
-                    {`${FormatUtil.formatCurrency(totalInvest, 0)} `}
+                    {FormatUtil.formatCurrency(totalInvest, 0)}
                   </LabelAmount>
                 </Stack>
               </Stack>
@@ -153,14 +120,14 @@ export function UserInvestment({
                   <Typography
                     sx={{ fontWeight: 600, fontSize: '26px', color: 'purple' }}
                   >
-                    {`${FormatUtil.formatCurrency(28000, 0)} `}
+                    {FormatUtil.formatCurrency(totalTrade, 0)}{' '}
                     <span
                       style={{
                         color: 'rgb(69,100,132)',
                         fontSize: '17px',
                       }}
                     >
-                      {`(60%)`}
+                      {`(${NumUtil.percentage(totalTrade, totalInvest)}%)`}
                     </span>
                   </Typography>
                 </Stack>
@@ -171,13 +138,13 @@ export function UserInvestment({
             data={botTransactions.data}
             isMyProfile={isMyProfile}
           />
-          {!!botTransactions?.meta?.itemCount && (
+          {/* {!!botTransactions?.meta?.itemCount && (
             <AppPagination
               callbackChangePage={handleChangePage}
               count={botTransactions.meta.pageCount}
               page={botTransactions.meta.page + 1}
             />
-          )}
+          )} */}
         </InvestmentCardWhiteShadow>
       </MainUserContentTab>
     </Fragment>

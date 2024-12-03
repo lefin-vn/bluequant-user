@@ -31,7 +31,7 @@ const BoxTotal = styled(Box)(({ theme }) => ({
   alignItems: 'center',
 }));
 
-export const BinanceBalance = () => {
+export const BinanceBalance = ({ pnl }) => {
   const { usdtExchange } = useAppSelector(getWalletSlice);
   const t = useTranslations('index');
   const isSmDown = useMediaQuery((theme: Theme) =>
@@ -64,7 +64,7 @@ export const BinanceBalance = () => {
             </Typography>
           </BoxTotal>
         </Stack>
-        <Stack sx={{ lineHeight: '32px' }} alignItems='center'>
+        {/* <Stack sx={{ lineHeight: '32px' }} alignItems='center'>
           <LabelAmount
             variant={'body' as any}
             component='span'
@@ -81,20 +81,10 @@ export const BinanceBalance = () => {
                 fontWeight: 600,
               }}
             >
-              {`+ ${FormatUtil.formatCurrency(18000, 0)} `}
+              {`${pnl < 0 ? '-' : '+'} ${FormatUtil.formatCurrency(pnl, 0)} `}
             </Typography>
-
-            <span
-              style={{
-                color: 'rgb(69,100,132)',
-                fontSize: '14px',
-                marginLeft: '5px',
-              }}
-            >
-              {`USDT (60%)`}
-            </span>
           </Stack>
-        </Stack>
+        </Stack> */}
       </CardWhiteShadow>
     </Fragment>
   );
