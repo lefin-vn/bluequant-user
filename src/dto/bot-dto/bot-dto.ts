@@ -29,6 +29,7 @@ export interface BotDto {
   compositions?: BotCompositions[];
   botUserStatistics?: BotUserStatistics[];
   pnlPath?: string;
+  creatorId?: number;
 }
 
 export interface BotCompositions extends AbstractTimeEntityDto {

@@ -9,10 +9,15 @@ import { Stack } from '@mui/material';
 import { useSearchParams } from 'next/navigation';
 import { useIntlPathname, useIntlRouter } from '@/navigation';
 import { BotTabName } from '@/dto/bot-dto/bot.enum';
+import { useContext } from 'react';
+import { ServerSideContext } from '@/context/ServerSideContext';
+import { useAppSelector } from '@/redux/store';
+import { getUserSlice } from '@/redux/slices/user-slice';
 
 export function BotDetailTab() {
+  const { bot } = useContext(ServerSideContext);
+  const { myProfile } = useAppSelector(getUserSlice);
   const t = useTranslations('index');
-
   const router = useIntlRouter();
   const search = useSearchParams();
   const isBotTemporary = !!search?.get('bot_temporary');
@@ -47,10 +52,12 @@ export function BotDetailTab() {
             variant='fullWidth'
           >
             <TabElement label={t('chart')} value={BotTabName.CHART} />
-            <TabElement
-              label={t('bot_composition')}
-              value={BotTabName.BOT_STRUCTURE}
-            />
+            {myProfile?.id == bot?.creatorId && (
+              <TabElement
+                label={t('bot_composition')}
+                value={BotTabName.BOT_STRUCTURE}
+              />
+            )}
           </TabsList>
         </TabContext>
       </TabsContainer>

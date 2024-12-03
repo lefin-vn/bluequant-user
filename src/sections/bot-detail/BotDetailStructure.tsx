@@ -8,10 +8,13 @@ import { BotStatus } from '@/dto/bot-dto/bot.enum';
 import { botRequest } from '@/request/bot.request';
 import { Box, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React from 'react';
+import React, { useEffect } from 'react';
 import 'swiper/css';
 import useSWR from 'swr';
 import { BotTemporaryAlphaCard } from './BotTemporaryAlphaCard';
+import { useAppSelector } from '@/redux/store';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useIntlRouter } from '@/navigation';
 
 type IBotDetailStructure = {
   bot?: BotDto;
@@ -20,14 +23,22 @@ type IBotDetailStructure = {
 };
 // REFACTOR DON'T NEED SM MOBILE
 export const BotDetailStructure = ({ bot }: IBotDetailStructure) => {
+  const { myProfile } = useAppSelector(getUserSlice);
+  const router = useIntlRouter();
   const {
     data: compositions,
     error,
     isLoading,
-  } = useSWR('fetchBotComposition', () =>
-    botRequest.getBotComposition(bot?.id as number)
+  } = useSWR(
+    myProfile?.id == bot?.creatorId ? 'fetchBotComposition' : null,
+    () => botRequest.getBotComposition(bot?.id as number)
   );
   const t = useTranslations('index');
+  useEffect(() => {
+    if (myProfile?.id && myProfile.id !== bot?.creatorId) {
+      router.push(`/bot/${bot?.id}`);
+    }
+  }, [myProfile, bot?.creatorId]);
 
   return (
     <CardTopItem
