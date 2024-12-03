@@ -1,5 +1,4 @@
-import { QueryListDto } from '../common.dto';
-import { IExchangeTYPE } from '../user-dto/user.enum';
+import { IExchangeType, QueryListDto } from '../common.dto';
 
 export interface SearchApiKeyDto extends QueryListDto {
   name?: string;
@@ -9,5 +8,5 @@ export interface SearchApiKeyDto extends QueryListDto {
   userId?: number;
   startAt?: string;
   endAt?: string;
-  exchange?: IExchangeTYPE;
+  exchange?: IExchangeType;
 }

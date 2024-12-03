@@ -1,7 +1,8 @@
 import { AppModal } from '@/components/modal/AppModal';
+import { IExchangeType } from '@/dto/common.dto';
 import { useVisible } from '@/hooks/use-visible';
-import { getApiKeySlice, getApiKeyStart } from '@/redux/slices/api-key-slice';
-import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { getApiKeyStart } from '@/redux/slices/api-key-slice';
+import { useAppDispatch } from '@/redux/store';
 import { apiKeyAuthRequest } from '@/request/apiKey.request';
 import { GenerateUtil } from '@/utils/generate';
 import {
@@ -12,18 +13,16 @@ import {
   MenuItem,
   Select,
   Stack,
-  styled,
   Typography,
+  styled,
 } from '@mui/material';
 import Button from '@mui/material/Button';
 import { Formik } from 'formik';
 import { useTranslations } from 'next-intl';
+import { useSearchParams } from 'next/navigation';
+import { useEffect } from 'react';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
-import { AppScroll } from '../Scroll';
-import { IExchangeTYPE } from '@/dto/user-dto/user.enum';
-import { useEffect } from 'react';
-import { useSearchParams } from 'next/navigation';
 
 const TitleCreateApi = styled('h1')(({ theme }) => ({
   fontSize: 24,
@@ -111,7 +110,7 @@ export function ModalCreateApi() {
         > */}
         <Formik
           initialValues={{
-            exchangeType: IExchangeTYPE.BINANCE,
+            exchangeType: IExchangeType.BINANCE,
             name: '',
             apiKey: '',
             secretKey: '',
@@ -182,7 +181,7 @@ export function ModalCreateApi() {
                   value={values.exchangeType}
                   onChange={handleChange} // Bind to Formik's handleChange
                 >
-                  <MenuItem value={IExchangeTYPE.BINANCE}>
+                  <MenuItem value={IExchangeType.BINANCE}>
                     <b>{t('binance')}</b>
                   </MenuItem>
                 </Select>

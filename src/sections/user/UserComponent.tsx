@@ -20,7 +20,6 @@ import { UserInvestment } from './investment/UserInvestment';
 import { UserInvestmentMobile } from './investment/UserInvestmentMobile';
 import { UserOverview } from './overview/UserOverview';
 import { UserWallet } from './wallet/UserWallet';
-import { HistoryComponent } from './history/HistoryComponent';
 
 export const UserComponent = ({
   userInfo,

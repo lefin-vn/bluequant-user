@@ -42,9 +42,6 @@ export enum IUserPageTab {
   // HISTORY = 'HISTORY',
 }
 
-export enum IExchangeTYPE {
-  BINANCE = 'BINANCE',
-}
 export enum ITopAuthorField {
   botAum = 'botAum',
   alphaAum = 'alphaAum',

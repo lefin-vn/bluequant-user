@@ -10,7 +10,7 @@ import {
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { Info24Svg } from '@/components/svgs/Info24';
 import { ServerSideContext } from '@/context/ServerSideContext';
-import { BotDto, BotUserStatistics } from '@/dto/bot-dto/bot-dto';
+import { BotDto, BotUserStatistic } from '@/dto/bot-dto/bot-dto';
 import {
   BotAction,
   BotStatus,
@@ -163,7 +163,7 @@ export const BotDetailComponent = () => {
                       }
                       bot={bot as BotDto}
                       isCreatedBot={isCreatedBot}
-                      myBotTransaction={haveCopied as BotUserStatistics}
+                      myBotTransaction={haveCopied as BotUserStatistic}
                     />
                   </AppGrid>
                 </Hidden>
@@ -193,7 +193,7 @@ export const BotDetailComponent = () => {
                         }
                         bot={bot as BotDto}
                         isCreatedBot={isCreatedBot}
-                        myBotTransaction={haveCopied as BotUserStatistics}
+                        myBotTransaction={haveCopied as BotUserStatistic}
                       />
                     </Box>
                   </AppGrid>

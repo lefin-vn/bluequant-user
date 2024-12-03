@@ -2,6 +2,7 @@ import { AlphaDto, AlphaStatisticDto } from '../alpha-dto/alpha-dto';
 import {
   AbstractTimeEntityDto,
   IAppStatus,
+  IExchangeType,
   IRequestStatus,
   QueryListDto,
 } from '../common.dto';
@@ -27,7 +28,7 @@ export interface BotDto {
   botStatistic?: BotStatisticDto;
   createdAt?: string;
   compositions?: BotCompositions[];
-  botUserStatistics?: BotUserStatistics[];
+  botUserStatistics?: BotUserStatistic[];
   pnlPath?: string;
   creatorId?: number;
 }
@@ -133,16 +134,19 @@ export interface GetBotPStatisticsDto extends QueryListDto {
   ddSinceDOBTo?: number;
 }
 
-export interface BotUserStatistics extends AbstractTimeEntityDto {
-  botId: number;
-  alphaId: number;
-  userId: number;
-  status: BotTransactionStatus;
+export interface BotUserStatistic extends AbstractTimeEntityDto {
+  id: number;
+  userId?: number;
+  botId?: number;
   totalDeposit: number;
+  totalTrade: number;
+  status: BotTransactionStatus;
   lastDateRun: Date;
   lastDateStop: Date;
+  exchange: IExchangeType;
+  pnl: number;
+  lastSevenDays: number;
   bot?: BotDto;
-  lastSevenDays?: number;
 }
 
 export interface GetBotTransactionDto extends QueryListDto {

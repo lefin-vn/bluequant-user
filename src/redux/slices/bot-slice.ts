@@ -16,7 +16,7 @@ import {
   UpdateCreateBotState,
 } from '../actions/bot-action';
 import { RootState } from '../store';
-import { BotUserStatistics } from './../../dto/bot-dto/bot-dto';
+import { BotUserStatistic } from './../../dto/bot-dto/bot-dto';
 
 export enum CreateBotState {
   SELECT_ALPHAS = 'SELECT_ALPHAS',
@@ -37,7 +37,7 @@ export type IBotSlice = {
   createBotState: CreateBotState;
   updateBotState: UpdateBotState;
   algorithms: BotAlgorithm[];
-  botTransactions: PageDto<BotUserStatistics>;
+  botTransactions: PageDto<BotUserStatistic>;
   paramsGetBotTransaction: GetBotTransactionDto;
   botTemporaries: BotDto[];
 };

@@ -10,7 +10,7 @@ import { ModalStopBot } from '@/components/modal/ModalStopBot';
 import { ModalSubmitBot } from '@/components/modal/ModalSubmitBot';
 import { BotDetailTemporaryMoreInfoPopover } from '@/components/popover/BotDetailTemporaryPopoverActionInfo';
 import { Info24Svg } from '@/components/svgs/Info24';
-import { BotDto, BotUserStatistics } from '@/dto/bot-dto/bot-dto';
+import { BotDto, BotUserStatistic } from '@/dto/bot-dto/bot-dto';
 import { BotAction, BotStatus } from '@/dto/bot-dto/bot.enum';
 import { IAppStatus } from '@/dto/common.dto';
 import { useVisible } from '@/hooks/use-visible';
@@ -63,7 +63,7 @@ export function BotDetailAction({
   action: BotAction;
   bot: BotDto;
   isCreatedBot?: boolean;
-  myBotTransaction: BotUserStatistics;
+  myBotTransaction: BotUserStatistic;
 }) {
   const {
     open: visibleModalBackTest,

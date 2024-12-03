@@ -6,7 +6,7 @@ import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import {
   BotDto,
   BotStatisticDto,
-  BotUserStatistics,
+  BotUserStatistic,
 } from '@/dto/bot-dto/bot-dto';
 import { BotStatus, BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
 import { useIntlRouter } from '@/navigation';
@@ -126,7 +126,7 @@ export function BotCard({
   bot: BotDto;
   isOverview?: boolean;
   isMyProfile?: boolean;
-  botUserStatistic?: BotUserStatistics;
+  botUserStatistic?: BotUserStatistic;
 }) {
   const t = useTranslations('index');
   const botStatistic = bot?.botStatistic as BotStatisticDto;
