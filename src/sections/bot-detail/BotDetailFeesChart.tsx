@@ -61,7 +61,7 @@ export function BotDetailFeesChart() {
       </AppGrid>
       <Box sx={{ mt: isSmDown ? 3 : 4 }}>
         <Typography variant='h4'>
-          {t('amount_usdt_value', { value: botStatisticData.rOneMonth })}
+          {t('amount_usdt_value', { value: 0 })}
         </Typography>
       </Box>
       <Box
@@ -71,12 +71,7 @@ export function BotDetailFeesChart() {
           '& .apexcharts-toolbar': { display: 'none !important' },
         }}
       >
-        <BarChart
-          xAxisData={oXAxisData.slice(-30)}
-          yAxisData={oYAxisData.slice(-30)}
-          isShowNoData
-          isMmmDd
-        />
+        <BarChart xAxisData={[]} yAxisData={[]} isShowNoData isMmmDd />
       </Box>
     </CardWhiteShadow>
   );

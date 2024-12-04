@@ -398,6 +398,7 @@
     "total_used": "Total used",
     "total_pnl": "Total PNL",
     "backtest_alpha_in_process": "Your backtest request is being processed. The system will complete it as soon as possible. Please check back later to view the performance statistics charts of the alpha",
-    "error_not_enough_balance_buy_alpha": "Insufficient funds in the account for buy this alpha"
+    "error_not_enough_balance_buy_alpha": "Insufficient funds in the account for buy this alpha",
+    "correlation": "Correlation"
   }
 }
