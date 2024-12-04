@@ -73,7 +73,7 @@ export function AlphaDetailComponent({
             </Hidden>
 
             {alpha?.status == AlphaStatus.PENDING && !alpha.pnlPath ? (
-              <AppGrid xs={12} sm={8}>
+              <AppGrid xs={12} sm={12}>
                 <Stack
                   sx={{
                     background: '#ffffff',
@@ -109,15 +109,16 @@ export function AlphaDetailComponent({
                 <AlphaDetailAumChart />
               </AppGrid>
             )}
-
-            <Hidden smDown>
-              <AppGrid xs={4}>
-                <AlphaDetailUsage />
-                <AlphaDetailHistory />
-                <AlphaDetailStatistics />
-                {isNotOwned && <AlphaDetailPrice />}
-              </AppGrid>
-            </Hidden>
+            {alpha?.pnlPath && (
+              <Hidden smDown>
+                <AppGrid xs={4}>
+                  <AlphaDetailStatistics />
+                  {isNotOwned && <AlphaDetailPrice />}
+                  <AlphaDetailUsage />
+                  <AlphaDetailHistory />
+                </AppGrid>
+              </Hidden>
+            )}
           </AppGrid>
           <AlphaDetailCorrelation />
         </ChildPaddingContainer>

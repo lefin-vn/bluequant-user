@@ -95,6 +95,7 @@ export function AlphaDetailStatistics() {
   const getSxShowStats = (range: StatisticRange) =>
     rangeStats === range ? showedAStats : unShowedAStats;
 
+  console.log('alpha', alpha);
   return (
     <CardWhiteShadow mt={2} padding={2}>
       <CardDarkGrey sx={{ borderRadius: 3 }}>
@@ -226,6 +227,17 @@ export function AlphaDetailStatistics() {
           <Typography
             sx={{ textAlign: 'end', fontWeight: 600 }}
           >{`${FormatUtil.formatPercentage(alphaStatisticByRange[rangeStats].dd)}%`}</Typography>
+        </AppGrid>
+
+        <AppGrid xs={6}>
+          <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
+            {t('correlation')}
+          </Typography>
+        </AppGrid>
+        <AppGrid xs={6}>
+          <Typography sx={{ textAlign: 'end', fontWeight: 600 }}>
+            {`${alphaStatistic?.correlation || 0}%`}
+          </Typography>
         </AppGrid>
       </AppGrid>
     </CardWhiteShadow>

@@ -33,7 +33,7 @@ export function AlphaDetailFeesChart() {
     setYData(chartData.yAxisData);
   };
 
-  const FeePrice = oXAxisData.length > 0 ? 30.5 : 0;
+  const FeePrice = 0;
   return (
     <CardWhiteShadow sx={{ mt: 2 }}>
       <AppGrid container>
@@ -66,12 +66,7 @@ export function AlphaDetailFeesChart() {
           '& .apexcharts-toolbar': { display: 'none !important' },
         }}
       >
-        <BarChart
-          xAxisData={oXAxisData.slice(-30)}
-          yAxisData={oYAxisData.slice(-30)}
-          isShowNoData
-          isMmmDd
-        />
+        <BarChart xAxisData={[]} yAxisData={[]} isShowNoData isMmmDd />
       </Box>
     </CardWhiteShadow>
   );

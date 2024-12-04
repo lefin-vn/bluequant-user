@@ -54,7 +54,7 @@ export const AlphaDetailUsage = () => {
   } = useAlphaUsage(alpha?.id as number);
 
   return (
-    <CardWhiteShadow sx={{ padding: 2 }}>
+    <CardWhiteShadow sx={{ padding: 2, mt: 2 }}>
       <Typography variant={'body' as any}>{t('alpha_usage')}</Typography>
       <TableMain className='app-table' component={Paper}>
         <Table aria-label='simple table'>

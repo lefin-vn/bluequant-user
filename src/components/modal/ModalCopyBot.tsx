@@ -21,27 +21,17 @@ import { useIntlRouter } from '@/navigation';
 import { getWalletSlice } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
-import { FormatUtil } from '@/utils/format';
 import { useContext, useState } from 'react';
 import { toast } from 'react-toastify';
 import { NavigationLink } from '../NavigationLink';
+import { BalanceLabelValue } from '@/common/info/BalanceLabelValue';
 
-const LabelRental = styled('div')(({ theme }) => ({
+const LabelAmount = styled(Typography)(({ theme }) => ({
+  fontWeight: 600,
   fontSize: 14,
-  marginTop: 26,
+  lineHeight: '24px',
 }));
-const LabelApi = styled('div')(({ theme }) => ({
-  marginTop: 12,
-  fontSize: 14,
-}));
-const LabelAmount = styled('div')(({ theme }) => ({
-  fontSize: 14,
-  marginTop: 24,
-}));
-const LabelBalance = styled('div')(({ theme }) => ({
-  fontSize: 14,
-  marginTop: 24,
-}));
+
 const Box1 = styled('div')(({ theme }) => ({
   overflow: 'hidden',
   width: '100%',
@@ -61,23 +51,7 @@ const LabelUsdt = styled('div')(({ theme }) => ({
   margin: 'auto',
   padding: '6px 13px ',
 }));
-const BoxFour = styled('div')(({ theme }) => ({
-  width: '100%',
-  borderRadius: 9,
-  border: '1px solid #2A85FF',
-  background: 'rgba(51, 106, 234, 0.1)',
-  marginTop: 14,
-  padding: '10px 12px ',
-}));
-const LabelThere = styled('div')(({ theme }) => ({
-  fontSize: 14,
-  // width: '100%',
-}));
-const LabelCreate = styled('div')(({ theme }) => ({
-  fontSize: 14,
-  // width: '100%',
-  color: 'rgba(51, 106, 234, 1)',
-}));
+
 const ButtonBack = styled(Button)(({ theme }) => ({
   width: 150,
   border: '1px solid rgba(127, 133, 150, 0.3)',
@@ -86,17 +60,6 @@ const ButtonBack = styled(Button)(({ theme }) => ({
 const ButtonConfirm = styled(Button)(({ theme }) => ({
   width: 150,
   color: '#FFFFFF',
-}));
-
-const ButtonBack1 = styled(Button)(({ theme }) => ({
-  width: 150,
-  border: '1px solid rgba(127, 133, 150, 0.3)',
-  color: '#22252D',
-}));
-const ButtonConfirm1 = styled(Button)(({ theme }) => ({
-  width: 150,
-  color: '#FFFFFF',
-  background: '#7F8596 !important',
 }));
 
 export function ModalCopyBot({
@@ -115,7 +78,7 @@ export function ModalCopyBot({
   const t = useTranslations('index');
   const [isLoading, setIsLoading] = useState(false);
   const [amount, setAmount] = useState<number>();
-  const { usdtBalance, isConnectExchange } = useAppSelector(getWalletSlice);
+  const { usdtExchange, isConnectExchange } = useAppSelector(getWalletSlice);
   const { setBot } = useContext(ServerSideContext);
   const [checked, setChecked] = useState(false);
   const router = useIntlRouter();
@@ -213,15 +176,9 @@ export function ModalCopyBot({
         <MenuItem value={GetAlphaPStatisticsSort.topGeneratedFee}>E</MenuItem>
       </Select> */}
       <ValidateApiKey />
-      <Stack justifyContent='space-between'>
-        <LabelAmount>
-          <b>{t('amount')}</b>
-        </LabelAmount>
-        <LabelBalance>
-          {t('balance_val', {
-            value: FormatUtil.formatCurrency(usdtBalance),
-          })}
-        </LabelBalance>
+      <Stack justifyContent='space-between' mt={2}>
+        <LabelAmount>{t('amount')}</LabelAmount>
+        <BalanceLabelValue balance={usdtExchange?.free || 0} />
       </Stack>
       <Box1>
         <Stack>
