@@ -1,0 +1,69 @@
+import { useIntlRouter } from '@/navigation';
+import { useAppDispatch } from '@/redux/store';
+import { userAuthRequest } from '@/request/user.request';
+import MailOutlineIcon from '@mui/icons-material/MailOutline';
+import {
+  Box,
+  Button,
+  CircularProgress,
+  Stack,
+  Typography,
+} from '@mui/material';
+import { useTranslations } from 'next-intl';
+import { useState } from 'react';
+import { toast } from 'react-toastify';
+import { AppModal } from './AppModal';
+
+export const ModalVerifyEmail = ({ open, onClose, openConfirm }) => {
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const t = useTranslations('index');
+  const confirmEmailOtp = async () => {
+    try {
+      setIsLoading(true);
+      await userAuthRequest.sendMailOtp({ type: 'VERIFY_EMAIL' });
+      openConfirm();
+      onClose();
+    } catch (err: any) {
+      console.log(err);
+      toast.error(err?.data?.message);
+    }
+    setIsLoading(false);
+  };
+
+  return (
+    <AppModal open={open} onClose={onClose} width={400}>
+      <Box>
+        {isLoading ? (
+          <Stack
+            direction='row'
+            justifyContent='center'
+            alignItems='center'
+            sx={{ width: '100%', height: 200 }}
+          >
+            <CircularProgress color='info' />
+          </Stack>
+        ) : (
+          <Box>
+            <Typography
+              variant='h5'
+              component='h1'
+              mb={4}
+              sx={{ textAlign: 'center' }}
+            >
+              {t('title_verify_email')}
+            </Typography>
+            <Stack justifyContent='center' alignItems='center' mb={3}>
+              <Button
+                onClick={confirmEmailOtp}
+                variant='contained'
+                startIcon={<MailOutlineIcon />}
+              >
+                {t('confirm_email_otp')}
+              </Button>
+            </Stack>
+          </Box>
+        )}
+      </Box>
+    </AppModal>
+  );
+};

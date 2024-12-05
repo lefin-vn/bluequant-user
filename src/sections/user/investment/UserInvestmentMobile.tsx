@@ -95,7 +95,9 @@ export function UserInvestmentMobile({
         <BinanceBalance pnl={totalPnl} />
         <CardWhiteShadow py={3} mt={2}>
           <Stack flexDirection='column' gap={1}>
-            <TitleTotal component='span'>{t('total_invest')} (USDT)</TitleTotal>
+            <TitleTotal component='span'>
+              {t('current_invest')} (USDT)
+            </TitleTotal>
             <Typography
               sx={{
                 fontWeight: 500,
@@ -108,7 +110,7 @@ export function UserInvestmentMobile({
             </Typography>
           </Stack>
           <Stack flexDirection='column' mt={1}>
-            <TitleTotal component='span'>{t('total_used')} (USDT)</TitleTotal>
+            <TitleTotal component='span'>{t('current_used')} (USDT)</TitleTotal>
             <Stack flexDirection='column' gap={1}>
               <Typography
                 sx={{ fontWeight: 600, fontSize: '26px', color: 'purple' }}

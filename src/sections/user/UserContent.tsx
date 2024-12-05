@@ -1,13 +1,17 @@
+import { UserAddress } from '@/common/user/UserAddress';
 import { DialogChangeUserAvatar } from '@/components/avatar/ChangeUserAvatar';
+import { CustomTooltip } from '@/components/card/AlphaCard/CustomTooltip';
 import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
 import { FormikInputField } from '@/components/formik/FormikInputField';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { AppModal } from '@/components/modal/AppModal';
+import { ModalConfirmOTP } from '@/components/modal/ModalConfirmOTP';
 import FavoriteModal from '@/components/modal/ModalFavorite';
+import { ModalVerifyEmail } from '@/components/modal/ModalVerifyEmail';
 import { BadgeCameraSvg } from '@/components/svgs/BadgeCamera';
-import { BlackEditIconSvg } from '@/components/svgs/BlackEditIcon';
 import { FacebookSvg } from '@/components/svgs/Facebook';
 import { InstagramSvg } from '@/components/svgs/Instagram';
 import { LinkedinSvg } from '@/components/svgs/Linkedin';
@@ -18,14 +22,14 @@ import { getMyProfileStart } from '@/redux/slices/user-slice';
 import { useAppDispatch } from '@/redux/store';
 import { userAuthRequest } from '@/request/user.request';
 import { IThemeCustom } from '@/sections/theme/theme';
-import Constants from '@/utils/constant';
 import { GenerateUtil } from '@/utils/generate';
+import BorderColorIcon from '@mui/icons-material/BorderColor';
+import WarningAmberOutlinedIcon from '@mui/icons-material/WarningAmberOutlined';
 import {
   Badge,
   Box,
   Button,
   CircularProgress,
-  Dialog,
   DialogActions,
   DialogContent,
   DialogContentText,
@@ -42,14 +46,12 @@ import {
   useMediaQuery,
   useTheme,
 } from '@mui/material';
-import BorderColorIcon from '@mui/icons-material/BorderColor';
 import { useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import * as Yup from 'yup';
 import { UserAvatar } from './styles/user-component-style';
-import { UserAddress } from '@/common/user/UserAddress';
 
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -133,6 +135,16 @@ const UserChildContent = ({
     handleOpen: openChangeAvatar,
   } = useVisible();
   const {
+    open: visibleModalVerifyEmail,
+    handleClose: closeModalVerifyEmail,
+    handleOpen: openModalVerifyEmail,
+  } = useVisible();
+  const {
+    open: visibleModalConfirmOTP,
+    handleClose: closeModalConfirmOTP,
+    handleOpen: openModalConfirmOTP,
+  } = useVisible();
+  const {
     handleClose: closeUserFavorite,
     handleOpen: openUserFavorite,
     open: visibleUserFavorite,
@@ -168,6 +180,7 @@ const UserChildContent = ({
   const formik = useFormik({
     initialValues: {
       name: '',
+      email: '',
       facebookUrl: '',
       xUrl: '',
       instagramUrl: '',
@@ -196,6 +209,9 @@ const UserChildContent = ({
           /^https:\/\/www\.instagram\.com\/.*$/,
           'Invalid Instagram URL. '
         ),
+      email: Yup.string()
+        .email('Invalid email format')
+        .max(150, 'Email must be at most 150 characters'),
     }),
     onSubmit: handleUpdateProfile,
   });
@@ -361,24 +377,19 @@ const UserChildContent = ({
         </Stack>
       </Stack>
       <Box>{children}</Box>
-      <Dialog
+      <AppModal
         open={visibleModalEditProfile}
-        keepMounted
         onClose={closeModalEditProfile}
-        aria-describedby='alert-dialog-slide-description'
         sx={{
-          '& .MuiPaper-root': {
-            marginX: 2,
-            width: isSmDown ? '100%' : '450px',
-          },
+          overflow: 'auto',
+          height: '80%',
         }}
       >
         <Box
           sx={{
-            p: 0.5,
-            py: 0.5,
             width: isSmDown ? '100%' : '100%',
             minHeight: 220,
+            overflow: 'auto',
           }}
         >
           {isLoading ? (
@@ -437,6 +448,52 @@ const UserChildContent = ({
                       </FormHelperText>
                     )}
                   </Box>
+                  <Box>
+                    <FilterLabel component='label'>{t('email')}</FilterLabel>
+                    <Stack spacing={1} sx={{ position: 'relative' }}>
+                      <FormikInputField
+                        name='email'
+                        type='text'
+                        placeholder={GenerateUtil.placeholder(t, 'email')}
+                        formik={formik}
+                        inputField={TextField}
+                        InputProps={{
+                          endAdornment: !userInfo?.isEmailVerify && (
+                            <CustomTooltip title={t('email_not_verify')}>
+                              <WarningAmberOutlinedIcon
+                                color='warning'
+                                sx={{ cursor: 'pointer' }}
+                                onClick={openModalVerifyEmail}
+                              />
+                            </CustomTooltip>
+                          ),
+                        }}
+                        sx={{
+                          '&:hover .MuiOutlinedInput-notchedOutline': {
+                            borderColor: '#E2E8F0 !important',
+                          },
+                          '&:not(.Mui-focused) .MuiOutlinedInput-notchedOutline':
+                            {
+                              borderColor: '#E2E8F0 !important',
+                            },
+                          '& .MuiInputBase-input': {
+                            border: 'solid 1px transparent',
+                            padding: '1px 1px 1px 12px !important',
+                          },
+                          '& .MuiInputBase-root': {
+                            background: '#F4F4F4',
+                            borderRadius: '8px',
+                          },
+                        }}
+                      />
+                    </Stack>
+                    {formik.touched.email && formik.errors.email && (
+                      <FormHelperText error id='helper-text-email'>
+                        {String(formik.errors.email)}
+                      </FormHelperText>
+                    )}
+                  </Box>
+
                   <Box>
                     <FilterLabel component='label'>{t('facebook')}</FilterLabel>
                     <Stack spacing={1}>
@@ -563,7 +620,7 @@ const UserChildContent = ({
             </>
           )}
         </Box>
-      </Dialog>
+      </AppModal>
       <DialogChangeUserAvatar
         open={visibleChangeAvatar}
         onClose={closeChangeAvatar}
@@ -578,6 +635,17 @@ const UserChildContent = ({
         fetchData={fetchDataUserFavorite}
         setLoading={setLoadingUserFavorite}
         loading={loadingUserFavorite}
+      />
+      <ModalVerifyEmail
+        open={visibleModalVerifyEmail}
+        onClose={closeModalVerifyEmail}
+        openConfirm={openModalConfirmOTP}
+      />
+      <ModalConfirmOTP
+        open={visibleModalConfirmOTP}
+        onClose={closeModalConfirmOTP}
+        closeEditProfile={closeModalEditProfile}
+        userInfo={userInfo}
       />
     </ChildPaddingContainer>
   );

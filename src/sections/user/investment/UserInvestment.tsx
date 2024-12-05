@@ -103,7 +103,7 @@ export function UserInvestment({
             <Stack>
               <Stack flexDirection='column' gap={0.5}>
                 <TitleTotal component='span'>
-                  {t('total_investment')} (USDT)
+                  {t('current_invest')} (USDT)
                 </TitleTotal>
                 <Stack flexDirection='column' gap={0.5}>
                   <LabelAmount>
@@ -114,7 +114,7 @@ export function UserInvestment({
               <Box margin='0 7px'>|</Box>
               <Stack flexDirection='column' gap={0.5}>
                 <TitleTotal component='span'>
-                  {t('total_used')} (USDT)
+                  {t('current_used')} (USDT)
                 </TitleTotal>
                 <Stack flexDirection='column' gap={0.5}>
                   <Typography
