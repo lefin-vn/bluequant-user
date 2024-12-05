@@ -1,5 +1,15 @@
 'use client';
+
+import { UserAvatarAddress } from '@/common/user/UserAvatarAddress';
+import { EmptyData } from '@/components/EmptyData';
+import { CardWhiteShadow } from '@/components/card/Card';
+import { AlphaHistoryModal } from '@/components/modal/ModalAlphaHistory';
+import { AppTooltip } from '@/components/tooltip/AppTooltip';
+import { ServerSideContext } from '@/context/ServerSideContext';
+import useAlphaDetailHistory from '@/hooks/use-alpha-detail-history';
+import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
+import { HelperUtil } from '@/utils/helper';
 import {
   Button,
   Paper,
@@ -15,15 +25,6 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React, { useContext } from 'react';
-import { CardWhiteShadow } from '@/components/card/Card';
-import useAlphaDetailHistory from '@/hooks/use-alpha-detail-history';
-import { ServerSideContext } from '@/context/ServerSideContext';
-import { UserAvatarAddress } from '@/common/user/UserAvatarAddress';
-import Constants from '@/utils/constant';
-import { AppTooltip } from '@/components/tooltip/AppTooltip';
-import { AlphaHistoryModal } from '@/components/modal/ModalAlphaHistory';
-import { EmptyData } from '@/components/EmptyData';
-import { WalletTransactionUtil } from '@/utils/walletTransaction';
 
 const TableMain = styled(TableContainer)(({ theme }) => ({
   '& th': {
@@ -52,6 +53,7 @@ export const AlphaDetailHistory = () => {
     setLoading: setLoadingAlphaHistory,
     loading: loadingAlphaHistory,
   } = useAlphaDetailHistory(alpha?.id as number);
+
   return (
     <CardWhiteShadow sx={{ padding: 2 }} mt={2}>
       <Typography variant={'body' as any}>{t('alpha_history')}</Typography>
@@ -68,61 +70,63 @@ export const AlphaDetailHistory = () => {
           </TableHead>
           <TableBody>
             {React.Children.toArray(
-              dataAlphaHistory.slice(0, 5).map((row, index) => (
-                <TableRow>
-                  <TableCell>
-                    <Stack alignItems='flex-start'>
-                      <UserAvatarAddress
-                        evmAddress={row?.sender?.evmAddress}
-                        name={row?.sender?.name}
-                        userId={row?.sender?.id}
-                        avatar={row?.sender?.avatar}
-                        sizeAvatar={20}
-                        fontSizeName={13}
-                        fontSizeAddress={12}
-                      />
-                    </Stack>
-                  </TableCell>
-                  <AppTooltip
-                    title={`${FormatUtil.formatCurrency(WalletTransactionUtil.calculateAmount(row), 0)} USDT`}
-                    arrow
-                    className='primary'
-                  >
+              dataAlphaHistory.slice(0, 5).map((row) => {
+                const amount = HelperUtil.calcTxAmount(row);
+                return (
+                  <TableRow>
                     <TableCell>
-                      <Stack alignItems='center' justifyContent='center'>
-                        <Typography
-                          sx={{
-                            textAlign: 'center',
-                            fontSize: '13px',
-                            fontWeight: '600 !important',
-                            maxWidth: '40px',
-                            cursor: 'pointer',
-                          }}
-                          className='ellipsis'
-                        >
-                          {`${FormatUtil.formatCurrency(WalletTransactionUtil.calculateAmount(row), 0)}` ||
-                            0}
-                        </Typography>
-                        <span
-                          style={{
-                            color: 'rgb(0 0 0 / 77%)',
-                            fontWeight: 'normal',
-                            marginLeft: '3px',
-                          }}
-                        >
-                          $
-                        </span>
+                      <Stack alignItems='flex-start'>
+                        <UserAvatarAddress
+                          evmAddress={row?.sender?.evmAddress}
+                          name={row?.sender?.name}
+                          userId={row?.sender?.id}
+                          avatar={row?.sender?.avatar}
+                          sizeAvatar={20}
+                          fontSizeName={13}
+                          fontSizeAddress={12}
+                        />
                       </Stack>
                     </TableCell>
-                  </AppTooltip>
-                  <TableCell>
-                    {FormatUtil.formatDate(
-                      row.createdAt,
-                      Constants.formatOnlyFullDate
-                    )}
-                  </TableCell>
-                </TableRow>
-              ))
+                    <AppTooltip
+                      title={`${FormatUtil.formatCurrency(amount, 0)} USDT`}
+                      arrow
+                      className='primary'
+                    >
+                      <TableCell>
+                        <Stack alignItems='center' justifyContent='center'>
+                          <Typography
+                            sx={{
+                              textAlign: 'center',
+                              fontSize: '13px',
+                              fontWeight: '600 !important',
+                              maxWidth: '40px',
+                              cursor: 'pointer',
+                            }}
+                            className='ellipsis'
+                          >
+                            {`${FormatUtil.formatCurrency(amount, 0)}` || 0}
+                          </Typography>
+                          <span
+                            style={{
+                              color: 'rgb(0 0 0 / 77%)',
+                              fontWeight: 'normal',
+                              marginLeft: '3px',
+                            }}
+                          >
+                            $
+                          </span>
+                        </Stack>
+                      </TableCell>
+                    </AppTooltip>
+                    <TableCell>
+                      {FormatUtil.formatDate(
+                        row.createdAt,
+                        Constants.formatOnlyFullDate
+                      )}
+                    </TableCell>
+                  </TableRow>
+                );
+              })
             )}
           </TableBody>
         </Table>

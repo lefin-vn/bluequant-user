@@ -151,9 +151,11 @@ export const BotDetailComponent = () => {
               <BotDetailInfo bot={bot} />
               <AppGrid container sx={{ pt: 3 }} columnSpacing={1}>
                 <Hidden smUp>
-                  <AppGrid xs={12}>
-                    <BotDetailStats />
-                  </AppGrid>
+                  {bot.pnlPath && (
+                    <AppGrid xs={12}>
+                      <BotDetailStats />
+                    </AppGrid>
+                  )}
                   <AppGrid xs={12} sx={{ pt: 1 }}>
                     <BotDetailAction
                       action={
@@ -167,7 +169,11 @@ export const BotDetailComponent = () => {
                     />
                   </AppGrid>
                 </Hidden>
-                <AppGrid xs={12} sm={8} sx={{ ...(isSmDown && { pt: 3 }) }}>
+                <AppGrid
+                  xs={12}
+                  sm={bot.pnlPath ? 8 : 12}
+                  sx={{ ...(isSmDown && { pt: 3 }) }}
+                >
                   <BotDetailTab />
                   <Box pt={1} pb={{ xs: 0, sm: 20 }}>
                     {tab === BotTabName.CHART && renderChartContent()}
@@ -181,23 +187,25 @@ export const BotDetailComponent = () => {
                     )}
                   </Box>
                 </AppGrid>
-                <Hidden smDown>
-                  <AppGrid xs={4}>
-                    <BotDetailStats />
-                    <Box sx={{ mt: 1 }}>
-                      <BotDetailAction
-                        action={
-                          !!haveCopied || isCreatedBot
-                            ? botAction
-                            : BotAction.COPY_BOT
-                        }
-                        bot={bot as BotDto}
-                        isCreatedBot={isCreatedBot}
-                        myBotTransaction={haveCopied as BotUserStatistic}
-                      />
-                    </Box>
-                  </AppGrid>
-                </Hidden>
+                {bot.pnlPath && (
+                  <Hidden smDown>
+                    <AppGrid xs={4}>
+                      <BotDetailStats />
+                      <Box sx={{ mt: 1 }}>
+                        <BotDetailAction
+                          action={
+                            !!haveCopied || isCreatedBot
+                              ? botAction
+                              : BotAction.COPY_BOT
+                          }
+                          bot={bot as BotDto}
+                          isCreatedBot={isCreatedBot}
+                          myBotTransaction={haveCopied as BotUserStatistic}
+                        />
+                      </Box>
+                    </AppGrid>
+                  </Hidden>
+                )}
               </AppGrid>
             </ChildPaddingContainer>
           </AppContainer>

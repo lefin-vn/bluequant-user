@@ -1,11 +1,10 @@
 import { UserAddress } from '@/common/user/UserAddress';
 import { UserAvatarAddress } from '@/common/user/UserAvatarAddress';
-import { ChipNetworkTxStatus } from '@/components/chip/AppChip';
 import { EmptyData } from '@/components/EmptyData';
 import { NavigationLink } from '@/components/NavigationLink';
 import { AppPagination } from '@/components/Pagination';
+import { ChipNetworkTxStatus } from '@/components/chip/AppChip';
 import {
-  NetworkTxStatus,
   TransactionTableType,
   TransactionType,
 } from '@/dto/transaction-dto/transaction.enum';
@@ -15,6 +14,7 @@ import { useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
+import { HelperUtil } from '@/utils/helper';
 import {
   Avatar,
   Box,
@@ -33,8 +33,7 @@ import {
 import { useTranslations } from 'next-intl';
 import React, { Fragment } from 'react';
 import { IThemeCustom } from '../../theme/theme';
-import { BtnEdit } from '../styles/user-investment-status-content-style';
-import { WalletTransactionUtil } from '@/utils/walletTransaction';
+import { AmountTx } from './AmountTx';
 
 const TitleTableCell = styled(TableCell)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2,
@@ -56,6 +55,7 @@ const urlTransactionHash = `${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/tx/`;
 export function AlphaHistory({ userInfo }) {
   const { transactions } = useAppSelector(getTransactionSlice);
   const t = useTranslations('index');
+
   const { handleChangePage } = useFetchTransaction({
     type: TransactionType.BUY_ALPHA,
     userId: userInfo?.id,
@@ -87,9 +87,16 @@ export function AlphaHistory({ userInfo }) {
               <TableBody>
                 {React.Children.toArray(
                   transactions?.data?.map((row, index) => {
-                    const filterType =
-                      WalletTransactionUtil.generateFilterType(row);
-                    console.log(filterType);
+                    const filterType = HelperUtil.generateFilterType(
+                      row,
+                      userInfo.id
+                    );
+
+                    const targetUser = HelperUtil.senderOrReceiverByTx(
+                      row,
+                      userInfo.id
+                    );
+
                     return (
                       <TableRow>
                         <TableCell sx={{ textAlign: 'center' }}>
@@ -130,7 +137,7 @@ export function AlphaHistory({ userInfo }) {
                               url={`${urlTransactionHash}${row.networkTransaction?.txHash}`}
                               showTooltip
                             />
-                            {row.networkTransaction?.status ===
+                            {/* {row.networkTransaction?.status ===
                               NetworkTxStatus.PENDING && (
                               <BtnEdit
                                 variant='contained'
@@ -142,55 +149,39 @@ export function AlphaHistory({ userInfo }) {
                               >
                                 {t('verify')}
                               </BtnEdit>
-                            )}
+                            )} */}
                           </Stack>
                         </TableCell>
                         <TableCell sx={{ textAlign: 'center' }}>
                           <Stack direction='column'>
-                            {filterType === TransactionTableType.SELL_ALPHA && (
-                              <Stack alignItems='center'>
-                                <Chip
-                                  label='Buyer'
-                                  sx={{
-                                    fontWeight: '600',
-                                    height: 'unset',
-                                    color: '#fff',
-                                    borderRadius: '6px',
-                                    padding: '1px 5px',
-                                    background: '#1976d2',
-                                    marginRight: '6px',
-                                  }}
-                                />
-                                <UserAvatarAddress
-                                  evmAddress={row?.sender?.evmAddress}
-                                  name={row?.sender?.name}
-                                  userId={row?.sender?.id}
-                                  avatar={row?.sender?.avatar}
-                                />
-                              </Stack>
-                            )}
-                            {filterType === TransactionTableType.BUY_ALPHA && (
-                              <Stack alignItems='center'>
-                                <Chip
-                                  label='Seller'
-                                  sx={{
-                                    fontWeight: '600',
-                                    height: 'unset',
-                                    color: '#fff',
-                                    borderRadius: '6px',
-                                    padding: '1px 5px',
-                                    background: ' #D2311B',
-                                    marginRight: '6px',
-                                  }}
-                                />
-                                <UserAvatarAddress
-                                  evmAddress={row?.receiver?.evmAddress}
-                                  name={row?.receiver?.name}
-                                  userId={row?.receiver?.id}
-                                  avatar={row?.receiver?.avatar}
-                                />
-                              </Stack>
-                            )}
+                            <Stack alignItems='center'>
+                              <Chip
+                                label={
+                                  filterType === TransactionTableType.SELL_ALPHA
+                                    ? t('seller')
+                                    : t('buyer')
+                                }
+                                sx={{
+                                  fontWeight: '600',
+                                  height: 'unset',
+                                  color: '#fff',
+                                  borderRadius: '6px',
+                                  padding: '1px 5px',
+                                  background:
+                                    filterType ===
+                                    TransactionTableType.SELL_ALPHA
+                                      ? '#D2311B'
+                                      : '#1976d2',
+                                  marginRight: '6px',
+                                }}
+                              />
+                              <UserAvatarAddress
+                                evmAddress={targetUser?.evmAddress}
+                                name={targetUser?.name}
+                                userId={targetUser?.id}
+                                avatar={targetUser?.avatar}
+                              />
+                            </Stack>
                           </Stack>
                         </TableCell>
                         <TableCell sx={{ textAlign: 'center' }}>
@@ -201,7 +192,7 @@ export function AlphaHistory({ userInfo }) {
                         </TableCell>
 
                         <TableCell>
-                          {`${WalletTransactionUtil.valueFee(row.networkTransaction)}`}
+                          {HelperUtil.calcTxFee(row.networkTransaction as any)}
                         </TableCell>
                         <TableCell sx={{ textAlign: 'center' }}>
                           <ChipStatus
@@ -212,9 +203,9 @@ export function AlphaHistory({ userInfo }) {
                         <TitleAmount>
                           <Typography
                             variant={'body2Semi' as any}
-                            color={WalletTransactionUtil.colorAmount(row)}
+                            color={HelperUtil.colorTx(row, userInfo.id)}
                           >
-                            {WalletTransactionUtil.valueAmount(row)}
+                            <AmountTx transaction={row} userId={userInfo.id} />
                           </Typography>
                         </TitleAmount>
                       </TableRow>

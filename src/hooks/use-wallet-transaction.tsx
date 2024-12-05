@@ -9,8 +9,8 @@ import { FormatUtil } from '@/utils/format';
 import { HelperUtil } from '@/utils/helper';
 import { Chip } from '@mui/material';
 
-export class WalletTransactionUtil {
-  static calculateAmount = (transaction) => {
+export class useWalletTransaction {
+  static calcTxAmount = (transaction) => {
     switch (transaction.type) {
       case TransactionType.BUY_ALPHA:
         const price = JSON.parse(
@@ -22,8 +22,8 @@ export class WalletTransactionUtil {
         const tokenId = JSON.parse(
           transaction?.networkTransaction?.transactionLogs
         )?.tokenId;
-        const converttokenId = tokenId / 1e18;
-        return converttokenId;
+        const convertTokenId = tokenId / 1e18;
+        return convertTokenId;
     }
   };
   static valueAmount = (transaction) => {
@@ -32,13 +32,13 @@ export class WalletTransactionUtil {
     switch (transaction.type) {
       case TransactionType.BUY_ALPHA:
         return isReceiver
-          ? `+ ${this.calculateAmount(transaction)}$ `
-          : `- ${this.calculateAmount(transaction)}$ `;
+          ? `+ ${this.calcTxAmount(transaction)}$ `
+          : `- ${this.calcTxAmount(transaction)}$ `;
       case TransactionType.ERC20_APPROVE:
         return (
           <AppTooltip
             className='primary'
-            title={<>{`${this.calculateAmount(transaction)}$`}</>}
+            title={<>{`${this.calcTxAmount(transaction)}$`}</>}
             arrow
           >
             <Chip
@@ -57,7 +57,7 @@ export class WalletTransactionUtil {
         return <></>;
     }
   };
-  static colorAmount = (transaction) => {
+  static colorTx = (transaction) => {
     const { myProfile } = store.getState().userSlice;
     const isReceiver = transaction.receiverId === myProfile?.id;
     switch (transaction.type) {
@@ -65,7 +65,7 @@ export class WalletTransactionUtil {
         return isReceiver ? '#0F8A6F' : '#D2311B';
     }
   };
-  static valueFee = (transaction) => {
+  static calcTxFee = (transaction) => {
     const fee = (Number(transaction.gasPrice) * transaction.gas) / 1e18;
     return FormatUtil.convertCurrency(fee);
   };

@@ -73,9 +73,7 @@ export const UserComponent = ({
               userInfo={userInfo}
             />
           )}
-          {tab === IUserPageTab.WALLET && (
-            <UserWallet userInfo={userInfo} isMyProfile={isMyProfile} />
-          )}
+          {tab === IUserPageTab.WALLET && <UserWallet userInfo={userInfo} />}
           {tab === IUserPageTab.INVESTMENT &&
             (isSmDown ? (
               <UserInvestmentMobile

@@ -1,13 +1,11 @@
 'use client';
 
 import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
+import { AppGrid } from '@/components/Grid';
 import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
-import { AppGrid } from '@/components/Grid';
-import { AppSvgIcon } from '@/components/icon/SvgIcon';
-import { Info24Svg } from '@/components/svgs/Info24';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
@@ -30,7 +28,6 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useContext } from 'react';
-import { MainBacktestProcess } from '../bot-detail/BotDetailComponent';
 import { AlphaDetailHistory } from './AlphaDetailHistory';
 import { AlphaDetailUsage } from './AlphaDetailUsage';
 
@@ -49,6 +46,7 @@ export function AlphaDetailComponent({
 }) {
   const t = useTranslations('index');
   useFetchAlphaList({ take: 8 });
+
   const { alpha } = useContext(ServerSideContext);
 
   return (
@@ -62,65 +60,69 @@ export function AlphaDetailComponent({
             </Typography>
           </Hidden>
           <AlphaDetailInfo />
-          <AppGrid container spacing={2.5} sx={{ mt: 2 }}>
-            <Hidden smUp>
-              <AppGrid xs={12}>
-                <AlphaDetailUsage />
-                <AlphaDetailHistory />
-                <AlphaDetailStatistics />
-                {isNotOwned && <AlphaDetailPrice />}
-              </AppGrid>
-            </Hidden>
+          {alpha?.status !== AlphaStatus.FAIL && (
+            <>
+              <AppGrid container spacing={2.5} sx={{ mt: 2 }}>
+                <Hidden smUp>
+                  <AppGrid xs={12}>
+                    <AlphaDetailUsage />
+                    <AlphaDetailHistory />
+                    <AlphaDetailStatistics />
+                    {isNotOwned && <AlphaDetailPrice />}
+                  </AppGrid>
+                </Hidden>
 
-            {alpha?.status == AlphaStatus.PENDING && !alpha.pnlPath ? (
-              <AppGrid xs={12} sm={12}>
-                <Stack
-                  sx={{
-                    background: '#ffffff',
-                    padding: 4,
-                    borderRadius: 4,
-                    boxShadow: 'rgba(0, 0, 0, 0.08) 0px 4px 15px',
-                  }}
-                >
-                  <Alert
-                    severity='info'
-                    icon={
-                      <CircularProgress
+                {alpha?.status == AlphaStatus.PENDING && !alpha.pnlPath ? (
+                  <AppGrid xs={12} sm={12}>
+                    <Stack
+                      sx={{
+                        background: '#ffffff',
+                        padding: 4,
+                        borderRadius: 4,
+                        boxShadow: 'rgba(0, 0, 0, 0.08) 0px 4px 15px',
+                      }}
+                    >
+                      <Alert
+                        severity='info'
+                        icon={
+                          <CircularProgress
+                            sx={{
+                              width: '30px !important',
+                              height: '30px !important',
+                              marginRight: '10px',
+                            }}
+                          />
+                        }
                         sx={{
-                          width: '30px !important',
-                          height: '30px !important',
-                          marginRight: '10px',
+                          display: 'flex',
+                          alignItems: 'center',
                         }}
-                      />
-                    }
-                    sx={{
-                      display: 'flex',
-                      alignItems: 'center',
-                    }}
-                  >
-                    {t('backtest_alpha_in_process')}
-                  </Alert>
-                </Stack>
+                      >
+                        {t('backtest_alpha_in_process')}
+                      </Alert>
+                    </Stack>
+                  </AppGrid>
+                ) : (
+                  <AppGrid xs={12} sm={8}>
+                    <AlphaDetailPnlChart isShowSinceDOB />
+                    <AlphaDetailFeesChart />
+                    <AlphaDetailAumChart />
+                  </AppGrid>
+                )}
+                {alpha?.pnlPath && (
+                  <Hidden smDown>
+                    <AppGrid xs={4}>
+                      <AlphaDetailStatistics />
+                      {isNotOwned && <AlphaDetailPrice />}
+                      <AlphaDetailUsage />
+                      <AlphaDetailHistory />
+                    </AppGrid>
+                  </Hidden>
+                )}
               </AppGrid>
-            ) : (
-              <AppGrid xs={12} sm={8}>
-                <AlphaDetailPnlChart isShowSinceDOB />
-                <AlphaDetailFeesChart />
-                <AlphaDetailAumChart />
-              </AppGrid>
-            )}
-            {alpha?.pnlPath && (
-              <Hidden smDown>
-                <AppGrid xs={4}>
-                  <AlphaDetailStatistics />
-                  {isNotOwned && <AlphaDetailPrice />}
-                  <AlphaDetailUsage />
-                  <AlphaDetailHistory />
-                </AppGrid>
-              </Hidden>
-            )}
-          </AppGrid>
-          <AlphaDetailCorrelation />
+              <AlphaDetailCorrelation />
+            </>
+          )}
         </ChildPaddingContainer>
       </MainContainer>
     </DefaultLayout>

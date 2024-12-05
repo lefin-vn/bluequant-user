@@ -11,7 +11,7 @@ import { getTransactionSlice } from '@/redux/slices/transaction-slice';
 import { useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
-import { WalletTransactionUtil } from '@/utils/walletTransaction';
+import { HelperUtil } from '@/utils/helper';
 import {
   Paper,
   Stack,
@@ -27,6 +27,7 @@ import {
 import { useTranslations } from 'next-intl';
 import React, { Fragment } from 'react';
 import { IThemeCustom } from '../../theme/theme';
+import { AmountTx } from '../alpha/AmountTx';
 import { BtnEdit } from '../styles/user-investment-status-content-style';
 
 const TitleTableCell = styled(TableCell)(({ theme }) => ({
@@ -46,10 +47,10 @@ const ChipStatus = styled(ChipNetworkTxStatus)(({ theme }) => ({
 
 const urlTransactionHash = `${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/tx/`;
 
-export function UserWalletTable() {
+export function UserWalletTable({ userId }) {
   const { transactions } = useAppSelector(getTransactionSlice);
   const t = useTranslations('index');
-  const { handleChangePage } = useFetchTransaction({});
+  const { handleChangePage } = useFetchTransaction({ userId });
 
   return (
     <Fragment>
@@ -85,8 +86,12 @@ export function UserWalletTable() {
               <TableBody>
                 {React.Children.toArray(
                   transactions?.data?.map((row, index) => {
-                    const filterType =
-                      WalletTransactionUtil.generateFilterType(row);
+                    const filterType = HelperUtil.generateFilterType(
+                      row,
+                      userId
+                    );
+
+                    const toAddress = HelperUtil.getToAddress(row, userId);
 
                     return (
                       <TableRow>
@@ -131,13 +136,13 @@ export function UserWalletTable() {
                         </TableCell>
                         <TableCell>
                           <UserAddress
-                            evmAddress={WalletTransactionUtil.getToAddress(row)}
-                            url={`${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${WalletTransactionUtil.getToAddress(row)}`}
+                            evmAddress={toAddress}
+                            url={`${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${toAddress}`}
                             showTooltip
                           />
                         </TableCell>
                         <TableCell>
-                          {`${WalletTransactionUtil.valueFee(row.networkTransaction)}`}
+                          {HelperUtil.calcTxFee(row?.networkTransaction as any)}
                         </TableCell>
                         <TableCell sx={{ textAlign: 'center' }}>
                           <ChipStatus
@@ -148,9 +153,9 @@ export function UserWalletTable() {
                         <TitleAmount>
                           <Typography
                             variant={'body2Semi' as any}
-                            color={WalletTransactionUtil.colorAmount(row)}
+                            color={HelperUtil.colorTx(row, userId)}
                           >
-                            {WalletTransactionUtil.valueAmount(row)}
+                            <AmountTx transaction={row} userId={userId} />
                           </Typography>
                         </TitleAmount>
                       </TableRow>

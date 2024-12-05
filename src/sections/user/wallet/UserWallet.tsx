@@ -13,7 +13,6 @@ import {
   Box,
   Button,
   Divider,
-  Hidden,
   SelectChangeEvent,
   Stack,
   SxProps,
@@ -28,7 +27,6 @@ import { IThemeCustom } from '../../theme/theme';
 import { MainUserContentTab } from '../styles/user-component-style';
 import { TransactionSelectStatus } from './TransactionSelectStatus';
 import { TransactionSelectType } from './TransactionSelectType';
-import { UserWalletHistoryMobile } from './UserWalletHistoryMobile';
 import { UserWalletTable } from './UserWalletTable';
 
 const LabelItemTop = styled(Typography)(({ theme }) => ({
@@ -49,18 +47,6 @@ const LabelAmount = styled(Typography)(({ theme }) => ({
   color: (theme as IThemeCustom).palette.neutral[400],
 })) as typeof Typography;
 
-const StackHeader = styled(Stack)(({ theme }) => ({
-  padding: 24,
-  gap: 40,
-  flexDirection: 'column',
-  [theme.breakpoints.down('sm')]: {
-    padding: 0,
-    paddingTop: 8,
-    paddingBottom: 8,
-    gap: 24,
-  } as SxProps,
-}));
-
 const WalletContainer = styled(Box)(({ theme }) => ({
   paddingBottom: 60,
   [theme.breakpoints.down('sm')]: {
@@ -76,15 +62,7 @@ const CardWhiteShadow = styled(Box)(({ theme }) => ({
   boxShadow: 'rgba(0, 0, 0, 0.08) 0px 4px 15px',
 }));
 
-type SelectState = NetworkTxStatus | 'ALL';
-
-export function UserWallet({
-  userInfo,
-  isMyProfile,
-}: {
-  userInfo: UserDto;
-  isMyProfile?: boolean;
-}) {
+export function UserWallet({ userInfo }: { userInfo: UserDto }) {
   const { usdtBalance } = useAppSelector(getWalletSlice);
   const { statistic } = useAppSelector(getUserSlice);
   const dispatch = useAppDispatch();
@@ -190,29 +168,27 @@ export function UserWallet({
             </CardWhiteShadow>
           </AppGrid>
         </AppGrid>
-        <Hidden smDown>
-          <CardWhiteShadow mt={1} sx={{ paddingY: 3 }}>
-            <Stack gap={3} flexDirection='column'>
-              <Typography variant={'h5' as any} component='span'>
-                {t('history')}
-              </Typography>
-              <Stack gap={1.5}>
-                <TransactionSelectType onChange={handleChangeType} />{' '}
-                <TransactionSelectStatus
-                  sx={{ width: 222 }}
-                  onChange={handleChangeStatus}
-                />
-              </Stack>
+        <CardWhiteShadow mt={1} sx={{ paddingY: 3 }}>
+          <Stack gap={3} flexDirection='column'>
+            <Typography variant={'h5' as any} component='span'>
+              {t('history')}
+            </Typography>
+            <Stack gap={1.5}>
+              <TransactionSelectType onChange={handleChangeType} />{' '}
+              <TransactionSelectStatus
+                sx={{ width: 222 }}
+                onChange={handleChangeStatus}
+              />
             </Stack>
-            <UserWalletTable />
-          </CardWhiteShadow>
-        </Hidden>
-        {isSmDown && (
+          </Stack>
+          <UserWalletTable userId={userInfo.id} />
+        </CardWhiteShadow>
+        {/* {isSmDown && (
           <UserWalletHistoryMobile
             onChangeType={handleChangeType}
             onChangeStatus={handleChangeStatus}
           />
-        )}
+        )} */}
       </WalletContainer>
     </MainUserContentTab>
   );
