@@ -20,7 +20,6 @@ export const BtnStop = styled(Button)(({ theme }) => ({
 export const BtnEdit = styled(Button)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
   padding: '3px 11px',
-  // flex: 1,
   height: 'unset',
 }));
 

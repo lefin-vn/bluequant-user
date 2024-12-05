@@ -1,22 +1,10 @@
-import {
-  InputIconSearch,
-  InputSearch,
-  SearchIconWrapper,
-} from '@/components/input/InputSearch';
-import { AppSvgIcon } from '@/components/icon/SvgIcon';
-import { SearchSvg } from '@/components/svgs/Search';
 import { IUserPageTab } from '@/dto/user-dto/user.enum';
 import { TabContext } from '@mui/lab';
 import { Stack } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTranslations } from 'next-intl';
-import {
-  SearchContainer,
-  TabElement,
-  TabsContainer,
-  TabsList,
-} from './styles/user-tab-style';
+import { TabElement, TabsContainer, TabsList } from './styles/user-tab-style';
 
 export const UserTab = ({
   changeTab,
@@ -50,15 +38,19 @@ export const UserTab = ({
             <TabElement label={t('overview')} value={IUserPageTab.OVERVIEW} />
             <TabElement label={t('bot')} value={IUserPageTab.BOT} />
             <TabElement label={t('alpha')} value={IUserPageTab.ALPHA} />
-            {!!isMyProfile && (
+            {isMyProfile && (
               <TabElement label={t('favorite')} value={IUserPageTab.FAVORITE} />
             )}
-            <TabElement label={t('wallet')} value={IUserPageTab.WALLET} />
+            {isMyProfile && (
+              <TabElement label={t('wallet')} value={IUserPageTab.WALLET} />
+            )}
             <TabElement
               label={t('investment')}
               value={IUserPageTab.INVESTMENT}
             />
-            <TabElement label={t('API')} value={IUserPageTab.API} />
+            {isMyProfile && (
+              <TabElement label={t('API')} value={IUserPageTab.API} />
+            )}
             {/* <TabElement label={t('history')} value={IUserPageTab.HISTORY} /> */}
           </TabsList>
         </TabContext>

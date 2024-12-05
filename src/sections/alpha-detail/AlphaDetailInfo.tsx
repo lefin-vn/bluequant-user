@@ -181,7 +181,10 @@ export function AlphaDetailInfo() {
   const { alpha, setAlpha } = useContext(ServerSideContext);
   const alphaStatistic = alpha?.alphaStatistic;
   const { handleFavoriteAlpha } = useFavoriteAlpha();
-  const canEdit = HelperUtil.isOwnerAlpha(myProfile?.id, alpha as any);
+
+  const canEdit =
+    ![AlphaStatus.FAIL, AlphaStatus.REJECT].includes(alpha?.status as any) &&
+    HelperUtil.isOwnerAlpha(myProfile?.id, alpha as any);
 
   const isFavorite = useMemo(() => {
     return !alpha?.id

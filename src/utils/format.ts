@@ -47,6 +47,7 @@ export class FormatUtil {
     if (value > 1 || value < -1) return FormatUtil.formatCurrency(value);
     else return value ? value.toFixed(5) : defaultValue.toFixed(5);
   };
+
   static formatNumberWithLimit = (num: number, limit: number) => {
     const numStr = num.toString();
     if (numStr.length > limit) {

@@ -2,6 +2,7 @@ import { UserAvatarAddress } from '@/common/user/UserAvatarAddress';
 import { TransactionDto } from '@/dto/transaction-dto/transaction-dto';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
+import { HelperUtil } from '@/utils/helper';
 import {
   Button,
   DialogTitle,
@@ -15,10 +16,8 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
-import { AppScroll } from '../Scroll';
 import { AppModal } from './AppModal';
 import { SkeletonComponent } from './ModalFavorite';
-import { WalletTransactionUtil } from '@/utils/walletTransaction';
 
 export const AlphaHistoryModal = ({
   visible,
@@ -94,7 +93,7 @@ export const AlphaHistoryModal = ({
                       }}
                       className='ellipsis'
                     >
-                      {`${FormatUtil.formatCurrency(WalletTransactionUtil.calculateAmount(row))}`}
+                      {`${FormatUtil.formatCurrency(HelperUtil.calcTxAmount(row))}`}
                     </Typography>
                     <span
                       style={{
