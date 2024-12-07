@@ -63,12 +63,12 @@ const UserAvatarInfo = ({
   userInfo,
   isSmDown,
   handleOpen,
-  totalFavourite,
+  totalFavorite,
 }: {
   userInfo: any;
   isSmDown: boolean;
   handleOpen: () => void;
-  totalFavourite: any;
+  totalFavorite: any;
 }) => {
   const t = useTranslations('index');
   return (
@@ -104,7 +104,7 @@ const UserAvatarInfo = ({
         className='hover'
       >
         {t('favorites_val', {
-          value: totalFavourite || 0,
+          value: totalFavorite || 0,
         })}
       </Typography>
     </Stack>
@@ -288,7 +288,7 @@ const UserChildContent = ({
               userInfo={userInfo}
               isSmDown={isSmDown}
               handleOpen={openUserFavorite}
-              totalFavourite={userInfo?.userFavorite?.followerIds?.length}
+              totalFavorite={userInfo?.userFavorite?.followerIds?.length}
             />
           </Stack>
         )}
@@ -297,7 +297,7 @@ const UserChildContent = ({
             userInfo={userInfo}
             isSmDown={isSmDown}
             handleOpen={openUserFavorite}
-            totalFavourite={userInfo?.userFavorite?.followerIds?.length}
+            totalFavorite={userInfo?.userFavorite?.followerIds?.length}
           />
         </Hidden>
         <Stack

@@ -6,76 +6,26 @@ import { LineChart } from '@/components/chart/LineChart';
 import { LoadingChart } from '@/components/chart/loadingChart';
 import { AppGrid } from '@/components/Grid';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
-import { ITime } from '@/dto/storage-dto/storage.enum';
+import { useFetchChartAumData } from '@/hooks/fetch/use-fetch-chart-aum-data';
 import { botRequest } from '@/request/bot.request';
 import { ChartUtils } from '@/utils/chart';
-import { FilterUtils } from '@/utils/filter';
-import { GenerateUtil } from '@/utils/generate';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
-import { toast } from 'react-toastify';
 
 type Props = {
   bot: BotDto;
 };
+
 export function BotDetailAumChart({ bot }: Props) {
   const t = useTranslations('index');
-  const [chartData, setChartData] = useState<any>([]);
-  const [chartDataConvert, setChartDataConvert] = useState<any>();
-  const [isLoading, setIsLoading] = useState(false);
 
-  const extractChartData = (data, iTime) => {
-    const oXAxisData = data?.map((item) => item?.timestamp);
-    const oYAxisData = data?.map((item) => item?.totalDeposit);
-    const chartData = ChartUtils.getChartData(
-      iTime,
-      oXAxisData,
-      oYAxisData,
-      bot?.dob
-    );
-    return chartData;
-  };
-
-  const fetchChartData = async (iTime = ITime.ONE_MONTH) => {
-    let startDate;
-    if (iTime === ITime.SINCE_DOB) {
-      startDate = bot?.dob;
+  const { isLoading, chartDataConvert, updateChartData } = useFetchChartAumData(
+    {
+      entityId: bot.id,
+      apiFunction: botRequest.getAumHistories,
+      dob: bot?.dob as any,
     }
-    const query = {
-      startDate: GenerateUtil.getTimeBefore(iTime, startDate || new Date()),
-    };
-    const requestParams = FilterUtils.cleanObject(query);
-    try {
-      setIsLoading(true);
-      const data = await botRequest.getAumHistories(
-        bot.id as number,
-        requestParams
-      );
-      console.log('data: ', data);
-      const fillMissingDays = ChartUtils.fillMissingDays(data);
-      setChartData(fillMissingDays);
-      const chartDataConvert = extractChartData(fillMissingDays, iTime);
-      setChartDataConvert(chartDataConvert);
-    } catch (error: any) {
-      toast.error(error.data.message);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchChartData();
-  }, []);
-
-  const updateChartData = (cTime: ITime) => {
-    if (cTime === ITime.ONE_MONTH || cTime === ITime.ONE_WEEK) {
-      const chartDataUpdated = extractChartData(chartData, cTime);
-      setChartDataConvert(chartDataUpdated);
-    } else {
-      fetchChartData(cTime);
-    }
-  };
+  );
 
   return (
     <CardWhiteShadow sx={{ mt: 2, position: 'relative' }}>

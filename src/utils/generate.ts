@@ -3,7 +3,7 @@ import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { BotStatus } from '@/dto/bot-dto/bot.enum';
 import { ITime } from '@/dto/storage-dto/storage.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
-import dayjs from 'dayjs';
+import dayjs, { Dayjs } from 'dayjs';
 import { NestedKeyOf } from 'next-intl';
 import { RegexUtils } from './regex';
 
@@ -59,16 +59,16 @@ export class GenerateUtil {
     }
   };
 
-  static getTimeBefore = (time: ITime, date?: Date) => {
+  static getTimeBefore = (time: ITime, date: Date = new Date()): Dayjs => {
     switch (time) {
       case ITime.ONE_WEEK:
-        return dayjs(date).subtract(1, 'week').format('YYYY-MM-DD');
+        return dayjs(date).subtract(1, 'week').startOf('day');
       case ITime.ONE_MONTH:
-        return dayjs(date).subtract(1, 'month').format('YYYY-MM-DD');
+        return dayjs(date).subtract(1, 'month').startOf('day');
       case ITime.ONE_YEAR:
-        return dayjs(date).subtract(1, 'year').format('YYYY-MM-DD');
+        return dayjs(date).subtract(1, 'year').startOf('day');
       default:
-        return dayjs(date).format('YYYY-MM-DD');
+        return dayjs(date);
     }
   };
 }

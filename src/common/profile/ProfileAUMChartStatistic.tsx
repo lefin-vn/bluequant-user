@@ -1,83 +1,39 @@
 'use client';
 
 import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDirectionMonthLabel';
+import { AppGrid } from '@/components/Grid';
 import { BtnTime } from '@/components/button/BtnTime';
 import { CardTopItem } from '@/components/card/Card';
 import { LineChart } from '@/components/chart/LineChart';
 import { LoadingChart } from '@/components/chart/loadingChart';
-import { AppGrid } from '@/components/Grid';
 import { statisticData } from '@/data/profile-overview-data';
-import { ITime } from '@/dto/storage-dto/storage.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
+import { useFetchChartAumData } from '@/hooks/fetch/use-fetch-chart-aum-data';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import { userRequest } from '@/request/user.request';
 import { ChartUtils } from '@/utils/chart';
-import { FilterUtils } from '@/utils/filter';
 import { FormatUtil } from '@/utils/format';
-import { GenerateUtil } from '@/utils/generate';
 import { Box, Stack, Theme, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
-import { toast } from 'react-toastify';
 import { ValueDirectionChartShare } from '../value-direction/ValueDirectionChart';
 
 type ProfileAUMChartStatisticProps = {
   userInfo?: UserDto | any;
 };
+
 export function ProfileAUMChartStatistic({
   userInfo,
 }: ProfileAUMChartStatisticProps) {
   const t = useTranslations('index');
   const { statistic } = useAppSelector(getUserSlice);
-  const [chartData, setChartData] = useState<any>([]);
-  const [chartDataConvert, setChartDataConvert] = useState<any>();
-  const [isLoading, setIsLoading] = useState(false);
 
-  const extractChartData = (data, iTime) => {
-    const oXAxisData = data?.map((item) => item?.timestamp);
-    const oYAxisData = data?.map((item) => item?.totalDeposit);
-    const chartData = ChartUtils.getChartData(iTime, oXAxisData, oYAxisData);
-    return chartData;
-  };
-
-  const fetchChartData = async (iTime = ITime.ONE_MONTH) => {
-    const query = {
-      startDate: GenerateUtil.getTimeBefore(
-        iTime,
-        userInfo.createdAt || new Date()
-      ),
-    };
-    const requestParams = FilterUtils.cleanObject(query);
-    try {
-      setIsLoading(true);
-      const data = await userRequest.getAumHistories(
-        userInfo.id as number,
-        requestParams
-      );
-      const fillMissingDays = ChartUtils.fillMissingDays(data);
-      setChartData(fillMissingDays);
-      const chartDataConvert = extractChartData(fillMissingDays, iTime);
-      setChartDataConvert(chartDataConvert);
-    } catch (error: any) {
-      toast.error(error.data.message);
-    } finally {
-      setIsLoading(false);
+  const { isLoading, chartDataConvert, updateChartData } = useFetchChartAumData(
+    {
+      entityId: userInfo.id,
+      apiFunction: userRequest.getAumHistories,
     }
-  };
-
-  useEffect(() => {
-    fetchChartData();
-  }, []);
-
-  const updateChartData = (cTime: ITime) => {
-    if (cTime === ITime.ONE_MONTH || cTime === ITime.ONE_WEEK) {
-      const chartDataUpdated = extractChartData(chartData, cTime);
-      setChartDataConvert(chartDataUpdated);
-    } else {
-      fetchChartData(cTime);
-    }
-  };
+  );
 
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
