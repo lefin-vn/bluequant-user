@@ -1,84 +1,31 @@
 'use client';
 
-import { CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
-import { Box, Typography } from '@mui/material';
-import { AumChartInterface } from '@/dto/chart';
-import { useContext, useEffect, useState } from 'react';
-import { ChartUtils } from '@/utils/chart';
-import { StorageUtils } from '@/utils/storage';
-import { useTranslations } from 'next-intl';
-import { aumAlphaDetailData } from '@/data/alpha-detail-data';
-import { LineChart } from '@/components/chart/LineChart';
-import { ITime } from '@/dto/storage-dto/storage.enum';
 import { BtnTime } from '@/components/button/BtnTime';
-import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
-import { alphaRequest } from '@/request/alpha.request';
-import { toast } from 'react-toastify';
-import { FilterUtils } from '@/utils/filter';
-import { GenerateUtil } from '@/utils/generate';
+import { CardWhiteShadow } from '@/components/card/Card';
+import { LineChart } from '@/components/chart/LineChart';
 import { LoadingChart } from '@/components/chart/loadingChart';
 import { ServerSideContext } from '@/context/ServerSideContext';
+import { useFetchChartAumData } from '@/hooks/fetch/use-fetch-chart-aum-data';
+import { alphaRequest } from '@/request/alpha.request';
+import { ChartUtils } from '@/utils/chart';
+import { Box, Typography } from '@mui/material';
+import { useTranslations } from 'next-intl';
+import { useContext } from 'react';
 
 export function AlphaDetailAumChart() {
   const t = useTranslations('index');
+
   const { alpha } = useContext(ServerSideContext);
-  const [chartData, setChartData] = useState<any>([]);
-  const [chartDataConvert, setChartDataConvert] = useState<any>();
-  const [isLoading, setIsLoading] = useState(false);
-
-  const extractChartData = (data, iTime) => {
-    const oXAxisData = data?.map((item) => item?.timestamp);
-    const oYAxisData = data?.map((item) => item?.totalDeposit);
-    const chartData = ChartUtils.getChartData(
-      iTime,
-      oXAxisData,
-      oYAxisData,
-      alpha?.dob
-    );
-    return chartData;
-  };
-
-  const fetchChartData = async (iTime = ITime.ONE_MONTH) => {
-    let startDate;
-    if (iTime === ITime.SINCE_DOB) {
-      startDate = alpha?.dob;
+  const { isLoading, chartDataConvert, updateChartData } = useFetchChartAumData(
+    {
+      entityId: alpha?.id,
+      apiFunction: alphaRequest.getAumHistories,
+      dob: alpha?.dob as any,
     }
-    const query = {
-      startDate: GenerateUtil.getTimeBefore(iTime, startDate || new Date()),
-    };
-    const requestParams = FilterUtils.cleanObject(query);
-    try {
-      setIsLoading(true);
-      const data = await alphaRequest.getAumHistories(
-        alpha?.id as number,
-        requestParams
-      );
-      const fillMissingDays = ChartUtils.fillMissingDays(data);
-      setChartData(fillMissingDays);
-      const chartDataConvert = extractChartData(fillMissingDays, iTime);
-      setChartDataConvert(chartDataConvert);
-    } catch (error: any) {
-      toast.error(error.data.message);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  );
 
-  useEffect(() => {
-    fetchChartData();
-  }, []);
-
-  const updateChartData = (cTime: ITime) => {
-    if (cTime === ITime.ONE_MONTH || cTime === ITime.ONE_WEEK) {
-      const chartDataUpdated = extractChartData(chartData, cTime);
-      setChartDataConvert(chartDataUpdated);
-    } else {
-      fetchChartData(cTime);
-    }
-  };
-
-  const AumPrice = chartDataConvert?.xAxisData.length > 0 ? 40.5 : 0;
+  const AumPrice = chartDataConvert?.xAxisData.length > 0 ? 0 : 0;
 
   return (
     <CardWhiteShadow sx={{ mt: 2, position: 'relative' }}>

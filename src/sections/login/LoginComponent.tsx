@@ -165,7 +165,9 @@ export default function LoginComponent() {
           </LabelPopularTypo>
         )}
         {isShowKeepExtensions && (
-          <Alert severity='warning'>{t('keep_your_wallet_extensions')}</Alert>
+          <Alert sx={{ mt: 2 }} severity='warning'>
+            {t('keep_your_wallet_extensions')}
+          </Alert>
         )}
         {showConnectButton && (
           <MetaMaskButton

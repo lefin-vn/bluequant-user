@@ -1,13 +1,14 @@
 import {
   AumChartInterface,
+  ChartInterface,
   ChartTime,
   ChosenChartInterface,
-  PnlChartInterface,
   FeeChartInterface,
-  ChartInterface,
+  PnlChartInterface,
 } from '@/dto/chart';
 import { ITime } from '@/dto/storage-dto/storage.enum';
 import dayjs from 'dayjs';
+import { GenerateUtil } from './generate';
 
 export class ChartUtils {
   static getChosenChartData(
@@ -56,8 +57,10 @@ export class ChartUtils {
     }
 
     switch (time) {
-      case ITime.ONE_WEEK: {
-        const date = dayjs().subtract(1, 'week');
+      case ITime.ONE_WEEK:
+      case ITime.ONE_MONTH:
+      case ITime.ONE_YEAR:
+        const date = GenerateUtil.getTimeBefore(time);
 
         if (dayjs(date).isBefore(dayjs(xData[0]))) {
           return {
@@ -81,59 +84,6 @@ export class ChartUtils {
           xAxisData: xData.slice(startIndex),
           yAxisData: yData.slice(startIndex),
         };
-      }
-      case ITime.ONE_MONTH: {
-        const date = dayjs().subtract(1, 'month');
-
-        if (dayjs(date).isBefore(dayjs(xData[0]))) {
-          return {
-            xAxisData: xData,
-            yAxisData: yData,
-          };
-        }
-
-        const previousDate = date.toISOString().split('T')[0];
-        const startIndex = xData.findIndex((item) =>
-          new RegExp(previousDate).test(item)
-        );
-        if (startIndex === -1) {
-          return {
-            xAxisData: [],
-            yAxisData: [],
-          };
-        }
-
-        return {
-          xAxisData: xData.slice(startIndex),
-          yAxisData: yData.slice(startIndex),
-        };
-      }
-      case ITime.ONE_YEAR: {
-        const date = dayjs().subtract(1, 'year');
-
-        if (dayjs(date).isBefore(dayjs(xData[0]))) {
-          return {
-            xAxisData: xData,
-            yAxisData: yData,
-          };
-        }
-
-        const previousDate = date.toISOString().split('T')[0];
-        const startIndex = xData.findIndex((item) =>
-          new RegExp(previousDate).test(item)
-        );
-        if (startIndex === -1) {
-          return {
-            xAxisData: [],
-            yAxisData: [],
-          };
-        }
-
-        return {
-          xAxisData: xData.slice(startIndex),
-          yAxisData: yData.slice(startIndex),
-        };
-      }
 
       case ITime.SINCE_DOB:
         if (dayjs(dayjs(dob)).isBefore(dayjs(xData[0]))) {
