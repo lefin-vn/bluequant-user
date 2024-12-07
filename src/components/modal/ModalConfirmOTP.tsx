@@ -107,6 +107,7 @@ export const ModalConfirmOTP = ({
                   size='large'
                   type='submit'
                   variant='contained'
+                  className='custom'
                 >
                   {t('confirm')}
                 </Button>

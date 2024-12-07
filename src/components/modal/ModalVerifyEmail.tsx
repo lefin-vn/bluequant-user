@@ -56,6 +56,7 @@ export const ModalVerifyEmail = ({ open, onClose, openConfirm }) => {
               <Button
                 onClick={confirmEmailOtp}
                 variant='contained'
+                className='custom'
                 startIcon={<MailOutlineIcon />}
               >
                 {t('confirm_email_otp')}
