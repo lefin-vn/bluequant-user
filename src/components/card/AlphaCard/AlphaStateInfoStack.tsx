@@ -22,6 +22,8 @@ export const AlphaStateInfoStack = ({ alpha }) => {
         return 'error';
       case AlphaStatus.PENDING:
         return 'warning';
+      case AlphaStatus.FAIL:
+        return 'error';
       case AlphaStatus.APPROVE:
         return 'success';
     }

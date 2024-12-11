@@ -13,7 +13,10 @@ export enum Sort {
   ASC = 'ASC',
   DESC = 'DESC',
 }
-
+export enum ThemeMode {
+  LIGHT = 'light',
+  DARK = 'dark',
+}
 export interface PageMetaDto {
   page: number;
   take: number;

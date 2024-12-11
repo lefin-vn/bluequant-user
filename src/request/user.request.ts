@@ -74,6 +74,12 @@ class UserAuthRequest extends AxiosCSRequest {
   getUserTransactionHistories = async (params: QueryListDto): Promise<any> => {
     return await this.get(`/deposit-histories`, params);
   };
+  sendMailOtp = async (body): Promise<boolean> => {
+    return await this.post('/send-otp', body);
+  };
+  verifyOtp = async (body): Promise<boolean> => {
+    return await this.post('/verify-otp', body);
+  };
 }
 
 export const userRequest = new UserRequest(SSRequest.userUrl);
