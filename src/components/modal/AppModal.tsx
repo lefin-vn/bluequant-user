@@ -25,7 +25,7 @@ export const AppModal = forwardRef<Ref, Props>(
       bgcolor: 'background.paper',
       border: '2px solid F4F4F4',
       boxShadow: 24,
-      padding: '20px',
+      padding: '20px 6px',
       borderRadius: '12px',
       [theme.breakpoints.down('sm')]: {
         maxWidth: 'calc(100vw - 32px)',
@@ -43,7 +43,8 @@ export const AppModal = forwardRef<Ref, Props>(
               maxHeight: 'calc(100vh - 200px)',
               overflow: 'auto',
               paddingX: 2,
-              mt: 2,
+              mt: 1,
+              mb: 1,
             },
           }}
           ref={ref}

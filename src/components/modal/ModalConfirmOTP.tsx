@@ -29,13 +29,14 @@ export const ModalConfirmOTP = ({
   const resendCode = async () => {
     try {
       setIsSubmitting(true);
-      await userAuthRequest.sendMailOtp({ type: 'VERIFY_EMAIL' });
       setIsResend(true);
+      await userAuthRequest.sendMailOtp({ type: 'VERIFY_EMAIL' });
     } catch (err: any) {
       console.log(err);
       toast.error(err?.data?.message);
     }
     setIsSubmitting(false);
+    setIsResend(false);
   };
 
   const confirmCode = async () => {

@@ -18,6 +18,7 @@ import useUserFavorite from '@/hooks/use-favorite-user';
 import { useVisible } from '@/hooks/use-visible';
 import { useAppDispatch } from '@/redux/store';
 import { GenerateUtil } from '@/utils/generate';
+import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import BorderColorIcon from '@mui/icons-material/BorderColor';
 import {
   Alert,
@@ -283,22 +284,35 @@ const UserChildContent = ({
               </Button>
             )}
           </Stack>
-          {userInfo.email && !userInfo.isEmailVerify && (
-            <Alert
-              severity='warning'
-              sx={{
-                background: 'rgb(255 235 202)',
-                padding: '1px 13px',
-                fontWeight: 600,
-              }}
-            >
-              Your email has not been verified
-            </Alert>
-          )}
         </Stack>
       </Stack>
-      <Box>{children}</Box>
+      {userInfo.email && !userInfo.isEmailVerify && (
+        <Stack
+          sx={{
+            backgroundColor: '#fff4e5',
+            maxWidth: 'none',
+            marginBottom: '40px',
+            marginTop: isSmDown ? '-40px' : '-55px',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '7px 14px',
+          }}
+        >
+          <Stack sx={{ alignItems: 'center' }}>
+            <WarningAmberIcon sx={{ color: '#ed6c02' }} />
+            <Typography
+              sx={{ fontSize: '14px', fontWeight: 400, marginLeft: '7px' }}
+            >
+              {t('email_not_verify')}
+            </Typography>
+          </Stack>
+          <Button className='custom' onClick={() => openModalVerifyEmail()}>
+            {t('verify_email')}
+          </Button>
+        </Stack>
+      )}
 
+      <Box>{children}</Box>
       <DialogChangeUserAvatar
         open={visibleChangeAvatar}
         onClose={closeChangeAvatar}
@@ -328,7 +342,7 @@ const UserChildContent = ({
       <ModalEditProfile
         open={visibleModalEditProfile}
         onClose={closeModalEditProfile}
-        openVerifyEmail={openModalConfirmOTP}
+        openVerifyEmail={openModalVerifyEmail}
         userInfo={userInfo}
       />
     </ChildPaddingContainer>

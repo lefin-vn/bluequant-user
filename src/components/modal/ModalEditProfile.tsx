@@ -7,6 +7,7 @@ import { userAuthRequest } from '@/request/user.request';
 import { IThemeCustom, theme } from '@/sections/theme/theme';
 import { GenerateUtil } from '@/utils/generate';
 import WarningAmberOutlinedIcon from '@mui/icons-material/WarningAmberOutlined';
+import DoneIcon from '@mui/icons-material/Done';
 import {
   Box,
   Button,
@@ -134,7 +135,7 @@ export const ModalEditProfile = ({
             <DialogTitle textAlign={'center'}>
               <Typography variant='h5'>{t('edit_profile')}</Typography>
             </DialogTitle>
-            <DialogContent>
+            <Box padding={1}>
               <DialogContentText id='alert-dialog-slide-description'>
                 <Box>
                   <FilterLabel component='label'>{t('name')}</FilterLabel>
@@ -182,16 +183,23 @@ export const ModalEditProfile = ({
                     <FormikInputField
                       name='email'
                       type='text'
+                      disabled={userInfo?.isEmailVerify}
                       placeholder={GenerateUtil.placeholder(t, 'email')}
                       formik={formik}
                       inputField={TextField}
                       InputProps={{
-                        endAdornment: !userInfo?.isEmailVerify && (
+                        endAdornment: !userInfo?.isEmailVerify ? (
                           <CustomTooltip title={t('email_not_verify')}>
                             <WarningAmberOutlinedIcon
                               color='warning'
                               sx={{ cursor: 'pointer' }}
                               onClick={openVerifyEmail}
+                            />
+                          </CustomTooltip>
+                        ) : (
+                          <CustomTooltip title={t('verified_email')}>
+                            <DoneIcon
+                              sx={{ cursor: 'pointer', color: '#0000ffa8' }}
                             />
                           </CustomTooltip>
                         ),
@@ -314,7 +322,7 @@ export const ModalEditProfile = ({
                   )}
                 </Box>
               </DialogContentText>
-            </DialogContent>
+            </Box>
 
             <DialogActions>
               <Stack

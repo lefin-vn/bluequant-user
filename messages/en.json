@@ -412,6 +412,9 @@
     "we_send_email_code_to": "We have sent the verification code to your email\r",
     "resend_code": "Sent again\r",
     "resend_code_done": "Resend code",
-    "did_not_receive_email": "If you have not received the email, please check your spam folder"
+    "did_not_receive_email": "If you have not received the email, please check your spam folder",
+    "alert_wait_bot_composition": "The bot has just been approved by the Admin, please wait for it to be fully set up, which will take up to 20 minutes",
+    "verified_email": "Verified email",
+    "verify_email": "Verify email"
   }
 }
