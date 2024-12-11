@@ -2,7 +2,10 @@ import { EmptyData } from '@/components/EmptyData';
 import { NavigationLink } from '@/components/NavigationLink';
 import { AppPagination } from '@/components/Pagination';
 import { CardWhiteShadow } from '@/components/card/Card';
-import { ChipNetworkTxStatus, UserActionChip } from '@/components/chip/AppChip';
+import {
+  ChipInvestmentStatus,
+  UserActionChip,
+} from '@/components/chip/AppChip';
 import { useFetchUserTransactionHistories } from '@/hooks/fetch/use-fetch-user-transaction-histories';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
@@ -116,9 +119,9 @@ export function UserActionHistories() {
                             </Typography>
                           </TableCell>
                           <TableCell>
-                            <ChipNetworkTxStatus
-                              label={row.status}
-                              className={row.status}
+                            <ChipInvestmentStatus
+                              label={row.botUserStatistic?.status}
+                              className={row.botUserStatistic?.status}
                             />
                           </TableCell>
                         </TableRow>

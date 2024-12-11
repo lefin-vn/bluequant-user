@@ -1,8 +1,11 @@
 'use client';
 
 import { NavigationLink } from '@/components/NavigationLink';
+import { MainNavigation } from '@/components/card/AlphaCard/style';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { AppTooltip } from '@/components/tooltip/AppTooltip';
+import CheckIcon from '@mui/icons-material/Check';
+import CloseIcon from '@mui/icons-material/Close';
 import {
   BotDto,
   BotStatisticDto,
@@ -16,8 +19,6 @@ import { useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
-import CheckIcon from '@mui/icons-material/Check';
-import CloseIcon from '@mui/icons-material/Close';
 import {
   Avatar,
   Box,
@@ -85,15 +86,13 @@ export const BotInfo = ({ bot }: { bot?: BotDto }) => {
         alt='robot avatar'
       />
       <Box>
-        <NavigationLink href={linkToDetail} style={{ textDecoration: 'none' }}>
-          <BotNameTypography
-            title={bot?.name}
-            className='ellipsis'
-            component='h2'
-          >
-            {bot?.name || 'Bot Name'}
-          </BotNameTypography>
-        </NavigationLink>
+        <BotNameTypography
+          title={bot?.name}
+          className='ellipsis'
+          component='h2'
+        >
+          {bot?.name || 'Bot Name'}
+        </BotNameTypography>
         <NavigationLink
           href={
             GenerateUtil.isMyProfile(
@@ -228,7 +227,11 @@ export function BotCard({
               }}
             >
               <Typography
-                sx={{ fontWeight: 400, fontSize: '12px', marginBottom: '2px' }}
+                sx={{
+                  fontWeight: 400,
+                  fontSize: '12px',
+                  marginBottom: '2px',
+                }}
               >
                 {FormatUtil.capitalizeFirstLetter(t('push_for_sale'))}
               </Typography>

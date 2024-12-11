@@ -14,6 +14,7 @@ import {
 import { UserActionHistories } from './UserActionHistories';
 import { EmptyData } from '@/components/EmptyData';
 import { CardWhiteShadow } from '@/components/card/Card';
+import { BotHistoryOrderTrade } from './BotHistoryOrderTrade';
 
 type Props = {
   userInfo: UserDto;
@@ -50,7 +51,7 @@ export const HistoryComponent = ({ userInfo }: Props) => {
             ariaLabel: 'user alpha tab toggle',
             options: [
               { value: HistoryTab.USER, label: t('user') },
-              { value: HistoryTab.ALPHA, label: t('alpha') },
+              // { value: HistoryTab.ALPHA, label: t('alpha') },
               { value: HistoryTab.BOT, label: t('bot') },
             ],
           }}
@@ -59,7 +60,8 @@ export const HistoryComponent = ({ userInfo }: Props) => {
       <MainUserContentTab>
         <HistoryContainer maxWidth='xl'>
           {exchangeTab === HistoryTab.USER && <UserActionHistories />}
-          {exchangeTab !== HistoryTab.USER && (
+          {exchangeTab === HistoryTab.BOT && <BotHistoryOrderTrade />}
+          {exchangeTab === HistoryTab.ALPHA && (
             <>
               <CardWhiteShadow mt={1} sx={{ paddingY: 3 }}>
                 <EmptyData />

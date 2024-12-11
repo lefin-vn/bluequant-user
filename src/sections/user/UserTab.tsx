@@ -51,7 +51,7 @@ export const UserTab = ({
             {isMyProfile && (
               <TabElement label={t('API')} value={IUserPageTab.API} />
             )}
-            {/* <TabElement label={t('history')} value={IUserPageTab.HISTORY} /> */}
+            <TabElement label={t('history')} value={IUserPageTab.HISTORY} />
           </TabsList>
         </TabContext>
         {/* <SearchContainer>

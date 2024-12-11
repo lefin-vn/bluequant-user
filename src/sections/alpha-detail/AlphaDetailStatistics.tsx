@@ -97,7 +97,7 @@ export function AlphaDetailStatistics() {
 
   console.log('alpha', alpha);
   return (
-    <CardWhiteShadow mt={2} padding={2}>
+    <CardWhiteShadow padding={2}>
       <CardDarkGrey sx={{ borderRadius: 3 }}>
         {/* TODO  */}
         {/* <ToggleButtons /> */}

@@ -5,6 +5,7 @@ import {
   BotTransactionStatus,
 } from '@/dto/bot-dto/bot.enum';
 import { IAppStatus } from '@/dto/common.dto';
+import { IOrderSide, IOrderStatus } from '@/dto/order-dto/order-dto';
 import {
   NetworkTxStatus,
   TransactionTableType,
@@ -80,6 +81,19 @@ const userActionColors = {
   [BotTransactionAction.DEPOSIT]: '#0F8A6F',
 };
 
+const orderSideColors = {
+  [IOrderSide.BUY]: '#0F8A6F',
+  [IOrderSide.SELL]: '#D2311B',
+};
+
+const orderStatusColors = {
+  [IOrderStatus.FILLED]: '#1976d2',
+  [IOrderStatus.EXPIRED]: '#D2311B',
+  [IOrderStatus.NEW]: '#0F8A6F',
+  [IOrderStatus.STOPPED]: '#E45F35',
+  [IOrderStatus.REJECTED]: '#ff007691',
+};
+
 export const ChipAlphaStatus = createStatusChip(AlphaStatus, alphaStatusColors);
 
 export const ChipBotStatus = createStatusChip(BotStatus, botStatusColors);
@@ -106,4 +120,11 @@ export const ChipTransactionTableType = createStatusChip(
 export const UserActionChip = createStatusChip(
   BotTransactionAction,
   userActionColors
+);
+
+export const OrderSideChip = createStatusChip(IOrderSide, orderSideColors);
+
+export const OrderStatusChip = createStatusChip(
+  IOrderStatus,
+  orderStatusColors
 );
