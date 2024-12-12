@@ -1,6 +1,7 @@
 'use client';
 
 import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDirectionMonthLabel';
+import { EmailNotificationsAlphaBot } from '@/components/EmailNotificationsAlphaBot';
 import { AppGrid } from '@/components/Grid';
 import { NavigationLink } from '@/components/NavigationLink';
 import { ChangeAvatarComponent } from '@/components/avatar/ChangeAvatarComponent';
@@ -31,6 +32,7 @@ import { GenerateUtil } from '@/utils/generate';
 import { HelperUtil } from '@/utils/helper';
 import BorderColorIcon from '@mui/icons-material/BorderColor';
 import {
+  Alert,
   Avatar,
   Badge,
   Box,
@@ -377,6 +379,18 @@ export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
               </Typography>
             </CardDarkGrey>
           </AppGrid>
+          {bot?.pnlPath &&
+            ((myProfile?.email && !myProfile?.isEmailVerify) ||
+              !myProfile?.email) && (
+              <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
+                <Alert severity='info' sx={{ padding: '3px 16px' }}>
+                  <EmailNotificationsAlphaBot
+                    textNoEmail={t('need_email_verify_approval')}
+                    textNoVerify={t('email_not_verify_approval')}
+                  />
+                </Alert>
+              </AppGrid>
+            )}
           {canEdit && (
             <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
               <Button

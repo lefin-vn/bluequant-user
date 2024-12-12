@@ -341,6 +341,7 @@ const UserChildContent = ({
         open={visibleModalVerifyEmail}
         onClose={closeModalVerifyEmail}
         openConfirm={openModalConfirmOTP}
+        userInfo={userInfo}
       />
       <ModalConfirmOTP
         open={visibleModalConfirmOTP}

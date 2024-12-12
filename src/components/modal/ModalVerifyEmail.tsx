@@ -14,7 +14,7 @@ import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { AppModal } from './AppModal';
 
-export const ModalVerifyEmail = ({ open, onClose, openConfirm }) => {
+export const ModalVerifyEmail = ({ open, onClose, openConfirm, userInfo }) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const t = useTranslations('index');
   const confirmEmailOtp = async () => {
@@ -47,10 +47,13 @@ export const ModalVerifyEmail = ({ open, onClose, openConfirm }) => {
             <Typography
               variant='h5'
               component='h1'
-              mb={4}
+              mb={1}
               sx={{ textAlign: 'center' }}
             >
               {t('title_verify_email')}
+            </Typography>
+            <Typography mb={1} sx={{ textAlign: 'center' }}>
+              {`Email: ${userInfo?.email}`}
             </Typography>
             <Stack justifyContent='center' alignItems='center' mb={3}>
               <Button
