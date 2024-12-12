@@ -20,6 +20,7 @@ import { AlphaDetailStatistics } from '@/sections/alpha-detail/AlphaDetailStatis
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
 import {
   Alert,
+  Box,
   CircularProgress,
   Hidden,
   Stack,
@@ -31,6 +32,7 @@ import { useTranslations } from 'next-intl';
 import { useContext } from 'react';
 import { AlphaDetailHistory } from './AlphaDetailHistory';
 import { AlphaDetailUsage } from './AlphaDetailUsage';
+import { EmailNotificationsAlphaBot } from '@/components/EmailNotificationsAlphaBot';
 
 const MainContainer = styled(AppContainer)(({ theme }) => ({
   paddingTop: 80,
@@ -83,24 +85,13 @@ export function AlphaDetailComponent({
                         boxShadow: 'rgba(0, 0, 0, 0.08) 0px 4px 15px',
                       }}
                     >
-                      <Alert
-                        severity='info'
-                        icon={
-                          <CircularProgress
-                            sx={{
-                              width: '30px !important',
-                              height: '30px !important',
-                              marginRight: '10px',
-                            }}
-                          />
-                        }
-                        sx={{
-                          display: 'flex',
-                          alignItems: 'center',
-                        }}
-                      ></Alert>
                       <AlertTextAndLoading
-                        text={t('backtest_alpha_in_process')}
+                        text={
+                          <Box>
+                            {t('backtest_alpha_in_process')}
+                            <EmailNotificationsAlphaBot />
+                          </Box>
+                        }
                       />
                     </Stack>
                   </AppGrid>

@@ -382,7 +382,7 @@
     "recommend_for_you": "Recommend for you",
     "content": "Content",
     "submit_success_val": "Submit {value} successfully",
-    "backtest_in_process": "Your backtest request is being processed. The system will complete it as soon as possible. Please check back later to view the performance statistics charts of the bot",
+    "backtest_in_process": "Your backtest request is being processed. The system will complete it as soon as possible. Please check back later to view the performance statistics charts of the bot.",
     "blog": "Blog",
     "estimated_profit": "\r\nEstimated profit",
     "profit_rate": "Profit rate",
@@ -397,7 +397,7 @@
     "total_balance": "Total Balance",
     "total_used": "Total used",
     "total_pnl": "Total PNL",
-    "backtest_alpha_in_process": "Your backtest request is being processed. The system will complete it as soon as possible. Please check back later to view the performance statistics charts of the alpha",
+    "backtest_alpha_in_process": "Your backtest request is being processed. The system will complete it as soon as possible. Please check back later to view the performance statistics charts of the alpha.",
     "error_not_enough_balance_buy_alpha": "Insufficient funds in the account for buy this alpha",
     "correlation": "Correlation",
     "current_invest": "Current invest ",
@@ -415,6 +415,11 @@
     "did_not_receive_email": "If you have not received the email, please check your spam folder",
     "alert_wait_bot_composition": "The bot has just been approved by the Admin, please wait for it to be fully set up, which will take up to 20 minutes",
     "verified_email": "Verified email",
-    "verify_email": "Verify email"
+    "verify_email": "Verify email",
+    "email_notifications": "Enter your email to receive notifications when needed",
+    "email_notification_process_completed": "We will email you to notify you when the process is complete.",
+    "enter_email_notification_process_completed": "Please enter your email address and confirm to receive notification when the process is completed.\n",
+    "click_verify_email": "Click here to verify email",
+    "add_email": "Add email here"
   }
 }
