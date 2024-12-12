@@ -95,7 +95,7 @@ export interface IBalanceExchange {
 }
 
 export enum IAppStatus {
-  APPROVED = 'APPROVED',
+  APPROVED = 'APPROVE',
   PENDING = 'PENDING',
   REJECTED = 'REJECTED',
 }

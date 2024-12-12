@@ -82,7 +82,7 @@ export const CreateAlphaComponent = () => {
       setIsLoading(false);
       router.push(`/alpha/${alphaDetailInfo?.slug}_${alphaDetailInfo?.id}`);
     } catch (error: any) {
-      setErrorMessage(error.data.message);
+      setErrorMessage(error?.data?.message);
       setIsLoading(false);
     }
   };

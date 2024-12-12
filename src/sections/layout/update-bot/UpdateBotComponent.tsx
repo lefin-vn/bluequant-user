@@ -70,7 +70,7 @@ export function UpdateBotComponent() {
       const compositions = await botRequest.getBotComposition(bot?.id || 0);
       setBot((prev) => ({ ...prev, compositions }));
     } catch (error: any) {
-      toast.error(error.data.message);
+      toast.error(error?.data?.message);
     } finally {
       setIsLoading(false);
     }
@@ -85,7 +85,7 @@ export function UpdateBotComponent() {
       dispatch(getBotTemporariesStart());
       // toast.success(t('update_successfully_common', { field: 'alphaIds' }));
     } catch (error: any) {
-      toast.error(error.data.message);
+      toast.error(error?.data?.message);
     } finally {
       setIsLoading(false);
     }

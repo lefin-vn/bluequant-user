@@ -1,6 +1,7 @@
 'use client';
 
 import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
+import { AlertTextAndLoading } from '@/common/info/AlertTextAndLoading';
 import { AppGrid } from '@/components/Grid';
 import { CardWhiteShadow } from '@/components/card/Card';
 import {
@@ -21,9 +22,7 @@ import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
 import {
-  Alert,
   Box,
-  CircularProgress,
   Hidden,
   Stack,
   Theme,
@@ -100,24 +99,7 @@ export const BotDetailComponent = () => {
             boxShadow: 'rgba(0, 0, 0, 0.08) 0px 4px 15px',
           }}
         >
-          <Alert
-            severity='info'
-            icon={
-              <CircularProgress
-                sx={{
-                  width: '30px !important',
-                  height: '30px !important',
-                  marginRight: '10px',
-                }}
-              />
-            }
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-            }}
-          >
-            {t('backtest_in_process')}
-          </Alert>
+          <AlertTextAndLoading text={t('backtest_in_process')} />
         </Stack>
       );
     }

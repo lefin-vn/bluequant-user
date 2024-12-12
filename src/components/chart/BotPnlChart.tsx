@@ -8,14 +8,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { PnlChartTrading } from './PnlChartTrading';
 
 export function BotPnlChart({
-  isRedMode,
   dataFilePath,
-  id,
   dob,
 }: {
-  isRedMode?: boolean;
   dataFilePath?: string;
-  id?: number;
   dob?: Date;
 }) {
   const [pnlData, setPnlData] = useState<any>([]);

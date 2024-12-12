@@ -1,19 +1,19 @@
 'use client';
 
+import { AppGrid } from '@/components/Grid';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { BotPnlChart } from '@/components/chart/BotPnlChart';
-import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { HeartBorderSvg } from '@/components/svgs/HeartBorder';
-import { IThemeCustom } from '@/sections/theme/theme';
 import { BotDto, BotStatisticDto } from '@/dto/bot-dto/bot-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import {
-  setSnackBarMessage,
   SnackBarMessage,
+  setSnackBarMessage,
 } from '@/redux/slices/layout-slice';
 import { useAppDispatch } from '@/redux/store';
 import { userRequest } from '@/request/user.request';
+import { IThemeCustom } from '@/sections/theme/theme';
 import { FormatUtil } from '@/utils/format';
 import { Box, Button, Stack, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
@@ -131,7 +131,7 @@ export function UserRegularBotCard({ bot }: { bot: BotDto }) {
           </BotValueDesTypography>
         </AppGrid>
       </AppGrid>
-      <BotPnlChart isRedMode={isRedMode} dataFilePath={''} id={bot.id} />
+      <BotPnlChart dataFilePath={''} />
       <Stack
         sx={{ width: '100%', mt: 1.8 }}
         justifyContent='flex-end'

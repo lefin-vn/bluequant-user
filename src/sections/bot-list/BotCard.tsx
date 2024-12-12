@@ -9,6 +9,7 @@ import {
   BotUserStatistic,
 } from '@/dto/bot-dto/bot-dto';
 import { BotStatus, BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
+import { IAppStatus } from '@/dto/common.dto';
 import { useIntlRouter } from '@/navigation';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
@@ -31,7 +32,6 @@ import { AppGrid } from '../../components/Grid';
 import { BotPnlChart } from '../../components/chart/BotPnlChart';
 import { IThemeCustom } from '../theme/theme';
 import { IconFavoriteBot } from './IconFarvoiteBot';
-import { IAppStatus } from '@/dto/common.dto';
 
 const StyleBotCard = styled(CardWhiteShadow)(({ theme }) => ({
   height: '100%',
@@ -243,12 +243,7 @@ export function BotCard({
           </AppGrid>
         </AppGrid>
       )}
-      <BotPnlChart
-        isRedMode={isRedMode}
-        dataFilePath={bot.pnlPath}
-        id={bot.id}
-        dob={bot.dob}
-      />
+      <BotPnlChart dataFilePath={bot.pnlPath} dob={bot.dob} />
       {enableCopy && (
         <Button
           sx={{
