@@ -44,8 +44,8 @@ export function AlphaCardComponent({
   const isShowBottomStatus = !isOnProfile && !isOverview;
 
   return (
-    <StyleAlphaCard className='alpha-card cm-hv-card'>
-      <MainNavigation href={`/alpha/${alpha?.slug}_${alpha?.id}`}>
+    <MainNavigation href={`/alpha/${alpha?.slug}_${alpha?.id}`}>
+      <StyleAlphaCard className='alpha-card cm-hv-card'>
         <AlphaTopInfo
           alpha={alpha}
           myProfile={myProfile}
@@ -90,8 +90,8 @@ export function AlphaCardComponent({
         {isShowBottomStatus && isOnProfile && (
           <BottomStatus status={alpha?.status} />
         )}
-      </MainNavigation>
-    </StyleAlphaCard>
+      </StyleAlphaCard>
+    </MainNavigation>
   );
 }
 

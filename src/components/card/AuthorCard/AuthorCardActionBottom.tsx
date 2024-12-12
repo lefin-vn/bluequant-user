@@ -54,7 +54,7 @@ export const AuthorCardActionBottom = ({ author }: { author: UserDto }) => {
   }, [author.id, isFavorite, dispatch, myProfile?.id]);
 
   return (
-    <StyleCardActions>
+    <StyleCardActions onClick={(e) => e.preventDefault()}>
       {isFavorite ? (
         <FavoriteButton
           isMyProfile={GenerateUtil.isMyProfile(myProfile?.id, author?.id)}

@@ -6,7 +6,7 @@ import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import { HelperUtil } from '@/utils/helper';
 
-export const IconFavoriteBot = ({ id }) => {
+export const IconFavoriteBot = ({ id, preventDefault }) => {
   const { handleFavoriteBot } = useFavoriteBot();
   const { myProfile } = useAppSelector(getUserSlice);
 
@@ -21,11 +21,12 @@ export const IconFavoriteBot = ({ id }) => {
           <HeartBorderSvg />
         )
       }
-      onClick={() =>
+      onClick={(e) => {
+        preventDefault && e.preventDefault();
         HelperUtil.checkLogin(() =>
           handleFavoriteBot(myProfile?.userFavorite?.botIds || [], id)
-        )
-      }
+        );
+      }}
     />
   );
 };

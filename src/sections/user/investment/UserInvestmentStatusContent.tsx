@@ -24,6 +24,7 @@ export const RenderStatusContent = ({
           <BtnStop
             variant='contained'
             onClick={() => onUpdateStatus(BotTransactionStatus.STOPPED)}
+            fullWidth
           >
             {t('stop')}
           </BtnStop>
@@ -31,6 +32,7 @@ export const RenderStatusContent = ({
             className='custom'
             variant='contained'
             onClick={openInvestMore}
+            fullWidth
           >
             {t('invest_more')}
           </BtnEdit>
@@ -42,6 +44,9 @@ export const RenderStatusContent = ({
           <BtnRun
             variant='contained'
             onClick={() => onUpdateStatus(BotTransactionStatus.RUNNING)}
+            sx={{
+              width: '50%',
+            }}
           >
             {t('run_bot')}
           </BtnRun>

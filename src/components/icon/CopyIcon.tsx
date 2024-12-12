@@ -4,10 +4,10 @@ import {
 } from '@/redux/slices/layout-slice';
 import { useAppDispatch } from '@/redux/store';
 import { ContentCopy } from '@mui/icons-material';
-import { toast } from 'react-toastify';
-export const CopyIcon = ({ CopyValue }) => {
+export const CopyIcon = ({ CopyValue, preventDefault }) => {
   const dispatch = useAppDispatch();
-  const handleCopy = async () => {
+  const handleCopy = async (e) => {
+    preventDefault && e.preventDefault();
     navigator.clipboard.writeText(CopyValue).then(
       () => {
         dispatch(

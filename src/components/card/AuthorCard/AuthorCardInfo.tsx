@@ -24,6 +24,7 @@ export const AuthorCardInfo = ({
         evmAddress={evmAddress as string}
         url={`${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${evmAddress}`}
         showTooltip
+        preventDefault
       />
     </Stack>
   );

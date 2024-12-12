@@ -2,7 +2,7 @@ import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
 import { SearchApiKeyDto } from '@/dto/api-key/search-api-key.dto';
 import { PageDto, Sort } from '@/dto/common.dto';
 import { GetOrderDto, IOrderTrade } from '@/dto/order-dto/order-dto';
-import { botRequest } from '@/request/bot.request';
+import { transactionAPI } from '@/request/transaction.request';
 import { FilterUtils } from '@/utils/filter';
 import { useEffect, useState } from 'react';
 
@@ -33,7 +33,7 @@ export function useFetchBotOrderTrade(
     requestParams = FilterUtils.cleanObject(requestParams);
     try {
       setIsLoading(true);
-      const response = await botRequest.getHistoryTrade(requestParams);
+      const response = await transactionAPI.getHistoryTrade(requestParams);
       setHistories(response);
     } catch (error) {
       console.log(error);

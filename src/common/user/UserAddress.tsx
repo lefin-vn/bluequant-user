@@ -12,6 +12,7 @@ export const UserAddress = ({
   fontSizeAddress,
   fontWeightAddress,
   linkToAuthor = false,
+  preventDefault,
 }: {
   showTooltip?: boolean;
   linkToAuthor?: boolean;
@@ -20,6 +21,7 @@ export const UserAddress = ({
   evmAddresscolor?: string;
   fontSizeAddress?: number;
   fontWeightAddress?: number;
+  preventDefault?: boolean;
 }) => {
   return (
     <Stack alignItems='center'>
@@ -28,6 +30,7 @@ export const UserAddress = ({
         color='text.primary'
         fontSize={fontSizeAddress || 14}
         fontWeight={fontWeightAddress ? fontWeightAddress : 600}
+        onClick={(e) => e.stopPropagation()}
       >
         {linkToAuthor ? (
           <NavigationLink
@@ -72,7 +75,7 @@ export const UserAddress = ({
       </Typography>
 
       <AppTooltip title={'Copy'} className='primary' arrow>
-        <CopyIcon CopyValue={evmAddress} />
+        <CopyIcon CopyValue={evmAddress} preventDefault={preventDefault} />
       </AppTooltip>
     </Stack>
   );

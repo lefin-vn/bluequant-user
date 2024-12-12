@@ -148,121 +148,123 @@ export function BotCard({
     bot.approveStatus === IAppStatus.APPROVED;
 
   return (
-    <StyleBotCard className='cm-hv-card'>
-      <Stack justifyContent='space-between'>
-        <BotInfo bot={bot} />
-        <IconFavoriteBot id={bot.id} />
-      </Stack>
-      <AppGrid mt={2} mb={1} container>
-        <AppGrid
-          xs={6}
-          justifyContent={'space-between'}
-          flexDirection={'column'}
-          display={'flex'}
-        >
-          <BotValueTypography
-            className={isRedMode ? 'red' : 'green'}
-            component='div'
+    <MainNavigation href={`/bot/${bot.slug}_${bot.id}`}>
+      <StyleBotCard className='cm-hv-card'>
+        <Stack justifyContent='space-between'>
+          <BotInfo bot={bot} />
+          <IconFavoriteBot id={bot.id} preventDefault />
+        </Stack>
+        <AppGrid mt={2} mb={1} container>
+          <AppGrid
+            xs={6}
+            justifyContent={'space-between'}
+            flexDirection={'column'}
+            display={'flex'}
           >
-            {`${FormatUtil.formatPercentage(botStatistic?.rOneYear)} %`}
-          </BotValueTypography>
-          <BotValueDesTypography component='label'>
-            {t('monthly_returns')}
-          </BotValueDesTypography>
-        </AppGrid>
-        <AppGrid
-          xs={6}
-          justifyContent={'space-between'}
-          flexDirection={'column'}
-          display={'flex'}
-        >
-          <AppTooltip
-            title={`${FormatUtil.formatCurrency(botStatistic?.currentAum, 0)} USDT`}
-            arrow
-            className='primary'
-          >
-            <BotValueTypography component='div'>
-              {`${FormatUtil.formatShortCurrency(botStatistic?.currentAum, 0, 2)}`}
-            </BotValueTypography>
-          </AppTooltip>
-
-          <BotValueDesTypography component='label'>
-            {t('current_aum')}
-          </BotValueDesTypography>
-        </AppGrid>
-      </AppGrid>
-      {(haveOwned || haveCopied) && isMyProfile && !isOverview && (
-        <AppGrid mb={2} container>
-          <AppGrid xs={6}>
-            <Box>
-              <Typography sx={{ fontWeight: 400, fontSize: '12px' }}>
-                {t('status')}
-              </Typography>
-              <Chip
-                label={botOwnedStatus}
-                color={
-                  botOwnedStatus === BotTransactionStatus.STOPPED
-                    ? 'error'
-                    : 'primary'
-                }
-                variant='outlined'
-                sx={{
-                  cursor: 'pointer',
-                  fontSize: 10,
-                  height: 15,
-                  marginTop: '2px',
-                  borderRadius: 1,
-                  '& .MuiChip-label': {
-                    padding: '0 5px',
-                  },
-                }}
-              />
-            </Box>
-          </AppGrid>
-
-          <AppGrid xs={6}>
-            <Box
-              sx={{
-                display: 'inline-block',
-              }}
+            <BotValueTypography
+              className={isRedMode ? 'red' : 'green'}
+              component='div'
             >
-              <Typography
+              {`${FormatUtil.formatPercentage(botStatistic?.rOneYear)} %`}
+            </BotValueTypography>
+            <BotValueDesTypography component='label'>
+              {t('monthly_returns')}
+            </BotValueDesTypography>
+          </AppGrid>
+          <AppGrid
+            xs={6}
+            justifyContent={'space-between'}
+            flexDirection={'column'}
+            display={'flex'}
+          >
+            <AppTooltip
+              title={`${FormatUtil.formatCurrency(botStatistic?.currentAum, 0)} USDT`}
+              arrow
+              className='primary'
+            >
+              <BotValueTypography component='div'>
+                {`${FormatUtil.formatShortCurrency(botStatistic?.currentAum, 0, 2)}`}
+              </BotValueTypography>
+            </AppTooltip>
+
+            <BotValueDesTypography component='label'>
+              {t('current_aum')}
+            </BotValueDesTypography>
+          </AppGrid>
+        </AppGrid>
+        {(haveOwned || haveCopied) && isMyProfile && !isOverview && (
+          <AppGrid mb={2} container>
+            <AppGrid xs={6}>
+              <Box>
+                <Typography sx={{ fontWeight: 400, fontSize: '12px' }}>
+                  {t('status')}
+                </Typography>
+                <Chip
+                  label={botOwnedStatus}
+                  color={
+                    botOwnedStatus === BotTransactionStatus.STOPPED
+                      ? 'error'
+                      : 'primary'
+                  }
+                  variant='outlined'
+                  sx={{
+                    cursor: 'pointer',
+                    fontSize: 10,
+                    height: 15,
+                    marginTop: '2px',
+                    borderRadius: 1,
+                    '& .MuiChip-label': {
+                      padding: '0 5px',
+                    },
+                  }}
+                />
+              </Box>
+            </AppGrid>
+
+            <AppGrid xs={6}>
+              <Box
                 sx={{
-                  fontWeight: 400,
-                  fontSize: '12px',
-                  marginBottom: '2px',
+                  display: 'inline-block',
                 }}
               >
-                {FormatUtil.capitalizeFirstLetter(t('push_for_sale'))}
-              </Typography>
-              <Stack justifyContent={'center'}>
-                {bot?.status === BotStatus.REGULAR ? (
-                  <CheckIcon sx={{ color: '#66aee3', fontSize: '15px' }} />
-                ) : (
-                  <CloseIcon sx={{ color: '#ff00009e', fontSize: '15px' }} />
-                )}
-              </Stack>
-            </Box>
+                <Typography
+                  sx={{
+                    fontWeight: 400,
+                    fontSize: '12px',
+                    marginBottom: '2px',
+                  }}
+                >
+                  {FormatUtil.capitalizeFirstLetter(t('push_for_sale'))}
+                </Typography>
+                <Stack justifyContent={'center'}>
+                  {bot?.status === BotStatus.REGULAR ? (
+                    <CheckIcon sx={{ color: '#66aee3', fontSize: '15px' }} />
+                  ) : (
+                    <CloseIcon sx={{ color: '#ff00009e', fontSize: '15px' }} />
+                  )}
+                </Stack>
+              </Box>
+            </AppGrid>
           </AppGrid>
-        </AppGrid>
-      )}
-      <BotPnlChart dataFilePath={bot.pnlPath} dob={bot.dob} />
-      {enableCopy && (
-        <Button
-          sx={{
-            height: 32,
-            display: 'block',
-            width: '80%',
-            margin: 'auto',
-            mt: 1.5,
-          }}
-          className='custom'
-          variant='contained'
-          onClick={() => router.push(`/bot/${bot?.id}`)}
-        >
-          {t('copy')}
-        </Button>
-      )}
-    </StyleBotCard>
+        )}
+        <BotPnlChart dataFilePath={bot.pnlPath} dob={bot.dob} />
+        {enableCopy && (
+          <Button
+            sx={{
+              height: 32,
+              display: 'block',
+              width: '80%',
+              margin: 'auto',
+              mt: 1.5,
+            }}
+            className='custom'
+            variant='contained'
+            onClick={() => router.push(`/bot/${bot?.id}`)}
+          >
+            {t('copy')}
+          </Button>
+        )}
+      </StyleBotCard>
+    </MainNavigation>
   );
 }

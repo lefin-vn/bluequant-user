@@ -30,14 +30,14 @@ export const AuthorCardComponent = ({
   const { myProfile } = useAppSelector(getUserSlice);
 
   return (
-    <StyleAuthorCard className='cm-hv-card'>
-      <MainNavigation
-        href={
-          GenerateUtil.isMyProfile(myProfile?.id, user?.id)
-            ? `/my-profile`
-            : GenerateUtil.genUserUrl(user)
-        }
-      >
+    <MainNavigation
+      href={
+        GenerateUtil.isMyProfile(myProfile?.id, user?.id)
+          ? `/my-profile`
+          : GenerateUtil.genUserUrl(user)
+      }
+    >
+      <StyleAuthorCard className='cm-hv-card'>
         <StyleCard>
           <AuthorCardAvatarAndBanner
             coverPhoto={user?.coverPhoto}
@@ -54,8 +54,8 @@ export const AuthorCardComponent = ({
           </StyleCardContent>
         </StyleCard>
         {user && <AuthorCardActionBottom author={user} />}
-      </MainNavigation>
-    </StyleAuthorCard>
+      </StyleAuthorCard>
+    </MainNavigation>
   );
 };
 
