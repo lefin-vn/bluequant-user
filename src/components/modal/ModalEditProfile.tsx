@@ -5,15 +5,16 @@ import { getMyProfileStart } from '@/redux/slices/user-slice';
 import { useAppDispatch } from '@/redux/store';
 import { userAuthRequest } from '@/request/user.request';
 import { IThemeCustom, theme } from '@/sections/theme/theme';
+import { useSearchParams } from 'next/navigation';
 import { GenerateUtil } from '@/utils/generate';
 import WarningAmberOutlinedIcon from '@mui/icons-material/WarningAmberOutlined';
 import DoneIcon from '@mui/icons-material/Done';
 import {
+  Alert,
   Box,
   Button,
   CircularProgress,
   DialogActions,
-  DialogContent,
   DialogContentText,
   DialogTitle,
   FormHelperText,
@@ -38,6 +39,7 @@ const FilterLabel = styled(Typography)(({ theme }) => ({
 })) as typeof Typography;
 export const ModalEditProfile = ({
   open,
+  onOpen,
   onClose,
   openVerifyEmail,
   userInfo,
@@ -187,23 +189,25 @@ export const ModalEditProfile = ({
                       placeholder={GenerateUtil.placeholder(t, 'email')}
                       formik={formik}
                       inputField={TextField}
-                      InputProps={{
-                        endAdornment: !userInfo?.isEmailVerify ? (
-                          <CustomTooltip title={t('email_not_verify')}>
-                            <WarningAmberOutlinedIcon
-                              color='warning'
-                              sx={{ cursor: 'pointer' }}
-                              onClick={openVerifyEmail}
-                            />
-                          </CustomTooltip>
-                        ) : (
-                          <CustomTooltip title={t('verified_email')}>
-                            <DoneIcon
-                              sx={{ cursor: 'pointer', color: '#0000ffa8' }}
-                            />
-                          </CustomTooltip>
-                        ),
-                      }}
+                      InputProps={
+                        userInfo.email && {
+                          endAdornment: !userInfo?.isEmailVerify ? (
+                            <CustomTooltip title={t('email_not_verify')}>
+                              <WarningAmberOutlinedIcon
+                                color='warning'
+                                sx={{ cursor: 'pointer' }}
+                                onClick={openVerifyEmail}
+                              />
+                            </CustomTooltip>
+                          ) : (
+                            <CustomTooltip title={t('verified_email')}>
+                              <DoneIcon
+                                sx={{ cursor: 'pointer', color: '#0000ffa8' }}
+                              />
+                            </CustomTooltip>
+                          ),
+                        }
+                      }
                       sx={{
                         '&:hover .MuiOutlinedInput-notchedOutline': {
                           borderColor: '#E2E8F0 !important',
@@ -229,6 +233,16 @@ export const ModalEditProfile = ({
                     </FormHelperText>
                   )}
                 </Box>
+                {!userInfo.email && (
+                  <Box mt={1}>
+                    <Alert
+                      severity='info'
+                      sx={{ padding: '0 10px', fontSize: '13px' }}
+                    >
+                      {t('email_notifications')}
+                    </Alert>
+                  </Box>
+                )}
 
                 <Box>
                   <FilterLabel component='label'>{t('facebook')}</FilterLabel>

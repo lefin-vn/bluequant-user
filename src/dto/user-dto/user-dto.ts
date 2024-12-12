@@ -18,6 +18,7 @@ export interface UserDto extends AbstractTimeEntityDto {
   id?: number;
   userFavorite?: UserFavoriteDto;
   userStatistic?: UserStatisticDto;
+  isEmailVerify?: boolean;
 }
 
 export interface GetAuthorListDto extends QueryListDto {

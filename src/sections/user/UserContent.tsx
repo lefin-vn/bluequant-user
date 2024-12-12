@@ -35,6 +35,8 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { UserAvatar } from './styles/user-component-style';
+import { useSearchParams } from 'next/navigation';
+import { useEffect } from 'react';
 
 const UserAvatarInfo = ({
   userInfo,
@@ -130,8 +132,16 @@ const UserChildContent = ({
     setLoading: setLoadingUserFavorite,
     loading: loadingUserFavorite,
   } = useUserFavorite(userInfo.id);
-
   const t = useTranslations('index');
+  const searchParams = useSearchParams();
+
+  const openEditProfile = searchParams?.get('openEditProfile');
+  const openVerifyEmail = searchParams?.get('openVerifyEmail');
+
+  useEffect(() => {
+    openVerifyEmail && openModalVerifyEmail();
+    openEditProfile && openModalEditProfile();
+  }, [openVerifyEmail, openEditProfile]);
 
   return (
     <ChildPaddingContainer>
@@ -294,7 +304,6 @@ const UserChildContent = ({
             marginBottom: '40px',
             marginTop: isSmDown ? '-40px' : '-55px',
             alignItems: 'center',
-            justifyContent: 'space-between',
             padding: '7px 14px',
           }}
         >
@@ -303,11 +312,11 @@ const UserChildContent = ({
             <Typography
               sx={{ fontSize: '14px', fontWeight: 400, marginLeft: '7px' }}
             >
-              {t('email_not_verify')}
+              {t('email_not_verify')}.
             </Typography>
           </Stack>
           <Button className='custom' onClick={() => openModalVerifyEmail()}>
-            {t('verify_email')}
+            {t('click_verify_email')}
           </Button>
         </Stack>
       )}
@@ -341,6 +350,7 @@ const UserChildContent = ({
       />
       <ModalEditProfile
         open={visibleModalEditProfile}
+        onOpen={openModalEditProfile}
         onClose={closeModalEditProfile}
         openVerifyEmail={openModalVerifyEmail}
         userInfo={userInfo}

@@ -5,7 +5,7 @@ export const AlertTextAndLoading = ({
   text,
 }: {
   alertProps?: AlertProps;
-  text: string;
+  text: any;
 }) => {
   return (
     <Alert

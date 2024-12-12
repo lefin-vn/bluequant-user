@@ -41,6 +41,7 @@ import { BotDetailPnlChart } from './BotDetailPnlChart';
 import { BotDetailStats } from './BotDetailStats';
 import { BotDetailStructure } from './BotDetailStructure';
 import { BotDetailTab } from './BotDetailTab';
+import { EmailNotificationsAlphaBot } from '@/components/EmailNotificationsAlphaBot';
 
 export const MainBacktestProcess = styled(CardWhiteShadow)(({ theme }) => ({
   display: 'flex',
@@ -99,7 +100,14 @@ export const BotDetailComponent = () => {
             boxShadow: 'rgba(0, 0, 0, 0.08) 0px 4px 15px',
           }}
         >
-          <AlertTextAndLoading text={t('backtest_in_process')} />
+          <AlertTextAndLoading
+            text={
+              <Box>
+                {t('backtest_in_process')}
+                <EmailNotificationsAlphaBot />
+              </Box>
+            }
+          />
         </Stack>
       );
     }

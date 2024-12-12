@@ -77,7 +77,7 @@ export function ModalUpdateInformationBot({
           <CircularProgress />
         </Stack>
       ) : (
-        <>
+        <Box sx={{ padding: '0 20px' }}>
           <Stack justifyContent='center' alignItems='center' width={'100%'}>
             <Typography variant={'h6' as any}>{t('edit_bot')}</Typography>
           </Stack>
@@ -142,7 +142,7 @@ export function ModalUpdateInformationBot({
               )}
             </Formik>
           </Box>
-        </>
+        </Box>
       )}
     </AppModal>
   );
