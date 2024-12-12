@@ -82,12 +82,7 @@ export function TemporaryBotCard({ bot }: { bot: BotDto }) {
           variant={'body' as any}
         >{`${bot?.compositions?.length} ${t('alpha')}`}</Typography>
       </Stack>
-      <BotPnlChart
-        isRedMode={isRedMode}
-        dataFilePath={bot?.pnlPath}
-        id={bot?.id}
-        dob={bot?.dob}
-      />
+      <BotPnlChart dataFilePath={bot?.pnlPath} dob={bot?.dob} />
       <Button
         sx={{ height: 36, mt: 2 }}
         className='custom'

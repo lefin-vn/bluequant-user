@@ -1,6 +1,7 @@
 'use client';
 
 import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
+import { AlertTextAndLoading } from '@/common/info/AlertTextAndLoading';
 import { AppGrid } from '@/components/Grid';
 import {
   AppContainer,
@@ -97,9 +98,10 @@ export function AlphaDetailComponent({
                           display: 'flex',
                           alignItems: 'center',
                         }}
-                      >
-                        {t('backtest_alpha_in_process')}
-                      </Alert>
+                      ></Alert>
+                      <AlertTextAndLoading
+                        text={t('backtest_alpha_in_process')}
+                      />
                     </Stack>
                   </AppGrid>
                 ) : (

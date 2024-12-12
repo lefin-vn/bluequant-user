@@ -109,7 +109,7 @@ export const UpdateBotSetComposition = ({
       dispatch(changeUpdateBotState(UpdateBotState.UPDATE_LIST_ALPHAS));
       dispatch(getBotTemporariesStart());
     } catch (error: any) {
-      toast.error(error.data.message);
+      toast.error(error?.data?.message);
     } finally {
       setIsLoading(false);
     }

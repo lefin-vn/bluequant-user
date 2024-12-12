@@ -1,5 +1,6 @@
 'use client';
 
+import { AlertTextAndLoading } from '@/common/info/AlertTextAndLoading';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { ModalBackTest } from '@/components/modal/ModalBackTest';
@@ -13,6 +14,7 @@ import { Info24Svg } from '@/components/svgs/Info24';
 import { BotDto, BotUserStatistic } from '@/dto/bot-dto/bot-dto';
 import { BotAction, BotStatus } from '@/dto/bot-dto/bot.enum';
 import { IAppStatus } from '@/dto/common.dto';
+import { useCheckBotIsWaitComposition } from '@/hooks/fetch/use-check-bot-wait-composition';
 import { useVisible } from '@/hooks/use-visible';
 import { useIntlRouter } from '@/navigation';
 import { HelperUtil } from '@/utils/helper';
@@ -100,6 +102,17 @@ export function BotDetailAction({
     handleOpen: handleOpenModalDepositBot,
     handleClose: handleCloseModalDepositBot,
   } = useVisible();
+
+  const {
+    isBotWaitingComposition,
+    isLoading: isLoadingCheckBotWaitingComposition,
+  } = useCheckBotIsWaitComposition({ botId: bot?.id as any });
+
+  console.log(
+    'isBotWaitingComposition: ',
+    isBotWaitingComposition,
+    isLoadingCheckBotWaitingComposition
+  );
 
   const router = useIntlRouter();
 
@@ -205,6 +218,10 @@ export function BotDetailAction({
       bot.status === BotStatus.REGULAR)
   ) {
     return null;
+  }
+
+  if (bot.approveStatus === IAppStatus.APPROVED && isBotWaitingComposition) {
+    return <AlertTextAndLoading text={t('alert_wait_bot_composition')} />;
   }
 
   return (

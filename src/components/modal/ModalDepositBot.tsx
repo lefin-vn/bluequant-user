@@ -72,7 +72,7 @@ export const ModalDepositBot = ({
       }
       dispatch(getUsdtExchangeStart());
     } catch (error: any) {
-      toast.error(error.data.message);
+      toast.error(error?.data?.message);
     } finally {
       setIsLoading(false);
       setInputValueCapital('');

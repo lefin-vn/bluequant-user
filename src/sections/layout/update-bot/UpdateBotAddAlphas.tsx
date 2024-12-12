@@ -97,7 +97,7 @@ export function UpdateBotAddMoreAlphaComponent({
     //     })
     //   );
     // } catch (error: any) {
-    //   toast.error(error.data.message);
+    //   toast.error(error?.data?.message);
     // }
   };
 

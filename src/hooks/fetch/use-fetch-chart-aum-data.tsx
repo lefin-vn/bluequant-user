@@ -44,7 +44,7 @@ export const useFetchChartAumData = ({
       const chartDataConvert = extractChartData(data, iTime);
       setChartDataConvert(chartDataConvert);
     } catch (error: any) {
-      toast.error(error.data.message);
+      toast.error(error?.data?.message);
     } finally {
       setIsLoading(false);
     }

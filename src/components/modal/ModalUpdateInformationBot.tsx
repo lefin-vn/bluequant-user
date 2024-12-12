@@ -62,7 +62,7 @@ export function ModalUpdateInformationBot({
       onClose();
     } catch (error: any) {
       setIsLoading(false);
-      toast.error(error.data.message);
+      toast.error(error?.data?.message);
     }
   };
   return (
