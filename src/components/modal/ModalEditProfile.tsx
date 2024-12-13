@@ -239,7 +239,7 @@ export const ModalEditProfile = ({
                       severity='info'
                       sx={{ padding: '0 10px', fontSize: '13px' }}
                     >
-                      {t('email_notifications')}
+                      {t('enter_email_notifications')}
                     </Alert>
                   </Box>
                 )}

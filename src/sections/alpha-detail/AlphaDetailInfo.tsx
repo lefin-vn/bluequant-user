@@ -53,6 +53,7 @@ import { useTranslations } from 'next-intl';
 import { useContext, useMemo } from 'react';
 import { theme } from '../theme/theme';
 import { CustomTooltip } from '@/components/card/AlphaCard/CustomTooltip';
+import { EmailNotificationsAlphaBot } from '@/components/EmailNotificationsAlphaBot';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit ? (
@@ -520,12 +521,25 @@ export function AlphaDetailInfo() {
               </Typography>
             </CardDarkGrey>
           </AppGrid>
+          {alpha?.pnlPath &&
+            alpha.status == AlphaStatus.PENDING &&
+            ((myProfile?.email && !myProfile?.isEmailVerify) ||
+              !myProfile?.email) && (
+              <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
+                <Alert severity='info' sx={{ padding: '3px 16px' }}>
+                  <EmailNotificationsAlphaBot
+                    textNoEmail={t('need_email_verify_approval')}
+                    textNoVerify={t('email_not_verify_approval')}
+                  />
+                </Alert>
+              </AppGrid>
+            )}
           {!alpha?.tokenId && (
             <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
               <Alert severity='warning' sx={{ padding: '3px 16px' }}>
                 {!alpha?.price
-                  ? ' Please add the price of alpha before minting'
-                  : 'Alpha needs to be minted to trade on the market'}
+                  ? ' Please add the price of alpha before minting.'
+                  : 'Alpha needs to be minted to trade on the market.'}
               </Alert>
             </AppGrid>
           )}

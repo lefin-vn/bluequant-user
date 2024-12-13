@@ -416,10 +416,13 @@
     "alert_wait_bot_composition": "The bot has just been approved by the Admin, please wait for it to be fully set up, which will take up to 20 minutes",
     "verified_email": "Verified email",
     "verify_email": "Verify email",
-    "email_notifications": "Enter your email to receive notifications when needed",
-    "email_notification_process_completed": "We will email you to notify you when the process is complete.",
-    "enter_email_notification_process_completed": "Please enter your email address and confirm to receive notification when the process is completed.\n",
+    "enter_email_notifications": "Enter your email to receive notifications when needed",
+    "email_notifications_process_completed": "We will email you to notify you when the process is completed.",
+    "need_email_verify_process_completed": "Please enter your email address and confirm to receive notification when the process is completed.",
     "click_verify_email": "Click here to verify email",
-    "add_email": "Add email here"
+    "add_email": "Add email here",
+    "email_not_verify_approval": "Verify email to receive notification after admin approval.",
+    "need_email_verify_approval": "Enter and verify email to receive notification after admin approval.",
+    "email_not_verify_process_completed": "Please verify your email to receive notification when the process is completed."
   }
 }

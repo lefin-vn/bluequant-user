@@ -33,6 +33,8 @@ import { useContext } from 'react';
 import { AlphaDetailHistory } from './AlphaDetailHistory';
 import { AlphaDetailUsage } from './AlphaDetailUsage';
 import { EmailNotificationsAlphaBot } from '@/components/EmailNotificationsAlphaBot';
+import { useAppSelector } from '@/redux/store';
+import { getUserSlice } from '@/redux/slices/user-slice';
 
 const MainContainer = styled(AppContainer)(({ theme }) => ({
   paddingTop: 80,
@@ -49,7 +51,7 @@ export function AlphaDetailComponent({
 }) {
   const t = useTranslations('index');
   useFetchAlphaList({ take: 8 });
-
+  const { myProfile } = useAppSelector(getUserSlice);
   const { alpha } = useContext(ServerSideContext);
 
   return (
@@ -89,7 +91,20 @@ export function AlphaDetailComponent({
                         text={
                           <Box>
                             {t('backtest_alpha_in_process')}
-                            <EmailNotificationsAlphaBot />
+                            {myProfile?.email && myProfile?.isEmailVerify ? (
+                              <Box>
+                                {t('email_notifications_process_completed')}
+                              </Box>
+                            ) : (
+                              <EmailNotificationsAlphaBot
+                                textNoEmail={t(
+                                  'need_email_verify_process_completed'
+                                )}
+                                textNoVerify={t(
+                                  'email_not_verify_process_completed'
+                                )}
+                              />
+                            )}
                           </Box>
                         }
                       />
