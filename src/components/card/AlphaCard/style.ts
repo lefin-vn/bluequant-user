@@ -1,6 +1,7 @@
 import { IThemeCustom } from '@/sections/theme/theme';
 import { Box, Typography, styled } from '@mui/material';
 import { CardWhiteShadow } from '../Card';
+import { NavigationLink } from '@/components/NavigationLink';
 
 export const StyleAlphaCard = styled(CardWhiteShadow)(({ theme }) => ({
   background: '#ffffff',
@@ -38,3 +39,11 @@ export const AlphaValueDesText = styled(Typography)(({ theme }) => ({
   color: (theme as IThemeCustom).palette.neutral[400],
   display: 'block',
 })) as typeof Typography;
+
+export const MainNavigation = styled(NavigationLink)(({ theme }) => ({
+  textDecoration: 'none',
+  display: 'block',
+  '&:hover': {
+    opacity: '1 !important',
+  },
+})) as typeof NavigationLink;

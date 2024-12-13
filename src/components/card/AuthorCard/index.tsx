@@ -11,6 +11,10 @@ import { AuthorCardInfo } from './AuthorCardInfo';
 import { AuthorCardName } from './AuthorCardName';
 import { AuthorCardStatistic } from './AuthorCardStatistic';
 import { StyleAuthorCard, StyleCard, StyleCardContent } from './style';
+import { MainNavigation } from '../AlphaCard/style';
+import { GenerateUtil } from '@/utils/generate';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppSelector } from '@/redux/store';
 
 interface IAuthorCardProps {
   user?: UserDto;
@@ -23,25 +27,35 @@ export const AuthorCardComponent = ({
   userStatistic,
   userFavorite,
 }: IAuthorCardProps) => {
+  const { myProfile } = useAppSelector(getUserSlice);
+
   return (
-    <StyleAuthorCard className='cm-hv-card'>
-      <StyleCard>
-        <AuthorCardAvatarAndBanner
-          coverPhoto={user?.coverPhoto}
-          avatar={user?.avatar}
-        />
-        <StyleCardContent>
-          <AuthorCardName user={user} />
-          <AuthorCardInfo
-            evmAddress={user?.evmAddress}
-            userFavorite={userFavorite}
+    <MainNavigation
+      href={
+        GenerateUtil.isMyProfile(myProfile?.id, user?.id)
+          ? `/my-profile`
+          : GenerateUtil.genUserUrl(user)
+      }
+    >
+      <StyleAuthorCard className='cm-hv-card'>
+        <StyleCard>
+          <AuthorCardAvatarAndBanner
+            coverPhoto={user?.coverPhoto}
+            avatar={user?.avatar}
           />
-          <Divider sx={{ margin: '12px 0' }} />
-          <AuthorCardStatistic userStatistic={userStatistic} />
-        </StyleCardContent>
-      </StyleCard>
-      {user && <AuthorCardActionBottom author={user} />}
-    </StyleAuthorCard>
+          <StyleCardContent>
+            <AuthorCardName user={user} />
+            <AuthorCardInfo
+              evmAddress={user?.evmAddress}
+              userFavorite={userFavorite}
+            />
+            <Divider sx={{ margin: '12px 0' }} />
+            <AuthorCardStatistic userStatistic={userStatistic} />
+          </StyleCardContent>
+        </StyleCard>
+        {user && <AuthorCardActionBottom author={user} />}
+      </StyleAuthorCard>
+    </MainNavigation>
   );
 };
 

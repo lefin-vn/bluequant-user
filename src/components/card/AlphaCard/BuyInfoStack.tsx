@@ -91,7 +91,10 @@ export const BuyInfoStack = ({
           disabled={isOwner}
           className='custom'
           variant='contained'
-          onClick={() => HelperUtil.checkLogin(() => buyAlpha())}
+          onClick={(e) => {
+            e.preventDefault();
+            HelperUtil.checkLogin(() => buyAlpha());
+          }}
         >
           {t('buy')}
         </Button>

@@ -21,11 +21,12 @@ export const IconFavoriteAlpha = ({ id }) => {
           <HeartBorderSvg />
         )
       }
-      onClick={() =>
+      onClick={(e) => {
+        e.preventDefault();
         HelperUtil.checkLogin(() =>
           handleFavoriteAlpha(myProfile?.userFavorite?.alphaIds || [], id)
-        )
-      }
+        );
+      }}
     />
   );
 };

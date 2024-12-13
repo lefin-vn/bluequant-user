@@ -40,18 +40,14 @@ export const AlphaTopInfo = ({
           alt={`alpha ${alpha?.name} avatar`}
         />
         <Box>
-          <NavigationLink
-            href={`/alpha/${alpha?.slug}_${alpha?.id}`}
-            style={{ textDecoration: 'none' }}
+          <AlphaNameText
+            title={alpha?.name}
+            className='ellipsis'
+            component='h2'
           >
-            <AlphaNameText
-              title={alpha?.name}
-              className='ellipsis'
-              component='h2'
-            >
-              {alpha?.name || 'Unknown'}
-            </AlphaNameText>
-          </NavigationLink>
+            {alpha?.name || 'Unknown'}
+          </AlphaNameText>
+
           <Stack>
             <NavigationLink
               href={

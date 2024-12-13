@@ -7,6 +7,7 @@ import {
 import { PageDto } from '@/dto/common.dto';
 import { AxiosCSRequest } from './base/axios';
 import { SSRequest } from './base/server-side';
+import { GetOrderDto } from '@/dto/order-dto/order-dto';
 
 class BotRequest extends AxiosCSRequest {
   getPStatistics = async (

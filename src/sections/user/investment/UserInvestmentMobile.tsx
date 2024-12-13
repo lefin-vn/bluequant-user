@@ -158,7 +158,7 @@ export function UserInvestmentMobile({
               return (
                 <CardWhiteShadow borderRadius={0}>
                   <Box>
-                    <Stack justifyContent='space-between'>
+                    <Stack justifyContent='space-between' alignItems={'center'}>
                       <Stack
                         flexDirection='column'
                         justifyContent='space-between'
@@ -190,20 +190,6 @@ export function UserInvestmentMobile({
                             </Typography>
                           </Stack>
                         </NavigationLink>
-
-                        <Stack alignItems='center'>
-                          <Typography
-                            sx={{ fontSize: '15px', marginRight: '5px' }}
-                          >
-                            {t('last_run')}:
-                          </Typography>
-                          <Typography variant={'body2' as any} component='span'>
-                            {`${FormatUtil.formatDate(
-                              item.lastDateRun,
-                              Constants.formatDateTime
-                            )}`}
-                          </Typography>
-                        </Stack>
                       </Stack>
                       <Stack gap={1} flexDirection='column'>
                         <Stack justifyContent='flex-end'>
@@ -214,24 +200,50 @@ export function UserInvestmentMobile({
                         </Stack>
                       </Stack>
                     </Stack>
-                    <Stack flexDirection='column'>
+                    <Stack flexDirection='column' gap={0.5} mt={1.5}>
+                      <Stack alignItems='center'>
+                        <Typography
+                          sx={{
+                            fontSize: '14px',
+                            marginRight: '5px',
+                            flex: '0 1 150px',
+                          }}
+                        >
+                          {t('last_run')}:
+                        </Typography>
+                        <Typography sx={{ fontSize: '15px' }} component='span'>
+                          {`${FormatUtil.formatDate(
+                            item.lastDateRun,
+                            Constants.formatDateTime
+                          )}`}
+                        </Typography>
+                      </Stack>
                       <Stack>
                         <Typography
-                          sx={{ fontSize: '15px', marginRight: '4px' }}
+                          sx={{
+                            fontSize: '14px',
+                            marginRight: '4px',
+                            flex: '0 1 150px',
+                          }}
                         >
                           {`${t('investment')} (USDT)`}:
                         </Typography>
                         <TitleAmount
-                          sx={{ marginRight: '6px', color: '#1976d2' }}
+                          sx={{
+                            marginRight: '6px',
+                            color: '#1976d2',
+                            fontSize: '15px !important',
+                          }}
                         >{` ${item.totalDeposit}`}</TitleAmount>
                       </Stack>
                       <Stack>
                         <CustomTooltip title='Amount of investment used (USDT)'>
                           <Typography
                             sx={{
-                              fontSize: '15px',
+                              fontSize: '14px',
                               marginRight: '4px',
                               cursor: 'pointer',
+                              flex: '0 1 150px',
                             }}
                           >
                             {`AOIU (USDT)`}:
@@ -241,7 +253,7 @@ export function UserInvestmentMobile({
                         <Typography
                           sx={{
                             cursor: 'pointer',
-                            fontSize: '14px',
+                            fontSize: '15px',
                             color: 'purple',
                             fontWeight: 600,
                           }}
@@ -262,8 +274,9 @@ export function UserInvestmentMobile({
                       <Stack alignItems='center' sx={{ height: '22px' }}>
                         <Typography
                           sx={{
-                            fontSize: '15px',
+                            fontSize: '14px',
                             marginRight: '5px',
+                            flex: '0 1 150px',
                           }}
                         >
                           PNL (USDT):{' '}
@@ -272,6 +285,9 @@ export function UserInvestmentMobile({
                           {!isNaN(profit) && (
                             <Typography
                               variant={'body2Semi' as any}
+                              sx={{
+                                fontSize: '15px',
+                              }}
                               color={Number(profit) < 0 ? '#D2311B' : '#0F8A6F'}
                             >
                               {`${profit < 0 ? '' : '+'}${FormatUtil.formatCurrency(profit, 0)}`}
@@ -284,7 +300,7 @@ export function UserInvestmentMobile({
                       </Stack>
                     </Stack>
                     {isMyProfile && (
-                      <Stack gap={1.2} mt={1}>
+                      <Stack gap={2.5} mt={1} justifyContent={'center'}>
                         <RenderStatusContent
                           status={item.status}
                           t={t}

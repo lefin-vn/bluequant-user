@@ -14,7 +14,7 @@ import { AlphaTopInfo } from './AlphaTopInfo';
 import { BottomStatus } from './BottomStatus';
 import { BuyInfoStack } from './BuyInfoStack';
 import { IAlphaCardProps } from './interface';
-import { StyleAlphaCard } from './style';
+import { MainNavigation, StyleAlphaCard } from './style';
 export function AlphaCardComponent({
   alphaStatistic,
   alpha,
@@ -44,49 +44,54 @@ export function AlphaCardComponent({
   const isShowBottomStatus = !isOnProfile && !isOverview;
 
   return (
-    <StyleAlphaCard className='alpha-card cm-hv-card'>
-      <AlphaTopInfo
-        alpha={alpha}
-        myProfile={myProfile}
-        isChecked={isChecked}
-        unCheckedRed={unCheckedRed}
-        onCheckSelect={onCheckSelect}
-        enableCheckBox={enableCheckBox}
-        enableFollowHeart={enableFollowHeart}
-      />
-      <AlphaBodyStatisticInfo
-        isRedMode={isRedMode}
-        alphaStatistic={alphaStatistic}
-      />
-      {(isOwner || isCreator) && isOnProfile && (
-        <AlphaStateInfoStack alpha={alpha} />
-      )}
-      <LazyLoad
-        height={64}
-        once
-        loading={
-          <Skeleton variant='rectangular' sx={{ width: '100%', height: 64 }} />
-        }
-      >
-        <AlphaPnlChart
-          isRedMode={isRedMode}
-          dataFilePath={alpha?.pnlPath}
-          id={alpha?.id}
-          dob={alpha?.dob}
-          isMonthDataPnl={isMonthDataPnl}
+    <MainNavigation href={`/alpha/${alpha?.slug}_${alpha?.id}`}>
+      <StyleAlphaCard className='alpha-card cm-hv-card'>
+        <AlphaTopInfo
+          alpha={alpha}
+          myProfile={myProfile}
+          isChecked={isChecked}
+          unCheckedRed={unCheckedRed}
+          onCheckSelect={onCheckSelect}
+          enableCheckBox={enableCheckBox}
+          enableFollowHeart={enableFollowHeart}
         />
-      </LazyLoad>
-      <BuyInfoStack
-        alpha={alpha}
-        isOwner={isOwner}
-        buyAlpha={buyAlpha}
-        showBtnBuy={showBtnBuy}
-        isOnProfile={isOnProfile}
-      />
-      {isShowBottomStatus && isOnProfile && (
-        <BottomStatus status={alpha?.status} />
-      )}
-    </StyleAlphaCard>
+        <AlphaBodyStatisticInfo
+          isRedMode={isRedMode}
+          alphaStatistic={alphaStatistic}
+        />
+        {(isOwner || isCreator) && isOnProfile && (
+          <AlphaStateInfoStack alpha={alpha} />
+        )}
+        <LazyLoad
+          height={64}
+          once
+          loading={
+            <Skeleton
+              variant='rectangular'
+              sx={{ width: '100%', height: 64 }}
+            />
+          }
+        >
+          <AlphaPnlChart
+            isRedMode={isRedMode}
+            dataFilePath={alpha?.pnlPath}
+            id={alpha?.id}
+            dob={alpha?.dob}
+            isMonthDataPnl={isMonthDataPnl}
+          />
+        </LazyLoad>
+        <BuyInfoStack
+          alpha={alpha}
+          isOwner={isOwner}
+          buyAlpha={buyAlpha}
+          showBtnBuy={showBtnBuy}
+          isOnProfile={isOnProfile}
+        />
+        {isShowBottomStatus && isOnProfile && (
+          <BottomStatus status={alpha?.status} />
+        )}
+      </StyleAlphaCard>
+    </MainNavigation>
   );
 }
 
