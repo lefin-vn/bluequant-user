@@ -77,17 +77,13 @@ export const BuyInfoStack = ({
 
   return (
     <Stack
-      justifyContent='space-between'
+      justifyContent='center'
       sx={{ width: '100%', mt: 1.8 }}
       alignItems='center'
     >
-      <Typography variant={'body' as any} component='div'>
-        <span>{t('price')}: </span>
-        {FormatUtil.formatCurrency(alpha?.price, 0)} USDT
-      </Typography>
       {showBtnBuy && canBuy && (
         <Button
-          sx={{ height: 30 }}
+          sx={{ height: 30, width: '80%' }}
           disabled={isOwner}
           className='custom'
           variant='contained'
@@ -97,6 +93,9 @@ export const BuyInfoStack = ({
           }}
         >
           {t('buy')}
+          <Typography variant={'body2' as any} component='div' sx={{ ml: 1 }}>
+            {`(${alpha?.price} USDT)`}
+          </Typography>
         </Button>
       )}
       {!canBuy && !isOnProfile && <AlphaChipStatus status={alpha?.status} />}

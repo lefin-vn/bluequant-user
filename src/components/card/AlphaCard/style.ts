@@ -46,4 +46,5 @@ export const MainNavigation = styled(NavigationLink)(({ theme }) => ({
   '&:hover': {
     opacity: '1 !important',
   },
+  height: '100%',
 })) as typeof NavigationLink;

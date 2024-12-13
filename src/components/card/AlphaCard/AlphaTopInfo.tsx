@@ -80,6 +80,7 @@ export const AlphaTopInfo = ({
           isChecked={isChecked}
           onChange={handleCheck}
           unCheckedRed={unCheckedRed}
+          stopPropagation
         />
       )}
       {enableFollowHeart && <IconFavoriteAlpha id={alpha?.id} />}
