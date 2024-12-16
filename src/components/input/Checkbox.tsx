@@ -8,6 +8,7 @@ export const AppCheckbox = ({
   disabled = false,
   onChange = (value) => {},
   unCheckedRed = false,
+  stopPropagation = false,
 }: {
   partChecked?: boolean;
   isChecked?: boolean;
@@ -16,6 +17,7 @@ export const AppCheckbox = ({
   sx?: SxProps;
   onChange?: (value: boolean) => void;
   unCheckedRed?: boolean;
+  stopPropagation?: boolean;
 }) => {
   return (
     <Checkbox
@@ -27,6 +29,7 @@ export const AppCheckbox = ({
       }
       checked={isChecked}
       onChange={(e) => onChange(e.target.checked)}
+      onClick={(e) => stopPropagation && e.stopPropagation()}
     />
   );
 };
