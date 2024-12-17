@@ -1,22 +1,19 @@
 import {
   BotAlgorithm,
   BotDto,
-  GetBotPStatisticsDto,
   GetBotTransactionDto,
+  SearchBotDto,
 } from '@/dto/bot-dto/bot-dto';
 import { PageDto } from '@/dto/common.dto';
 import { AxiosCSRequest } from './base/axios';
 import { SSRequest } from './base/server-side';
-import { GetOrderDto } from '@/dto/order-dto/order-dto';
 
 class BotRequest extends AxiosCSRequest {
-  getPStatistics = async (
-    params: GetBotPStatisticsDto
-  ): Promise<PageDto<BotDto>> => {
+  getPStatistics = async (params: SearchBotDto): Promise<PageDto<BotDto>> => {
     return await this.get('/marketplace', params);
   };
 
-  getAll = async (params: GetBotPStatisticsDto): Promise<PageDto<BotDto>> => {
+  getAll = async (params: SearchBotDto): Promise<PageDto<BotDto>> => {
     return await this.get('/all', params);
   };
 

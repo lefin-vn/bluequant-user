@@ -5,11 +5,6 @@ import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { TypeCardComponent } from './SwiperTypeCard';
 
-export enum listDataProps {
-  Alpha = 'alpha',
-  Bot = 'bot',
-}
-
 export const SwiperManyRow = ({
   numberRow,
   listData,

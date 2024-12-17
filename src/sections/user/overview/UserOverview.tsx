@@ -1,7 +1,7 @@
 import { ProfileAUMChartStatistic } from '@/common/profile/ProfileAUMChartStatistic';
 import { ProfileInfoShare } from '@/common/profile/ProfileInfo';
 import { AppGrid } from '@/components/Grid';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
+import { AlphaSort } from '@/dto/alpha-dto/alpha.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
@@ -27,7 +27,7 @@ export const UserOverview = ({
   useFetchAlphaList({
     ownerId: userInfo.id,
     take: 6,
-    orderBy: GetAlphaPStatisticsSort.topReturnMonth,
+    orderBy: AlphaSort.topReturnMonth,
   });
   useFetchBotList({
     take: 6,

@@ -1,5 +1,5 @@
-import { GetBotPStatisticsDto } from '@/dto/bot-dto/bot-dto';
-import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
+import { SearchBotDto } from '@/dto/bot-dto/bot-dto';
+import { BotSort } from '@/dto/bot-dto/bot.enum';
 import { Sort } from '@/dto/common.dto';
 import { getBotListStart, getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
@@ -9,7 +9,7 @@ import { useEffect } from 'react';
 import * as Yup from 'yup';
 
 export function useFetchBotList(
-  params?: GetBotPStatisticsDto,
+  params?: SearchBotDto,
   isFirstGetData: boolean = true
 ) {
   const dispatch = useAppDispatch();
@@ -29,8 +29,8 @@ export function useFetchBotList(
       );
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const fetchBotList = (params: GetBotPStatisticsDto, filterReset = false) => {
-    let requestParams: GetBotPStatisticsDto = {
+  const fetchBotList = (params: SearchBotDto, filterReset = false) => {
+    let requestParams: SearchBotDto = {
       ...(!filterReset && { ...paramsGetBotList }),
       ...params,
     };
@@ -38,7 +38,7 @@ export function useFetchBotList(
     dispatch(getBotListStart(requestParams));
   };
 
-  const handleFilter = (data: GetBotPStatisticsDto) => {
+  const handleFilter = (data: SearchBotDto) => {
     fetchBotList({
       ...data,
       page: 0,
@@ -54,7 +54,7 @@ export function useFetchBotList(
     );
   };
 
-  const handleChangeSort = (orderBy: GetBotPStatisticsSort) => {
+  const handleChangeSort = (orderBy: BotSort) => {
     fetchBotList({
       orderBy,
       sortBy: Sort.DESC,

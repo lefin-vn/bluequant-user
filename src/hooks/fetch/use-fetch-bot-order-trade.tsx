@@ -1,4 +1,4 @@
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
+import { AlphaSort } from '@/dto/alpha-dto/alpha.enum';
 import { SearchApiKeyDto } from '@/dto/api-key/search-api-key.dto';
 import { PageDto, Sort } from '@/dto/common.dto';
 import { GetOrderDto, IOrderTrade } from '@/dto/order-dto/order-dto';
@@ -59,7 +59,7 @@ export function useFetchBotOrderTrade(
     );
   };
 
-  const handleChangeSort = (orderBy: GetAlphaPStatisticsSort) => {
+  const handleChangeSort = (orderBy: AlphaSort) => {
     fetchOrderList({
       orderBy,
       sortBy: Sort.DESC,

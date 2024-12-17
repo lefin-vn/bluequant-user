@@ -1,33 +1,59 @@
 'use client';
 
+import { NavigationLink } from '@/components/NavigationLink';
 import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
-import { NavigationLink } from '@/components/NavigationLink';
-import { listDataProps } from '@/components/swiper/SwiperManyRow';
-import { AppToggle } from '@/components/toggle/AppToggle';
-import { ValuableToggleData } from '@/components/toggle/ValuableToggle';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
+import { AppToggle, AppToggleData } from '@/components/toggle/AppToggle';
+import { BotAlphaValue } from '@/components/toggle/BotAlphaToggle';
+import { AlphaSort, AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
+import { Sort } from '@/dto/common.dto';
 import {
   HomePageTitle,
   HomepageDescription,
 } from '@/sections/home-page/HomeTypography';
 import { Button, Hidden, Stack, Theme, useMediaQuery } from '@mui/material';
-import { useTranslations } from 'next-intl';
+import { NestedKeyOf, useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { HomeListAlpha } from './HomeListAlpha';
+import { HomeListTop, IHomeListTop } from './HomeListTop';
 import { HomeListTopMobile } from './HomeListTopMobile';
+
+export const AlphaValuableToggleData = (t: any): AppToggleData => ({
+  defaultValue: AlphaSort.topPrice,
+  ariaLabel: 'valuable toggle',
+  options: [
+    {
+      label: t('price' as NestedKeyOf<IntlMessages['index']>),
+      value: AlphaSort.topPrice,
+    },
+    {
+      label: t('fee' as NestedKeyOf<IntlMessages['index']>),
+      value: AlphaSort.topGeneratedFee,
+    },
+  ],
+});
 
 export const HomeMostValuable = () => {
   const t = useTranslations('index');
-  const [stateToggle, setStateToggle] = useState<string>(
-    GetAlphaPStatisticsSort.topPrice
+  const [alphaSortToggle, setAlphaSortToggle] = useState<AlphaSort>(
+    AlphaSort.topPrice
   );
 
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
+
+  const homeListTopComponentProps: IHomeListTop = {
+    type: BotAlphaValue.Alpha,
+    paramsSearchAlpha: {
+      page: 0,
+      take: 8,
+      orderBy: alphaSortToggle,
+      sortBy: Sort.DESC,
+      status: AlphaStatus.APPROVE,
+    },
+  };
 
   return (
     <AppContainer sx={{ py: isSmDown ? 5 : 10 }} maxWidth='xl'>
@@ -42,15 +68,17 @@ export const HomeMostValuable = () => {
         >
           {/* <ValuableToggle
             width={isSmDown ? 181 : 297}
-            setStateToggle={setStateToggle}
+            setAlphaSortToggle={setAlphaSortToggle}
           /> */}
           <AppToggle
-            onChange={setStateToggle}
+            onChange={setAlphaSortToggle}
             width={isSmDown ? 181 : 297}
-            data={ValuableToggleData(t)}
+            data={AlphaValuableToggleData(t)}
           />
           <Stack sx={{ flex: 1 }} spacing={2} justifyContent='flex-end'>
-            <NavigationLink href={`/alpha-marketplaces?sortBy=${stateToggle}`}>
+            <NavigationLink
+              href={`/alpha-marketplaces?sortBy=${alphaSortToggle}`}
+            >
               <Button sx={{ width: 82 }} variant='outlined'>
                 {t('see_all')}
               </Button>
@@ -58,10 +86,10 @@ export const HomeMostValuable = () => {
           </Stack>
         </Stack>
         <Hidden smDown>
-          <HomeListAlpha orderBy={stateToggle as GetAlphaPStatisticsSort} />
+          <HomeListTop {...homeListTopComponentProps} />
         </Hidden>
         <Hidden smUp>
-          <HomeListTopMobile type={listDataProps.Alpha} orderBy={stateToggle} />
+          <HomeListTopMobile {...homeListTopComponentProps} />
         </Hidden>
       </ChildPaddingContainer>
     </AppContainer>

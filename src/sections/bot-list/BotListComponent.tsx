@@ -8,7 +8,7 @@ import {
   ChildPaddingContainer,
 } from '@/components/card/Container';
 import { FormSearchBots } from '@/components/form/FormSearchBot';
-import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
+import { BotSort } from '@/dto/bot-dto/bot.enum';
 import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
 import { getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
@@ -64,7 +64,7 @@ export const BotListComponent = () => {
           <AppGrid container spacing={2.5}>
             {isSmDown ? (
               <BotListMobileHeader
-                sortValue={paramsGetBotList.orderBy as GetBotPStatisticsSort}
+                sortValue={paramsGetBotList.orderBy as BotSort}
                 totalBot={botList?.meta?.itemCount || 0}
                 callBackSortSelect={handleChangeSort}
                 formik={formik}
@@ -78,7 +78,7 @@ export const BotListComponent = () => {
             <AppGrid xs={12} sm={9}>
               <Hidden smDown>
                 <BotListTopWrap
-                  sortValue={paramsGetBotList.orderBy as GetBotPStatisticsSort}
+                  sortValue={paramsGetBotList.orderBy as BotSort}
                   totalBot={botList?.meta?.itemCount || 0}
                   callBackSortSelect={handleChangeSort}
                 />

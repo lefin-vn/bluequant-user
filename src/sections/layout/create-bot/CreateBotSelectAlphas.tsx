@@ -12,7 +12,7 @@ import {
 import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlpha';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
+import { AlphaSort } from '@/dto/alpha-dto/alpha.enum';
 import { useVisible } from '@/hooks/use-visible';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { getBotSlice } from '@/redux/slices/bot-slice';
@@ -51,7 +51,7 @@ export function CreateBotSelectAlphas({
   alphasChecked: AlphaDto[];
   setAlphasChecked: (value: AlphaDto[]) => void;
   handleChangePage: (value: number) => void;
-  handleChangeSort: (value: GetAlphaPStatisticsSort) => void;
+  handleChangeSort: (value: AlphaSort) => void;
   formik: any;
   handleSelectAll: IAlphaListTopWarp['callBackSelect'];
   onCheckSelect: IAlphaCardProps['onCheckSelect'];
@@ -128,9 +128,7 @@ export function CreateBotSelectAlphas({
             <AppGrid xs={12} sm={9}>
               <Hidden smDown>
                 <AlphaListTopWrap
-                  sortValue={
-                    paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
-                  }
+                  sortValue={paramsGetAlphaMarketplace.orderBy as AlphaSort}
                   totalAlpha={alphaMarketplace?.meta?.itemCount || 0}
                   callBackSortSelect={handleChangeSort}
                   enableCheckSelectAlpha
@@ -168,9 +166,7 @@ export function CreateBotSelectAlphas({
         <CreateBotSelectAlphasHeader
           onBack={handleCancel}
           formik={formik}
-          sortValue={
-            paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
-          }
+          sortValue={paramsGetAlphaMarketplace.orderBy as AlphaSort}
           totalAlpha={alphaMarketplace?.meta?.itemCount || 0}
           callBackSortSelect={handleChangeSort}
           handleSelectAll={handleSelectAll}

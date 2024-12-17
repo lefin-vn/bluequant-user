@@ -1,10 +1,11 @@
-export enum GetAlphaPStatisticsSort {
+export enum AlphaSort {
   all = 'all',
   topReturns = 'alphaStatistic.cumulativeReturn',
   topAum = 'alphaStatistic.currentAum',
   topPrice = 'price',
   topGeneratedFee = 'alphaStatistic.cumulativeGeneratedFee',
   topReturnMonth = 'alphaStatistic.rOneMonth',
+  topReturnSinceDOB = 'alphaStatistic.rSinceDOB',
 }
 
 export enum AlphaStatus {

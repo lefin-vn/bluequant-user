@@ -10,7 +10,7 @@ import { AppGrid } from '@/components/Grid';
 import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlpha';
 import { AppPagination } from '@/components/Pagination';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
+import { AlphaSort } from '@/dto/alpha-dto/alpha.enum';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { useVisible } from '@/hooks/use-visible';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
@@ -127,9 +127,7 @@ export function UpdateBotAddMoreAlphaComponent({
             <AppGrid xs={12} sm={9}>
               <Hidden smDown>
                 <AlphaListTopWrap
-                  sortValue={
-                    paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
-                  }
+                  sortValue={paramsGetAlphaMarketplace.orderBy as AlphaSort}
                   totalAlpha={alphaMarketplace?.meta?.itemCount || 0}
                   callBackSortSelect={handleChangeSort}
                   enableCheckSelectAlpha
@@ -163,9 +161,7 @@ export function UpdateBotAddMoreAlphaComponent({
         <UpdateBotAddAlphasHeader
           handleUpdateState={handleUpdateState}
           formik={formik}
-          sortValue={
-            paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
-          }
+          sortValue={paramsGetAlphaMarketplace.orderBy as AlphaSort}
           totalAlpha={alphaMarketplace?.meta?.itemCount || 0}
           callBackSortSelect={handleChangeSort}
         />

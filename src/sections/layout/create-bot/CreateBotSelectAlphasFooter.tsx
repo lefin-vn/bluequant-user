@@ -4,7 +4,7 @@ import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
+import { AlphaSort } from '@/dto/alpha-dto/alpha.enum';
 
 import {
   Alert,
@@ -93,14 +93,14 @@ export function CreateBotSelectAlphasFooter({
             >
               {/* <StackSelectTemporary alignItems='center'>
                 <LabelSaveTo>Save to</LabelSaveTo>
-                <SelectTemporary defaultValue={GetAlphaPStatisticsSort.all}>
-                  <MenuItem value={GetAlphaPStatisticsSort.all}>
+                <SelectTemporary defaultValue={AlphaSort.all}>
+                  <MenuItem value={AlphaSort.all}>
                     Temporary bot #1
                   </MenuItem>
-                  <MenuItem value={GetAlphaPStatisticsSort.topReturns}>
+                  <MenuItem value={AlphaSort.topReturns}>
                     Temporary bot #2
                   </MenuItem>
-                  <MenuItem value={GetAlphaPStatisticsSort.topAum}>
+                  <MenuItem value={AlphaSort.topAum}>
                     Temporary bot #3
                   </MenuItem>
                 </SelectTemporary>

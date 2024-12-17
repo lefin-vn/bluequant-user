@@ -70,7 +70,7 @@ export interface BotStatisticDto extends AbstractTimeEntityDto {
   botId?: number;
 }
 
-export interface GetBotPStatisticsDto extends QueryListDto {
+export interface SearchBotDto extends QueryListDto {
   botName?: string;
   status?: BotStatus;
   isApproved?: boolean;
