@@ -538,8 +538,8 @@ export function AlphaDetailInfo() {
             <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
               <Alert severity='warning' sx={{ padding: '3px 16px' }}>
                 {!alpha?.price
-                  ? ' Please add the price of alpha before minting.'
-                  : 'Alpha needs to be minted to trade on the market.'}
+                  ? t('add_price_before_mint')
+                  : t('need_mint_to_trade')}
               </Alert>
             </AppGrid>
           )}
@@ -557,7 +557,7 @@ export function AlphaDetailInfo() {
                 <AppTooltip
                   disabled={alpha?.status == AlphaStatus.APPROVE}
                   className='primary'
-                  title='Must wait for admin approval to be enabled'
+                  title={t('wait_approval_to_enable')}
                   arrow
                 >
                   <Box>
