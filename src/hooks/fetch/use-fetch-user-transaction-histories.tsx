@@ -1,4 +1,4 @@
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
+import { AlphaSort } from '@/dto/alpha-dto/alpha.enum';
 import { SearchApiKeyDto } from '@/dto/api-key/search-api-key.dto';
 import { PageDto, QueryListDto, Sort } from '@/dto/common.dto';
 import { userAuthRequest } from '@/request/user.request';
@@ -62,7 +62,7 @@ export function useFetchUserTransactionHistories(
     );
   };
 
-  const handleChangeSort = (orderBy: GetAlphaPStatisticsSort) => {
+  const handleChangeSort = (orderBy: AlphaSort) => {
     fetchApiKeyList({
       orderBy,
       sortBy: Sort.DESC,

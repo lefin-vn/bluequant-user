@@ -1,7 +1,7 @@
-// import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
+// import { SearchAlphaDto } from '@/dto/alpha-dto/alpha-dto';
 // import {
 //   AlphaStatus,
-//   GetAlphaPStatisticsSort,
+//   AlphaSort,
 // } from '@/dto/alpha-dto/alpha.enum';
 // import { SearchApiKeyDto } from '@/dto/api-key/search-api-key.dto';
 // import { Sort } from '@/dto/common.dto';
@@ -57,7 +57,7 @@
 //     );
 //   };
 
-//   const handleChangeSort = (orderBy: GetAlphaPStatisticsSort) => {
+//   const handleChangeSort = (orderBy: AlphaSort) => {
 //     fetchApiKeyList({
 //       orderBy,
 //       sortBy: Sort.DESC,

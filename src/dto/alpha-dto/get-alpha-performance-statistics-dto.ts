@@ -1,7 +1,7 @@
 import { QueryListDto } from '../common.dto';
 import { AlphaStatus } from './alpha.enum';
 
-export enum GetAlphaPStatisticsSort {
+export enum AlphaSort {
   all = 'all',
   topReturns = 'alphaStatistic.cumulativeReturn',
   topAum = 'alphaStatistic.currentAum',
@@ -9,7 +9,7 @@ export enum GetAlphaPStatisticsSort {
   topGeneratedFee = 'alphaStatistic.cumulativeGeneratedFee',
 }
 
-export interface GetAlphaListDto extends QueryListDto {
+export interface SearchAlphaDto extends QueryListDto {
   alphaName?: string;
 
   status?: AlphaStatus;

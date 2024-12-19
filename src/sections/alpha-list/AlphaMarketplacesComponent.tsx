@@ -6,10 +6,7 @@ import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
-import {
-  AlphaStatus,
-  GetAlphaPStatisticsSort,
-} from '@/dto/alpha-dto/alpha.enum';
+import { AlphaStatus, AlphaSort } from '@/dto/alpha-dto/alpha.enum';
 import { Sort } from '@/dto/common.dto';
 import { SxProps, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
@@ -33,7 +30,7 @@ export const AlphaMarketplacesComponent = () => {
 
   const orderBy = searchParamsSortBy
     ? searchParamsSortBy
-    : GetAlphaPStatisticsSort.topReturns;
+    : AlphaSort.topReturns;
   return (
     <DefaultLayout>
       <BreadCrumbsNav />

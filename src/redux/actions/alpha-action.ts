@@ -1,11 +1,11 @@
-import { AlphaDto, GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaDto, SearchAlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { AppCreate, PageDto, PayloadName } from '@/dto/common.dto';
 
-export type GetAlphaPStatisticsStart = Record<PayloadName, GetAlphaListDto>;
+export type GetAlphaPStatisticsStart = Record<PayloadName, SearchAlphaDto>;
 
 export type GetAlphaPStatisticsSuccess = Record<PayloadName, PageDto<AlphaDto>>;
 
 export type CreateAlphaAction = Record<
   PayloadName,
-  AppCreate<AlphaDto, GetAlphaListDto>
+  AppCreate<AlphaDto, SearchAlphaDto>
 >;

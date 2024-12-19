@@ -2,7 +2,7 @@ import { FormSearchBots } from '@/components/form/FormSearchBot';
 import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { FilterSvg } from '@/components/svgs/Filter';
-import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
+import { BotSort } from '@/dto/bot-dto/bot.enum';
 import { useVisible } from '@/hooks/use-visible';
 import {
   Button,
@@ -34,9 +34,9 @@ export function BotListMobileHeader({
   callBackSortSelect,
   formik,
 }: {
-  callBackSortSelect: (value: GetBotPStatisticsSort) => void;
+  callBackSortSelect: (value: BotSort) => void;
   totalBot: number;
-  sortValue: GetBotPStatisticsSort;
+  sortValue: BotSort;
   formik: any;
 }) {
   const { open: showModalFilter, handleToggle: toggleBtnFilter } = useVisible();
@@ -44,7 +44,7 @@ export function BotListMobileHeader({
   const t = useTranslations('index');
 
   const handleChangeSelect = (event: SelectChangeEvent) => {
-    callBackSortSelect(event.target.value as GetBotPStatisticsSort);
+    callBackSortSelect(event.target.value as BotSort);
   };
 
   return (
@@ -63,19 +63,15 @@ export function BotListMobileHeader({
                 background: '#F9F9F9',
               },
             }}
-            value={sortValue || GetBotPStatisticsSort.topReturns}
+            value={sortValue || BotSort.topReturns}
             onChange={handleChangeSelect}
             disabled={!totalBot}
           >
-            <MenuItem value={GetBotPStatisticsSort.all}>All</MenuItem>
-            <MenuItem value={GetBotPStatisticsSort.topReturns}>
-              Returns
-            </MenuItem>
-            <MenuItem value={GetBotPStatisticsSort.topAum}>AUM</MenuItem>
-            <MenuItem value={GetBotPStatisticsSort.topPrice}>Price</MenuItem>
-            <MenuItem value={GetBotPStatisticsSort.topGeneratedFee}>
-              Earnings
-            </MenuItem>
+            <MenuItem value={BotSort.all}>All</MenuItem>
+            <MenuItem value={BotSort.topReturns}>Returns</MenuItem>
+            <MenuItem value={BotSort.topAum}>AUM</MenuItem>
+            <MenuItem value={BotSort.topPrice}>Price</MenuItem>
+            <MenuItem value={BotSort.topGeneratedFee}>Earnings</MenuItem>
           </Select>
         </StackFilter>
       </AppGrid>

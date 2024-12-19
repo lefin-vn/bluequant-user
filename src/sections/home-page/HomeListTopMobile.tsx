@@ -1,67 +1,51 @@
-import {
-  listDataProps,
-  SwiperManyRow,
-} from '@/components/swiper/SwiperManyRow';
-import { AlphaDto, GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
-import { BotDto, GetBotPStatisticsDto } from '@/dto/bot-dto/bot-dto';
-import { BotStatus } from '@/dto/bot-dto/bot.enum';
-import { Sort } from '@/dto/common.dto';
+import { SwiperManyRow } from '@/components/swiper/SwiperManyRow';
+import { BotAlphaValue } from '@/components/toggle/BotAlphaToggle';
+import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { alphaRequest } from '@/request/alpha.request';
 import { botRequest } from '@/request/bot.request';
 import { Box, Skeleton, Stack } from '@mui/material';
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
+import { IHomeListTop } from './HomeListTop';
 
-type Props = {
-  type: string;
-  orderBy: string;
-};
-
-export const HomeListTopMobile = ({ type, orderBy }: Props) => {
+export const HomeListTopMobile = ({
+  type,
+  paramsSearchAlpha,
+  paramsSearchBot,
+}: IHomeListTop) => {
   const [bots, setBot] = useState<BotDto[]>([]);
   const [alphas, setAlphas] = useState<AlphaDto[]>([]);
 
   const [isLoading, setIsLoading] = useState(false);
+
   const fetchBots = useCallback(async () => {
     try {
       setIsLoading(true);
-      const params: GetBotPStatisticsDto = {
-        page: 0,
-        take: 8,
-        orderBy: orderBy as any,
-        sortBy: Sort.DESC,
-        status: BotStatus.REGULAR,
-      };
-      const res = await botRequest.getAll(params);
+      const res = await botRequest.getAll(paramsSearchBot || {});
       setBot(res.data);
     } catch (e: any) {
       toast.error(e?.data?.message);
     } finally {
       setIsLoading(false);
     }
-  }, [type, orderBy]);
+  }, [type, paramsSearchBot]);
 
   const fetchAlphas = useCallback(async () => {
     try {
       setIsLoading(true);
-      const params: GetAlphaListDto = {
-        page: 0,
-        take: 8,
-        orderBy: orderBy as any,
-        sortBy: Sort.DESC,
-      };
-      const res = await alphaRequest.marketplace(params);
+      const res = await alphaRequest.search(paramsSearchAlpha || {});
       setAlphas(res.data);
     } catch (e: any) {
       toast.error(e?.data?.message);
     } finally {
       setIsLoading(false);
     }
-  }, [type, orderBy]);
+  }, [type, paramsSearchAlpha]);
 
   useEffect(() => {
-    type === listDataProps.Bot ? fetchBots() : fetchAlphas();
-  }, [type, orderBy]);
+    type === BotAlphaValue.Bot ? fetchBots() : fetchAlphas();
+  }, [type, paramsSearchAlpha, paramsSearchBot]);
 
   return (
     <>
@@ -85,7 +69,7 @@ export const HomeListTopMobile = ({ type, orderBy }: Props) => {
         <Box paddingBottom={2}>
           <SwiperManyRow
             numberRow={1}
-            listData={type === listDataProps.Bot ? bots : alphas}
+            listData={type === BotAlphaValue.Bot ? bots : alphas}
             type={type}
             spaceBetween='16px'
           />

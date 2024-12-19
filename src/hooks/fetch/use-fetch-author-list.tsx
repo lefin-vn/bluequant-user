@@ -1,8 +1,5 @@
-import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
-import {
-  AlphaStatus,
-  GetAlphaPStatisticsSort,
-} from '@/dto/alpha-dto/alpha.enum';
+import { SearchAlphaDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaStatus, AlphaSort } from '@/dto/alpha-dto/alpha.enum';
 import { Sort } from '@/dto/common.dto';
 import { GetAuthorListDto } from '@/dto/user-dto/user-dto';
 import { GetUserPStatisticsSort } from '@/dto/user-dto/user.enum';
@@ -33,7 +30,7 @@ export function useFetchAuthorList(
     isFirstGetData && fetchAuthorList(paramsDefault, true);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const fetchAuthorList = (params: GetAlphaListDto, filterReset = false) => {
+  const fetchAuthorList = (params: SearchAlphaDto, filterReset = false) => {
     let requestParams: GetAuthorListDto = {
       ...(!filterReset && { ...paramsGetAuthorList }),
       ...params,

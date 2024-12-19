@@ -2,10 +2,7 @@
 
 import { CardWhiteShadow } from '@/components/card/Card';
 import { AppCheckbox } from '@/components/input/Checkbox';
-import {
-  AlphaStatus,
-  GetAlphaPStatisticsSort,
-} from '@/dto/alpha-dto/alpha.enum';
+import { AlphaStatus, AlphaSort } from '@/dto/alpha-dto/alpha.enum';
 import {
   Box,
   MenuItem,
@@ -19,12 +16,12 @@ import { useTranslations } from 'next-intl';
 export interface IAlphaListTopWarp {
   totalAlpha: number;
   statusAlpha?: AlphaStatus;
-  sortValue: GetAlphaPStatisticsSort;
+  sortValue: AlphaSort;
   isChecked?: boolean;
   enableSelectOwner?: boolean;
   enableCheckSelectAlpha?: boolean;
   enableFilterStatus?: boolean;
-  callBackSortSelect: (value: GetAlphaPStatisticsSort) => void;
+  callBackSortSelect: (value: AlphaSort) => void;
   callbackChangeStatus?: (status: AlphaStatus) => void;
   callBackSelect?: (value: boolean) => void;
 }
@@ -43,7 +40,7 @@ export function AlphaListTopWrap({
 }: IAlphaListTopWarp) {
   const t = useTranslations('index');
   const handleChangeSelect = (event: SelectChangeEvent) => {
-    callBackSortSelect(event.target.value as GetAlphaPStatisticsSort);
+    callBackSortSelect(event.target.value as AlphaSort);
   };
   const onChangeStatus = (event: SelectChangeEvent) => {
     callbackChangeStatus &&
@@ -108,15 +105,11 @@ export function AlphaListTopWrap({
             onChange={handleChangeSelect}
             disabled={!totalAlpha}
           >
-            <MenuItem value={GetAlphaPStatisticsSort.all}>{t('all')}</MenuItem>
-            <MenuItem value={GetAlphaPStatisticsSort.topReturns}>
-              {t('returns')}
-            </MenuItem>
-            <MenuItem value={GetAlphaPStatisticsSort.topAum}>AUM</MenuItem>
-            <MenuItem value={GetAlphaPStatisticsSort.topPrice}>
-              {t('price')}
-            </MenuItem>
-            <MenuItem value={GetAlphaPStatisticsSort.topGeneratedFee}>
+            <MenuItem value={AlphaSort.all}>{t('all')}</MenuItem>
+            <MenuItem value={AlphaSort.topReturns}>{t('returns')}</MenuItem>
+            <MenuItem value={AlphaSort.topAum}>AUM</MenuItem>
+            <MenuItem value={AlphaSort.topPrice}>{t('price')}</MenuItem>
+            <MenuItem value={AlphaSort.topGeneratedFee}>
               {t('earnings')}
             </MenuItem>
           </Select>
@@ -126,13 +119,11 @@ export function AlphaListTopWrap({
             sx={{
               width: 222,
             }}
-            value={GetAlphaPStatisticsSort.all}
+            value={AlphaSort.all}
             onChange={handleChangeSelect}
             disabled={!totalAlpha}
           >
-            <MenuItem value={GetAlphaPStatisticsSort.all}>
-              All own/not own
-            </MenuItem>
+            <MenuItem value={AlphaSort.all}>All own/not own</MenuItem>
           </Select>
         )}
       </Stack>

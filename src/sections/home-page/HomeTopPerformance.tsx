@@ -5,51 +5,64 @@ import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
-import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
 import { AppToggle } from '@/components/toggle/AppToggle';
-import { BotAlphaToggleData } from '@/components/toggle/BotAlphaToggle';
+import {
+  BotAlphaToggleData,
+  BotAlphaValue,
+} from '@/components/toggle/BotAlphaToggle';
 import { RangeTimeToggle } from '@/components/toggle/RangeTimeToggle';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
-import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
+import { AlphaSort, AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
+import { BotSort, BotStatus } from '@/dto/bot-dto/bot.enum';
 import { Sort } from '@/dto/common.dto';
-import { getAlphaSlice } from '@/redux/slices/alpha-slice';
-import { useAppSelector } from '@/redux/store';
+import { ITime } from '@/dto/storage-dto/storage.enum';
 import {
   HomePageTitle,
   HomepageDescription,
 } from '@/sections/home-page/HomeTypography';
-import {
-  Box,
-  Button,
-  Hidden,
-  Stack,
-  Theme,
-  useMediaQuery,
-} from '@mui/material';
+import { Button, Hidden, Stack, Theme, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { HomeListBot } from './HomeLisBot';
-import { HomeListAlpha } from './HomeListAlpha';
-import { ITime } from '@/dto/storage-dto/storage.enum';
+import { HomeListTop, IHomeListTop } from './HomeListTop';
 import { HomeListTopMobile } from './HomeListTopMobile';
 
 export const HomeTopStatistic = () => {
   const t = useTranslations('index');
   const [orderBy, setOrderBy] = useState<ITime>(ITime.ONE_MONTH);
 
-  const [stateToggle, setStateToggle] = useState<string>('bot');
+  const [botAlphaToggleState, setBotAlphaToggleState] = useState<BotAlphaValue>(
+    BotAlphaValue.Bot
+  );
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
 
   const stateStatistic =
-    stateToggle === 'bot'
-      ? GetBotPStatisticsSort.topReturns
-      : GetAlphaPStatisticsSort.topReturns;
-  const convertOrderBy =
-    orderBy === ITime.ONE_MONTH
-      ? `${stateToggle}Statistic.rOneMonth`
-      : `${stateToggle}Statistic.rSinceDOB`;
+    botAlphaToggleState === 'bot' ? BotSort.topReturns : AlphaSort.topReturns;
+
+  const homeListTopComponentProps: IHomeListTop = {
+    type: botAlphaToggleState,
+    paramsSearchAlpha: {
+      page: 0,
+      take: 8,
+      orderBy:
+        orderBy === ITime.ONE_MONTH
+          ? AlphaSort.topReturnMonth
+          : AlphaSort.topReturnSinceDOB,
+      sortBy: Sort.DESC,
+      status: AlphaStatus.APPROVE,
+    },
+    paramsSearchBot: {
+      page: 0,
+      take: 8,
+      orderBy:
+        orderBy === ITime.ONE_MONTH
+          ? BotSort.topReturnMonth
+          : BotSort.topReturnSinceDOB,
+      sortBy: Sort.DESC,
+      status: BotStatus.REGULAR,
+      isApproved: true,
+    },
+  };
 
   return (
     <AppContainer sx={{ pt: isSmDown ? 5 : 10 }} maxWidth='xl'>
@@ -65,7 +78,7 @@ export const HomeTopStatistic = () => {
           <AppToggle
             width={isSmDown ? 181 : 297}
             data={BotAlphaToggleData(t)}
-            onChange={setStateToggle}
+            onChange={setBotAlphaToggleState}
           />
           <Stack sx={{ flex: 1 }} spacing={2} justifyContent='flex-end'>
             <Hidden smDown>
@@ -79,7 +92,7 @@ export const HomeTopStatistic = () => {
               />
             </Hidden>
             <NavigationLink
-              href={`/${stateToggle}-marketplaces?sortBy=${stateStatistic}`}
+              href={`/${botAlphaToggleState}-marketplaces?sortBy=${stateStatistic}`}
             >
               <Button sx={{ width: 82 }} variant='outlined'>
                 {t('see_all')}
@@ -87,25 +100,11 @@ export const HomeTopStatistic = () => {
             </NavigationLink>
           </Stack>
         </Stack>
-        <Hidden smUp>
-          <Box mb={1.5}>
-            <RangeTimeToggle
-              value={orderBy}
-              onChange={setOrderBy}
-              lastMonth
-              sinceDob
-              totalSelect={2}
-            />
-          </Box>
-        </Hidden>
         <Hidden smDown>
-          {stateToggle === 'alpha' && (
-            <HomeListAlpha orderBy={convertOrderBy} />
-          )}
-          {stateToggle === 'bot' && <HomeListBot orderBy={convertOrderBy} />}
+          <HomeListTop {...homeListTopComponentProps} />
         </Hidden>
         <Hidden smUp>
-          <HomeListTopMobile type={stateToggle} orderBy={convertOrderBy} />
+          <HomeListTopMobile {...homeListTopComponentProps} />
         </Hidden>
       </ChildPaddingContainer>
     </AppContainer>

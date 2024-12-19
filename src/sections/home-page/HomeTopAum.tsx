@@ -1,17 +1,18 @@
 'use client';
 
+import { NavigationLink } from '@/components/NavigationLink';
 import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
-import { NavigationLink } from '@/components/NavigationLink';
-import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
 import { AppToggle } from '@/components/toggle/AppToggle';
-import { BotAlphaToggleData } from '@/components/toggle/BotAlphaToggle';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
-import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
-import { getAlphaSlice } from '@/redux/slices/alpha-slice';
-import { useAppSelector } from '@/redux/store';
+import {
+  BotAlphaToggleData,
+  BotAlphaValue,
+} from '@/components/toggle/BotAlphaToggle';
+import { AlphaSort, AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
+import { BotSort, BotStatus } from '@/dto/bot-dto/bot.enum';
+import { Sort } from '@/dto/common.dto';
 import {
   HomePageTitle,
   HomepageDescription,
@@ -19,23 +20,44 @@ import {
 import { Button, Hidden, Stack, Theme, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { HomeListBot } from './HomeLisBot';
-import { HomeListAlpha } from './HomeListAlpha';
+
+import { HomeListTop, IHomeListTop } from './HomeListTop';
 import { HomeListTopMobile } from './HomeListTopMobile';
 
 export const HomeTopAum = () => {
   const t = useTranslations('index');
 
-  const { alphaMarketplace } = useAppSelector(getAlphaSlice);
-  const [stateToggle, setStateToggle] = useState<string>('bot');
+  const [botAlphaToggleState, setBotAlphaToggleState] = useState<BotAlphaValue>(
+    BotAlphaValue.Bot
+  );
 
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
   const stateStatistic =
-    stateToggle === 'bot'
-      ? GetBotPStatisticsSort.topAum
-      : GetAlphaPStatisticsSort.topAum;
+    botAlphaToggleState === BotAlphaValue.Bot
+      ? BotSort.topAum
+      : AlphaSort.topAum;
+
+  const homeListTopComponentProps: IHomeListTop = {
+    type: botAlphaToggleState,
+    paramsSearchAlpha: {
+      page: 0,
+      take: 8,
+      orderBy: AlphaSort.topAum,
+      sortBy: Sort.DESC,
+      status: AlphaStatus.APPROVE,
+    },
+    paramsSearchBot: {
+      page: 0,
+      take: 8,
+      orderBy: BotSort.topAum,
+      sortBy: Sort.DESC,
+      status: BotStatus.REGULAR,
+      isApproved: true,
+    },
+  };
+
   return (
     <AppContainer sx={{ pt: isSmDown ? 5 : 10 }} maxWidth='xl'>
       <ChildPaddingContainer>
@@ -50,11 +72,11 @@ export const HomeTopAum = () => {
           <AppToggle
             width={isSmDown ? 181 : 297}
             data={BotAlphaToggleData(t)}
-            onChange={setStateToggle}
+            onChange={setBotAlphaToggleState}
           />
           <Stack sx={{ flex: 1 }} spacing={2} justifyContent='flex-end'>
             <NavigationLink
-              href={`/${stateToggle}-marketplaces?sortBy=${stateStatistic}`}
+              href={`/${botAlphaToggleState}-marketplaces?sortBy=${stateStatistic}`}
             >
               <Button sx={{ width: 82 }} variant='outlined'>
                 {t('see_all')}
@@ -63,18 +85,10 @@ export const HomeTopAum = () => {
           </Stack>
         </Stack>
         <Hidden smDown>
-          {stateToggle === 'alpha' && (
-            <HomeListAlpha orderBy={GetAlphaPStatisticsSort.topAum} />
-          )}
-          {stateToggle === 'bot' && (
-            <HomeListBot orderBy={GetBotPStatisticsSort.topAum} />
-          )}
+          <HomeListTop {...homeListTopComponentProps} />
         </Hidden>
         <Hidden smUp>
-          <HomeListTopMobile
-            type={stateToggle}
-            orderBy={`${stateToggle}Statistic.currentAum`}
-          />
+          <HomeListTopMobile {...homeListTopComponentProps} />
         </Hidden>
       </ChildPaddingContainer>
     </AppContainer>

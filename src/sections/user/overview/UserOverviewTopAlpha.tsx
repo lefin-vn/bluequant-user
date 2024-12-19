@@ -5,10 +5,7 @@ import { AppGrid } from '@/components/Grid';
 import { AlphaCard } from '@/components/card/AlphaCard';
 import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
-import {
-  ALPHA_LIST_TYPE,
-  GetAlphaPStatisticsSort,
-} from '@/dto/alpha-dto/alpha.enum';
+import { ALPHA_LIST_TYPE, AlphaSort } from '@/dto/alpha-dto/alpha.enum';
 import { Sort } from '@/dto/common.dto';
 import { getAllAlphaStart, getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
@@ -83,7 +80,7 @@ export const UserOverviewTopAlpha = () => {
                     page: 0,
                     take: 1000,
                     ownerId: myProfile?.id,
-                    orderBy: GetAlphaPStatisticsSort.topReturnMonth,
+                    orderBy: AlphaSort.topReturnMonth,
                     sortBy: Sort.DESC,
                   },
                   apiType: ALPHA_LIST_TYPE.SEARCH,

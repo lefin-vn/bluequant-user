@@ -1,4 +1,4 @@
-import { AlphaDto, GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
+import { AlphaDto, SearchAlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { ALPHA_LIST_TYPE } from '@/dto/alpha-dto/alpha.enum';
 import { ErrorAction, PageDto } from '@/dto/common.dto';
 import { createSlice } from '@reduxjs/toolkit';
@@ -9,7 +9,7 @@ import {
 import { RootState } from '../store';
 
 export type IAlphaSlice = {
-  paramsGetAlphaMarketplace: GetAlphaListDto;
+  paramsGetAlphaMarketplace: SearchAlphaDto;
   alphaMarketplace: PageDto<AlphaDto> | any;
   loadingGetAlphaList: boolean;
   loadingGetAlphaFavorite: boolean;
@@ -34,7 +34,7 @@ const alphaSlice = createSlice({
       state: IAlphaSlice,
       {
         payload,
-      }: { payload: { params: GetAlphaListDto; apiType: ALPHA_LIST_TYPE } }
+      }: { payload: { params: SearchAlphaDto; apiType: ALPHA_LIST_TYPE } }
     ) => {
       state.paramsGetAlphaMarketplace = payload.params;
       state.loadingGetAlphaList = true;

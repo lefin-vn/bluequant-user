@@ -1,4 +1,4 @@
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
+import { AlphaSort } from '@/dto/alpha-dto/alpha.enum';
 import { SearchBlogDto } from '@/dto/blog/blog';
 import { Sort } from '@/dto/common.dto';
 import { getBlogSlice, getBlogStart } from '@/redux/slices/blog-slice';
@@ -51,7 +51,7 @@ export function useFetchBlogList(
     );
   };
 
-  const handleChangeSort = (orderBy: GetAlphaPStatisticsSort) => {
+  const handleChangeSort = (orderBy: AlphaSort) => {
     fetchBlogList({
       orderBy,
       sortBy: Sort.DESC,

@@ -133,24 +133,24 @@ export function ModalCopyBot({
         sx={{
           marginTop: '6px',
         }}
-        defaultValue={GetAlphaPStatisticsSort.all}
+        defaultValue={AlphaSort.all}
       >
-        <MenuItem value={GetAlphaPStatisticsSort.all}>
+        <MenuItem value={AlphaSort.all}>
           <b>Select Rental period</b>
         </MenuItem>
-        <MenuItem value={GetAlphaPStatisticsSort.topReturns}>
+        <MenuItem value={AlphaSort.topReturns}>
           <b>1 month</b>
         </MenuItem>
-        <MenuItem value={GetAlphaPStatisticsSort.topAum}>
+        <MenuItem value={AlphaSort.topAum}>
           <b>3 months</b>
         </MenuItem>
-        <MenuItem value={GetAlphaPStatisticsSort.topPrice}>
+        <MenuItem value={AlphaSort.topPrice}>
           <b>6 months</b>
         </MenuItem>
-        <MenuItem value={GetAlphaPStatisticsSort.topGeneratedFee}>
+        <MenuItem value={AlphaSort.topGeneratedFee}>
           <b>1 year</b>
         </MenuItem>
-        <MenuItem value={GetAlphaPStatisticsSort.topGeneratedFee}>
+        <MenuItem value={AlphaSort.topGeneratedFee}>
           <b>Until you press stop</b>
         </MenuItem>
       </Select>
@@ -164,16 +164,16 @@ export function ModalCopyBot({
         sx={{
           marginTop: '6px',
         }}
-        defaultValue={GetAlphaPStatisticsSort.all}
+        defaultValue={AlphaSort.all}
         // disabled={!totalAlpha}
       >
-        <MenuItem value={GetAlphaPStatisticsSort.all}>
+        <MenuItem value={AlphaSort.all}>
           <b>Select API</b>
         </MenuItem>
-        <MenuItem value={GetAlphaPStatisticsSort.topReturns}>BBBB</MenuItem>
-        <MenuItem value={GetAlphaPStatisticsSort.topAum}>CCCC</MenuItem>
-        <MenuItem value={GetAlphaPStatisticsSort.topPrice}>DDD</MenuItem>
-        <MenuItem value={GetAlphaPStatisticsSort.topGeneratedFee}>E</MenuItem>
+        <MenuItem value={AlphaSort.topReturns}>BBBB</MenuItem>
+        <MenuItem value={AlphaSort.topAum}>CCCC</MenuItem>
+        <MenuItem value={AlphaSort.topPrice}>DDD</MenuItem>
+        <MenuItem value={AlphaSort.topGeneratedFee}>E</MenuItem>
       </Select> */}
       <ValidateApiKey />
       <Stack justifyContent='space-between' mt={2}>

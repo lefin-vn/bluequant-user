@@ -4,7 +4,7 @@ import { EmptyData } from '@/components/EmptyData';
 import { FormSearchAuthor } from '@/components/form/FormSearchAuthor';
 import { AppGrid } from '@/components/Grid';
 import { AppPagination } from '@/components/Pagination';
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
+import { AlphaSort } from '@/dto/alpha-dto/alpha.enum';
 import { GetUserPStatisticsSort } from '@/dto/user-dto/user.enum';
 import { useFetchAuthorList } from '@/hooks/fetch/use-fetch-author-list';
 import { getUserSlice } from '@/redux/slices/user-slice';

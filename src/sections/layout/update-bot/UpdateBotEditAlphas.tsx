@@ -9,10 +9,7 @@ import {
 import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlpha';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
-import {
-  AlphaStatus,
-  GetAlphaPStatisticsSort,
-} from '@/dto/alpha-dto/alpha.enum';
+import { AlphaStatus, AlphaSort } from '@/dto/alpha-dto/alpha.enum';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { useVisible } from '@/hooks/use-visible';
@@ -166,9 +163,7 @@ export function UpdateBotEditAlphasComponent({
             <AppGrid xs={12} sm={9}>
               <Hidden smDown>
                 <AlphaListTopWrap
-                  sortValue={
-                    paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
-                  }
+                  sortValue={paramsGetAlphaMarketplace.orderBy as AlphaSort}
                   totalAlpha={alphaMarketplace.meta?.itemCount || 0}
                   callBackSortSelect={handleChangeSort}
                   enableCheckSelectAlpha
@@ -206,9 +201,7 @@ export function UpdateBotEditAlphasComponent({
           handleUpdateState={handleUpdateState}
           onBack={handleCancel}
           formik={formik}
-          sortValue={
-            paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort
-          }
+          sortValue={paramsGetAlphaMarketplace.orderBy as AlphaSort}
           handleSelectAll={handleSelectAll}
           isChecked={isChecked()}
           totalAlpha={alphaMarketplace?.meta?.itemCount || 0}

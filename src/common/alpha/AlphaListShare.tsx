@@ -3,11 +3,11 @@
 import { AppGrid } from '@/components/Grid';
 import { AppPagination } from '@/components/Pagination';
 import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
-import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
+import { SearchAlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import {
   ALPHA_LIST_TYPE,
   AlphaStatus,
-  GetAlphaPStatisticsSort,
+  AlphaSort,
 } from '@/dto/alpha-dto/alpha.enum';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';
@@ -26,7 +26,7 @@ export const AlphaListShare = ({
   apiType = ALPHA_LIST_TYPE.SEARCH,
   enableFilterStatus = true,
 }: {
-  params?: GetAlphaListDto;
+  params?: SearchAlphaDto;
   isOnProfile?: boolean;
   apiType?: ALPHA_LIST_TYPE;
   enableFilterStatus?: boolean;
@@ -38,7 +38,7 @@ export const AlphaListShare = ({
     useFetchAlphaList(params, apiType);
 
   const alphaListHeaderProps: IAlphaListTopWarp = {
-    sortValue: paramsGetAlphaMarketplace.orderBy as GetAlphaPStatisticsSort,
+    sortValue: paramsGetAlphaMarketplace.orderBy as AlphaSort,
     statusAlpha:
       paramsGetAlphaMarketplace.status || params.status || AlphaStatus.ALL,
     totalAlpha: alphaMarketplace?.meta?.itemCount || 0,

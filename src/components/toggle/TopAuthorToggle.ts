@@ -1,20 +1,20 @@
 'use client';
 
-import { GetAlphaPStatisticsSort } from '@/dto/alpha-dto/alpha.enum';
+import { AlphaSort } from '@/dto/alpha-dto/alpha.enum';
 import { NestedKeyOf } from 'next-intl';
 import { AppToggleData } from './AppToggle';
 
 export const TopAuthorToggleData = (t: any): AppToggleData => ({
-  defaultValue: GetAlphaPStatisticsSort.topPrice,
+  defaultValue: AlphaSort.topPrice,
   ariaLabel: 'top author toggle',
   options: [
     {
       label: t('trending' as NestedKeyOf<IntlMessages['index']>),
-      value: GetAlphaPStatisticsSort.topPrice,
+      value: AlphaSort.topPrice,
     },
     {
       label: t('top' as NestedKeyOf<IntlMessages['index']>),
-      value: GetAlphaPStatisticsSort.topGeneratedFee,
+      value: AlphaSort.topGeneratedFee,
     },
   ],
 });

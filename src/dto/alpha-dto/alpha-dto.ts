@@ -89,7 +89,7 @@ export interface AlphaBotStructureDto extends AbstractTimeEntityDto {
   percentage: number;
 }
 
-export interface GetAlphaListDto extends QueryListDto {
+export interface SearchAlphaDto extends QueryListDto {
   alphaName?: string;
 
   status?: AlphaStatus;

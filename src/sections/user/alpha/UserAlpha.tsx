@@ -1,7 +1,7 @@
 import { AlphaListShare } from '@/common/alpha/AlphaListShare';
 import { NavigationLink } from '@/components/NavigationLink';
 import { AppToggle } from '@/components/toggle/AppToggle';
-import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
+import { SearchAlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { IUserAlphaBtn } from '@/dto/user-dto/user.enum';
 import { Button } from '@mui/material';
@@ -32,7 +32,7 @@ export const UserAlpha = ({
 
   const isOwnerFilter = alphaOwnerTab === IUserAlphaBtn.OWNED_ALPHA;
 
-  const query: GetAlphaListDto = {
+  const query: SearchAlphaDto = {
     status: undefined,
     ownerId: isOwnerFilter ? userInfo?.id : undefined,
     creatorId: isOwnerFilter ? undefined : userInfo.id,

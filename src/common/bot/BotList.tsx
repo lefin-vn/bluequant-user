@@ -3,8 +3,8 @@
 import { FormSearchBots } from '@/components/form/FormSearchBot';
 import { AppGrid } from '@/components/Grid';
 import { AppPagination } from '@/components/Pagination';
-import { GetBotPStatisticsDto } from '@/dto/bot-dto/bot-dto';
-import { BotStatus, GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
+import { SearchBotDto } from '@/dto/bot-dto/bot-dto';
+import { BotStatus, BotSort } from '@/dto/bot-dto/bot.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
 import { getBotSlice } from '@/redux/slices/bot-slice';
@@ -22,7 +22,7 @@ export const BotListShare = ({
 }: {
   userInfo?: UserDto;
   isMyProfile?: boolean;
-  params?: GetBotPStatisticsDto;
+  params?: SearchBotDto;
 }) => {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
@@ -39,7 +39,7 @@ export const BotListShare = ({
     <AppGrid container spacing={2.5}>
       {isSmDown ? (
         <BotListMobileHeader
-          sortValue={paramsGetBotList.orderBy as GetBotPStatisticsSort}
+          sortValue={paramsGetBotList.orderBy as BotSort}
           totalBot={botList?.meta?.itemCount || 0}
           callBackSortSelect={handleChangeSort}
           formik={formik}
@@ -52,7 +52,7 @@ export const BotListShare = ({
       <AppGrid xs={12} sm={9}>
         <Hidden smDown>
           <BotListTopWrap
-            sortValue={paramsGetBotList.orderBy as GetBotPStatisticsSort}
+            sortValue={paramsGetBotList.orderBy as BotSort}
             totalBot={botList?.meta?.itemCount || 0}
             callBackSortSelect={handleChangeSort}
           />

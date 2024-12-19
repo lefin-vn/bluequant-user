@@ -42,11 +42,12 @@ export const AppToggle = ({
   };
 
   useEffect(() => {
-    setState(defaultValue);
-  }, [defaultValue]);
+    setState(defaultValue || data.defaultValue);
+  }, [defaultValue, data.defaultValue]);
 
   const countItem =
     data?.options?.filter((item) => !item.disabled).length || 12;
+
   return (
     <Box
       sx={{

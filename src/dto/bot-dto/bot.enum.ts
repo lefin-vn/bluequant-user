@@ -9,12 +9,14 @@ export enum BotTabName {
   BOT_STRUCTURE = 'BOT_STRUCTURE',
 }
 
-export enum GetBotPStatisticsSort {
+export enum BotSort {
   all = 'all',
   topReturns = 'botStatistic.cumulativeReturn',
   topAum = 'botStatistic.currentAum',
   topPrice = 'price',
   topGeneratedFee = 'botStatistic.cumulativeGeneratedFee',
+  topReturnMonth = 'botStatistic.rOneMonth',
+  topReturnSinceDOB = 'botStatistic.rSinceDOB',
 }
 
 export enum ActiveState {

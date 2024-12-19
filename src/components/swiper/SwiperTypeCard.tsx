@@ -1,9 +1,8 @@
 import { AlphaDto, AlphaStatisticDto } from '@/dto/alpha-dto/alpha-dto';
-import { BotStatisticDto } from '@/dto/bot-dto/bot-dto';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
-import { AlphaCard } from '../card/AlphaCard';
 import { BotCard } from '@/sections/bot-list/BotCard';
-import { listDataProps } from './SwiperManyRow';
+import { AlphaCard } from '../card/AlphaCard';
+import { BotAlphaValue } from '../toggle/BotAlphaToggle';
 
 export const TypeCardComponent = ({
   type,
@@ -16,7 +15,7 @@ export const TypeCardComponent = ({
 }) => {
   const TypeCard = () => {
     switch (type) {
-      case listDataProps.Alpha:
+      case BotAlphaValue.Alpha:
         const alpha = listData[currentIndex] as AlphaDto;
 
         return (
@@ -25,7 +24,7 @@ export const TypeCardComponent = ({
             alpha={alpha}
           />
         );
-      case listDataProps.Bot:
+      case BotAlphaValue.Bot:
         return <BotCard bot={listData[currentIndex] as BotDto} />;
       default:
         return <></>;

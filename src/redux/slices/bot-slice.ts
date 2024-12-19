@@ -1,7 +1,7 @@
 import {
   BotAlgorithm,
   BotDto,
-  GetBotPStatisticsDto,
+  SearchBotDto,
   GetBotTransactionDto,
 } from '@/dto/bot-dto/bot-dto';
 import { ErrorAction, PageDto } from '@/dto/common.dto';
@@ -31,7 +31,7 @@ export enum UpdateBotState {
 }
 
 export type IBotSlice = {
-  paramsGetBotList: GetBotPStatisticsDto;
+  paramsGetBotList: SearchBotDto;
   botList: PageDto<BotDto>;
   loadingGetBotList: boolean;
   createBotState: CreateBotState;

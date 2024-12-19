@@ -1,7 +1,7 @@
 'use client';
 
 import { CardWhiteShadow } from '@/components/card/Card';
-import { GetBotPStatisticsSort } from '@/dto/bot-dto/bot.enum';
+import { BotSort } from '@/dto/bot-dto/bot.enum';
 import {
   MenuItem,
   Select,
@@ -16,14 +16,14 @@ export function BotListTopWrap({
   totalBot = 0,
   callBackSortSelect,
 }: {
-  callBackSortSelect: (value: GetBotPStatisticsSort) => void;
+  callBackSortSelect: (value: BotSort) => void;
   totalBot: number;
-  sortValue: GetBotPStatisticsSort;
+  sortValue: BotSort;
 }) {
   const t = useTranslations('index');
 
   const handleChangeSelect = (event: SelectChangeEvent) => {
-    callBackSortSelect(event.target.value as GetBotPStatisticsSort);
+    callBackSortSelect(event.target.value as BotSort);
   };
 
   return (
@@ -52,15 +52,11 @@ export function BotListTopWrap({
             onChange={handleChangeSelect}
             disabled={!totalBot}
           >
-            <MenuItem value={GetBotPStatisticsSort.all}>All</MenuItem>
-            <MenuItem value={GetBotPStatisticsSort.topReturns}>
-              Returns
-            </MenuItem>
-            <MenuItem value={GetBotPStatisticsSort.topAum}>AUM</MenuItem>
-            <MenuItem value={GetBotPStatisticsSort.topPrice}>Price</MenuItem>
-            <MenuItem value={GetBotPStatisticsSort.topGeneratedFee}>
-              Earnings
-            </MenuItem>
+            <MenuItem value={BotSort.all}>All</MenuItem>
+            <MenuItem value={BotSort.topReturns}>Returns</MenuItem>
+            <MenuItem value={BotSort.topAum}>AUM</MenuItem>
+            <MenuItem value={BotSort.topPrice}>Price</MenuItem>
+            <MenuItem value={BotSort.topGeneratedFee}>Earnings</MenuItem>
           </Select>
         </Stack>
       </Stack>

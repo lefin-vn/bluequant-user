@@ -1,8 +1,8 @@
-import { GetAlphaListDto } from '@/dto/alpha-dto/alpha-dto';
+import { SearchAlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import {
   ALPHA_LIST_TYPE,
   AlphaStatus,
-  GetAlphaPStatisticsSort,
+  AlphaSort,
 } from '@/dto/alpha-dto/alpha.enum';
 import { Sort } from '@/dto/common.dto';
 import { getAllAlphaStart, getAlphaSlice } from '@/redux/slices/alpha-slice';
@@ -13,17 +13,17 @@ import { useEffect } from 'react';
 import * as Yup from 'yup';
 
 export function useFetchAlphaList(
-  params: GetAlphaListDto,
+  params: SearchAlphaDto,
   apiType: ALPHA_LIST_TYPE = ALPHA_LIST_TYPE.SEARCH,
   isFirstGetData: boolean = true
 ) {
   const dispatch = useAppDispatch();
   const { paramsGetAlphaMarketplace } = useAppSelector(getAlphaSlice);
 
-  const paramsDefault: GetAlphaListDto = {
+  const paramsDefault: SearchAlphaDto = {
     page: 0,
     take: params.take || 12,
-    orderBy: GetAlphaPStatisticsSort.topReturns as any,
+    orderBy: AlphaSort.topReturns as any,
     sortBy: Sort.DESC,
     ...params,
   };
@@ -33,11 +33,11 @@ export function useFetchAlphaList(
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const fetchAlphaList = (
-    params: GetAlphaListDto,
+    params: SearchAlphaDto,
     apiType = ALPHA_LIST_TYPE.SEARCH,
     filterReset = false
   ) => {
-    let requestParams: GetAlphaListDto = {
+    let requestParams: SearchAlphaDto = {
       ...(!filterReset && { ...paramsGetAlphaMarketplace }),
       ...params,
     };
@@ -45,7 +45,7 @@ export function useFetchAlphaList(
     dispatch(getAllAlphaStart({ params: requestParams, apiType }));
   };
 
-  const handleFilter = (data: GetAlphaListDto) => {
+  const handleFilter = (data: SearchAlphaDto) => {
     fetchAlphaList(
       {
         ...paramsGetAlphaMarketplace,
@@ -67,7 +67,7 @@ export function useFetchAlphaList(
     );
   };
 
-  const handleChangeSort = (orderBy: GetAlphaPStatisticsSort) => {
+  const handleChangeSort = (orderBy: AlphaSort) => {
     fetchAlphaList(
       {
         orderBy,

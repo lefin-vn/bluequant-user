@@ -2,10 +2,7 @@ import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { FilterSvg } from '@/components/svgs/Filter';
-import {
-  AlphaStatus,
-  GetAlphaPStatisticsSort,
-} from '@/dto/alpha-dto/alpha.enum';
+import { AlphaStatus, AlphaSort } from '@/dto/alpha-dto/alpha.enum';
 import { useVisible } from '@/hooks/use-visible';
 import {
   Button,
@@ -32,13 +29,13 @@ const StackFilter = styled(Stack)(({ theme }) => ({
 })) as typeof Stack;
 
 export interface IAlphaListMobileHeader {
-  sortValue: GetAlphaPStatisticsSort;
+  sortValue: AlphaSort;
   totalAlpha: number;
   statusAlpha?: AlphaStatus;
   formik: any;
   isFormBotProcess?: boolean;
   callbackChangeStatus?: (status: AlphaStatus) => void;
-  callBackSortSelect: (value: GetAlphaPStatisticsSort) => void;
+  callBackSortSelect: (value: AlphaSort) => void;
   handleSelectAll?: (value: boolean) => void;
   isChecked?: boolean;
 }
@@ -57,7 +54,7 @@ export function AlphaListMobileHeader({
   const t = useTranslations('index');
 
   const handleChangeSelect = (event: SelectChangeEvent) => {
-    callBackSortSelect(event.target.value as GetAlphaPStatisticsSort);
+    callBackSortSelect(event.target.value as AlphaSort);
   };
 
   const onChangeStatus = (event: SelectChangeEvent) => {
@@ -92,19 +89,15 @@ export function AlphaListMobileHeader({
                 background: '#F9F9F9',
               },
             }}
-            value={sortValue || GetAlphaPStatisticsSort.topReturns}
+            value={sortValue || AlphaSort.topReturns}
             onChange={handleChangeSelect}
             disabled={!totalAlpha}
           >
-            <MenuItem value={GetAlphaPStatisticsSort.all}>All</MenuItem>
-            <MenuItem value={GetAlphaPStatisticsSort.topReturns}>
-              Returns
-            </MenuItem>
-            <MenuItem value={GetAlphaPStatisticsSort.topAum}>AUM</MenuItem>
-            <MenuItem value={GetAlphaPStatisticsSort.topPrice}>Price</MenuItem>
-            <MenuItem value={GetAlphaPStatisticsSort.topGeneratedFee}>
-              Earnings
-            </MenuItem>
+            <MenuItem value={AlphaSort.all}>All</MenuItem>
+            <MenuItem value={AlphaSort.topReturns}>Returns</MenuItem>
+            <MenuItem value={AlphaSort.topAum}>AUM</MenuItem>
+            <MenuItem value={AlphaSort.topPrice}>Price</MenuItem>
+            <MenuItem value={AlphaSort.topGeneratedFee}>Earnings</MenuItem>
           </Select>
         </StackFilter>
       </AppGrid>
