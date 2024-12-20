@@ -10,8 +10,7 @@ export const useFetchTopAuthor = (
   isFirstGetData: boolean = true
 ) => {
   const dispatch = useAppDispatch();
-  const { paramsGetTopAuthorList, topAuthorList } =
-    useAppSelector(getUserSlice);
+  const { paramsGetTopAuthorList } = useAppSelector(getUserSlice);
 
   const paramsDefault: GetAuthorListDto = {
     page: 0,

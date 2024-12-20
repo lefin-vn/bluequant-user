@@ -178,12 +178,12 @@ export function BotCard({
             display={'flex'}
           >
             <AppTooltip
-              title={`${FormatUtil.formatCurrency(botStatistic?.currentAum, 0)} USDT`}
+              title={`${FormatUtil.formatCurrency(botStatistic?.aum, 0)} USDT`}
               arrow
               className='primary'
             >
               <BotValueTypography component='div'>
-                {`${FormatUtil.formatShortCurrency(botStatistic?.currentAum, 0, 2)}`}
+                {`${FormatUtil.formatShortCurrency(botStatistic?.aum, 0, 2)}`}
               </BotValueTypography>
             </AppTooltip>
 

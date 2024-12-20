@@ -22,7 +22,7 @@ export function useFetchAuthorList(
     page: 0,
     take: params.take || 12,
     sortBy: Sort.DESC,
-    orderBy: 'userStatistic.currentAum',
+    orderBy: 'userStatistic.aum',
     ...params,
   };
 

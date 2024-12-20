@@ -124,7 +124,7 @@ export function UserRegularBotCard({ bot }: { bot: BotDto }) {
         </AppGrid>
         <AppGrid xs={6}>
           <BotValueTypography component='div'>
-            {FormatUtil.formatCurrency(botStatistic.currentAum)} USDT
+            {FormatUtil.formatCurrency(botStatistic.aum)} USDT
           </BotValueTypography>
           <BotValueDesTypography component='label'>
             {t('estimated_monthly_earnings')}

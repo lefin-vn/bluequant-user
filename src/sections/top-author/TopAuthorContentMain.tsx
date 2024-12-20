@@ -12,8 +12,6 @@ import {
 import { AppPagination } from '@/components/Pagination';
 import { SearchSvg } from '@/components/svgs/Search';
 import { TopAuthorTable } from '@/components/table/TopAuthorTable';
-import { AppToggle } from '@/components/toggle/AppToggle';
-import { TopAuthorToggleData } from '@/components/toggle/TopAuthorToggle';
 import { ITopAuthorField } from '@/dto/user-dto/user.enum';
 import { useFetchTopAuthor } from '@/hooks/fetch/use-top-author';
 import { getUserSlice } from '@/redux/slices/user-slice';
@@ -22,9 +20,9 @@ import { HomePageTitle } from '@/sections/home-page/HomeTypography';
 import {
   Box,
   Stack,
+  styled,
   SxProps,
   Theme,
-  styled,
   useMediaQuery,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
@@ -53,7 +51,7 @@ export function TopAuthorContentMain() {
   );
 
   const { handleChangePage, handleFilter } = useFetchTopAuthor({
-    orderBy: ITopAuthorField.currentAum,
+    orderBy: ITopAuthorField.alphaAum,
   });
 
   const { topAuthorList } = useAppSelector(getUserSlice);

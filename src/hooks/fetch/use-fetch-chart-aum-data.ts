@@ -16,7 +16,7 @@ export const useFetchChartAumData = ({
 
   const extractChartData = (data, iTime) => {
     const oXAxisData = data?.map((item) => item?.timestamp);
-    const oYAxisData = data?.map((item) => item?.totalDeposit);
+    const oYAxisData = data?.map((item) => item?.aum);
     const chartData = ChartUtils.getChartData(
       iTime,
       oXAxisData,

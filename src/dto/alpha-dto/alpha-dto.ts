@@ -51,7 +51,7 @@ export interface AlphaStatisticDto extends AbstractTimeEntityDto {
   ddThreeMonths?: number;
   ddOneYear?: number;
   ddAll?: number;
-  currentAum?: number;
+  aum?: number;
   aumOneMonth?: number;
   alphaId?: number;
   creator?: UserDto;
@@ -81,7 +81,7 @@ export interface AlphaBotStructureDto extends AbstractTimeEntityDto {
   ddOneMonth?: number;
   ddThreeMonths?: number;
   ddOneYear?: number;
-  currentAum?: number;
+  aum?: number;
   aumOneMonth?: number;
   alphaId?: number;
   alpha?: AlphaDto;

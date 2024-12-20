@@ -75,7 +75,7 @@ export function ProfileAUMChartStatistic({
               <Typography variant={'body' as any}>{t('total_aum')}</Typography>
               <Typography
                 variant={'h4' as any}
-              >{`${FormatUtil.formatCurrency(statistic?.currentAum, 0)} USDT`}</Typography>
+              >{`${FormatUtil.formatCurrency(statistic?.aum, 0)} USDT`}</Typography>
               <ValueDirectionMonthLabelShare
                 percentage={statisticData?.pMonthAum}
               />
