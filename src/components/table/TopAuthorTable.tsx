@@ -125,13 +125,6 @@ export function TopAuthorTable({
             </TableCell>
             <TableCell
               align={alginNumber}
-              className={renderClassSortAble(ITopAuthorField.currentAum)}
-              onClick={changeOrder(ITopAuthorField.currentAum)}
-            >
-              {`${t('current_aum')}(USDT)`}
-            </TableCell>
-            <TableCell
-              align={alginNumber}
               className={renderClassSortAble(
                 ITopAuthorField.cumulativeGeneratedFee
               )}
@@ -169,11 +162,6 @@ export function TopAuthorTable({
                 <TableCell align={alginNumber}>
                   <Typography>
                     {`${FormatUtil.formatCurrency(row.alphaAum, 0)} USDT`}
-                  </Typography>
-                </TableCell>
-                <TableCell align={alginNumber}>
-                  <Typography>
-                    {`${FormatUtil.formatCurrency(row.currentAum, 0)} USDT`}
                   </Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>

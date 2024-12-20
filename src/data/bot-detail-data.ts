@@ -76,7 +76,7 @@ export const botStatisticData = {
   ddThreeMonths: 48.92,
   ddOneYear: 7.29,
   aumOneMonth: 40.58,
-  currentAum: 255,
+  aum: 255,
   currentPrice: 456,
   cumulativeReturn: 492,
   cumulativeGeneratedFee: 972,

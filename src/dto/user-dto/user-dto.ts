@@ -100,7 +100,7 @@ export interface UserStatisticDto extends AbstractTimeEntityDto {
   ddOneMonth?: number;
   ddThreeMonth?: number;
   ddOneYear?: number;
-  currentAum?: number;
+  aum?: number;
   aumOneMonth?: number;
   cumulativeReturn?: number;
   cumulativeGeneratedFee?: number;
@@ -132,5 +132,4 @@ export interface TopAuthorDto extends AbstractTimeEntityDto {
   alphaAum?: number;
   cumulativeReturn?: number;
   cumulativeGeneratedFee?: number;
-  currentAum?: number;
 }

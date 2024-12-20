@@ -44,7 +44,6 @@ export const CardAlphaGridShare = ({
   isLazyLoad?: boolean;
   alphasChecked?: AlphaDto[];
 } & Grid2Props) => {
-  console.log('Re-render: ', alphas);
   const defaultXs = applyDefault ? 12 : undefined;
   const defaultSm = applyDefault ? 4 : undefined;
 

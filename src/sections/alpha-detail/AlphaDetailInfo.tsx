@@ -406,7 +406,7 @@ export function AlphaDetailInfo() {
             >
               <Typography variant={'body' as any}>{t('total_aum')}</Typography>
               <Typography variant={'title1Semi' as any}>
-                {`${FormatUtil.formatCurrency(alphaStatistic?.currentAum, 0)} USDT`}
+                {`${FormatUtil.formatCurrency(alphaStatistic?.aum, 0)} USDT`}
               </Typography>
               {!!alphaStatistic?.aumOneMonth &&
                 alphaStatistic.aumOneMonth >= 0 && (

@@ -6,8 +6,6 @@ import {
 } from '@/components/card/Container';
 import { NavigationLink } from '@/components/NavigationLink';
 import { TopAuthorTable } from '@/components/table/TopAuthorTable';
-import { AppToggle } from '@/components/toggle/AppToggle';
-import { TopAuthorToggleData } from '@/components/toggle/TopAuthorToggle';
 import { ITopAuthorField } from '@/dto/user-dto/user.enum';
 import { useFetchTopAuthor } from '@/hooks/fetch/use-top-author';
 import { HomePageTitle } from '@/sections/home-page/HomeTypography';
@@ -22,7 +20,7 @@ export const HomeTopAuthor = () => {
   );
 
   const { handleFilter } = useFetchTopAuthor({
-    orderBy: ITopAuthorField.currentAum,
+    orderBy: ITopAuthorField.alphaAum,
   });
 
   return (
@@ -30,10 +28,6 @@ export const HomeTopAuthor = () => {
       <ChildPaddingContainer>
         <HomePageTitle>{t('top_author')}</HomePageTitle>
         <Stack my={3} justifyContent='end' gap={isSmDown ? 2 : 0}>
-          {/* <AppToggle
-            width={isSmDown ? 181 : 297}
-            data={TopAuthorToggleData(t)}
-          /> */}
           <NavigationLink href='/top-author'>
             <Button sx={{ width: 82 }} variant='outlined'>
               {t('see_all')}

@@ -65,7 +65,7 @@ export interface BotStatisticDto extends AbstractTimeEntityDto {
   ddOneMonth?: number;
   ddThreeMonths?: number;
   ddOneYear?: number;
-  currentAum?: number;
+  aum?: number;
   aumOneMonth?: number;
   botId?: number;
 }

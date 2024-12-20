@@ -12,7 +12,7 @@ export const AuthorCardStatistic = ({
   userStatistic?: UserStatisticDto;
 }) => {
   const t = useTranslations('index');
-  const currentAum = FormatUtil.formatCurrency(userStatistic?.currentAum, 0);
+  const aum = FormatUtil.formatCurrency(userStatistic?.aum, 0);
 
   return (
     <StyleBoxStatistic
@@ -21,10 +21,10 @@ export const AuthorCardStatistic = ({
       sx={{ display: 'flex', alignItems: 'center' }}
     >
       <Grid item xs={6} sx={{ textAlign: 'center' }}>
-        <AppTooltip title={`${currentAum} USDT`} className='primary' arrow>
+        <AppTooltip title={`${aum} USDT`} className='primary' arrow>
           <Stack direction='row' justifyContent='center'>
             <Typography className='token ellipsis' sx={{ cursor: 'pointer' }}>
-              {`${FormatUtil.formatShortCurrency(userStatistic?.currentAum, 0, 2)}`}
+              {`${FormatUtil.formatShortCurrency(userStatistic?.aum, 0, 2)}`}
             </Typography>
           </Stack>
         </AppTooltip>
