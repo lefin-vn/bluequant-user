@@ -28,6 +28,20 @@ import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
 import React, { useMemo } from 'react';
 
+interface StickyTableCellProps {
+  left?: number;
+  width?: number;
+}
+export const StickyTableCell = styled(TableCell, {
+  shouldForwardProp: (prop) => prop !== 'left' && prop !== 'width',
+})<StickyTableCellProps>(({ left = 0, width }) => ({
+  position: 'sticky',
+  left: `${left}px`,
+  zIndex: 2,
+  background: '#fff',
+  ...(width && { width }),
+}));
+
 const TableHeadTopAuthor = styled(TableHead)(({ theme }) => ({
   [`& .${tableCellClasses.root}.sortAble`]: {
     cursor: 'pointer',
@@ -102,13 +116,17 @@ export function TopAuthorTable({
         <TableHeadTopAuthor>
           <TableRow>
             <Hidden smDown>
-              <TableCell align='center' sx={{ padding: 0 }}>
+              <StickyTableCell left={0} width={60} align='center'>
                 {t('rank')}
-              </TableCell>
+              </StickyTableCell>
             </Hidden>
-            <TableCell align='left' sx={{ width: '200px' }}>
+            <StickyTableCell
+              align='left'
+              sx={{ width: '200px' }}
+              left={isSmDown ? 0 : 66}
+            >
               {t('author')}
-            </TableCell>
+            </StickyTableCell>
             <TableCell
               align={alginNumber}
               className={renderClassSortAble(ITopAuthorField.botAum)}
@@ -146,16 +164,20 @@ export function TopAuthorTable({
             topAuthorList?.data?.map((row, index) => (
               <TableRow>
                 <Hidden smDown>
-                  <TableCell align='center'>
+                  <StickyTableCell align='center'>
                     <ContentRankColumn id={rankIds[index] as number} />
-                  </TableCell>
+                  </StickyTableCell>
                 </Hidden>
-                <TableCell component='th' scope='row' sx={{ width: 2 }}>
+                <StickyTableCell
+                  component='th'
+                  scope='row'
+                  left={isSmDown ? 0 : 66}
+                >
                   <AvatarNameFollower
                     user={row.user as UserDto}
                     rankIndex={rankIds[index]}
                   />
-                </TableCell>
+                </StickyTableCell>
                 <TableCell align={alginNumber}>
                   <Typography>{`${FormatUtil.formatCurrency(row.botAum, 0)} USDT`}</Typography>
                 </TableCell>

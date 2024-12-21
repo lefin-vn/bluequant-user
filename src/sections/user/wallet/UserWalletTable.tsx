@@ -13,6 +13,7 @@ import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { HelperUtil } from '@/utils/helper';
 import {
+  Hidden,
   Paper,
   Stack,
   Table,
@@ -21,14 +22,17 @@ import {
   TableContainer,
   TableHead,
   TableRow,
+  Theme,
   Typography,
   styled,
+  useMediaQuery,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React, { Fragment } from 'react';
 import { IThemeCustom } from '../../theme/theme';
 import { AmountTx } from '../alpha/AmountTx';
 import { BtnEdit } from '../styles/user-investment-status-content-style';
+import { StickyTableCell } from '@/components/table/TopAuthorTable';
 
 const TitleTableCell = styled(TableCell)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2,
@@ -51,6 +55,9 @@ export function UserWalletTable({ userId }) {
   const { transactions } = useAppSelector(getTransactionSlice);
   const t = useTranslations('index');
   const { handleChangePage } = useFetchTransaction({ userId });
+  const isSmDown = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down('sm')
+  );
 
   return (
     <Fragment>
@@ -60,10 +67,14 @@ export function UserWalletTable({ userId }) {
             <>
               <TableHead>
                 <TableRow>
-                  <TitleTableCell
-                    sx={{ textAlign: 'center' }}
-                  >{`ID`}</TitleTableCell>
-                  <TitleTableCell>{t('transaction_hash')}</TitleTableCell>
+                  <Hidden smDown>
+                    <StickyTableCell sx={{ textAlign: 'center' }}>
+                      {`ID`}
+                    </StickyTableCell>
+                  </Hidden>
+                  <StickyTableCell left={isSmDown ? 0 : 55}>
+                    {t('transaction_hash')}
+                  </StickyTableCell>
                   <TitleTableCell sx={{ textAlign: 'center' }}>
                     {t('type')}
                   </TitleTableCell>
@@ -95,10 +106,12 @@ export function UserWalletTable({ userId }) {
 
                     return (
                       <TableRow>
-                        <TableCell sx={{ textAlign: 'center' }}>
-                          {row.id}
-                        </TableCell>
-                        <TableCell>
+                        <Hidden smDown>
+                          <StickyTableCell sx={{ textAlign: 'center' }}>
+                            {row.id}
+                          </StickyTableCell>
+                        </Hidden>
+                        <StickyTableCell left={isSmDown ? 0 : 55}>
                           <Stack spacing={1} alignItems='center'>
                             <UserAddress
                               evmAddress={
@@ -121,7 +134,7 @@ export function UserWalletTable({ userId }) {
                               </BtnEdit>
                             )}
                           </Stack>
-                        </TableCell>
+                        </StickyTableCell>
                         <TableCell sx={{ textAlign: 'center' }}>
                           <ChipTransactionTableType
                             label={t(`enum_${filterType}` as any)}

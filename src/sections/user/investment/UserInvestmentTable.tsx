@@ -31,6 +31,7 @@ import {
   TitleTableCell,
 } from '../styles/user-investment-table-style';
 import { RenderStatusContent } from './UserInvestmentStatusContent';
+import { StickyTableCell } from '@/components/table/TopAuthorTable';
 
 export function UserInvestmentTable({
   data,
@@ -61,9 +62,9 @@ export function UserInvestmentTable({
             <>
               <TableHead>
                 <TableRow>
-                  <TitleTableCell sx={{ width: '25%' }}>
+                  <StickyTableCell sx={{ width: '25%' }}>
                     {t('bot_name')}
-                  </TitleTableCell>
+                  </StickyTableCell>
                   <TitleTableCell sx={{ width: '15%' }} align='right'>
                     {t('investment')} (USDT)
                   </TitleTableCell>
@@ -89,7 +90,7 @@ export function UserInvestmentTable({
                     const profit = Number((row as any)?.statistic?.profit);
                     return (
                       <TableRow>
-                        <TableCell>
+                        <StickyTableCell>
                           <NavigationLink
                             href={`/bot/${row?.bot?.id}`}
                             style={{
@@ -112,7 +113,7 @@ export function UserInvestmentTable({
                               <b>{row.bot?.name}</b>
                             </Stack>
                           </NavigationLink>
-                        </TableCell>
+                        </StickyTableCell>
                         <TableCell
                           align='right'
                           sx={{

@@ -25,9 +25,15 @@ import {
 import { useTranslations } from 'next-intl';
 import React from 'react';
 import { TitleTableCell } from '../styles/user-investment-table-style';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppSelector } from '@/redux/store';
+import { StickyTableCell } from '@/components/table/TopAuthorTable';
 
 export function BotHistoryOrderTrade() {
-  const { histories, isLoading, handleChangePage } = useFetchBotOrderTrade({});
+  const { myProfile } = useAppSelector(getUserSlice);
+  const { histories, isLoading, handleChangePage } = useFetchBotOrderTrade({
+    userId: myProfile?.id,
+  });
 
   const t = useTranslations('index');
   const theme = useTheme();
@@ -46,7 +52,7 @@ export function BotHistoryOrderTrade() {
                 <>
                   <TableHead>
                     <TableRow>
-                      <TitleTableCell>{t('bot_name')}</TitleTableCell>
+                      <StickyTableCell>{t('bot_name')}</StickyTableCell>
                       <TitleTableCell align='right'>
                         {t('amount')} (USDT)
                       </TitleTableCell>
@@ -62,7 +68,7 @@ export function BotHistoryOrderTrade() {
                     {React.Children.toArray(
                       histories.data.map((row, index) => (
                         <TableRow>
-                          <TableCell>
+                          <StickyTableCell>
                             <NavigationLink
                               href={`/bot/${row?.bot?.id}`}
                               style={{
@@ -86,7 +92,7 @@ export function BotHistoryOrderTrade() {
                                 <b>{row?.bot?.name}</b>
                               </Stack>
                             </NavigationLink>
-                          </TableCell>
+                          </StickyTableCell>
                           <TableCell
                             align='right'
                             sx={{

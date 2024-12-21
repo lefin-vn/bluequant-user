@@ -54,4 +54,5 @@ export interface GetOrderDto extends QueryListDto {
   side?: IOrderSide;
   type?: ITypeTrading;
   symbol?: string;
+  userId?: number;
 }
