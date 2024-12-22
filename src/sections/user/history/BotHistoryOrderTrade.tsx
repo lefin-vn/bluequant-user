@@ -27,7 +27,7 @@ import React from 'react';
 import { TitleTableCell } from '../styles/user-investment-table-style';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
-import { StickyTableCell } from '@/components/table/TopAuthorTable';
+import { StickyTableCell } from '@/components/table/StickyTableCell';
 
 export function BotHistoryOrderTrade() {
   const { myProfile } = useAppSelector(getUserSlice);

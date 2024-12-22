@@ -34,7 +34,7 @@ import { useTranslations } from 'next-intl';
 import React, { Fragment } from 'react';
 import { IThemeCustom } from '../../theme/theme';
 import { AmountTx } from './AmountTx';
-import { StickyTableCell } from '@/components/table/TopAuthorTable';
+import { StickyTableCell } from '@/components/table/StickyTableCell';
 import { CardWhiteShadow } from '@/components/card/Card';
 
 const TitleTableCell = styled(TableCell)(({ theme }) => ({

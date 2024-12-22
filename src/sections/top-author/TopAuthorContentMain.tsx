@@ -13,7 +13,7 @@ import { AppPagination } from '@/components/Pagination';
 import { SearchSvg } from '@/components/svgs/Search';
 import { TopAuthorTable } from '@/components/table/TopAuthorTable';
 import { ITopAuthorField } from '@/dto/user-dto/user.enum';
-import { useFetchTopAuthor } from '@/hooks/fetch/use-top-author';
+import { useFetchTopAuthor } from '@/hooks/fetch/use-fetch-top-author';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import { HomePageTitle } from '@/sections/home-page/HomeTypography';

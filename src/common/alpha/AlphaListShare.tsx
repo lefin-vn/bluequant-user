@@ -6,8 +6,8 @@ import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { SearchAlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import {
   ALPHA_LIST_TYPE,
-  AlphaStatus,
   AlphaSort,
+  AlphaStatus,
 } from '@/dto/alpha-dto/alpha.enum';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { getAlphaSlice } from '@/redux/slices/alpha-slice';

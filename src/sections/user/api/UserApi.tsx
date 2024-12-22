@@ -36,7 +36,7 @@ import {
   BtnRun,
   BtnStop,
 } from '../styles/user-investment-status-content-style';
-import { StickyTableCell } from '@/components/table/TopAuthorTable';
+import { StickyTableCell } from '@/components/table/StickyTableCell';
 
 export const UserApi = ({
   userInfo,

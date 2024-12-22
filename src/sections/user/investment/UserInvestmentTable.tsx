@@ -31,7 +31,7 @@ import {
   TitleTableCell,
 } from '../styles/user-investment-table-style';
 import { RenderStatusContent } from './UserInvestmentStatusContent';
-import { StickyTableCell } from '@/components/table/TopAuthorTable';
+import { StickyTableCell } from '@/components/table/StickyTableCell';
 
 export function UserInvestmentTable({
   data,

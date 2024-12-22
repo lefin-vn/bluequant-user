@@ -27,20 +27,7 @@ import {
 import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
 import React, { useMemo } from 'react';
-
-interface StickyTableCellProps {
-  left?: number;
-  width?: number;
-}
-export const StickyTableCell = styled(TableCell, {
-  shouldForwardProp: (prop) => prop !== 'left' && prop !== 'width',
-})<StickyTableCellProps>(({ left = 0, width }) => ({
-  position: 'sticky',
-  left: `${left}px`,
-  zIndex: 2,
-  background: '#fff',
-  ...(width && { width }),
-}));
+import { StickyTableCell } from './StickyTableCell';
 
 const TableHeadTopAuthor = styled(TableHead)(({ theme }) => ({
   [`& .${tableCellClasses.root}.sortAble`]: {

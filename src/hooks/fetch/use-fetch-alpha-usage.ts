@@ -1,10 +1,10 @@
 import { Sort } from '@/dto/common.dto';
 import { alphaRequest } from '@/request/alpha.request';
 import { useEffect, useState } from 'react';
-import { useVisible } from './use-visible';
+import { useVisible } from '../use-visible';
 import { BotCompositions } from '@/dto/bot-dto/bot-dto';
 
-const useAlphaUsage = (alphaId: number) => {
+export const useFetchAlphaUsage = (alphaId: number) => {
   const [data, setData] = useState<BotCompositions[]>([]);
   const [itemCount, setItemCount] = useState<Number>();
   const [loading, setLoading] = useState(false);
@@ -50,5 +50,3 @@ const useAlphaUsage = (alphaId: number) => {
     loading,
   };
 };
-
-export default useAlphaUsage;

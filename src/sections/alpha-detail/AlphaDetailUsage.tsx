@@ -7,7 +7,7 @@ import { AlphaUsageModal } from '@/components/modal/ModalAlphaUsage';
 import { SwapArrow } from '@/components/svgs/SwapArrow';
 import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import { ServerSideContext } from '@/context/ServerSideContext';
-import useAlphaUsage from '@/hooks/use-alpha-usage';
+import { useFetchAlphaUsage } from '@/hooks/fetch/use-fetch-alpha-usage';
 import { FormatUtil } from '@/utils/format';
 import {
   Button,
@@ -51,7 +51,7 @@ export const AlphaDetailUsage = () => {
     onLoadMore,
     setLoading: setLoadingAlphaUsage,
     loading: loadingAlphaUsage,
-  } = useAlphaUsage(alpha?.id as number);
+  } = useFetchAlphaUsage(alpha?.id as number);
 
   return (
     <CardWhiteShadow sx={{ padding: 2, mt: 2 }}>

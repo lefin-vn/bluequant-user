@@ -28,7 +28,7 @@ import {
 import { useTranslations } from 'next-intl';
 import React from 'react';
 import { TitleTableCell } from '../styles/user-investment-table-style';
-import { StickyTableCell } from '@/components/table/TopAuthorTable';
+import { StickyTableCell } from '@/components/table/StickyTableCell';
 
 export function UserActionHistories() {
   const { histories, isLoading, handleChangePage } =

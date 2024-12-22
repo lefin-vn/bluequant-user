@@ -6,7 +6,7 @@ import { CardWhiteShadow } from '@/components/card/Card';
 import { AlphaHistoryModal } from '@/components/modal/ModalAlphaHistory';
 import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import { ServerSideContext } from '@/context/ServerSideContext';
-import useAlphaDetailHistory from '@/hooks/use-alpha-detail-history';
+import { useFetchAlphaDetailHistory } from '@/hooks/fetch/use-fetch-alpha-detail-history';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { HelperUtil } from '@/utils/helper';
@@ -52,7 +52,7 @@ export const AlphaDetailHistory = () => {
     onLoadMore,
     setLoading: setLoadingAlphaHistory,
     loading: loadingAlphaHistory,
-  } = useAlphaDetailHistory(alpha?.id as number);
+  } = useFetchAlphaDetailHistory(alpha?.id as number);
 
   return (
     <CardWhiteShadow sx={{ padding: 2 }} mt={2}>

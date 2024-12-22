@@ -1,14 +1,14 @@
 'use client';
 
+import { NavigationLink } from '@/components/NavigationLink';
 import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
-import { NavigationLink } from '@/components/NavigationLink';
-import { TopAuthorTable } from '@/components/table/TopAuthorTable';
 import { ITopAuthorField } from '@/dto/user-dto/user.enum';
-import { useFetchTopAuthor } from '@/hooks/fetch/use-top-author';
+import { useFetchTopAuthor } from '@/hooks/fetch/use-fetch-top-author';
 import { HomePageTitle } from '@/sections/home-page/HomeTypography';
+import { TopAuthorTable } from '@/components/table/TopAuthorTable';
 import { Button, Stack, Theme, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 
@@ -34,7 +34,6 @@ export const HomeTopAuthor = () => {
             </Button>
           </NavigationLink>
         </Stack>
-
         <TopAuthorTable handleFilter={handleFilter} />
       </ChildPaddingContainer>
     </AppContainer>

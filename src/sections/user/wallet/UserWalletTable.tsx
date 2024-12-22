@@ -5,6 +5,7 @@ import {
   ChipNetworkTxStatus,
   ChipTransactionTableType,
 } from '@/components/chip/AppChip';
+import { StickyTableCell } from '@/components/table/StickyTableCell';
 import { NetworkTxStatus } from '@/dto/transaction-dto/transaction.enum';
 import { useFetchTransaction } from '@/hooks/fetch/use-fetch-transaction';
 import { getTransactionSlice } from '@/redux/slices/transaction-slice';
@@ -32,7 +33,6 @@ import React, { Fragment } from 'react';
 import { IThemeCustom } from '../../theme/theme';
 import { AmountTx } from '../alpha/AmountTx';
 import { BtnEdit } from '../styles/user-investment-status-content-style';
-import { StickyTableCell } from '@/components/table/TopAuthorTable';
 
 const TitleTableCell = styled(TableCell)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2,

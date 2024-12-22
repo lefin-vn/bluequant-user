@@ -1,14 +1,14 @@
 'use client';
 
 import { CardAlphaGridShare } from '@/common/alpha/CardAlphaGrid';
+import { AppGrid } from '@/components/Grid';
+import { AppPagination } from '@/components/Pagination';
 import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
 import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
-import { AppGrid } from '@/components/Grid';
 import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlpha';
-import { AppPagination } from '@/components/Pagination';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { AlphaSort } from '@/dto/alpha-dto/alpha.enum';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
@@ -22,9 +22,9 @@ import {
   Hidden,
   LinearProgress,
   Stack,
-  styled,
   SxProps,
   Typography,
+  styled,
 } from '@mui/material';
 import { useEffect, useState } from 'react';
 import { UpdateBotAddAlphasFooter } from './UpdateBotAddAlphasFooter';
