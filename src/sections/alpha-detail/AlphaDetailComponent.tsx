@@ -2,6 +2,7 @@
 
 import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { AlertTextAndLoading } from '@/common/info/AlertTextAndLoading';
+import { EmailNotificationsAlphaBot } from '@/components/EmailNotificationsAlphaBot';
 import { AppGrid } from '@/components/Grid';
 import {
   AppContainer,
@@ -10,6 +11,8 @@ import {
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppSelector } from '@/redux/store';
 import { AlphaDetailAumChart } from '@/sections/alpha-detail/AlphaDetailAumChart';
 import { AlphaDetailCorrelation } from '@/sections/alpha-detail/AlphaDetailCorrelation';
 import { AlphaDetailFeesChart } from '@/sections/alpha-detail/AlphaDetailFeesChart';
@@ -18,23 +21,11 @@ import { AlphaDetailPnlChart } from '@/sections/alpha-detail/AlphaDetailPnlChart
 import { AlphaDetailPrice } from '@/sections/alpha-detail/AlphaDetailPrice';
 import { AlphaDetailStatistics } from '@/sections/alpha-detail/AlphaDetailStatistics';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
-import {
-  Alert,
-  Box,
-  CircularProgress,
-  Hidden,
-  Stack,
-  SxProps,
-  Typography,
-  styled,
-} from '@mui/material';
+import { Box, Hidden, Stack, SxProps, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useContext } from 'react';
 import { AlphaDetailHistory } from './AlphaDetailHistory';
 import { AlphaDetailUsage } from './AlphaDetailUsage';
-import { EmailNotificationsAlphaBot } from '@/components/EmailNotificationsAlphaBot';
-import { useAppSelector } from '@/redux/store';
-import { getUserSlice } from '@/redux/slices/user-slice';
 
 const MainContainer = styled(AppContainer)(({ theme }) => ({
   paddingTop: 80,

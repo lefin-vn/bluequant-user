@@ -4,8 +4,8 @@
 import { useAppSnackbar } from '@/hooks/use-app-snackbar';
 import { SnackBarMessage } from '@/redux/slices/layout-slice';
 import { AddToFavoriteSuccessSnackbar } from './AddToFavoriteSuccessSnackbar';
-import { RemoveFavoriteSuccessSnackbar } from './RemoveFavoriteSuccessSnackbar';
 import { CopyToClipboardSuccessfullySnackbar } from './CopyToClipboardSuccessfullySnackbar';
+import { RemoveFavoriteSuccessSnackbar } from './RemoveFavoriteSuccessSnackbar';
 
 export function AppSnackbar() {
   const { snackbarMessage, visibleSnackBarMess, handleClose } =

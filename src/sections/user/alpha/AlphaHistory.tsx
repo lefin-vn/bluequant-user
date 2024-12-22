@@ -34,6 +34,8 @@ import { useTranslations } from 'next-intl';
 import React, { Fragment } from 'react';
 import { IThemeCustom } from '../../theme/theme';
 import { AmountTx } from './AmountTx';
+import { StickyTableCell } from '@/components/table/StickyTableCell';
+import { CardWhiteShadow } from '@/components/card/Card';
 
 const TitleTableCell = styled(TableCell)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2,
@@ -62,16 +64,16 @@ export function AlphaHistory({ userInfo }) {
   });
 
   return (
-    <Fragment>
+    <CardWhiteShadow>
       <TableContainer className='app-table' component={Paper}>
         <Table sx={{ minWidth: 900 }} aria-label='simple table'>
           {transactions.data && transactions.data?.length > 0 ? (
             <>
               <TableHead>
                 <TableRow>
-                  <TitleTableCell
+                  <StickyTableCell
                     sx={{ textAlign: 'center' }}
-                  >{`Alpha name`}</TitleTableCell>
+                  >{`Alpha name`}</StickyTableCell>
                   <TitleTableCell>{t('transaction_hash')}</TitleTableCell>
                   <TitleTableCell sx={{ textAlign: 'center' }}></TitleTableCell>
                   <TitleTableCell sx={{ textAlign: 'center' }}>
@@ -99,7 +101,7 @@ export function AlphaHistory({ userInfo }) {
 
                     return (
                       <TableRow>
-                        <TableCell sx={{ textAlign: 'center' }}>
+                        <StickyTableCell sx={{ textAlign: 'center' }}>
                           <NavigationLink
                             href={`/alpha/${row?.alpha?.slug + '_' + row?.alpha?.id}`}
                             style={{ textDecoration: 'none' }}
@@ -127,7 +129,7 @@ export function AlphaHistory({ userInfo }) {
                               </Typography>
                             </Stack>
                           </NavigationLink>
-                        </TableCell>
+                        </StickyTableCell>
                         <TableCell>
                           <Stack spacing={1} alignItems='center'>
                             <UserAddress
@@ -218,15 +220,13 @@ export function AlphaHistory({ userInfo }) {
             <EmptyData />
           )}
         </Table>
-
-        <Box sx={{ marginBottom: '15px ' }}>
-          <AppPagination
-            callbackChangePage={handleChangePage}
-            count={transactions?.meta?.pageCount}
-            page={transactions?.meta?.page + 1}
-          />
-        </Box>
       </TableContainer>
-    </Fragment>
+
+      <AppPagination
+        callbackChangePage={handleChangePage}
+        count={transactions?.meta?.pageCount}
+        page={transactions?.meta?.page + 1}
+      />
+    </CardWhiteShadow>
   );
 }

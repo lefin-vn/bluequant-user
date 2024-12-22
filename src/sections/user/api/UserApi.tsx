@@ -13,6 +13,7 @@ import { FormatUtil } from '@/utils/format';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import {
   Box,
+  Hidden,
   IconButton,
   Paper,
   Stack,
@@ -35,6 +36,7 @@ import {
   BtnRun,
   BtnStop,
 } from '../styles/user-investment-status-content-style';
+import { StickyTableCell } from '@/components/table/StickyTableCell';
 
 export const UserApi = ({
   userInfo,
@@ -107,12 +109,18 @@ export const UserApi = ({
               <>
                 <TableHead>
                   <TableRow>
-                    <TableCell align='left' sx={{ width: '5%' }}>
-                      {t('id')}
-                    </TableCell>
-                    <TableCell align='left' sx={{ width: '20%' }}>
+                    <Hidden smDown>
+                      <StickyTableCell align='left' sx={{ width: '5%' }}>
+                        {t('id')}
+                      </StickyTableCell>
+                    </Hidden>
+                    <StickyTableCell
+                      align='left'
+                      sx={{ width: '20%' }}
+                      left={isSmDown ? 0 : 49}
+                    >
                       {t('name')}
-                    </TableCell>
+                    </StickyTableCell>
                     <TableCell align='left' sx={{ width: '15%' }}>
                       {t('api_key')}
                     </TableCell>
@@ -139,28 +147,31 @@ export const UserApi = ({
                           borderBottom: '1px solid #DCDCDC',
                         }}
                       >
-                        <TableCell
-                          component='th'
-                          scope='row'
-                          sx={{ width: '5%' }}
-                        >
-                          <Box style={{ paddingBottom: '20px' }}>
-                            <Typography variant={'body2Semi' as any}>
-                              {row?.id}
-                            </Typography>
-                          </Box>
-                        </TableCell>
-                        <TableCell
+                        <Hidden smDown>
+                          <StickyTableCell
+                            component='th'
+                            scope='row'
+                            sx={{ width: '5%' }}
+                          >
+                            <Box style={{ paddingBottom: '20px' }}>
+                              <Typography variant={'body2Semi' as any}>
+                                {row?.id}
+                              </Typography>
+                            </Box>
+                          </StickyTableCell>
+                        </Hidden>
+                        <StickyTableCell
                           component='th'
                           scope='row'
                           sx={{ width: '20%' }}
+                          left={isSmDown ? 0 : 49}
                         >
                           <Box style={{ paddingBottom: '20px' }}>
                             <Typography variant={'body2Semi' as any}>
                               {row.name || ''}
                             </Typography>
                           </Box>
-                        </TableCell>
+                        </StickyTableCell>
                         <TableCell
                           component='th'
                           scope='row'
@@ -172,7 +183,7 @@ export const UserApi = ({
                           >
                             <Typography
                               variant={'body2Semi' as any}
-                              minWidth={50}
+                              minWidth={49}
                               maxWidth={130}
                               sx={{
                                 wordWrap: 'break-word',

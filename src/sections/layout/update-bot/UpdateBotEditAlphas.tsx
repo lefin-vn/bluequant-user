@@ -9,7 +9,7 @@ import {
 import { FormSearchAlphas } from '@/components/form/FormSearchAlpha';
 import { ModalReviewSelectAlpha } from '@/components/modal/ModalReviewSelectAlpha';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
-import { AlphaStatus, AlphaSort } from '@/dto/alpha-dto/alpha.enum';
+import { AlphaSort, AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { useVisible } from '@/hooks/use-visible';
@@ -17,6 +17,7 @@ import { getAlphaSlice } from '@/redux/slices/alpha-slice';
 import { UpdateBotState } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
 import { AlphaListTopWrap } from '@/sections/alpha-list/AlphaListTopWrap';
+import { GenerateUtil } from '@/utils/generate';
 import {
   Button,
   Hidden,
@@ -31,7 +32,6 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { UpdateBotSelectAlphasFooter } from './UpdateBotSelectAlphasFooter';
 import { UpdateBotSelectAlphasHeader } from './UpdateBotSelectAlphasHeader';
-import { GenerateUtil } from '@/utils/generate';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',

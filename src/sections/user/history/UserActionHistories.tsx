@@ -28,6 +28,7 @@ import {
 import { useTranslations } from 'next-intl';
 import React from 'react';
 import { TitleTableCell } from '../styles/user-investment-table-style';
+import { StickyTableCell } from '@/components/table/StickyTableCell';
 
 export function UserActionHistories() {
   const { histories, isLoading, handleChangePage } =
@@ -50,7 +51,7 @@ export function UserActionHistories() {
                 <>
                   <TableHead>
                     <TableRow>
-                      <TitleTableCell>{t('bot_name')}</TitleTableCell>
+                      <StickyTableCell>{t('bot_name')}</StickyTableCell>
                       <TitleTableCell align='right'>
                         {t('amount')} (USDT)
                       </TitleTableCell>
@@ -64,7 +65,7 @@ export function UserActionHistories() {
                     {React.Children.toArray(
                       histories.data.map((row, index) => (
                         <TableRow>
-                          <TableCell>
+                          <StickyTableCell>
                             <NavigationLink
                               href={`/bot/${row?.bot?.id}`}
                               style={{
@@ -88,7 +89,7 @@ export function UserActionHistories() {
                                 <b>{row?.botUserStatistic?.bot?.name}</b>
                               </Stack>
                             </NavigationLink>
-                          </TableCell>
+                          </StickyTableCell>
                           <TableCell
                             align='right'
                             sx={{

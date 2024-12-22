@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
-import { useVisible } from './use-visible';
+import { useVisible } from '../use-visible';
 import { Sort } from '@/dto/common.dto';
 import { transactionAPI } from '@/request/transaction.request';
 import { TransactionDto } from '@/dto/transaction-dto/transaction-dto';
 import { TransactionType } from '@/dto/transaction-dto/transaction.enum';
 
-const useAlphaDetailHistory = (alphaId: number) => {
+export const useFetchAlphaDetailHistory = (alphaId: number) => {
   const [data, setData] = useState<TransactionDto[]>([]);
   const [itemCount, setItemCount] = useState<Number>(0);
   const [loading, setLoading] = useState(false);
@@ -52,5 +52,3 @@ const useAlphaDetailHistory = (alphaId: number) => {
     loading,
   };
 };
-
-export default useAlphaDetailHistory;
