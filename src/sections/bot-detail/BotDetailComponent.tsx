@@ -130,14 +130,6 @@ export const BotDetailComponent = () => {
 
   return (
     <DefaultLayout>
-      {/* <Backdrop
-        sx={{ color: '#fff', zIndex: (theme) => theme.zIndex.drawer + 1 }}
-        open={isLoading}
-      >
-        <Stack justifyContent='center' alignItems='center' height='100vh'>
-          <CircularProgress />
-        </Stack>
-      </Backdrop> */}
       <Box>
         <Hidden smDown>
           <BreadCrumbsNav />

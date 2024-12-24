@@ -4,6 +4,7 @@ import { CustomTooltip } from '@/components/card/AlphaCard/CustomTooltip';
 import { ModalDepositBot } from '@/components/modal/ModalDepositBot';
 import { ModalRunBot } from '@/components/modal/ModalRunBot';
 import { ModalStopBot } from '@/components/modal/ModalStopBot';
+import { StickyTableCell } from '@/components/table/StickyTableCell';
 import { BotUserStatistic } from '@/dto/bot-dto/bot-dto';
 import { useInvestmentAction } from '@/hooks/user-investment-action';
 import Constants from '@/utils/constant';
@@ -31,7 +32,6 @@ import {
   TitleTableCell,
 } from '../styles/user-investment-table-style';
 import { RenderStatusContent } from './UserInvestmentStatusContent';
-import { StickyTableCell } from '@/components/table/StickyTableCell';
 
 export function UserInvestmentTable({
   data,
@@ -86,7 +86,7 @@ export function UserInvestmentTable({
               </TableHead>
               <TableBody>
                 {React.Children.toArray(
-                  data.map((row, index) => {
+                  data.map((row) => {
                     const profit = Number((row as any)?.statistic?.profit);
                     return (
                       <TableRow>
@@ -110,7 +110,7 @@ export function UserInvestmentTable({
                                 }}
                                 alt='robot avatar'
                               />
-                              <b>{row.bot?.name}</b>
+                              <b>{GenerateUtil.generateBotName(row?.bot)}</b>
                             </Stack>
                           </NavigationLink>
                         </StickyTableCell>

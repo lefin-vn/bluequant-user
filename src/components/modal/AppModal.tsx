@@ -25,7 +25,7 @@ export const AppModal = forwardRef<Ref, Props>(
       bgcolor: 'background.paper',
       border: '2px solid F4F4F4',
       boxShadow: 24,
-      padding: '20px 6px',
+      padding: '20px',
       borderRadius: '12px',
       [theme.breakpoints.down('sm')]: {
         maxWidth: 'calc(100vw - 32px)',

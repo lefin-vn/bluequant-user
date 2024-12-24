@@ -46,8 +46,6 @@ export const AlphaMarketplacesComponent = () => {
               take: 12,
               orderBy: orderBy,
               sortBy: Sort.DESC,
-              creatorId: undefined,
-              ownerId: undefined,
               isSelling: true,
               isMinted: true,
             }}
