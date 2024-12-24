@@ -157,6 +157,14 @@ export function ModalStopBot({
 
   return (
     <AppModal open={open} onClose={handleClose} width={600}>
+      <Typography
+        id='title'
+        variant='h5'
+        component='h1'
+        style={{ textAlign: 'center' }}
+      >
+        <b>{t('stop')}</b>
+      </Typography>
       <Box className='main-content-modal'>
         <Backdrop
           sx={{ color: '#fff', zIndex: (theme) => theme.zIndex.drawer + 1 }}

@@ -6,6 +6,7 @@ export enum AlphaSort {
   topGeneratedFee = 'alphaStatistic.cumulativeGeneratedFee',
   topReturnMonth = 'alphaStatistic.rOneMonth',
   topReturnSinceDOB = 'alphaStatistic.rSinceDOB',
+  topCorrelation = 'alphaStatistic.correlation',
 }
 
 export enum AlphaStatus {

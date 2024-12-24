@@ -18,6 +18,7 @@ export const useFetchAlphaDetailHistory = (alphaId: number) => {
     alphaId: alphaId,
     type: TransactionType.BUY_ALPHA,
   };
+
   useEffect(() => {
     const fetchData = async () => {
       const response = await transactionAPI.searchTransaction({
