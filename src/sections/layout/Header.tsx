@@ -29,6 +29,7 @@ import InsertChartIcon from '@mui/icons-material/InsertChart';
 import KeyIcon from '@mui/icons-material/Key';
 import SmartToyIcon from '@mui/icons-material/SmartToy';
 import WalletIcon from '@mui/icons-material/Wallet';
+import HistoryIcon from '@mui/icons-material/History';
 import {
   Box,
   Button,
@@ -339,6 +340,7 @@ export function Header({ height }) {
                             <PopoverUserMenuItem
                               LinkComponent={IntLink}
                               href='/my-profile'
+                              onClick={handleClose}
                             >
                               <ListItemIcon>
                                 <AppSvgIcon
@@ -352,6 +354,7 @@ export function Header({ height }) {
                             <PopoverUserMenuItem
                               LinkComponent={IntLink}
                               href='/my-profile?tab=ALPHA'
+                              onClick={handleClose}
                             >
                               <ListItemIcon>
                                 <AppSvgIcon
@@ -365,6 +368,7 @@ export function Header({ height }) {
                             <PopoverUserMenuItem
                               LinkComponent={IntLink}
                               href='/my-profile?tab=BOT'
+                              onClick={handleClose}
                             >
                               <ListItemIcon>
                                 <AppSvgIcon
@@ -391,6 +395,7 @@ export function Header({ height }) {
                             <PopoverUserMenuItem
                               LinkComponent={IntLink}
                               href='/my-profile?tab=WALLET'
+                              onClick={handleClose}
                             >
                               <ListItemIcon>
                                 <AppSvgIcon
@@ -404,6 +409,7 @@ export function Header({ height }) {
                             <PopoverUserMenuItem
                               LinkComponent={IntLink}
                               href='/my-profile?tab=INVESTMENT'
+                              onClick={handleClose}
                             >
                               <ListItemIcon>
                                 <AppSvgIcon
@@ -416,7 +422,22 @@ export function Header({ height }) {
                             </PopoverUserMenuItem>
                             <PopoverUserMenuItem
                               LinkComponent={IntLink}
+                              href='/my-profile?tab=HISTORY'
+                              onClick={handleClose}
+                            >
+                              <ListItemIcon>
+                                <AppSvgIcon
+                                  width={24}
+                                  height={24}
+                                  icon={<HistoryIcon />}
+                                />
+                              </ListItemIcon>
+                              <ListItemText>{t('history')}</ListItemText>
+                            </PopoverUserMenuItem>
+                            <PopoverUserMenuItem
+                              LinkComponent={IntLink}
                               href='/my-profile?tab=API'
+                              onClick={handleClose}
                             >
                               <ListItemIcon>
                                 <AppSvgIcon
