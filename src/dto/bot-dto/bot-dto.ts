@@ -141,12 +141,35 @@ export interface BotUserStatistic extends AbstractTimeEntityDto {
   totalDeposit: number;
   totalTrade: number;
   status: BotTransactionStatus;
-  lastDateRun: Date;
-  lastDateStop: Date;
+  lastDateRun: string;
+  lastDateStop: string;
   exchange: IExchangeType;
   pnl: number;
   lastSevenDays: number;
   bot?: BotDto;
+  tradeInfo: TradeInfoDto;
+}
+
+export interface BotTransactionDetailDto extends BotUserStatistic {
+  aum: string;
+  currentMonthFeeStatistic: MonthFeeStatisticDto;
+}
+export interface MonthFeeStatisticDto {
+  botUserStatisticId: 250;
+  totalFeeAlpha: string;
+  feePlatform: string;
+  feeBot: string;
+  totalProfit: string;
+}
+export interface TradeInfoDto {
+  aum: number;
+  totalBalanceTrade: string;
+  totalTrade: number;
+  profit: string;
+  profitRate: number;
+  totalFee: string;
+  currentBalance: string;
+  amountUnTrade: string;
 }
 
 export interface GetBotTransactionDto extends QueryListDto {

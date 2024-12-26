@@ -44,6 +44,9 @@ class BotRequest extends AxiosCSRequest {
   getBotIsWaitComposition = async (id: number): Promise<boolean> => {
     return await this.get(`/${id}/is-wait-composition`);
   };
+  getBotTransactionDetail = async (params: any): Promise<any> => {
+    return await this.get(`/bot-transaction/detail`, params);
+  };
 }
 
 class BotAuthRequest extends AxiosCSRequest {

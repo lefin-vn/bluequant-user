@@ -7,8 +7,8 @@ import { ModalBackTest } from '@/components/modal/ModalBackTest';
 import { ModalCopyBot } from '@/components/modal/ModalCopyBot';
 import { ModalDepositBot } from '@/components/modal/ModalDepositBot';
 import { ModalRunBot } from '@/components/modal/ModalRunBot';
-import { ModalStopBot } from '@/components/modal/ModalStopBot';
 import { ModalSubmitBot } from '@/components/modal/ModalSubmitBot';
+import { ModalViewDetailInvest } from '@/components/modal/ModalViewDetailInvest';
 import { BotDetailTemporaryMoreInfoPopover } from '@/components/popover/BotDetailTemporaryPopoverActionInfo';
 import { Info24Svg } from '@/components/svgs/Info24';
 import { BotDto, BotUserStatistic } from '@/dto/bot-dto/bot-dto';
@@ -224,6 +224,10 @@ export function BotDetailAction({
     return <AlertTextAndLoading text={t('alert_wait_bot_composition')} />;
   }
 
+  // <Box mt={1}>
+  //   <AlertTextAndLoading text={t('bot_is_preparing')} />
+  // </Box>;
+
   return (
     <CardWhiteShadow>
       {renderBotAction()}
@@ -300,15 +304,12 @@ export function BotDetailAction({
         bot={bot}
         isOnDetail
       />
-      {visibleModalStopBot && (
-        <ModalStopBot
-          bot={bot}
-          open={visibleModalStopBot}
-          handleClose={closeModalStopBot}
-          isOnDetail
-          totalInvest={myBotTransaction?.totalDeposit}
-        />
-      )}
+      <ModalViewDetailInvest
+        open={visibleModalStopBot}
+        handleClose={closeModalStopBot}
+        isOnDetail
+        data={bot}
+      />
       <ModalRunBot
         open={visibleModalRunBot}
         handleClose={closeModalRunBot}

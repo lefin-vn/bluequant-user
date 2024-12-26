@@ -24,6 +24,12 @@ export function useInvestmentAction() {
     handleClose: closeModalStopBot,
   } = useVisible();
 
+  const {
+    open: visibleModalViewDetail,
+    handleOpen: handleOpenModalViewDetail,
+    handleClose: handleCloseModalViewDetail,
+  } = useVisible();
+
   const handleUpdateStatus = async (bot, value) => {
     setBotStatistics(bot);
     if (value === BotTransactionStatus.RUNNING) {
@@ -37,6 +43,10 @@ export function useInvestmentAction() {
     handleOpenModalDepositBot();
     setBotStatistics(bot);
   };
+  const openViewDetail = (bot: BotUserStatistic) => {
+    handleOpenModalViewDetail();
+    setBotStatistics(bot);
+  };
 
   return {
     visibleModalDepositBot,
@@ -46,8 +56,11 @@ export function useInvestmentAction() {
     closeModalRunBot,
     visibleModalStopBot,
     closeModalStopBot,
+    visibleModalViewDetail,
+    handleCloseModalViewDetail,
     handleUpdateStatus,
     openInvestMore,
     botStatistics,
+    openViewDetail,
   };
 }

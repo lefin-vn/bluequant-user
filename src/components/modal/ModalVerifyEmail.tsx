@@ -31,7 +31,7 @@ export const ModalVerifyEmail = ({ open, onClose, openConfirm, userInfo }) => {
   };
 
   return (
-    <AppModal open={open} onClose={onClose} width={400}>
+    <AppModal open={open} onClose={onClose} width={350}>
       <Box>
         {isLoading ? (
           <Stack

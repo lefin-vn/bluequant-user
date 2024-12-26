@@ -115,7 +115,7 @@ export const ModalEditProfile = ({
     errorMessage && setErrorMessage('');
   }, [open]);
   return (
-    <AppModal open={open} onClose={onClose}>
+    <AppModal open={open} onClose={onClose} sx={{ padding: '20px 0 20px 7px' }}>
       <Box
         sx={{
           width: isSmDown ? '100%' : '100%',
