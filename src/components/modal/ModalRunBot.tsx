@@ -166,7 +166,7 @@ export function ModalRunBot({
       </Stack>
       <Stack justifyContent='space-between'>
         <LabelAmount>
-          <b>{t('deposit_val', { value: t('more') })}</b>
+          <b> {t('Deposit_into_bot')}</b>
         </LabelAmount>
         <BalanceLabelValue
           balance={usdtExchange?.free || 0}

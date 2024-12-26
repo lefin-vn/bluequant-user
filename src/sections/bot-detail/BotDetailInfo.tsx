@@ -95,7 +95,7 @@ const BotCreatorInfo = ({ creator }: { creator: UserDto }) => {
     >
       <Stack alignItems='center'>
         <Avatar
-          src={GenerateUtil.url(creator?.avatar) || Constants.defaultAlphaImage}
+          src={GenerateUtil.url(creator?.avatar) || ''}
           sx={{
             width: 27,
             height: 27,
@@ -368,7 +368,7 @@ export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
           <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
             <CardDarkGrey sx={{ padding: 2, borderRadius: 1.5 }}>
               <Stack>
-                <Typography variant={'body2' as any}>{`DOB: `}</Typography>
+                <Typography variant={'body2' as any}>{t('dob')}:</Typography>
                 <Typography
                   variant={'body2' as any}
                   sx={{ fontWeight: 'bold', marginLeft: '2px' }}

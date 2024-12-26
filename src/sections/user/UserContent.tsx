@@ -296,7 +296,7 @@ const UserChildContent = ({
           </Stack>
         </Stack>
       </Stack>
-      {userInfo.email && !userInfo.isEmailVerify && (
+      {userInfo.email && !userInfo.isEmailVerify && isMyProfile && (
         <Stack
           sx={{
             backgroundColor: '#fff4e5',

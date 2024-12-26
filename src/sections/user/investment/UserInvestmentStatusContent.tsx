@@ -28,20 +28,23 @@ export const RenderStatusContent = ({
             className='custom'
             variant='contained'
             onClick={openInvestMore}
-            sx={{ minWidth: '105px' }}
+            sx={{ minWidth: '105px', height: '35px' }}
             fullWidth
           >
             {t('invest_more')}
           </BtnEdit>
           <Button
-            className='custom'
             variant='contained'
             onClick={openViewDetail}
             sx={{
               padding: '0px 10px',
-              height: '27px',
+              height: '35px',
               minWidth: '105px',
               marginLeft: '5px',
+              background: '#f68637db',
+              ':hover': {
+                background: '#f68637db',
+              },
             }}
           >
             {t('view_detail')}
