@@ -29,6 +29,7 @@ export interface BotDto {
   createdAt?: string;
   compositions?: BotCompositions[];
   botUserStatistics?: BotUserStatistic[];
+  posPath?: string;
   pnlPath?: string;
   creatorId?: number;
 }

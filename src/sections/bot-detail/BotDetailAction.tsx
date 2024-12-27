@@ -224,9 +224,9 @@ export function BotDetailAction({
     return <AlertTextAndLoading text={t('alert_wait_bot_composition')} />;
   }
 
-  // <Box mt={1}>
-  //   <AlertTextAndLoading text={t('bot_is_preparing')} />
-  // </Box>;
+  if (!bot.posPath) {
+    return <AlertTextAndLoading text={t('bot_is_preparing')} />;
+  }
 
   return (
     <CardWhiteShadow>
