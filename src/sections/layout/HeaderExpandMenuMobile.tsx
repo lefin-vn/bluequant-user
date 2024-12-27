@@ -202,7 +202,7 @@ export function HeaderExpandMenu({ visible, onClose }) {
             <b>Bot</b>
           </NavigationLink>
           <NavigationLink
-            style={{ color: 'blue', textDecoration: 'none', fontSize: 25 }}
+            style={{ color: 'black', textDecoration: 'none', fontSize: 25 }}
             href='/alpha-marketplaces'
           >
             <b> Alpha</b>

@@ -91,7 +91,7 @@ export const BotInfo = ({ bot }: { bot?: BotDto }) => {
           className='ellipsis'
           component='h2'
         >
-          {bot?.name || 'Bot Name'}
+          {GenerateUtil.generateBotName(bot)}
         </BotNameTypography>
         <NavigationLink
           href={

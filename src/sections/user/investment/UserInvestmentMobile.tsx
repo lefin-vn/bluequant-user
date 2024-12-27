@@ -3,7 +3,6 @@ import { CustomTooltip } from '@/components/card/AlphaCard/CustomTooltip';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { ModalDepositBot } from '@/components/modal/ModalDepositBot';
 import { ModalRunBot } from '@/components/modal/ModalRunBot';
-import { ModalStopBot } from '@/components/modal/ModalStopBot';
 import { AppToggle } from '@/components/toggle/AppToggle';
 import { BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
 import { IExchangeType } from '@/dto/common.dto';
@@ -37,6 +36,7 @@ import {
   TitleTotal,
 } from '../styles/user-investment-mobile-style';
 import { RenderStatusContent } from './UserInvestmentStatusContent';
+import { ModalViewDetailInvest } from '@/components/modal/ModalViewDetailInvest';
 
 const LabelLastSevenDay = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.title2Semi,
@@ -71,11 +71,12 @@ export function UserInvestmentMobile({
     handleCloseModalDepositBot,
     visibleModalRunBot,
     closeModalRunBot,
-    visibleModalStopBot,
-    closeModalStopBot,
+    visibleModalViewDetail,
+    handleCloseModalViewDetail,
     handleUpdateStatus,
     openInvestMore,
     botStatistics,
+    openViewDetail,
   } = useInvestmentAction();
 
   return (
@@ -186,7 +187,7 @@ export function UserInvestmentMobile({
                               variant={'body2Semi' as any}
                               component='span'
                             >
-                              {item.bot?.name}
+                              {GenerateUtil.generateBotName(item?.bot)}
                             </Typography>
                           </Stack>
                         </NavigationLink>
@@ -308,6 +309,7 @@ export function UserInvestmentMobile({
                             handleUpdateStatus(item?.bot?.id, value)
                           }
                           openInvestMore={() => openInvestMore(item)}
+                          openViewDetail={() => openViewDetail(item)}
                         />
                       </Stack>
                     )}
@@ -337,14 +339,11 @@ export function UserInvestmentMobile({
           bot={botStatistics?.bot as any}
           totalInvest={botStatistics?.totalDeposit}
         />
-        {visibleModalStopBot && (
-          <ModalStopBot
-            bot={botStatistics?.bot as any}
-            open={visibleModalStopBot}
-            handleClose={closeModalStopBot}
-            totalInvest={botStatistics?.totalDeposit}
-          />
-        )}
+        <ModalViewDetailInvest
+          open={visibleModalViewDetail}
+          handleClose={handleCloseModalViewDetail}
+          data={botStatistics?.bot as any}
+        />
         {/* <AppModal
           width={380}
           open={editCapital}

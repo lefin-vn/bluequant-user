@@ -426,6 +426,13 @@
     "email_not_verify_process_completed": "Please verify your email to receive notification when the process is completed.",
     "add_price_before_mint": "Please add the price of alpha before minting.",
     "need_mint_to_trade": "Alpha needs to be minted to trade on the market.",
-    "wait_approval_to_enable": "Must wait for admin approval to be enabled"
+    "wait_approval_to_enable": "Must wait for admin approval to be enabled",
+    "view_detail": "View Detail",
+    "performance_fees": "performance fees",
+    "total_profit": "Total profit current",
+    "statistic_month": "Statistics for current month",
+    "bot_is_preparing": "Bot is preparing, please wait a few minutes\r",
+    "dob": "Date of birth",
+    "Deposit_into_bot": "Deposit USDT Into The Bot"
   }
 }

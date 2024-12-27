@@ -3,7 +3,6 @@ import { NavigationLink } from '@/components/NavigationLink';
 import { CustomTooltip } from '@/components/card/AlphaCard/CustomTooltip';
 import { ModalDepositBot } from '@/components/modal/ModalDepositBot';
 import { ModalRunBot } from '@/components/modal/ModalRunBot';
-import { ModalStopBot } from '@/components/modal/ModalStopBot';
 import { StickyTableCell } from '@/components/table/StickyTableCell';
 import { BotUserStatistic } from '@/dto/bot-dto/bot-dto';
 import { useInvestmentAction } from '@/hooks/user-investment-action';
@@ -32,6 +31,7 @@ import {
   TitleTableCell,
 } from '../styles/user-investment-table-style';
 import { RenderStatusContent } from './UserInvestmentStatusContent';
+import { ModalViewDetailInvest } from '@/components/modal/ModalViewDetailInvest';
 
 export function UserInvestmentTable({
   data,
@@ -47,11 +47,12 @@ export function UserInvestmentTable({
     handleCloseModalDepositBot,
     visibleModalRunBot,
     closeModalRunBot,
-    visibleModalStopBot,
-    closeModalStopBot,
     handleUpdateStatus,
+    visibleModalViewDetail,
+    handleCloseModalViewDetail,
     openInvestMore,
     botStatistics,
+    openViewDetail,
   } = useInvestmentAction();
 
   return (
@@ -86,8 +87,8 @@ export function UserInvestmentTable({
               </TableHead>
               <TableBody>
                 {React.Children.toArray(
-                  data.map((row) => {
-                    const profit = Number((row as any)?.statistic?.profit);
+                  data.map((row, index) => {
+                    const profit = Number((row as any)?.tradeInfo?.profit);
                     return (
                       <TableRow>
                         <StickyTableCell>
@@ -180,6 +181,7 @@ export function UserInvestmentTable({
                                 onUpdateStatus={(value) =>
                                   handleUpdateStatus(row, value)
                                 }
+                                openViewDetail={() => openViewDetail(row)}
                                 t={t}
                               />
                             </Stack>
@@ -209,14 +211,11 @@ export function UserInvestmentTable({
         bot={botStatistics?.bot as any}
         totalInvest={botStatistics?.totalDeposit}
       />
-      {visibleModalStopBot && (
-        <ModalStopBot
-          bot={botStatistics?.bot as any}
-          open={visibleModalStopBot}
-          handleClose={closeModalStopBot}
-          totalInvest={botStatistics?.totalDeposit}
-        />
-      )}
+      <ModalViewDetailInvest
+        open={visibleModalViewDetail}
+        handleClose={handleCloseModalViewDetail}
+        data={botStatistics?.bot as any}
+      />
     </Box>
   );
 }

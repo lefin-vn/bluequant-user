@@ -221,7 +221,7 @@ export function ModalBuyAlpha({
           left: 0,
         }}
       ></Box>
-      <AppModal open={open} onClose={handleClose}>
+      <AppModal open={open} onClose={handleClose} sx={{ padding: '20px 6px' }}>
         <Box className='main-modal-content'>
           {!!statusProcess ? (
             <Stack
