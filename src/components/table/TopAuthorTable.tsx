@@ -119,30 +119,39 @@ export function TopAuthorTable({
               className={renderClassSortAble(ITopAuthorField.botAum)}
               onClick={changeOrder(ITopAuthorField.botAum)}
             >
-              {`${t('bot_aum')}(USDT)`}
+              {`${t('bot_aum')}`}
             </TableCell>
             <TableCell
               align={alginNumber}
               className={renderClassSortAble(ITopAuthorField.alphaAum)}
               onClick={changeOrder(ITopAuthorField.alphaAum)}
             >
-              {`${t('alpha_aum')}(USDT)`}
+              {`${t('alpha_aum')}`}
+            </TableCell>
+            <TableCell
+              align={alginNumber}
+              className={renderClassSortAble(ITopAuthorField.alphaGeneratedFee)}
+              onClick={changeOrder(ITopAuthorField.alphaGeneratedFee)}
+            >
+              {`${t('alpha_generated_fess')}`}
             </TableCell>
             <TableCell
               align={alginNumber}
               className={renderClassSortAble(
-                ITopAuthorField.cumulativeGeneratedFee
+                ITopAuthorField.alphaAnnualizedReturn
               )}
-              onClick={changeOrder(ITopAuthorField.cumulativeGeneratedFee)}
+              onClick={changeOrder(ITopAuthorField.alphaAnnualizedReturn)}
             >
-              {`${t('generated_fees')}(USDT)`}
+              {`${t('alpha_returns')}`}
             </TableCell>
             <TableCell
               align={alginNumber}
-              className={renderClassSortAble(ITopAuthorField.cumulativeReturn)}
-              onClick={changeOrder(ITopAuthorField.cumulativeReturn)}
+              className={renderClassSortAble(
+                ITopAuthorField.botAnnualizedReturn
+              )}
+              onClick={changeOrder(ITopAuthorField.botAnnualizedReturn)}
             >
-              {`${t('returns')}(%)`}
+              {`${t('bot_returns')}`}
             </TableCell>
           </TableRow>
         </TableHeadTopAuthor>
@@ -174,11 +183,16 @@ export function TopAuthorTable({
                   </Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  <Typography>{`${FormatUtil.formatCurrency(row.cumulativeGeneratedFee, 0)} USDT`}</Typography>
+                  <Typography>{`${FormatUtil.formatCurrency(row.alphaGeneratedFee, 0)} USDT`}</Typography>
                 </TableCell>
                 <TableCell align={alginNumber}>
                   <Typography>
-                    {`${FormatUtil.formatPercentage(row.cumulativeReturn, 0)} %`}
+                    {`${FormatUtil.formatPercentage(row.alphaAnnualizedReturn, 0)} %`}
+                  </Typography>
+                </TableCell>
+                <TableCell align={alginNumber}>
+                  <Typography>
+                    {`${FormatUtil.formatPercentage(row.botAnnualizedReturn, 0)} %`}
                   </Typography>
                 </TableCell>
               </TableRow>

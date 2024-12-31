@@ -108,6 +108,11 @@ export interface UserStatisticDto extends AbstractTimeEntityDto {
   withdrawAmount?: number;
   userId: number;
   user?: UserDto;
+  botAum: number;
+  alphaAum: number;
+  alphaAnnualizedReturn: number;
+  botAnnualizedReturn: number;
+  alphaGeneratedFee: number;
 }
 
 export interface UserFavoriteDto extends AbstractTimeEntityDto {
@@ -132,4 +137,7 @@ export interface TopAuthorDto extends AbstractTimeEntityDto {
   alphaAum?: number;
   cumulativeReturn?: number;
   cumulativeGeneratedFee?: number;
+  alphaAnnualizedReturn: number;
+  botAnnualizedReturn: number;
+  alphaGeneratedFee: number;
 }

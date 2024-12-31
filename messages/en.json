@@ -113,7 +113,7 @@
     "write_something": "Write something",
     "send": "Send",
     "performance": "Performance",
-    "last_monreturns": "Last month returns",
+    "last_month_returns": "Last month returns",
     "overview": "Overview",
     "statistic": "Statistic",
     "top_bot": "Top Bot",
@@ -433,6 +433,9 @@
     "statistic_month": "Statistics for current month",
     "bot_is_preparing": "Bot is preparing, please wait a few minutes\r",
     "dob": "Date of birth",
-    "Deposit_into_bot": "Deposit USDT Into The Bot"
+    "Deposit_into_bot": "Deposit USDT Into The Bot",
+    "alpha_generated_fess": "Alpha Generated Fees",
+    "alpha_returns": "Alpha Returns",
+    "bot_returns": "Bot Returns"
   }
 }

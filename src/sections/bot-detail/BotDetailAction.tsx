@@ -220,14 +220,12 @@ export function BotDetailAction({
     return null;
   }
 
-  if (bot.approveStatus === IAppStatus.APPROVED && isBotWaitingComposition) {
-    return <AlertTextAndLoading text={t('alert_wait_bot_composition')} />;
-  }
-
-  if (!bot.posPath) {
+  if (
+    !bot.posPath ||
+    (bot.approveStatus === IAppStatus.APPROVED && isBotWaitingComposition)
+  ) {
     return <AlertTextAndLoading text={t('bot_is_preparing')} />;
   }
-
   return (
     <CardWhiteShadow>
       {renderBotAction()}

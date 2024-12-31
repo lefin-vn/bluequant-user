@@ -1,5 +1,6 @@
 import { AppModal } from '@/components/modal/AppModal';
 import {
+  Avatar,
   Backdrop,
   Box,
   Checkbox,
@@ -29,6 +30,8 @@ import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import { useContext, useState } from 'react';
 import { toast } from 'react-toastify';
 import { NavigationLink } from '../NavigationLink';
+import { GenerateUtil } from '@/utils/generate';
+import Constants from '@/utils/constant';
 
 const LabelAmount = styled(Stack)(({ theme }) => ({
   fontSize: 14,
@@ -147,11 +150,31 @@ export function ModalRunBot({
       </Typography>
       <ValidateApiKey />
       <Stack justifyContent='space-between' flexDirection='column'>
-        <BoxBotName>
-          <LabelBotName>
-            <b>{bot?.name}</b>
-          </LabelBotName>
-        </BoxBotName>
+        <Typography
+          id='title'
+          variant='h5'
+          component='h1'
+          style={{ textAlign: 'center' }}
+        >
+          <BoxBotName>
+            <Stack alignItems='center' spacing={2}>
+              <Avatar
+                src={
+                  GenerateUtil.url(bot?.avatar) || Constants.defaultAlphaImage
+                }
+                sx={{
+                  width: 38,
+                  height: 38,
+                }}
+                alt='robot avatar'
+              />
+
+              <LabelBotName>
+                <b>{GenerateUtil.generateBotName(bot)}</b>
+              </LabelBotName>
+            </Stack>
+          </BoxBotName>
+        </Typography>
         <LabelAmount>
           <LabelThere>{`${t('total_invest')}`}:</LabelThere>
           <Typography
