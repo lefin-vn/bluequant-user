@@ -45,7 +45,7 @@ export enum IUserPageTab {
 export enum ITopAuthorField {
   botAum = 'botAum',
   alphaAum = 'alphaAum',
-  cumulativeReturn = 'cumulativeReturn',
+  annualizedReturn = 'annualizedReturn',
   cumulativeGeneratedFee = 'cumulativeGeneratedFee',
   alphaGeneratedFee = 'alphaGeneratedFee',
   botAnnualizedReturn = 'botAnnualizedReturn',
@@ -56,7 +56,7 @@ export enum GetUserPStatisticsSort {
   all = 'all',
   botAum = 'userStatistic.botAum',
   alphaAum = 'userStatistic.alphaAum',
-  topReturns = 'userStatistic.cumulativeReturn',
+  topReturns = 'userStatistic.annualizedReturn',
   topGeneratedFee = 'userStatistic.cumulativeGeneratedFee',
 }
 

@@ -1,41 +1,33 @@
 'use client';
 
+import { BtnTime } from '@/components/button/BtnTime';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { BarChart } from '@/components/chart/BarChart';
+import { LoadingChart } from '@/components/chart/loadingChart';
 import { AppGrid } from '@/components/Grid';
-import { feesAlphaDetailData } from '@/data/alpha-detail-data';
-import { FeeChartInterface } from '@/dto/chart';
-import { ChartUtils } from '@/utils/chart';
-import { StorageUtils } from '@/utils/storage';
-import { Box, Typography, useMediaQuery } from '@mui/material';
+import { ServerSideContext } from '@/context/ServerSideContext';
+import { useFetchChartData } from '@/hooks/fetch/use-fetch-chart-data';
+import { alphaRequest } from '@/request/alpha.request';
+import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
-import { ITime } from '@/dto/storage-dto/storage.enum';
-import { BtnTime } from '@/components/button/BtnTime';
+import { useContext } from 'react';
 
 export function AlphaDetailFeesChart() {
   const t = useTranslations('index');
 
-  const originalChartData = StorageUtils.CSVContentToJSON(
-    feesAlphaDetailData
-  ) as FeeChartInterface[];
-  const oXAxisData = originalChartData.map((item) => item.timestamp);
-  const oYAxisData = originalChartData.map((item) =>
-    item.generated_fees.replace('-', '')
-  );
+  const { alpha } = useContext(ServerSideContext);
 
-  const [xData, setXData] = useState<string[]>(oXAxisData.slice(-7));
-  const [yData, setYData] = useState<string[]>(oYAxisData.slice(-7));
-
-  const updateChartData = (cTime: ITime) => {
-    const chartData = ChartUtils.getChartData(cTime, oXAxisData, oYAxisData);
-    setXData(chartData.xAxisData);
-    setYData(chartData.yAxisData);
-  };
+  const { isLoading, chartDataConvert, updateChartData } = useFetchChartData({
+    entityId: alpha?.id,
+    apiFunction: alphaRequest.getFeeHistories,
+    oyKey: 'fee',
+  });
 
   const FeePrice = 0;
   return (
     <CardWhiteShadow sx={{ mt: 2 }}>
+      <LoadingChart isLoading={isLoading} />
+
       <AppGrid container>
         <AppGrid
           xs={0.6}
@@ -66,7 +58,12 @@ export function AlphaDetailFeesChart() {
           '& .apexcharts-toolbar': { display: 'none !important' },
         }}
       >
-        <BarChart xAxisData={[]} yAxisData={[]} isShowNoData isMmmDd />
+        <BarChart
+          xAxisData={chartDataConvert?.xAxisData || []}
+          yAxisData={chartDataConvert?.yAxisData || []}
+          isShowNoData
+          isMmmDd
+        />
       </Box>
     </CardWhiteShadow>
   );

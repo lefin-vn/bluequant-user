@@ -55,7 +55,7 @@ export interface AlphaStatisticDto extends AbstractTimeEntityDto {
   aumOneMonth?: number;
   alphaId?: number;
   creator?: UserDto;
-  cumulativeReturn?: number;
+  annualizedReturn?: number;
   cumulativeGeneratedFee?: number;
   correlation?: number;
 }

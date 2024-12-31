@@ -6,7 +6,7 @@ import { LineChart } from '@/components/chart/LineChart';
 import { LoadingChart } from '@/components/chart/loadingChart';
 import { AppGrid } from '@/components/Grid';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
-import { useFetchChartAumData } from '@/hooks/fetch/use-fetch-chart-aum-data';
+import { useFetchChartData } from '@/hooks/fetch/use-fetch-chart-data';
 import { botRequest } from '@/request/bot.request';
 import { ChartUtils } from '@/utils/chart';
 import { Box, Typography } from '@mui/material';
@@ -19,13 +19,11 @@ type Props = {
 export function BotDetailAumChart({ bot }: Props) {
   const t = useTranslations('index');
 
-  const { isLoading, chartDataConvert, updateChartData } = useFetchChartAumData(
-    {
-      entityId: bot.id,
-      apiFunction: botRequest.getAumHistories,
-      dob: bot?.dob as any,
-    }
-  );
+  const { isLoading, chartDataConvert, updateChartData } = useFetchChartData({
+    entityId: bot.id,
+    apiFunction: botRequest.getAumHistories,
+    dob: bot?.dob as any,
+  });
 
   return (
     <CardWhiteShadow sx={{ mt: 2, position: 'relative' }}>

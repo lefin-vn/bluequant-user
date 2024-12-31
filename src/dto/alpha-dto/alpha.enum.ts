@@ -1,6 +1,6 @@
 export enum AlphaSort {
   all = 'all',
-  topReturns = 'alphaStatistic.cumulativeReturn',
+  topReturns = 'alphaStatistic.annualizedReturn',
   topAum = 'alphaStatistic.aum',
   topPrice = 'price',
   topGeneratedFee = 'alphaStatistic.cumulativeGeneratedFee',

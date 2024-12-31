@@ -6,7 +6,7 @@ import { CardWhiteShadow } from '@/components/card/Card';
 import { LineChart } from '@/components/chart/LineChart';
 import { LoadingChart } from '@/components/chart/loadingChart';
 import { ServerSideContext } from '@/context/ServerSideContext';
-import { useFetchChartAumData } from '@/hooks/fetch/use-fetch-chart-aum-data';
+import { useFetchChartData } from '@/hooks/fetch/use-fetch-chart-data';
 import { alphaRequest } from '@/request/alpha.request';
 import { ChartUtils } from '@/utils/chart';
 import { Box, Typography } from '@mui/material';
@@ -17,13 +17,11 @@ export function AlphaDetailAumChart() {
   const t = useTranslations('index');
 
   const { alpha } = useContext(ServerSideContext);
-  const { isLoading, chartDataConvert, updateChartData } = useFetchChartAumData(
-    {
-      entityId: alpha?.id,
-      apiFunction: alphaRequest.getAumHistories,
-      dob: alpha?.dob as any,
-    }
-  );
+  const { isLoading, chartDataConvert, updateChartData } = useFetchChartData({
+    entityId: alpha?.id,
+    apiFunction: alphaRequest.getAumHistories,
+    dob: alpha?.dob as any,
+  });
 
   const AumPrice = chartDataConvert?.xAxisData.length > 0 ? 0 : 0;
 
