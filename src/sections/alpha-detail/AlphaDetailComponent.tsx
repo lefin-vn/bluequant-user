@@ -41,7 +41,7 @@ export function AlphaDetailComponent({
   isNotOwned?: boolean;
 }) {
   const t = useTranslations('index');
-  useFetchAlphaList({ take: 8 });
+  // useFetchAlphaList({ take: 8 });
   const { myProfile } = useAppSelector(getUserSlice);
   const { alpha } = useContext(ServerSideContext);
 

@@ -47,6 +47,9 @@ export enum ITopAuthorField {
   alphaAum = 'alphaAum',
   cumulativeReturn = 'cumulativeReturn',
   cumulativeGeneratedFee = 'cumulativeGeneratedFee',
+  alphaGeneratedFee = 'alphaGeneratedFee',
+  botAnnualizedReturn = 'botAnnualizedReturn',
+  alphaAnnualizedReturn = 'alphaAnnualizedReturn',
 }
 
 export enum GetUserPStatisticsSort {
