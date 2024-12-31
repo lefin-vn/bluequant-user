@@ -100,10 +100,6 @@ export interface UserStatisticDto extends AbstractTimeEntityDto {
   ddOneMonth?: number;
   ddThreeMonth?: number;
   ddOneYear?: number;
-  aum?: number;
-  aumOneMonth?: number;
-  cumulativeReturn?: number;
-  cumulativeGeneratedFee?: number;
   depositAmount?: number;
   withdrawAmount?: number;
   userId: number;
@@ -127,17 +123,4 @@ export interface UserFavoriteDto extends AbstractTimeEntityDto {
   alphaIds?: number[];
 
   botIds?: number[];
-}
-
-export interface TopAuthorDto extends AbstractTimeEntityDto {
-  id?: number;
-  userId?: number;
-  user?: UserDto;
-  botAum?: number;
-  alphaAum?: number;
-  cumulativeReturn?: number;
-  cumulativeGeneratedFee?: number;
-  alphaAnnualizedReturn: number;
-  botAnnualizedReturn: number;
-  alphaGeneratedFee: number;
 }

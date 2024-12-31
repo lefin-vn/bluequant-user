@@ -5,9 +5,10 @@ import { GenerateUtil } from '@/utils/generate';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 
-export const useFetchChartAumData = ({
+export const useFetchChartData = ({
   entityId,
   apiFunction,
+  oyKey = 'aum',
   dob = undefined,
 }) => {
   const [chartData, setChartData] = useState<any>([]);
@@ -16,7 +17,7 @@ export const useFetchChartAumData = ({
 
   const extractChartData = (data, iTime) => {
     const oXAxisData = data?.map((item) => item?.timestamp);
-    const oYAxisData = data?.map((item) => item?.aum);
+    const oYAxisData = data?.map((item) => item?.[oyKey]);
     const chartData = ChartUtils.getChartData(
       iTime,
       oXAxisData,

@@ -14,7 +14,7 @@ import { CustomTooltip } from '@/components/card/AlphaCard/CustomTooltip';
 export function ProfileStatisticShare() {
   const t = useTranslations('index');
   const { statistic } = useAppSelector(getUserSlice);
-
+  const aum = 1;
   return (
     <CardWhiteShadow>
       <Stack

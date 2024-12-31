@@ -4,7 +4,6 @@ import { FormatUtil } from '@/utils/format';
 import { Grid, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { StyleBoxStatistic } from './style';
-import { ValueDirectionChartShare } from '@/common/value-direction/ValueDirectionChart';
 
 export const AuthorCardStatistic = ({
   userStatistic,
@@ -12,7 +11,7 @@ export const AuthorCardStatistic = ({
   userStatistic?: UserStatisticDto;
 }) => {
   const t = useTranslations('index');
-  const aum = FormatUtil.formatCurrency(userStatistic?.aum, 0);
+  const aum = 1;
 
   return (
     <StyleBoxStatistic
@@ -24,7 +23,7 @@ export const AuthorCardStatistic = ({
         <AppTooltip title={`${aum} USDT`} className='primary' arrow>
           <Stack direction='row' justifyContent='center'>
             <Typography className='token ellipsis' sx={{ cursor: 'pointer' }}>
-              {`${FormatUtil.formatShortCurrency(userStatistic?.aum, 0, 2)}`}
+              {`${FormatUtil.formatShortCurrency(aum, 0, 2)}`}
             </Typography>
           </Stack>
         </AppTooltip>

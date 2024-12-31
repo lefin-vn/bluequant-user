@@ -8,7 +8,7 @@ import { LineChart } from '@/components/chart/LineChart';
 import { LoadingChart } from '@/components/chart/loadingChart';
 import { statisticData } from '@/data/profile-overview-data';
 import { UserDto } from '@/dto/user-dto/user-dto';
-import { useFetchChartAumData } from '@/hooks/fetch/use-fetch-chart-aum-data';
+import { useFetchChartData } from '@/hooks/fetch/use-fetch-chart-data';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import { userRequest } from '@/request/user.request';
@@ -28,12 +28,10 @@ export function ProfileAUMChartStatistic({
   const t = useTranslations('index');
   const { statistic } = useAppSelector(getUserSlice);
 
-  const { isLoading, chartDataConvert, updateChartData } = useFetchChartAumData(
-    {
-      entityId: userInfo.id,
-      apiFunction: userRequest.getAumHistories,
-    }
-  );
+  const { isLoading, chartDataConvert, updateChartData } = useFetchChartData({
+    entityId: userInfo.id,
+    apiFunction: userRequest.getAumHistories,
+  });
 
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
@@ -71,15 +69,15 @@ export function ProfileAUMChartStatistic({
         </AppGrid>
         <AppGrid justifyContent='space-between' container rowGap={3}>
           <AppGrid xs={12} sm={6}>
-            <Stack direction='column'>
+            {/* <Stack direction='column'>
               <Typography variant={'body' as any}>{t('total_aum')}</Typography>
               <Typography
                 variant={'h4' as any}
-              >{`${FormatUtil.formatCurrency(statistic?.aum, 0)} USDT`}</Typography>
+              >{`${FormatUtil.formatCurrency(statistic?.alphaAum, 0)} USDT`}</Typography>
               <ValueDirectionMonthLabelShare
                 percentage={statisticData?.pMonthAum}
               />
-            </Stack>
+            </Stack> */}
           </AppGrid>
           <AppGrid xs={12} sm={6}>
             <Stack direction='column'>

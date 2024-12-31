@@ -1,9 +1,5 @@
 import { ErrorAction, PageDto } from '@/dto/common.dto';
-import {
-  TopAuthorDto,
-  UserDto,
-  UserStatisticDto,
-} from '@/dto/user-dto/user-dto';
+import { UserDto, UserStatisticDto } from '@/dto/user-dto/user-dto';
 import { createSlice } from '@reduxjs/toolkit';
 import {
   GetAuthorListStart,
@@ -22,7 +18,7 @@ export type IUserSlice = {
   errorMessage?: string;
   updateSuccess?: boolean;
   authorList?: PageDto<UserDto>;
-  topAuthorList?: PageDto<TopAuthorDto>;
+  topAuthorList?: PageDto<UserStatisticDto>;
   loadingAuthorList?: boolean;
   loadingTopAuthorList?: boolean;
   paramsGetAuthorList?: any;
@@ -88,7 +84,7 @@ const userSlice = createSlice({
     },
     getTopAuthorListSuccess: (
       state: IUserSlice,
-      { payload }: { payload: PageDto<TopAuthorDto> }
+      { payload }: { payload: PageDto<UserStatisticDto> }
     ) => {
       state.topAuthorList = payload;
       state.loadingTopAuthorList = false;
