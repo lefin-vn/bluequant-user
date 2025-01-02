@@ -196,26 +196,26 @@ export function PnlChartTradingComponent({
             const yAxisData = series[seriesIndex][dataPointIndex];
 
             return renderToString(
-              <div style={{ padding: 16, fontSize: 12, width: 176 }}>
-                <div
+              <div style={{ padding: 16, fontSize: 12 }}>
+                {/* <div
                   style={{
                     display: 'flex',
                     justifyContent: 'space-between',
                   }}
-                >
-                  <div>
-                    {FormatUtil.formatDate(
-                      xAxisData[xAxisIndex - 1],
-                      Constants.formatDdMmmYyy
-                    )}
-                  </div>
-                  <div>
+                > */}
+                <div>
+                  {FormatUtil.formatDate(
+                    xAxisData[xAxisIndex - 1],
+                    Constants.formatDdMmmYyy
+                  )}
+                </div>
+                {/* <div>
                     {FormatUtil.formatDate(
                       xAxisData[xAxisIndex - 1],
                       Constants.formatOnlyTime
                     )}
-                  </div>
-                </div>
+                  </div> */}
+                {/* </div> */}
                 <div
                   style={{
                     display: 'flex',

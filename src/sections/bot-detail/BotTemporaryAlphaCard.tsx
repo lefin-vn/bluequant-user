@@ -4,6 +4,7 @@ import { AlphaBodyStatisticInfo } from '@/components/card/AlphaCard/AlphaBodySta
 import { AlphaTopInfo } from '@/components/card/AlphaCard/AlphaTopInfo';
 import { BottomStatus } from '@/components/card/AlphaCard/BottomStatus';
 import { IAlphaCardProps } from '@/components/card/AlphaCard/interface';
+import { MainNavigation } from '@/components/card/AlphaCard/style';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { AlphaPnlChart } from '@/components/chart/AlphaPnlChart';
 import { getUserSlice } from '@/redux/slices/user-slice';
@@ -62,12 +63,14 @@ export function BotTemporaryAlphaCardComponent({
   }, [structureVal]);
   return (
     <StyleAlphaCard className='alpha-card cm-hv-card'>
-      <AlphaTopInfo
-        alpha={alpha}
-        myProfile={myProfile}
-        unCheckedRed={unCheckedRed}
-        enableFollowHeart={enableFollowHeart}
-      />
+      <MainNavigation href={`/alpha/${alpha?.slug}_${alpha?.id}`}>
+        <AlphaTopInfo
+          alpha={alpha}
+          myProfile={myProfile}
+          unCheckedRed={unCheckedRed}
+          enableFollowHeart={enableFollowHeart}
+        />
+      </MainNavigation>
       <AlphaBodyStatisticInfo
         isRedMode={isRedMode}
         alphaStatistic={alphaStatistic}
