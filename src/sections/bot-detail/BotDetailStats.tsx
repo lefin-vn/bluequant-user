@@ -3,6 +3,7 @@
 import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 import { botStatistic } from '@/data/bot-detail-data';
+import { FormatUtil } from '@/utils/format';
 import { Box, SxProps, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -128,7 +129,7 @@ export function BotDetailStats() {
         <AppGrid xs={6}>
           <Typography
             sx={{ textAlign: 'end', fontWeight: 600 }}
-          >{`${botStatistic[rangeStats].return}%`}</Typography>
+          >{`${FormatUtil.formatPercentage(botStatistic[rangeStats].return)}%`}</Typography>
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
@@ -138,7 +139,7 @@ export function BotDetailStats() {
         <AppGrid xs={6}>
           <Typography
             sx={{ textAlign: 'end', fontWeight: 600 }}
-          >{`${botStatistic[rangeStats].sharpe}%`}</Typography>
+          >{`${FormatUtil.formatPercentage(botStatistic[rangeStats].sharpe)}%`}</Typography>
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
@@ -148,7 +149,7 @@ export function BotDetailStats() {
         <AppGrid xs={6}>
           <Typography
             sx={{ textAlign: 'end', fontWeight: 600 }}
-          >{`${botStatistic[rangeStats].turnover}%`}</Typography>
+          >{`${FormatUtil.formatPercentage(botStatistic[rangeStats].turnover)}%`}</Typography>
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
@@ -158,7 +159,7 @@ export function BotDetailStats() {
         <AppGrid xs={6}>
           <Typography
             sx={{ textAlign: 'end', fontWeight: 600 }}
-          >{`${botStatistic[rangeStats].dd}%`}</Typography>
+          >{`${FormatUtil.formatPercentage(botStatistic[rangeStats].dd)}%`}</Typography>
         </AppGrid>
       </AppGrid>
     </CardWhiteShadow>

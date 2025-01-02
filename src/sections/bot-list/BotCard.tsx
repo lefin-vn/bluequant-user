@@ -33,6 +33,7 @@ import { AppGrid } from '../../components/Grid';
 import { BotPnlChart } from '../../components/chart/BotPnlChart';
 import { IThemeCustom } from '../theme/theme';
 import { IconFavoriteBot } from './IconFarvoiteBot';
+import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
 
 const StyleBotCard = styled(CardWhiteShadow)(({ theme }) => ({
   height: '100%',
@@ -161,12 +162,10 @@ export function BotCard({
             flexDirection={'column'}
             display={'flex'}
           >
-            <BotValueTypography
-              className={isRedMode ? 'red' : 'green'}
-              component='div'
-            >
-              {`${FormatUtil.formatPercentage(botStatistic?.rOneYear)} %`}
-            </BotValueTypography>
+            <PercentageChangeDisplay
+              percentage={botStatistic?.rOneYear as number}
+              variant='h6'
+            />
             <BotValueDesTypography component='label'>
               {t('monthly_returns')}
             </BotValueDesTypography>
@@ -196,7 +195,9 @@ export function BotCard({
           <AppGrid mb={2} container>
             <AppGrid xs={6}>
               <Box>
-                <Typography sx={{ fontWeight: 400, fontSize: '12px' }}>
+                <Typography
+                  sx={{ fontWeight: 400, fontSize: '12px', color: 'black' }}
+                >
                   {t('status')}
                 </Typography>
                 <Chip
@@ -232,6 +233,7 @@ export function BotCard({
                     fontWeight: 400,
                     fontSize: '12px',
                     marginBottom: '2px',
+                    color: 'black',
                   }}
                 >
                   {FormatUtil.capitalizeFirstLetter(t('push_for_sale'))}

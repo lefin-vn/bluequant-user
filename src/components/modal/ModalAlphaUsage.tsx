@@ -111,7 +111,7 @@ export const AlphaUsageModal = ({
                       fontWeight: '600',
                     }}
                   >
-                    {`${row.value}%`}
+                    {`${FormatUtil.formatPercentage(row.value)}%`}
                   </Typography>
                 </TableCell>
               </TableRow>

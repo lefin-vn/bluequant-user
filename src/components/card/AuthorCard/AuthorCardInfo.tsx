@@ -14,7 +14,7 @@ export const AuthorCardInfo = ({
 
   return (
     <Stack flexDirection='column' justifyContent='center' alignItems='center'>
-      <Typography variant={'body2' as any}>
+      <Typography variant={'body2' as any} color='black' className='hover'>
         {t('favorites_val', {
           value: userFavorite?.followerIds?.length || 0,
         })}

@@ -82,7 +82,7 @@ export const StyleBoxStatistic = styled(Grid)(() => ({
 }));
 
 export const StyleCardActions = styled(CardActions)(({ theme }) => ({
-  padding: '24px 16px 0',
+  padding: '10px 16px 0',
   display: 'flex',
   justifyContent: 'center',
 }));

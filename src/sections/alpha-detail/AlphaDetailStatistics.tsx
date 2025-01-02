@@ -236,7 +236,7 @@ export function AlphaDetailStatistics() {
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ textAlign: 'end', fontWeight: 600 }}>
-            {`${alphaStatistic?.correlation || 0}%`}
+            {`${FormatUtil.formatPercentage(alphaStatistic?.correlation) || 0}%`}
           </Typography>
         </AppGrid>
       </AppGrid>

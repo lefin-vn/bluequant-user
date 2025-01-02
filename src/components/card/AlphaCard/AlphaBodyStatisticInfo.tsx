@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { AlphaValueDesText, AlphaValueText } from './style';
 import { Stack } from '@mui/material';
 import { AppTooltip } from '@/components/tooltip/AppTooltip';
+import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
 
 export const AlphaBodyStatisticInfo = ({
   alphaStatistic,
@@ -17,9 +18,10 @@ export const AlphaBodyStatisticInfo = ({
   return (
     <AppGrid mt={2} mb={1} container>
       <AppGrid xs={6}>
-        <AlphaValueText className={isRedMode ? 'red' : 'green'} component='div'>
-          {`${FormatUtil.formatPercentage(alphaStatistic?.rOneYear)} %`}
-        </AlphaValueText>
+        <PercentageChangeDisplay
+          percentage={alphaStatistic?.rOneYear as number}
+          variant='h6'
+        />
         <AlphaValueDesText component='label'>
           {t('monthly_returns')}
         </AlphaValueDesText>

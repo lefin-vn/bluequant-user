@@ -101,7 +101,7 @@ export function ProfileStatisticShare() {
             </AppGrid>
             <AppGrid xs={6} textAlign='end'>
               <Typography sx={{ textAlign: 'end', fontWeight: 600 }}>
-                {`${statistic?.rOneMonth || 0}%`}
+                {`${FormatUtil.formatPercentage(statistic?.rOneMonth) || 0}%`}
               </Typography>
             </AppGrid>
 
@@ -116,7 +116,7 @@ export function ProfileStatisticShare() {
             </AppGrid>
             <AppGrid xs={6} textAlign='end'>
               <Typography sx={{ textAlign: 'end', fontWeight: 600 }}>
-                {`${statistic?.alphaAnnualizedReturn || 0}%`}
+                {`${FormatUtil.formatPercentage(statistic?.alphaAnnualizedReturn) || 0}%`}
               </Typography>
             </AppGrid>
             <AppGrid xs={6}>
@@ -130,7 +130,7 @@ export function ProfileStatisticShare() {
             </AppGrid>
             <AppGrid xs={6} textAlign='end'>
               <Typography sx={{ textAlign: 'end', fontWeight: 600 }}>
-                {`${statistic?.botAnnualizedReturn || 0}%`}
+                {`${FormatUtil.formatPercentage(statistic?.botAnnualizedReturn) || 0}%`}
               </Typography>
             </AppGrid>
           </AppGrid>

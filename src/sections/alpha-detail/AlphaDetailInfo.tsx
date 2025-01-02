@@ -456,7 +456,7 @@ export function AlphaDetailInfo() {
               </Typography>
               <Typography
                 variant={'title1Semi' as any}
-              >{`${alphaStatistic?.rSinceDOB}%`}</Typography>
+              >{`${FormatUtil.formatPercentage(alphaStatistic?.rSinceDOB)}%`}</Typography>
               {!!alphaStatistic?.rOneMonth && alphaStatistic.rOneMonth >= 0 && (
                 <Stack alignItems='center' spacing={0.5}>
                   <ArrowUpwardIcon sx={{ color: '#0F8A6F' }} fontSize='small' />
