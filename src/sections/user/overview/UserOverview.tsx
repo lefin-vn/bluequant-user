@@ -13,6 +13,7 @@ import { useEffect } from 'react';
 import { ProfileStatisticShare } from '../../../common/profile/ProfilePerformance';
 import { UserOverviewTopAlpha } from './UserOverviewTopAlpha';
 import { UserOverviewTopBot } from './UserOverviewTopBot';
+import { ProfileAlphaAumChart } from '@/common/profile/ProfileAlphaAumChart';
 
 type UserOverviewProps = {
   isMyProfile?: boolean;
@@ -47,7 +48,8 @@ export const UserOverview = ({
         </AppGrid>
         <AppGrid xs={12} sm={8}>
           <Stack direction='column' spacing={1}>
-            <ProfileAUMChartStatistic userInfo={userInfo} />
+            {/* <ProfileAUMChartStatistic userInfo={userInfo} /> */}
+            <ProfileAlphaAumChart userInfo={userInfo} />
             <UserOverviewTopBot isMyProfile={isMyProfile} />
             <UserOverviewTopAlpha />
           </Stack>
