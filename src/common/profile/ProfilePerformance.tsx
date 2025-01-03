@@ -10,6 +10,7 @@ import { Stack } from '@mui/system';
 import { useTranslations } from 'next-intl';
 import { ReturnDirectionShare } from './ReturnDirection';
 import { CustomTooltip } from '@/components/card/AlphaCard/CustomTooltip';
+import { PercentageChangeDisplay } from '../PercentageChangeDisplay';
 
 export function ProfileStatisticShare() {
   const t = useTranslations('index');
@@ -100,11 +101,11 @@ export function ProfileStatisticShare() {
               </Typography>
             </AppGrid>
             <AppGrid xs={6} textAlign='end'>
-              <Typography sx={{ textAlign: 'end', fontWeight: 600 }}>
-                {`${FormatUtil.formatPercentage(statistic?.rOneMonth) || 0}%`}
-              </Typography>
+              <PercentageChangeDisplay
+                percentage={statistic?.rOneMonth as number}
+                variant='h7'
+              />
             </AppGrid>
-
             <AppGrid xs={6}>
               <Typography
                 sx={{ color: '#6F767E' }}
@@ -115,9 +116,10 @@ export function ProfileStatisticShare() {
               </Typography>
             </AppGrid>
             <AppGrid xs={6} textAlign='end'>
-              <Typography sx={{ textAlign: 'end', fontWeight: 600 }}>
-                {`${FormatUtil.formatPercentage(statistic?.alphaAnnualizedReturn) || 0}%`}
-              </Typography>
+              <PercentageChangeDisplay
+                percentage={statistic?.alphaAnnualizedReturn as number}
+                variant='h7'
+              />
             </AppGrid>
             <AppGrid xs={6}>
               <Typography
@@ -129,9 +131,10 @@ export function ProfileStatisticShare() {
               </Typography>
             </AppGrid>
             <AppGrid xs={6} textAlign='end'>
-              <Typography sx={{ textAlign: 'end', fontWeight: 600 }}>
-                {`${FormatUtil.formatPercentage(statistic?.botAnnualizedReturn) || 0}%`}
-              </Typography>
+              <PercentageChangeDisplay
+                percentage={statistic?.botAnnualizedReturn as number}
+                variant='h7'
+              />
             </AppGrid>
           </AppGrid>
         </Box>

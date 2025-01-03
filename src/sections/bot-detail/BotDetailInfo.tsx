@@ -335,9 +335,7 @@ export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
                 </Typography>
                 {botStatisticData?.aumOneMonth && (
                   <ValueDirectionMonthLabelShare
-                    percentage={FormatUtil.formatPercentage(
-                      bot?.botStatistic?.aumOneMonth
-                    )}
+                    percentage={bot?.botStatistic?.aumOneMonth as number}
                   />
                 )}
               </Stack>
@@ -352,9 +350,7 @@ export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
                 </Typography>
                 {bot?.botStatistic?.rOneMonth && (
                   <ValueDirectionMonthLabelShare
-                    percentage={FormatUtil.formatPercentage(
-                      bot?.botStatistic?.rOneMonth
-                    )}
+                    percentage={bot?.botStatistic?.rOneMonth}
                   />
                 )}
               </Stack>
