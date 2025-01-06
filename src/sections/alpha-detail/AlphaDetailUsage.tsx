@@ -90,7 +90,7 @@ export const AlphaDetailUsage = () => {
                   <TableCell>
                     <Stack alignItems='center' justifyContent='center'>
                       <AppTooltip
-                        title={`${FormatUtil.formatCurrency(row.aum) || 0} USDT`}
+                        title={`${FormatUtil.formatCurrency(row.aum) || '0.00'} USDT`}
                         arrow
                         className='primary'
                       >
@@ -105,9 +105,7 @@ export const AlphaDetailUsage = () => {
                             }}
                             className='ellipsis'
                           >
-                            {row?.aum
-                              ? `${FormatUtil.formatCurrency(row.aum, 0)}`
-                              : 0}
+                            {FormatUtil.formatCurrency(row.aum, '0.00')}
                           </Typography>
                           <span
                             style={{

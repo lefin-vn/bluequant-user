@@ -90,7 +90,7 @@ export const AlphaUsageModal = ({
                       }}
                       className='ellipsis'
                     >
-                      {row?.aum ? `${FormatUtil.formatCurrency(row.aum)}` : 0}
+                      {FormatUtil.formatCurrency(row.aum, '0.00')}
                     </Typography>
                     <span
                       style={{

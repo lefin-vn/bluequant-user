@@ -52,6 +52,9 @@ export const UserTab = ({
               <TabElement label={t('API')} value={IUserPageTab.API} />
             )}
             <TabElement label={t('history')} value={IUserPageTab.HISTORY} />
+            {isMyProfile && (
+              <TabElement label={t('billing')} value={IUserPageTab.BILLING} />
+            )}
           </TabsList>
         </TabContext>
         {/* <SearchContainer>

@@ -40,6 +40,7 @@ export enum IUserPageTab {
   INVESTMENT = 'INVESTMENT',
   API = 'API',
   HISTORY = 'HISTORY',
+  BILLING = 'BILLING',
 }
 
 export enum ITopAuthorField {

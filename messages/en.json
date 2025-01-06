@@ -436,6 +436,12 @@
     "Deposit_into_bot": "Deposit USDT Into The Bot",
     "alpha_generated_fess": "Alpha Generated Fees",
     "alpha_returns": "Alpha Returns",
-    "bot_returns": "Bot Returns"
+    "bot_returns": "Bot Returns",
+    "billing": "Billing",
+    "fee_bot": "Fee bot",
+    "fee_alpha": "Fee alpha",
+    "fee_platform": "Fee platform",
+    "profit": "Profit",
+    "duration": "Duration"
   }
 }

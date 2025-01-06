@@ -21,6 +21,7 @@ import { UserInvestmentMobile } from './investment/UserInvestmentMobile';
 import { UserOverview } from './overview/UserOverview';
 import { UserWallet } from './wallet/UserWallet';
 import { HistoryComponent } from './history/HistoryComponent';
+import { BillingComponent } from './billing/BillingComponent';
 
 export const UserComponent = ({
   userInfo,
@@ -99,6 +100,9 @@ export const UserComponent = ({
           )}
           {tab === IUserPageTab.HISTORY && (
             <HistoryComponent userInfo={userInfo} />
+          )}
+          {tab === IUserPageTab.BILLING && (
+            <BillingComponent userInfo={userInfo} />
           )}
         </UserContent>
       </DefaultLayout>
