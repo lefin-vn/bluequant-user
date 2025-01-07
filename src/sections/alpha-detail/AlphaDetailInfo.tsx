@@ -431,9 +431,12 @@ export function AlphaDetailInfo() {
               <Typography variant={'body' as any}>
                 {t('returns_since_dob')}
               </Typography>
-              <Typography
-                variant={'title1Semi' as any}
-              >{`${FormatUtil.formatPercentage(alphaStatistic?.rSinceDOB)}%`}</Typography>
+              <Typography variant={'title1Semi' as any}>
+                <PercentageChangeDisplay
+                  percentage={alphaStatistic?.rSinceDOB as number}
+                  variant='h7'
+                />
+              </Typography>
 
               {!!alphaStatistic?.rOneMonth && (
                 <ValueDirectionMonthLabelShare

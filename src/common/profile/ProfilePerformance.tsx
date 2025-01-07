@@ -11,6 +11,7 @@ import { useTranslations } from 'next-intl';
 import { ReturnDirectionShare } from './ReturnDirection';
 import { CustomTooltip } from '@/components/card/AlphaCard/CustomTooltip';
 import { PercentageChangeDisplay } from '../PercentageChangeDisplay';
+import { AmountChangeDisplay } from '../AmountChangeDisplay';
 
 export function ProfileStatisticShare() {
   const t = useTranslations('index');
@@ -87,24 +88,12 @@ export function ProfileStatisticShare() {
                   sx={{ textAlign: 'end', fontWeight: 600, cursor: 'pointer' }}
                   className='ellipsis'
                 >
-                  {`${FormatUtil.formatCurrency(statistic?.alphaGeneratedFee, 0)} USDT`}
+                  <AmountChangeDisplay
+                    amount={statistic?.alphaGeneratedFee as number}
+                    variant='h7'
+                  />
                 </Typography>
               </CustomTooltip>
-            </AppGrid>
-            <AppGrid xs={6}>
-              <Typography
-                sx={{ color: '#6F767E' }}
-                variant={'body1Medium' as any}
-                fontSize={15}
-              >
-                {t('last_month_returns')}
-              </Typography>
-            </AppGrid>
-            <AppGrid xs={6} textAlign='end'>
-              <PercentageChangeDisplay
-                percentage={statistic?.rOneMonth as number}
-                variant='h7'
-              />
             </AppGrid>
             <AppGrid xs={6}>
               <Typography
