@@ -1,5 +1,6 @@
 'use client';
 
+import { UserAvatarAddress } from '@/common/user/UserAvatarAddress';
 import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDirectionMonthLabel';
 import { EmailNotificationsAlphaBot } from '@/components/EmailNotificationsAlphaBot';
 import { AppGrid } from '@/components/Grid';
@@ -82,38 +83,17 @@ const BotDetailSvg = ({
 };
 
 const BotCreatorInfo = ({ creator }: { creator: UserDto }) => {
-  const { myProfile } = useAppSelector(getUserSlice);
-
   return (
-    <NavigationLink
-      href={
-        GenerateUtil.isMyProfile(myProfile?.id, creator?.id)
-          ? `/my-profile`
-          : GenerateUtil.genUserUrl(creator)
-      }
-      style={{ textDecoration: 'none', color: 'unset' }}
-    >
-      <Stack alignItems='center'>
-        <Avatar
-          src={GenerateUtil.url(creator?.avatar) || ''}
-          sx={{
-            width: 27,
-            height: 27,
-          }}
-          alt='creator avatar'
-        />
-
-        <Typography
-          variant={'body1Medium' as any}
-          sx={{
-            cursor: 'pointer',
-            marginLeft: '10px',
-          }}
-        >
-          {creator?.name}
-        </Typography>
-      </Stack>
-    </NavigationLink>
+    <UserAvatarAddress
+      evmAddress={creator?.evmAddress}
+      name={creator?.name}
+      userId={creator?.id}
+      avatar={creator?.avatar}
+      sizeAvatar={30}
+      fontSizeName={16}
+      fontSizeAddress={15}
+      fontWeight={400}
+    />
   );
 };
 
