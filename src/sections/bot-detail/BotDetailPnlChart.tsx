@@ -1,6 +1,6 @@
 'use client';
 
-import { ValueDirectionChartShare } from '@/common/value-direction/ValueDirectionChart';
+import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
 import { BtnTime } from '@/components/button/BtnTime';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { PnlChartTrading } from '@/components/chart/PnlChartTrading';
@@ -119,7 +119,7 @@ export const BotDetailPnlChartComponent = ({
         </AppGrid>
       </AppGrid>
       <Box sx={{ mt: isSmDown ? 3 : 4 }}>
-        <ValueDirectionChartShare percentage={botStatisticData.rOneMonth} />
+        <PercentageChangeDisplay percentage={botStatisticData.rOneMonth} />
         <Typography>{t('return_from_30_days')}</Typography>
       </Box>
       <Box

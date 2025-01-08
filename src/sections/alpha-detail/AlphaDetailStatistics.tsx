@@ -1,5 +1,6 @@
 'use client';
 
+import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { CardDarkGrey } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
@@ -194,9 +195,12 @@ export function AlphaDetailStatistics() {
           </Typography>
         </AppGrid>
         <AppGrid xs={6}>
-          <Typography
-            sx={{ textAlign: 'end', fontWeight: 600 }}
-          >{`${FormatUtil.formatPercentage(alphaStatisticByRange[rangeStats].return)}%`}</Typography>
+          <Typography sx={{ textAlign: 'end' }}>
+            <PercentageChangeDisplay
+              variant='h7'
+              percentage={alphaStatisticByRange[rangeStats].return || 0}
+            />
+          </Typography>
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
@@ -204,9 +208,12 @@ export function AlphaDetailStatistics() {
           </Typography>
         </AppGrid>
         <AppGrid xs={6}>
-          <Typography
-            sx={{ textAlign: 'end', fontWeight: 600 }}
-          >{`${FormatUtil.formatPercentage(alphaStatisticByRange[rangeStats].sharpe)}%`}</Typography>
+          <Typography sx={{ textAlign: 'end' }}>
+            <PercentageChangeDisplay
+              variant='h7'
+              percentage={alphaStatisticByRange[rangeStats].sharpe || 0}
+            />
+          </Typography>
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
@@ -214,9 +221,12 @@ export function AlphaDetailStatistics() {
           </Typography>
         </AppGrid>
         <AppGrid xs={6}>
-          <Typography
-            sx={{ textAlign: 'end', fontWeight: 600 }}
-          >{`${FormatUtil.formatPercentage(alphaStatisticByRange[rangeStats].turnover)}%`}</Typography>
+          <Typography sx={{ textAlign: 'end' }}>
+            <PercentageChangeDisplay
+              variant='h7'
+              percentage={alphaStatisticByRange[rangeStats].turnover || 0}
+            />
+          </Typography>
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
@@ -224,9 +234,12 @@ export function AlphaDetailStatistics() {
           </Typography>
         </AppGrid>
         <AppGrid xs={6}>
-          <Typography
-            sx={{ textAlign: 'end', fontWeight: 600 }}
-          >{`${FormatUtil.formatPercentage(alphaStatisticByRange[rangeStats].dd)}%`}</Typography>
+          <Typography sx={{ textAlign: 'end' }}>
+            <PercentageChangeDisplay
+              variant='h7'
+              percentage={alphaStatisticByRange[rangeStats].dd || 0}
+            />
+          </Typography>
         </AppGrid>
 
         <AppGrid xs={6}>
@@ -235,8 +248,11 @@ export function AlphaDetailStatistics() {
           </Typography>
         </AppGrid>
         <AppGrid xs={6}>
-          <Typography sx={{ textAlign: 'end', fontWeight: 600 }}>
-            {`${alphaStatistic?.correlation || 0}%`}
+          <Typography sx={{ textAlign: 'end' }}>
+            <PercentageChangeDisplay
+              variant='h7'
+              percentage={alphaStatistic?.correlation || 0}
+            />
           </Typography>
         </AppGrid>
       </AppGrid>

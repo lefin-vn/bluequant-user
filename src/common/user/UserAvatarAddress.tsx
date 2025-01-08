@@ -15,6 +15,7 @@ export const UserAvatarAddress = ({
   sizeAvatar,
   fontSizeName,
   fontSizeAddress,
+  fontWeight,
 }: {
   evmAddress?: string;
   name?: string;
@@ -24,6 +25,7 @@ export const UserAvatarAddress = ({
   sizeAvatar?: number;
   fontSizeName?: number;
   fontSizeAddress?: number;
+  fontWeight?: number;
 }) => {
   const { myProfile } = useAppSelector(getUserSlice);
   return (
@@ -51,7 +53,7 @@ export const UserAvatarAddress = ({
           {name && (
             <Typography
               sx={{
-                fontWeight: 600,
+                fontWeight: fontWeight ? fontWeight : 600,
                 marginLeft: takeAll ? '10px' : '6px',
                 fontSize: fontSizeName ? fontSizeName : '16px',
                 maxWidth: takeAll ? '180px' : '120px',

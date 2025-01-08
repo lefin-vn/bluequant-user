@@ -4,6 +4,7 @@ import { FormatUtil } from '@/utils/format';
 import { Grid, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { StyleBoxStatistic } from './style';
+import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
 
 export const AuthorCardStatistic = ({
   userStatistic,
@@ -11,7 +12,6 @@ export const AuthorCardStatistic = ({
   userStatistic?: UserStatisticDto;
 }) => {
   const t = useTranslations('index');
-  const aum = 1;
 
   return (
     <StyleBoxStatistic
@@ -20,28 +20,50 @@ export const AuthorCardStatistic = ({
       sx={{ display: 'flex', alignItems: 'center' }}
     >
       <Grid item xs={6} sx={{ textAlign: 'center' }}>
-        <AppTooltip title={`${aum} USDT`} className='primary' arrow>
+        <AppTooltip
+          title={`${userStatistic?.alphaAum} USDT`}
+          className='primary'
+          arrow
+        >
           <Stack direction='row' justifyContent='center'>
             <Typography className='token ellipsis' sx={{ cursor: 'pointer' }}>
-              {`${FormatUtil.formatShortCurrency(aum, 0, 2)}`}
+              {`${FormatUtil.formatShortCurrency(userStatistic?.alphaAum, 0, 2)}`}
             </Typography>
           </Stack>
         </AppTooltip>
-        {t('AUM')}
+        {t('alpha_aum')}
+      </Grid>
+      <Grid item xs={6} sx={{ textAlign: 'center' }}>
+        <AppTooltip
+          title={`${userStatistic?.botAum} USDT`}
+          className='primary'
+          arrow
+        >
+          <Stack direction='row' justifyContent='center'>
+            <Typography className='token ellipsis' sx={{ cursor: 'pointer' }}>
+              {`${FormatUtil.formatShortCurrency(userStatistic?.botAum, 0, 2)}`}
+            </Typography>
+          </Stack>
+        </AppTooltip>
+        {t('bot_aum')}
       </Grid>
       <Grid item xs={6} sx={{ textAlign: 'center' }}>
         <p className='percent'>
-          {userStatistic?.rSinceDOB || 0 >= 0 ? (
-            <Typography variant={'h7' as any} sx={{ color: '#0F8A6F' }}>
-              {`+${userStatistic?.rSinceDOB || 0}%`}
-            </Typography>
-          ) : (
-            <Typography variant={'h7' as any} sx={{ color: '#D2311B' }}>
-              {`${userStatistic?.rSinceDOB || 0}%`}
-            </Typography>
-          )}
+          <PercentageChangeDisplay
+            percentage={userStatistic?.alphaAnnualizedReturn as number}
+            variant='h7'
+          />
         </p>
-        {t('return_since_dob')}
+        {t('alpha_returns')}
+      </Grid>
+      <Grid item xs={6} sx={{ textAlign: 'center' }}>
+        <p className='percent'>
+          <PercentageChangeDisplay
+            percentage={userStatistic?.botAnnualizedReturn as number}
+            variant='h7'
+          />
+        </p>
+        {t('bot_returns')}
       </Grid>
     </StyleBoxStatistic>
   );

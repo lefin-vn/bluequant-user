@@ -54,6 +54,8 @@ import { useContext, useMemo } from 'react';
 import { theme } from '../theme/theme';
 import { CustomTooltip } from '@/components/card/AlphaCard/CustomTooltip';
 import { EmailNotificationsAlphaBot } from '@/components/EmailNotificationsAlphaBot';
+import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
+import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDirectionMonthLabel';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit ? (
@@ -408,36 +410,11 @@ export function AlphaDetailInfo() {
               <Typography variant={'title1Semi' as any}>
                 {`${FormatUtil.formatCurrency(alphaStatistic?.aum, 0)} USDT`}
               </Typography>
-              {!!alphaStatistic?.aumOneMonth &&
-                alphaStatistic.aumOneMonth >= 0 && (
-                  <Stack alignItems='center' spacing={0.5}>
-                    <ArrowUpwardIcon
-                      sx={{ color: '#0F8A6F' }}
-                      fontSize='small'
-                    />
-                    <Typography variant={'sub' as any} align='center'>
-                      <span style={{ color: '#0F8A6F' }}>
-                        {`${FormatUtil.formatPercentage(alphaStatistic.aumOneMonth)}% `}
-                      </span>
-                      <span>{t('this_month')}</span>
-                    </Typography>
-                  </Stack>
-                )}
-              {!!alphaStatistic?.aumOneMonth &&
-                alphaStatistic.aumOneMonth < 0 && (
-                  <Stack alignItems='center' spacing={0.5}>
-                    <ArrowDownwardIcon
-                      sx={{ color: '#D2311B' }}
-                      fontSize='small'
-                    />
-                    <Typography variant={'sub' as any} align='center'>
-                      <span style={{ color: '#D2311B' }}>
-                        {`${FormatUtil.formatPercentage(alphaStatistic.aumOneMonth)}% `}
-                      </span>
-                      <span>{t('this_month')}</span>
-                    </Typography>
-                  </Stack>
-                )}
+              {!!alphaStatistic?.aumOneMonth && (
+                <ValueDirectionMonthLabelShare
+                  percentage={alphaStatistic?.aumOneMonth}
+                />
+              )}
             </Stack>
           </AppGrid>
           <AppGrid xs={6} sm={3.5}>
@@ -454,33 +431,17 @@ export function AlphaDetailInfo() {
               <Typography variant={'body' as any}>
                 {t('returns_since_dob')}
               </Typography>
-              <Typography
-                variant={'title1Semi' as any}
-              >{`${alphaStatistic?.rSinceDOB}%`}</Typography>
-              {!!alphaStatistic?.rOneMonth && alphaStatistic.rOneMonth >= 0 && (
-                <Stack alignItems='center' spacing={0.5}>
-                  <ArrowUpwardIcon sx={{ color: '#0F8A6F' }} fontSize='small' />
-                  <Typography variant={'sub' as any} align='center'>
-                    <span style={{ color: '#0F8A6F' }}>
-                      {`${FormatUtil.formatPercentage(alphaStatistic.rOneMonth)}% `}
-                    </span>
-                    <span>{t('this_month')}</span>
-                  </Typography>
-                </Stack>
-              )}
-              {!!alphaStatistic?.rOneMonth && alphaStatistic.rOneMonth < 0 && (
-                <Stack alignItems='center' spacing={0.5}>
-                  <ArrowDownwardIcon
-                    sx={{ color: '#D2311B' }}
-                    fontSize='small'
-                  />
-                  <Typography variant={'sub' as any} align='center'>
-                    <span style={{ color: '#D2311B' }}>
-                      {`${FormatUtil.formatPercentage(alphaStatistic.rOneMonth)}% `}
-                    </span>
-                    <span>{t('this_month')}</span>
-                  </Typography>
-                </Stack>
+              <Typography variant={'title1Semi' as any}>
+                <PercentageChangeDisplay
+                  percentage={alphaStatistic?.rSinceDOB as number}
+                  variant='h7'
+                />
+              </Typography>
+
+              {!!alphaStatistic?.rOneMonth && (
+                <ValueDirectionMonthLabelShare
+                  percentage={alphaStatistic?.rOneMonth}
+                />
               )}
             </Stack>
           </AppGrid>

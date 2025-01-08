@@ -16,7 +16,7 @@ import { ChartUtils } from '@/utils/chart';
 import { FormatUtil } from '@/utils/format';
 import { Box, Stack, Theme, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { ValueDirectionChartShare } from '../value-direction/ValueDirectionChart';
+import { PercentageChangeDisplay } from '../PercentageChangeDisplay';
 
 type ProfileAUMChartStatisticProps = {
   userInfo?: UserDto | any;
@@ -79,12 +79,10 @@ export function ProfileAUMChartStatistic({
               />
             </Stack> */}
           </AppGrid>
-          <AppGrid xs={12} sm={6}>
+          <AppGrid xs={12} sm={12}>
             <Stack direction='column'>
               <Typography variant={'body' as any}>{t('returns')}</Typography>
-              <ValueDirectionChartShare
-                percentage={statistic?.rOneMonth || 0}
-              />
+              <PercentageChangeDisplay percentage={statistic?.rOneMonth || 0} />
               <ValueDirectionMonthLabelShare
                 percentage={statisticData.pMonthReturn}
               />

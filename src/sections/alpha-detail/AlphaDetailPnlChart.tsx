@@ -15,6 +15,7 @@ import dayjs from 'dayjs';
 import { useTranslations } from 'next-intl';
 import { memo, useContext, useEffect, useState } from 'react';
 import { theme } from '../theme/theme';
+import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
 
 type PnlChartProps = {
   isShowSinceDOB?: boolean;
@@ -124,14 +125,7 @@ export function AlphaDetailPnlChartComponent({
         </AppGrid>
       </AppGrid>
       <Box mt={{ xs: 3, sm: 4 }}>
-        <Typography
-          variant={'h4' as any}
-          color={Number(PNLPrice) < 0 ? '#D2311B' : '#0F8A6F'}
-        >
-          {Number(PNLPrice) < 0
-            ? `-${Math.abs(PNLPrice)}%`
-            : `+${Math.abs(PNLPrice)}%`}
-        </Typography>
+        <PercentageChangeDisplay percentage={PNLPrice as number} variant='h4' />
         <Typography mt={0.5}>{t('return_from_30_days')}</Typography>
       </Box>
       <Box

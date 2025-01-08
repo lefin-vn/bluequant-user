@@ -10,6 +10,8 @@ import { Stack } from '@mui/system';
 import { useTranslations } from 'next-intl';
 import { ReturnDirectionShare } from './ReturnDirection';
 import { CustomTooltip } from '@/components/card/AlphaCard/CustomTooltip';
+import { PercentageChangeDisplay } from '../PercentageChangeDisplay';
+import { AmountChangeDisplay } from '../AmountChangeDisplay';
 
 export function ProfileStatisticShare() {
   const t = useTranslations('index');
@@ -86,25 +88,13 @@ export function ProfileStatisticShare() {
                   sx={{ textAlign: 'end', fontWeight: 600, cursor: 'pointer' }}
                   className='ellipsis'
                 >
-                  {`${FormatUtil.formatCurrency(statistic?.alphaGeneratedFee, 0)} USDT`}
+                  <AmountChangeDisplay
+                    amount={statistic?.alphaGeneratedFee as number}
+                    variant='h7'
+                  />
                 </Typography>
               </CustomTooltip>
             </AppGrid>
-            <AppGrid xs={6}>
-              <Typography
-                sx={{ color: '#6F767E' }}
-                variant={'body1Medium' as any}
-                fontSize={15}
-              >
-                {t('last_month_returns')}
-              </Typography>
-            </AppGrid>
-            <AppGrid xs={6} textAlign='end'>
-              <Typography sx={{ textAlign: 'end', fontWeight: 600 }}>
-                {`${statistic?.rOneMonth || 0}%`}
-              </Typography>
-            </AppGrid>
-
             <AppGrid xs={6}>
               <Typography
                 sx={{ color: '#6F767E' }}
@@ -115,9 +105,10 @@ export function ProfileStatisticShare() {
               </Typography>
             </AppGrid>
             <AppGrid xs={6} textAlign='end'>
-              <Typography sx={{ textAlign: 'end', fontWeight: 600 }}>
-                {`${statistic?.alphaAnnualizedReturn || 0}%`}
-              </Typography>
+              <PercentageChangeDisplay
+                percentage={statistic?.alphaAnnualizedReturn as number}
+                variant='h7'
+              />
             </AppGrid>
             <AppGrid xs={6}>
               <Typography
@@ -129,9 +120,10 @@ export function ProfileStatisticShare() {
               </Typography>
             </AppGrid>
             <AppGrid xs={6} textAlign='end'>
-              <Typography sx={{ textAlign: 'end', fontWeight: 600 }}>
-                {`${statistic?.botAnnualizedReturn || 0}%`}
-              </Typography>
+              <PercentageChangeDisplay
+                percentage={statistic?.botAnnualizedReturn as number}
+                variant='h7'
+              />
             </AppGrid>
           </AppGrid>
         </Box>

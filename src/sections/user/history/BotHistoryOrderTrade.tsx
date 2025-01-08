@@ -52,13 +52,15 @@ export function BotHistoryOrderTrade() {
                 <>
                   <TableHead>
                     <TableRow>
-                      <StickyTableCell>{t('bot_name')}</StickyTableCell>
+                      <StickyTableCell>Order ID</StickyTableCell>
+                      <StickyTableCell left={91.5}>
+                        {t('bot_name')}
+                      </StickyTableCell>
                       <TitleTableCell align='right'>
-                        {t('amount')} (USDT)
+                        {t('amount')}
                       </TitleTableCell>
                       <TitleTableCell>{t('date')}</TitleTableCell>
                       <TitleTableCell>Token</TitleTableCell>
-                      <TitleTableCell>OrderId</TitleTableCell>
                       <TitleTableCell>{t('type')}</TitleTableCell>
                       <TitleTableCell>{t('exchange')}</TitleTableCell>
                       <TitleTableCell>{t('status')}</TitleTableCell>
@@ -69,6 +71,11 @@ export function BotHistoryOrderTrade() {
                       histories.data.map((row, index) => (
                         <TableRow>
                           <StickyTableCell>
+                            <Typography variant={'body2Semi' as any}>
+                              {row?.orderId}
+                            </Typography>
+                          </StickyTableCell>
+                          <StickyTableCell left={91.5}>
                             <NavigationLink
                               href={`/bot/${row?.bot?.id}`}
                               style={{
@@ -124,11 +131,7 @@ export function BotHistoryOrderTrade() {
                               <b>{row?.token?.code}</b>
                             </Stack>
                           </TableCell>
-                          <TableCell>
-                            <Typography variant={'body2Semi' as any}>
-                              {row?.orderId}
-                            </Typography>
-                          </TableCell>
+
                           <TableCell>
                             <OrderSideChip
                               label={row?.side}

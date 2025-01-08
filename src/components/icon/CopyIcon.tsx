@@ -28,7 +28,7 @@ export const CopyIcon = ({ CopyValue, preventDefault }) => {
     <>
       <ContentCopy
         fontSize='small'
-        sx={{ marginLeft: '6px', fontSize: '13px' }}
+        sx={{ marginLeft: '6px', fontSize: '13px', color: 'black' }}
         className='hover'
         onClick={handleCopy}
       />

@@ -1,8 +1,10 @@
 'use client';
 
+import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
 import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
 import { botStatistic } from '@/data/bot-detail-data';
+import { FormatUtil } from '@/utils/format';
 import { Box, SxProps, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -126,9 +128,12 @@ export function BotDetailStats() {
           </Typography>
         </AppGrid>
         <AppGrid xs={6}>
-          <Typography
-            sx={{ textAlign: 'end', fontWeight: 600 }}
-          >{`${botStatistic[rangeStats].return}%`}</Typography>
+          <Typography sx={{ textAlign: 'end' }}>
+            <PercentageChangeDisplay
+              variant='h7'
+              percentage={botStatistic[rangeStats].return || 0}
+            />
+          </Typography>
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
@@ -136,9 +141,12 @@ export function BotDetailStats() {
           </Typography>
         </AppGrid>
         <AppGrid xs={6}>
-          <Typography
-            sx={{ textAlign: 'end', fontWeight: 600 }}
-          >{`${botStatistic[rangeStats].sharpe}%`}</Typography>
+          <Typography sx={{ textAlign: 'end' }}>
+            <PercentageChangeDisplay
+              variant='h7'
+              percentage={botStatistic[rangeStats].sharpe || 0}
+            />
+          </Typography>
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
@@ -146,9 +154,12 @@ export function BotDetailStats() {
           </Typography>
         </AppGrid>
         <AppGrid xs={6}>
-          <Typography
-            sx={{ textAlign: 'end', fontWeight: 600 }}
-          >{`${botStatistic[rangeStats].turnover}%`}</Typography>
+          <Typography sx={{ textAlign: 'end' }}>
+            <PercentageChangeDisplay
+              variant='h7'
+              percentage={botStatistic[rangeStats].turnover || 0}
+            />
+          </Typography>
         </AppGrid>
         <AppGrid xs={6}>
           <Typography sx={{ color: '#6F767E' }} variant={'body1Medium' as any}>
@@ -156,9 +167,12 @@ export function BotDetailStats() {
           </Typography>
         </AppGrid>
         <AppGrid xs={6}>
-          <Typography
-            sx={{ textAlign: 'end', fontWeight: 600 }}
-          >{`${botStatistic[rangeStats].dd}%`}</Typography>
+          <Typography sx={{ textAlign: 'end' }}>
+            <PercentageChangeDisplay
+              variant='h7'
+              percentage={botStatistic[rangeStats].dd || 0}
+            />
+          </Typography>
         </AppGrid>
       </AppGrid>
     </CardWhiteShadow>

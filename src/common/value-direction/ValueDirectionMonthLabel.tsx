@@ -3,6 +3,7 @@ import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import { Stack, Theme, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { Fragment } from 'react';
+import { PercentageChangeDisplay } from '../PercentageChangeDisplay';
 
 export const ValueDirectionMonthLabelShare = ({
   percentage,
@@ -12,24 +13,16 @@ export const ValueDirectionMonthLabelShare = ({
   const t = useTranslations('index');
 
   return (
-    <Fragment>
+    <Stack alignItems='center' spacing={0.5}>
       {percentage >= 0 ? (
-        <Stack alignItems='center' spacing={0.5}>
-          <ArrowUpwardIcon sx={{ color: '#0F8A6F' }} fontSize='small' />
-          <Typography variant={'sub' as any} align='center'>
-            <span style={{ color: '#0F8A6F' }}>{`${percentage}% `}</span>
-            <span>{t('this_month')}</span>
-          </Typography>
-        </Stack>
+        <ArrowUpwardIcon sx={{ color: '#0F8A6F' }} fontSize='small' />
       ) : (
-        <Stack alignItems='center' spacing={0.5}>
-          <ArrowDownwardIcon sx={{ color: '#D2311B' }} fontSize='small' />
-          <Typography variant={'sub' as any} align='center'>
-            <span style={{ color: '#D2311B' }}>{`${percentage}% `}</span>
-            <span>{t('this_month')}</span>
-          </Typography>
-        </Stack>
+        <ArrowDownwardIcon sx={{ color: '#D2311B' }} fontSize='small' />
       )}
-    </Fragment>
+      <Typography variant={'sub' as any} align='center'>
+        <PercentageChangeDisplay percentage={percentage} variant='h7' />
+        <span style={{ marginLeft: '3px' }}>{t('this_month')}</span>
+      </Typography>
+    </Stack>
   );
 };

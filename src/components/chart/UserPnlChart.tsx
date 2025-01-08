@@ -1,6 +1,6 @@
 'use client';
 
-import { ValueDirectionChartShare } from '@/common/value-direction/ValueDirectionChart';
+import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
 import { BtnTime } from '@/components/button/BtnTime';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { PnlChartTrading } from '@/components/chart/PnlChartTrading';
@@ -102,7 +102,7 @@ export const UserPnlChart = ({ dataFilePath }: { dataFilePath?: string }) => {
         </AppGrid>
       </AppGrid>
       <Box sx={{ mt: 2 }}>
-        <ValueDirectionChartShare percentage={botStatisticData.rOneMonth} />
+        <PercentageChangeDisplay percentage={botStatisticData.rOneMonth} />
         <Typography variant={'body' as any}>
           {t('return_from_trading')}
         </Typography>

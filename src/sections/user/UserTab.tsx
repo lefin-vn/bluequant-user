@@ -44,14 +44,19 @@ export const UserTab = ({
             {isMyProfile && (
               <TabElement label={t('wallet')} value={IUserPageTab.WALLET} />
             )}
-            <TabElement
-              label={t('investment')}
-              value={IUserPageTab.INVESTMENT}
-            />
+            {isMyProfile && (
+              <TabElement
+                label={t('investment')}
+                value={IUserPageTab.INVESTMENT}
+              />
+            )}
             {isMyProfile && (
               <TabElement label={t('API')} value={IUserPageTab.API} />
             )}
             <TabElement label={t('history')} value={IUserPageTab.HISTORY} />
+            {isMyProfile && (
+              <TabElement label={t('billing')} value={IUserPageTab.BILLING} />
+            )}
           </TabsList>
         </TabContext>
         {/* <SearchContainer>
