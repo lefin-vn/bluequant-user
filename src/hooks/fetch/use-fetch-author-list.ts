@@ -83,6 +83,14 @@ export function useFetchAuthorList(
       name: '',
       cAumFrom: '' as any,
       cAumTo: '' as any,
+
+      // USER WITHDRAW
+      withdrawFrom: '' as any,
+      withdrawTo: '' as any,
+      // USER WITHDRAW
+
+      depositFrom: '' as any,
+      depositTo: '' as any,
       // PRICE
       cPriceFrom: '' as any,
       cPriceTo: '' as any,

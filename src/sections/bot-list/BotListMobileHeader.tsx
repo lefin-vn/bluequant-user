@@ -65,7 +65,7 @@ export function BotListMobileHeader({
             }}
             value={sortValue || BotSort.topReturns}
             onChange={handleChangeSelect}
-            disabled={!totalBot}
+            // disabled={!totalBot}
           >
             <MenuItem value={BotSort.all}>All</MenuItem>
             <MenuItem value={BotSort.topReturns}>Returns</MenuItem>

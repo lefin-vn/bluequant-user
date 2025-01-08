@@ -30,6 +30,14 @@ export interface GetAuthorListDto extends QueryListDto {
   cAumFrom?: number;
   cAumTo?: number;
 
+  // USER WITHDRAW
+  withdrawFrom?: number;
+  withdrawTo?: number;
+
+  // USER WITHDRAW
+  depositFrom?: number;
+  depositTo?: number;
+
   // PRICE
   cPriceFrom?: number;
   cPriceTo?: number;

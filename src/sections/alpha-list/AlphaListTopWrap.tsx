@@ -103,7 +103,7 @@ export function AlphaListTopWrap({
             }}
             value={sortValue}
             onChange={handleChangeSelect}
-            disabled={!totalAlpha}
+            // disabled={!totalAlpha}
           >
             <MenuItem value={AlphaSort.all}>{t('all')}</MenuItem>
             <MenuItem value={AlphaSort.topReturns}>{t('returns')}</MenuItem>
@@ -121,7 +121,7 @@ export function AlphaListTopWrap({
             }}
             value={AlphaSort.all}
             onChange={handleChangeSelect}
-            disabled={!totalAlpha}
+            // disabled={!totalAlpha}
           >
             <MenuItem value={AlphaSort.all}>All own/not own</MenuItem>
           </Select>

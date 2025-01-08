@@ -3,7 +3,7 @@ export enum AlphaSort {
   topReturns = 'alphaStatistic.annualizedReturn',
   topAum = 'alphaStatistic.aum',
   topPrice = 'price',
-  topGeneratedFee = 'alphaStatistic.cumulativeGeneratedFee',
+  topGeneratedFee = 'alphaStatistic.generatedFee',
   topReturnMonth = 'alphaStatistic.rOneMonth',
   topReturnSinceDOB = 'alphaStatistic.rSinceDOB',
   topCorrelation = 'alphaStatistic.correlation',

@@ -91,7 +91,7 @@ export function AlphaListMobileHeader({
             }}
             value={sortValue || AlphaSort.topReturns}
             onChange={handleChangeSelect}
-            disabled={!totalAlpha}
+            // disabled={!totalAlpha}
           >
             <MenuItem value={AlphaSort.all}>All</MenuItem>
             <MenuItem value={AlphaSort.topReturns}>Returns</MenuItem>

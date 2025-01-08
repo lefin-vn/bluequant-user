@@ -64,6 +64,12 @@ export function AuthorListTopWrap({
             <MenuItem value={GetUserPStatisticsSort.alphaAum}>
               Alpha AUM
             </MenuItem>
+            <MenuItem value={GetUserPStatisticsSort.topWithdraw}>
+              Total Withdraw
+            </MenuItem>
+            <MenuItem value={GetUserPStatisticsSort.topDeposit}>
+              Total Deposit
+            </MenuItem>
             <MenuItem value={GetUserPStatisticsSort.topGeneratedFee}>
               Earnings
             </MenuItem>

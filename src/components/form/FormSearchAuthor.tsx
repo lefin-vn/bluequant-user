@@ -163,6 +163,56 @@ export const FormSearchAuthor = ({
           </Box>
           <DividerFilter />
           <Box>
+            <TypeFilterLabel component='label'>
+              {`${t('withdraw')} (USDT)`}{' '}
+            </TypeFilterLabel>
+            <Box>
+              <FilterLabel component='label'>Total user withdrawal</FilterLabel>
+              <Stack spacing={1}>
+                <FormikInputField
+                  name='withdrawFrom'
+                  placeholder={t('from')}
+                  type='number'
+                  formik={formik}
+                  inputField={InputBase}
+                />
+                <FormikInputField
+                  name='withdrawTo'
+                  placeholder={t('to')}
+                  type='number'
+                  formik={formik}
+                  inputField={InputBase}
+                />
+              </Stack>
+            </Box>
+          </Box>
+          <DividerFilter />
+          <Box>
+            <TypeFilterLabel component='label'>
+              {`${t('deposit_val', { value: '' })} (USDT)`}
+            </TypeFilterLabel>
+            <Box>
+              <FilterLabel component='label'>Total user deposit</FilterLabel>
+              <Stack spacing={1}>
+                <FormikInputField
+                  name='depositFrom'
+                  placeholder={t('from')}
+                  type='number'
+                  formik={formik}
+                  inputField={InputBase}
+                />
+                <FormikInputField
+                  name='depositTo'
+                  placeholder={t('to')}
+                  type='number'
+                  formik={formik}
+                  inputField={InputBase}
+                />
+              </Stack>
+            </Box>
+          </Box>
+          <DividerFilter />
+          <Box>
             <TypeFilterLabel component='label'>Earnings (USDT)</TypeFilterLabel>
             <Box>
               <FilterLabel component='label'>Current Earnings</FilterLabel>

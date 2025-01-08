@@ -50,7 +50,7 @@ export function BotListTopWrap({
             }}
             value={sortValue}
             onChange={handleChangeSelect}
-            disabled={!totalBot}
+            // disabled={!totalBot}
           >
             <MenuItem value={BotSort.all}>All</MenuItem>
             <MenuItem value={BotSort.topReturns}>Returns</MenuItem>
