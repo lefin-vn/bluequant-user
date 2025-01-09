@@ -7,7 +7,9 @@ import { useFetchUserFee } from '@/hooks/fetch/use-fetch-user-fee';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
+import PaymentsIcon from '@mui/icons-material/Payments';
 import {
+  IconButton,
   Paper,
   Stack,
   Table,
@@ -20,8 +22,10 @@ import {
   styled,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import React from 'react';
+import React, { useState } from 'react';
 import { IThemeCustom } from '../../theme/theme';
+import { ModalPaymentFee } from '@/components/modal/ModalPaymentFee';
+import { useVisible } from '@/hooks/use-visible';
 
 const TitleTableCell = styled(TableCell)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2,
@@ -36,6 +40,14 @@ const ChipStatus = styled(UserFeeStatusChip)(({ theme }) => ({
 export function BillingComponent() {
   const { userFeeList, isLoading, handleChangePage } = useFetchUserFee({});
   const t = useTranslations('index');
+
+  const [selectedBilling, setSelectedBilling] = useState<any | null>(null);
+
+  const {
+    open: visibleModalPayment,
+    handleOpen: openModalPayment,
+    handleClose: closeModalPayment,
+  } = useVisible();
 
   return (
     <CardWhiteShadow>
@@ -56,6 +68,9 @@ export function BillingComponent() {
                   </TitleTableCell>
                   <TitleTableCell sx={{ textAlign: 'center', width: '16.66%' }}>
                     {t('status')}
+                  </TitleTableCell>
+                  <TitleTableCell sx={{ textAlign: 'center', width: '10%' }}>
+                    {t('actions')}
                   </TitleTableCell>
                 </TableRow>
               </TableHead>
@@ -117,6 +132,17 @@ export function BillingComponent() {
                             className={row?.status}
                           />
                         </TableCell>
+                        <TableCell sx={{ textAlign: 'center' }}>
+                          <IconButton
+                            size='small'
+                            onClick={() => {
+                              setSelectedBilling(row);
+                              openModalPayment();
+                            }}
+                          >
+                            <PaymentsIcon />
+                          </IconButton>
+                        </TableCell>
                       </TableRow>
                     );
                   })
@@ -126,6 +152,11 @@ export function BillingComponent() {
           ) : (
             <EmptyData />
           )}
+          <ModalPaymentFee
+            handleClose={closeModalPayment}
+            open={visibleModalPayment}
+            billing={selectedBilling}
+          />
         </Table>
       </TableContainer>
       {!!userFeeList?.meta?.itemCount && (
