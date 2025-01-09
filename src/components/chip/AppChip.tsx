@@ -10,6 +10,7 @@ import {
   NetworkTxStatus,
   TransactionTableType,
 } from '@/dto/transaction-dto/transaction.enum';
+import { UserFeeStatus } from '@/dto/user-fee/user-fee.enum';
 import { Chip, styled } from '@mui/material';
 
 export const defaultStyleChipStatus: any = {
@@ -45,7 +46,11 @@ const networkTxColors = {
   [NetworkTxStatus.SUCCESS]: '#0F8A6F',
   [NetworkTxStatus.FAIL]: '#D2311B',
 };
-
+const UserFeeColors = {
+  [UserFeeStatus.PENDING]: '#E45F35',
+  [UserFeeStatus.CREATED]: '#0F8A6F',
+  [UserFeeStatus.PAID]: '#D2311B',
+};
 const contractDtoColors = {
   [BotTransactionStatus.RUNNING]: '#0F8A6F',
   [BotTransactionStatus.STOPPED]: '#D2311B',
@@ -128,3 +133,5 @@ export const OrderStatusChip = createStatusChip(
   IOrderStatus,
   orderStatusColors
 );
+
+export const UserFeeStatusChip = createStatusChip(UserFeeStatus, UserFeeColors);

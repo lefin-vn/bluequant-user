@@ -21,9 +21,13 @@ type IBotDetailStructure = {
   bot?: BotDto;
   isCreatedBot?: boolean;
   isBotTemporary: boolean;
+  isBotWaitingComposition?: boolean;
 };
 // REFACTOR DON'T NEED SM MOBILE
-export const BotDetailStructure = ({ bot }: IBotDetailStructure) => {
+export const BotDetailStructure = ({
+  bot,
+  isBotWaitingComposition,
+}: IBotDetailStructure) => {
   const { myProfile } = useAppSelector(getUserSlice);
   const router = useIntlRouter();
   const {
@@ -34,9 +38,6 @@ export const BotDetailStructure = ({ bot }: IBotDetailStructure) => {
     myProfile?.id == bot?.creatorId ? 'fetchBotComposition' : null,
     () => botRequest.getBotComposition(bot?.id as number)
   );
-  const { isBotWaitingComposition } = useCheckBotIsWaitComposition({
-    botId: bot?.id,
-  });
   const t = useTranslations('index');
   useEffect(() => {
     if (myProfile?.id && myProfile.id !== bot?.creatorId) {

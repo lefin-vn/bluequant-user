@@ -1,14 +1,11 @@
 import { EmptyData } from '@/components/EmptyData';
 import { AppPagination } from '@/components/Pagination';
 import { CardWhiteShadow } from '@/components/card/Card';
-import { ChipNetworkTxStatus } from '@/components/chip/AppChip';
-import { TransactionType } from '@/dto/transaction-dto/transaction.enum';
-import { useFetchTransaction } from '@/hooks/fetch/use-fetch-transaction';
-import { getTransactionSlice } from '@/redux/slices/transaction-slice';
-import { useAppSelector } from '@/redux/store';
+import { UserFeeStatusChip } from '@/components/chip/AppChip';
+import { UserFeeDto } from '@/dto/user-fee/user-fee-dto';
+import { useFetchUserFee } from '@/hooks/fetch/use-fetch-user-fee';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
-import { HelperUtil } from '@/utils/helper';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import {
   Paper,
@@ -31,38 +28,23 @@ const TitleTableCell = styled(TableCell)(({ theme }) => ({
   color: (theme as IThemeCustom).palette.neutral[400],
 }));
 
-const TitleAmount = styled(TableCell)(({ theme }) => ({
-  ...(theme as IThemeCustom).typography.body2Semi,
-  fontWeight: '600 !important',
-}));
-
-const ChipStatus = styled(ChipNetworkTxStatus)(({ theme }) => ({
+const ChipStatus = styled(UserFeeStatusChip)(({ theme }) => ({
   borderRadius: '6px ',
   padding: '1px 12px',
 }));
 
-const urlTransactionHash = `${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/tx/`;
-
-export function BillingComponent({ userInfo }) {
-  const { transactions } = useAppSelector(getTransactionSlice);
+export function BillingComponent() {
+  const { userFeeList, isLoading, handleChangePage } = useFetchUserFee({});
   const t = useTranslations('index');
-
-  const { handleChangePage } = useFetchTransaction({
-    type: TransactionType.BUY_ALPHA,
-    userId: userInfo?.id,
-  });
 
   return (
     <CardWhiteShadow>
       <TableContainer className='app-table' component={Paper}>
         <Table sx={{ minWidth: 900 }} aria-label='simple table'>
-          {transactions.data && transactions.data?.length > 0 ? (
+          {userFeeList?.data && userFeeList.data?.length > 0 ? (
             <>
               <TableHead>
                 <TableRow>
-                  {/* <StickyTableCell
-                    sx={{ textAlign: 'center' }}
-                  >{`Alpha name`}</StickyTableCell> */}
                   <TitleTableCell sx={{ width: '25%' }}>
                     {t('duration')}
                   </TitleTableCell>
@@ -70,69 +52,22 @@ export function BillingComponent({ userInfo }) {
                     {t('profit')}
                   </TitleTableCell>
                   <TitleTableCell sx={{ textAlign: 'left', width: '16.66%' }}>
-                    {t('fee_alpha')}
-                  </TitleTableCell>
-                  <TitleTableCell sx={{ width: '16.66%' }}>
-                    {t('fee_bot')}
-                  </TitleTableCell>
-                  <TitleTableCell sx={{ textAlign: 'left', width: '16.66%' }}>
-                    {t('fee_platform')}
+                    {t('fee')}
                   </TitleTableCell>
                   <TitleTableCell sx={{ textAlign: 'center', width: '16.66%' }}>
                     {t('status')}
                   </TitleTableCell>
-                  {/* <TitleTableCell>{`${t('amount')} (USDT)`}</TitleTableCell> */}
                 </TableRow>
               </TableHead>
               <TableBody>
                 {React.Children.toArray(
-                  transactions?.data?.map((row, index) => {
-                    const filterType = HelperUtil.generateFilterType(
-                      row,
-                      userInfo.id
-                    );
-
-                    const targetUser = HelperUtil.senderOrReceiverByTx(
-                      row,
-                      userInfo.id
-                    );
-
+                  userFeeList?.data?.map((row: UserFeeDto, index) => {
                     return (
                       <TableRow
                         sx={{
                           borderBottom: '1px solid rgba(224, 224, 224, 0.5)',
-                          // paddingBottom: '5px',
                         }}
                       >
-                        {/* <StickyTableCell sx={{ textAlign: 'center' }}>
-                          <NavigationLink
-                            href={`/alpha/${row?.alpha?.slug + '_' + row?.alpha?.id}`}
-                            style={{ textDecoration: 'none' }}
-                          >
-                            <Stack alignItems='center'>
-                              <Avatar
-                                src={
-                                  GenerateUtil.url(row?.alpha?.avatar) ||
-                                  Constants.defaultAlphaImage
-                                }
-                                sx={{
-                                  width: 38,
-                                  height: 38,
-                                  marginRight: '8px',
-                                }}
-                                alt={`alpha ${row?.alpha?.name} avatar`}
-                              />
-                              <Typography
-                                variant={'body2Semi' as any}
-                                color='text.primary'
-                                className='ellipsis'
-                                maxWidth={100}
-                              >
-                                {row?.alpha?.name}
-                              </Typography>
-                            </Stack>
-                          </NavigationLink>
-                        </StickyTableCell> */}
                         <TableCell
                           sx={{
                             textAlign: 'left',
@@ -143,12 +78,12 @@ export function BillingComponent({ userInfo }) {
                         >
                           <Stack flexDirection='column' alignItems='center'>
                             {FormatUtil.formatDate(
-                              row.createdAt,
+                              row?.startDate as string,
                               Constants.formatDateTimeSortYear
                             )}
                             <ArrowDownwardIcon fontSize='small' />
                             {FormatUtil.formatDate(
-                              row.createdAt,
+                              row.endDate as string,
                               Constants.formatDateTimeSortYear
                             )}
                           </Stack>
@@ -160,46 +95,27 @@ export function BillingComponent({ userInfo }) {
                         >
                           <Typography
                             variant={'body2Semi' as any}
-                            color='rgb(25, 118, 210)'
+                            color='#0F8A6F'
                           >
-                            {(Math.random() * 100).toFixed(2)} USDT
-                          </Typography>
-                        </TableCell>
-                        <TableCell>
-                          <Typography
-                            variant={'body2Semi' as any}
-                            color='rgb(25, 118, 210)'
-                          >
-                            {(Math.random() * 100).toFixed(2)} USDT
+                            {`${FormatUtil.formatCurrency(row.profit, 0, 2)} `}{' '}
+                            USDT
                           </Typography>
                         </TableCell>
 
                         <TableCell>
                           <Typography
                             variant={'body2Semi' as any}
-                            color='rgb(25, 118, 210)'
+                            color='#D2311B'
                           >
-                            {(Math.random() * 100).toFixed(2)} USDT
+                            {`${FormatUtil.formatCurrency(row.fee, 0, 2)} `}{' '}
+                            USDT
                           </Typography>
                         </TableCell>
-                        <TableCell>
-                          <Typography
-                            variant={'body2Semi' as any}
-                            color='rgb(25, 118, 210)'
-                          >
-                            {(Math.random() * 100).toFixed(2)} USDT
-                          </Typography>
-                        </TableCell>
-                        {/* <TitleAmount>
-                          <Typography
-                            variant={'body2Semi' as any}
-                            color={HelperUtil.colorTx(row, userInfo.id)}
-                          >
-                            <AmountTx transaction={row} userId={userInfo.id} />
-                          </Typography>
-                        </TitleAmount> */}
                         <TableCell sx={{ textAlign: 'center' }}>
-                          <ChipStatus label={'PENDING'} className={'PENDING'} />
+                          <ChipStatus
+                            label={row?.status}
+                            className={row?.status}
+                          />
                         </TableCell>
                       </TableRow>
                     );
@@ -212,12 +128,13 @@ export function BillingComponent({ userInfo }) {
           )}
         </Table>
       </TableContainer>
-
-      <AppPagination
-        callbackChangePage={handleChangePage}
-        count={transactions?.meta?.pageCount}
-        page={transactions?.meta?.page + 1}
-      />
+      {!!userFeeList?.meta?.itemCount && (
+        <AppPagination
+          callbackChangePage={handleChangePage}
+          count={userFeeList?.meta?.pageCount}
+          page={userFeeList?.meta?.page + 1}
+        />
+      )}
     </CardWhiteShadow>
   );
 }
