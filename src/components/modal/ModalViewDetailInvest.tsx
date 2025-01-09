@@ -175,9 +175,8 @@ export function ModalViewDetailInvest({
         setIsLoading(false);
       }
     };
-
-    fetchData();
-  }, [data]);
+    open && fetchData();
+  }, [data, open]);
   return (
     <AppModal
       open={open}
