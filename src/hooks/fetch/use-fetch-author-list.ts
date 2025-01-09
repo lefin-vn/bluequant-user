@@ -22,7 +22,7 @@ export function useFetchAuthorList(
     page: 0,
     take: params.take || 12,
     sortBy: Sort.DESC,
-    orderBy: 'userStatistic.alphaAum',
+    orderBy: GetUserPStatisticsSort.alphaAum,
     ...params,
   };
 
@@ -84,16 +84,13 @@ export function useFetchAuthorList(
       cAumFrom: '' as any,
       cAumTo: '' as any,
 
-      // USER WITHDRAW
-      withdrawFrom: '' as any,
-      withdrawTo: '' as any,
-      // USER WITHDRAW
+      // ANNUALIZED RETURN
+      alphaAnnualizedReturnFrom: '' as any,
+      alphaAnnualizedReturnTo: '' as any,
 
-      depositFrom: '' as any,
-      depositTo: '' as any,
-      // PRICE
-      cPriceFrom: '' as any,
-      cPriceTo: '' as any,
+      botAnnualizedReturnFrom: '' as any,
+      botAnnualizedReturnTo: '' as any,
+
       // SINCE_DOB
       sinceDOBFrom: '' as any,
       sinceDOBTo: '' as any,

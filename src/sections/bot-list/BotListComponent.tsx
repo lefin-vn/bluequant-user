@@ -50,7 +50,7 @@ export const BotListComponent = () => {
   const { handleChangePage, handleChangeSort, formik } = useFetchBotList({
     take: 12,
     isApproved: true,
-    orderBy: searchParamsSortBy ? searchParamsSortBy : '',
+    orderBy: searchParamsSortBy ? searchParamsSortBy : BotSort.topReturns,
   });
 
   return (

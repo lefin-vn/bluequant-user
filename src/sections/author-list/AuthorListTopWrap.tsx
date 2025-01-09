@@ -64,17 +64,12 @@ export function AuthorListTopWrap({
             <MenuItem value={GetUserPStatisticsSort.alphaAum}>
               Alpha AUM
             </MenuItem>
-            <MenuItem value={GetUserPStatisticsSort.topWithdraw}>
-              Total Withdraw
+
+            <MenuItem value={GetUserPStatisticsSort.topAlphaAnnualizedReturn}>
+              {t('alpha_annualized_return')}
             </MenuItem>
-            <MenuItem value={GetUserPStatisticsSort.topDeposit}>
-              Total Deposit
-            </MenuItem>
-            <MenuItem value={GetUserPStatisticsSort.topGeneratedFee}>
-              Earnings
-            </MenuItem>
-            <MenuItem value={GetUserPStatisticsSort.topReturns}>
-              Returns
+            <MenuItem value={GetUserPStatisticsSort.topBotAnnualizedReturn}>
+              {t('bot_annualized_return')}
             </MenuItem>
           </Select>
         </Stack>

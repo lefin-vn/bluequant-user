@@ -452,6 +452,8 @@
     "error_not_enough_balance_payment_fee": "Insufficient funds in the account to pay the service fee.",
     "payment_successfully": "Payment successfully",
     "service_fee_detail": "Service Fee Details",
-    "payment_method": "Payment method"
+    "payment_method": "Payment method",
+    "bot_annualized_return": "Bot annualized return",
+    "alpha_annualized_return": "Alpha annualized return"
   }
 }

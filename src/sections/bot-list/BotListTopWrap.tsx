@@ -55,7 +55,6 @@ export function BotListTopWrap({
             <MenuItem value={BotSort.all}>All</MenuItem>
             <MenuItem value={BotSort.topReturns}>Returns</MenuItem>
             <MenuItem value={BotSort.topAum}>AUM</MenuItem>
-            <MenuItem value={BotSort.topPrice}>Price</MenuItem>
             <MenuItem value={BotSort.topGeneratedFee}>Earnings</MenuItem>
           </Select>
         </Stack>
