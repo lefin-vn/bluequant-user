@@ -15,6 +15,7 @@ export interface IAlphaCardProps {
   onCheckSelect?: (alphas: AlphaDto, checked: boolean) => void;
   isOverview?: boolean;
   isMonthDataPnl?: boolean;
+  isBotWaitingComposition?: boolean;
 }
 
 export interface AlphaTopInfoProps {

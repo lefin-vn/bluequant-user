@@ -15,6 +15,7 @@ import { BotTemporaryAlphaCard } from './BotTemporaryAlphaCard';
 import { useAppSelector } from '@/redux/store';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useIntlRouter } from '@/navigation';
+import { useCheckBotIsWaitComposition } from '@/hooks/fetch/use-check-bot-wait-composition';
 
 type IBotDetailStructure = {
   bot?: BotDto;
@@ -33,6 +34,9 @@ export const BotDetailStructure = ({ bot }: IBotDetailStructure) => {
     myProfile?.id == bot?.creatorId ? 'fetchBotComposition' : null,
     () => botRequest.getBotComposition(bot?.id as number)
   );
+  const { isBotWaitingComposition } = useCheckBotIsWaitComposition({
+    botId: bot?.id,
+  });
   const t = useTranslations('index');
   useEffect(() => {
     if (myProfile?.id && myProfile.id !== bot?.creatorId) {
@@ -79,6 +83,7 @@ export const BotDetailStructure = ({ bot }: IBotDetailStructure) => {
                   alpha={item.alpha}
                   structureVal={item.value}
                   isShowCompositionVal={bot?.status != BotStatus.TEMPORARY}
+                  isBotWaitingComposition={isBotWaitingComposition}
                 />
               </AppGrid>
             ))
