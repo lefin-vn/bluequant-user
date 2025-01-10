@@ -32,6 +32,7 @@ import { UserWalletMetamask } from '../svgs/MypageWalletMetamask';
 import { ValueBalanceCurrency } from '@/common/value-direction/ValueBalanceCurrency';
 import { useVisible } from '@/hooks/use-visible';
 import { ModalNotificationSuccessfully } from './ModalNotificationSuccessfully';
+import { UserFeeDto } from '@/dto/user-fee/user-fee-dto';
 
 const TitleCreateApi = styled('h1')(({ theme }) => ({
   fontSize: '24px',
@@ -74,17 +75,11 @@ const usdtAddress = process.env.NEXT_PUBLIC_ERC20_TOKEN_ADDRESS || '';
 export function ModalPaymentFee({
   open,
   handleClose,
-  billing = {
-    profit: 100,
-    totalFee: 20,
-    feeAlpha: 12,
-    feeBot: 2,
-    feePlatform: 6,
-  },
+  billing,
 }: {
   open: boolean;
   handleClose: () => void;
-  billing?: any;
+  billing: UserFeeDto;
 }) {
   const { wallet, usdtBalance } = useAppSelector(getWalletSlice);
   const t = useTranslations('index');
@@ -117,7 +112,7 @@ export function ModalPaymentFee({
       //   buyNFTAddress
       // );
 
-      if (!NumUtil.isGreaterThanOrEqual(usdtBalance, billing.totalFee)) {
+      if (!NumUtil.isGreaterThanOrEqual(usdtBalance, billing?.fee)) {
         setErrorLoadData('error_not_enough_balance_payment_fee');
       }
     } catch (e: any) {
@@ -156,7 +151,12 @@ export function ModalPaymentFee({
         }}
       ></Box>
       <AppModal open={open} onClose={handleClose} sx={{ padding: '20px 6px' }}>
-        <Box className='main-modal-content'>
+        <Box
+          className='main-modal-content'
+          sx={{
+            mt: '0 !important',
+          }}
+        >
           {!!statusProcess ? (
             <Stack
               justifyContent='center'
@@ -182,8 +182,9 @@ export function ModalPaymentFee({
                   >
                     <b>{`${t('total_profit')} `}</b>
                     <ValueBalanceCurrency
-                      value={billing.profit}
+                      value={Number(billing?.profit)}
                       fontSize={20}
+                      color='rgb(15, 138, 111)'
                     />
                   </Stack>
                 </BodyName>
@@ -192,17 +193,17 @@ export function ModalPaymentFee({
                 >{`${t('service_fee_detail')}`}</Typography>
                 <Stack justifyContent={'space-between'}>
                   <Typography>{`${t('fee_alpha')} (60%)`}</Typography>
-                  <Typography>{`${billing.feeAlpha} USDT`}</Typography>
+                  <Typography>{`${NumUtil.multiply(billing?.fee, 0.6)} USDT`}</Typography>
                 </Stack>
 
                 <Stack justifyContent={'space-between'}>
                   <Typography>{`${t('fee_platform')} (30%)`}</Typography>
-                  <Typography>{`${billing.feePlatform} USDT`}</Typography>
+                  <Typography>{`${NumUtil.multiply(billing?.fee, 0.3)}  USDT`}</Typography>
                 </Stack>
 
                 <Stack justifyContent={'space-between'}>
                   <Typography>{`${t('fee_bot')} (10%)`}</Typography>
-                  <Typography>{`${billing.feeBot} USDT`}</Typography>
+                  <Typography>{`${NumUtil.multiply(billing?.fee, 0.1)} USDT`}</Typography>
                 </Stack>
                 <Divider sx={{ marginY: '12px', borderColor: '#EFEFEF' }} />
                 <Stack
@@ -211,8 +212,9 @@ export function ModalPaymentFee({
                 >
                   <b>{`${t('total_fee')} (20%)`}</b>
                   <ValueBalanceCurrency
-                    value={billing.totalFee}
+                    value={Number(billing?.fee)}
                     fontSize={20}
+                    color='rgb(210, 49, 27)'
                   />
                 </Stack>
               </Box>

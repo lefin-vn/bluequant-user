@@ -9,6 +9,7 @@ import { FormatUtil } from '@/utils/format';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import PaymentsIcon from '@mui/icons-material/Payments';
 import {
+  Button,
   IconButton,
   Paper,
   Stack,
@@ -26,6 +27,8 @@ import React, { useState } from 'react';
 import { IThemeCustom } from '../../theme/theme';
 import { ModalPaymentFee } from '@/components/modal/ModalPaymentFee';
 import { useVisible } from '@/hooks/use-visible';
+import { AppTooltip } from '@/components/tooltip/AppTooltip';
+import { UserFeeStatus } from '@/dto/user-fee/user-fee.enum';
 
 const TitleTableCell = styled(TableCell)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2,
@@ -133,15 +136,20 @@ export function BillingComponent() {
                           />
                         </TableCell>
                         <TableCell sx={{ textAlign: 'center' }}>
-                          <IconButton
-                            size='small'
-                            onClick={() => {
+                          <Button
+                            variant='contained'
+                            className='custom'
+                            sx={{
+                              height: '36px',
+                            }}
+                            onClick={(e) => {
                               setSelectedBilling(row);
                               openModalPayment();
                             }}
+                            disabled={row?.status !== UserFeeStatus.PENDING}
                           >
-                            <PaymentsIcon />
-                          </IconButton>
+                            {t('payment_val', { value: '' })}
+                          </Button>
                         </TableCell>
                       </TableRow>
                     );
