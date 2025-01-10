@@ -3,11 +3,10 @@
 import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
 import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import { AppGrid } from '@/components/Grid';
-import { botStatistic } from '@/data/bot-detail-data';
-import { FormatUtil } from '@/utils/format';
+import { ServerSideContext } from '@/context/ServerSideContext';
 import { Box, SxProps, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 
 const showedAStats: SxProps = {
   background: '#FFFFFF',
@@ -20,11 +19,12 @@ const unShowedAStats: SxProps = {
 };
 
 export enum StatisticRange {
-  ONE_WEEK,
-  ONE_MONTH,
-  THREE_MONTHS,
-  ONE_YEAR,
-  SINCE_DOB,
+  ONE_WEEK = 'OneWeek',
+  ONE_MONTH = 'OneMonth',
+  THREE_MONTHS = 'ThreeMonths',
+  ONE_YEAR = 'OneYear',
+  SINCE_DOB = 'SinceDOB',
+  ALL = 'All',
 }
 
 export interface StatisticsDto {
@@ -37,6 +37,8 @@ export interface StatisticsDto {
 
 export function BotDetailStats() {
   const t = useTranslations('index');
+  const { bot } = useContext(ServerSideContext);
+  const botStatistic = bot?.botStatistic;
 
   const [rangeStats, setRangeStats] = useState<StatisticRange>(
     StatisticRange.ONE_WEEK
@@ -55,7 +57,7 @@ export function BotDetailStats() {
           rowSpacing={1}
           sx={{ textAlign: 'center', cursor: 'pointer' }}
         >
-          <AppGrid xs={2.4} sx={{ pl: 0.5 }}>
+          <AppGrid xs={2} sx={{ pl: 0.5 }}>
             <Box
               sx={getSxShowStats(StatisticRange.ONE_WEEK)}
               onClick={() => setRangeStats(StatisticRange.ONE_WEEK)}
@@ -63,7 +65,7 @@ export function BotDetailStats() {
               <Typography variant={'body2Semi' as any}>{t('1w')}</Typography>
             </Box>
           </AppGrid>
-          <AppGrid xs={2.4}>
+          <AppGrid xs={2}>
             <Box
               sx={getSxShowStats(StatisticRange.ONE_MONTH)}
               onClick={() => setRangeStats(StatisticRange.ONE_MONTH)}
@@ -76,7 +78,7 @@ export function BotDetailStats() {
               </Typography>
             </Box>
           </AppGrid>
-          <AppGrid xs={2.4}>
+          <AppGrid xs={2}>
             <Box
               sx={getSxShowStats(StatisticRange.THREE_MONTHS)}
               onClick={() => setRangeStats(StatisticRange.THREE_MONTHS)}
@@ -89,7 +91,7 @@ export function BotDetailStats() {
               </Typography>
             </Box>
           </AppGrid>
-          <AppGrid xs={2.4} sx={{ pr: 0.5 }}>
+          <AppGrid xs={2} sx={{ pr: 0.5 }}>
             <Box
               sx={getSxShowStats(StatisticRange.ONE_YEAR)}
               onClick={() => {
@@ -104,7 +106,7 @@ export function BotDetailStats() {
               </Typography>
             </Box>
           </AppGrid>
-          <AppGrid xs={2.4} sx={{ pr: 0.5 }}>
+          <AppGrid xs={2} sx={{ pr: 0.5 }}>
             <Box
               sx={getSxShowStats(StatisticRange.SINCE_DOB)}
               onClick={() => {
@@ -116,6 +118,21 @@ export function BotDetailStats() {
                 sx={{ color: '#494E5B' }}
               >
                 DOB
+              </Typography>
+            </Box>
+          </AppGrid>
+          <AppGrid xs={2} sx={{ pr: 0.5 }}>
+            <Box
+              sx={getSxShowStats(StatisticRange.ALL)}
+              onClick={() => {
+                setRangeStats(StatisticRange.ALL);
+              }}
+            >
+              <Typography
+                variant={'body2Semi' as any}
+                sx={{ color: '#494E5B' }}
+              >
+                All
               </Typography>
             </Box>
           </AppGrid>
@@ -131,7 +148,7 @@ export function BotDetailStats() {
           <Typography sx={{ textAlign: 'end' }}>
             <PercentageChangeDisplay
               variant='h7'
-              percentage={botStatistic[rangeStats].return || 0}
+              percentage={(botStatistic && botStatistic[`r${rangeStats}`]) || 0}
             />
           </Typography>
         </AppGrid>
@@ -144,7 +161,7 @@ export function BotDetailStats() {
           <Typography sx={{ textAlign: 'end' }}>
             <PercentageChangeDisplay
               variant='h7'
-              percentage={botStatistic[rangeStats].sharpe || 0}
+              percentage={(botStatistic && botStatistic[`s${rangeStats}`]) || 0}
             />
           </Typography>
         </AppGrid>
@@ -157,7 +174,7 @@ export function BotDetailStats() {
           <Typography sx={{ textAlign: 'end' }}>
             <PercentageChangeDisplay
               variant='h7'
-              percentage={botStatistic[rangeStats].turnover || 0}
+              percentage={(botStatistic && botStatistic[`t${rangeStats}`]) || 0}
             />
           </Typography>
         </AppGrid>
@@ -170,7 +187,9 @@ export function BotDetailStats() {
           <Typography sx={{ textAlign: 'end' }}>
             <PercentageChangeDisplay
               variant='h7'
-              percentage={botStatistic[rangeStats].dd || 0}
+              percentage={
+                (botStatistic && botStatistic[`dd${rangeStats}`]) || 0
+              }
             />
           </Typography>
         </AppGrid>
