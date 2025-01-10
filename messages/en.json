@@ -454,6 +454,8 @@
     "service_fee_detail": "Service Fee Details",
     "payment_method": "Payment method",
     "bot_annualized_return": "Bot annualized return",
-    "alpha_annualized_return": "Alpha annualized return"
+    "alpha_annualized_return": "Alpha annualized return",
+    "lowest_common": "Lowest {field}",
+    "highest_common": "Highest {field}"
   }
 }

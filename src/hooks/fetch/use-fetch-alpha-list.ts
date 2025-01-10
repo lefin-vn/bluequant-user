@@ -67,11 +67,11 @@ export function useFetchAlphaList(
     );
   };
 
-  const handleChangeSort = (orderBy: AlphaSort) => {
+  const handleChangeSort = (orderBy: AlphaSort, sortBy?: Sort) => {
     fetchAlphaList(
       {
         orderBy,
-        sortBy: Sort.DESC,
+        sortBy: sortBy || Sort.DESC,
         page: 0,
       },
       apiType

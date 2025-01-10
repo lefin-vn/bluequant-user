@@ -28,6 +28,7 @@ import { IThemeCustom } from '../theme/theme';
 import { BotListByStatistic } from './BotListByPerformanceStatistics';
 import { BotListMobileHeader } from './BotListMobileHeader';
 import { BotListTopWrap } from './BotListTopWrap';
+import { Sort } from '@/dto/common.dto';
 
 const TextTitle = styled(Typography)(({ theme }) => ({
   marginBottom: 24,
@@ -64,7 +65,8 @@ export const BotListComponent = () => {
           <AppGrid container spacing={2.5}>
             {isSmDown ? (
               <BotListMobileHeader
-                sortValue={paramsGetBotList.orderBy as BotSort}
+                orderBy={paramsGetBotList.orderBy as BotSort}
+                sortBy={paramsGetBotList.sortBy as Sort}
                 totalBot={botList?.meta?.itemCount || 0}
                 callBackSortSelect={handleChangeSort}
                 formik={formik}
@@ -78,7 +80,8 @@ export const BotListComponent = () => {
             <AppGrid xs={12} sm={9}>
               <Hidden smDown>
                 <BotListTopWrap
-                  sortValue={paramsGetBotList.orderBy as BotSort}
+                  orderBy={paramsGetBotList.orderBy as BotSort}
+                  sortBy={paramsGetBotList.sortBy as Sort}
                   totalBot={botList?.meta?.itemCount || 0}
                   callBackSortSelect={handleChangeSort}
                 />

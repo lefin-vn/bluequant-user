@@ -5,6 +5,7 @@ import { AppGrid } from '@/components/Grid';
 import { AppPagination } from '@/components/Pagination';
 import { SearchBotDto } from '@/dto/bot-dto/bot-dto';
 import { BotStatus, BotSort } from '@/dto/bot-dto/bot.enum';
+import { Sort } from '@/dto/common.dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
 import { getBotSlice } from '@/redux/slices/bot-slice';
@@ -39,7 +40,8 @@ export const BotListShare = ({
     <AppGrid container spacing={2.5}>
       {isSmDown ? (
         <BotListMobileHeader
-          sortValue={paramsGetBotList.orderBy as BotSort}
+          orderBy={paramsGetBotList.orderBy as BotSort}
+          sortBy={paramsGetBotList.sortBy as Sort}
           totalBot={botList?.meta?.itemCount || 0}
           callBackSortSelect={handleChangeSort}
           formik={formik}
@@ -52,7 +54,8 @@ export const BotListShare = ({
       <AppGrid xs={12} sm={9}>
         <Hidden smDown>
           <BotListTopWrap
-            sortValue={paramsGetBotList.orderBy as BotSort}
+            orderBy={paramsGetBotList.orderBy as BotSort}
+            sortBy={paramsGetBotList.sortBy as Sort}
             totalBot={botList?.meta?.itemCount || 0}
             callBackSortSelect={handleChangeSort}
           />

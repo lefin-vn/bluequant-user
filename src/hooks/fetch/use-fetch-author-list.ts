@@ -56,10 +56,10 @@ export function useFetchAuthorList(
     );
   };
 
-  const handleChangeSort = (orderBy: GetUserPStatisticsSort) => {
+  const handleChangeSort = (orderBy: GetUserPStatisticsSort, sortBy?: Sort) => {
     fetchAuthorList({
       orderBy,
-      sortBy: Sort.DESC,
+      sortBy: sortBy || Sort.DESC,
       page: 0,
     });
   };

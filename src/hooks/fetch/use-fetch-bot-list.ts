@@ -54,10 +54,10 @@ export function useFetchBotList(
     );
   };
 
-  const handleChangeSort = (orderBy: BotSort) => {
+  const handleChangeSort = (orderBy: BotSort, sortBy?: Sort) => {
     fetchBotList({
       orderBy,
-      sortBy: Sort.DESC,
+      sortBy: sortBy || Sort.DESC,
       page: 0,
     });
   };

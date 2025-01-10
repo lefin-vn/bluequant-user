@@ -3,7 +3,9 @@ import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { FilterSvg } from '@/components/svgs/Filter';
 import { AlphaStatus, AlphaSort } from '@/dto/alpha-dto/alpha.enum';
+import { Sort } from '@/dto/common.dto';
 import { useVisible } from '@/hooks/use-visible';
+import { GenerateUtil } from '@/utils/generate';
 import {
   Button,
   inputBaseClasses,
@@ -29,7 +31,8 @@ const StackFilter = styled(Stack)(({ theme }) => ({
 })) as typeof Stack;
 
 export interface IAlphaListMobileHeader {
-  sortValue: AlphaSort;
+  orderBy: AlphaSort;
+  sortBy: Sort;
   totalAlpha: number;
   statusAlpha?: AlphaStatus;
   formik: any;
@@ -41,7 +44,8 @@ export interface IAlphaListMobileHeader {
 }
 
 export function AlphaListMobileHeader({
-  sortValue,
+  sortBy,
+  orderBy,
   totalAlpha = 0,
   statusAlpha,
   formik,
@@ -89,15 +93,35 @@ export function AlphaListMobileHeader({
                 background: '#F9F9F9',
               },
             }}
-            value={sortValue || AlphaSort.topReturns}
+            value={`${orderBy}_${sortBy}`}
             onChange={handleChangeSelect}
-            // disabled={!totalAlpha}
           >
-            <MenuItem value={AlphaSort.all}>All</MenuItem>
-            <MenuItem value={AlphaSort.topReturns}>Returns</MenuItem>
-            <MenuItem value={AlphaSort.topAum}>AUM</MenuItem>
-            <MenuItem value={AlphaSort.topPrice}>Price</MenuItem>
-            <MenuItem value={AlphaSort.topGeneratedFee}>Earnings</MenuItem>
+            <MenuItem value={`${AlphaSort.all}_${sortBy}`}>{t('all')}</MenuItem>
+
+            <MenuItem value={`${AlphaSort.topReturns}_${Sort.DESC}`}>
+              {GenerateUtil.highestMsg(t, 'returns')}
+            </MenuItem>
+            <MenuItem value={`${AlphaSort.topReturns}_${Sort.ASC}`}>
+              {GenerateUtil.lowestMsg(t, 'returns')}
+            </MenuItem>
+            <MenuItem value={`${AlphaSort.topAum}_${Sort.DESC}`}>
+              {GenerateUtil.highestMsg(t, 'AUM')}
+            </MenuItem>
+            <MenuItem value={`${AlphaSort.topAum}_${Sort.ASC}`}>
+              {GenerateUtil.lowestMsg(t, 'AUM')}
+            </MenuItem>
+            <MenuItem value={`${AlphaSort.topPrice}_${Sort.DESC}`}>
+              {GenerateUtil.highestMsg(t, 'price')}
+            </MenuItem>
+            <MenuItem value={`${AlphaSort.topPrice}_${Sort.ASC}`}>
+              {GenerateUtil.lowestMsg(t, 'price')}
+            </MenuItem>
+            <MenuItem value={`${AlphaSort.topGeneratedFee}_${Sort.DESC}`}>
+              {GenerateUtil.highestMsg(t, 'earnings')}
+            </MenuItem>
+            <MenuItem value={`${AlphaSort.topGeneratedFee}_${Sort.ASC}`}>
+              {GenerateUtil.lowestMsg(t, 'earnings')}
+            </MenuItem>
           </Select>
         </StackFilter>
       </AppGrid>

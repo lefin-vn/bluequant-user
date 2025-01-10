@@ -3,7 +3,9 @@ import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { FilterSvg } from '@/components/svgs/Filter';
 import { BotSort } from '@/dto/bot-dto/bot.enum';
+import { Sort } from '@/dto/common.dto';
 import { useVisible } from '@/hooks/use-visible';
+import { GenerateUtil } from '@/utils/generate';
 import {
   Button,
   inputBaseClasses,
@@ -29,14 +31,16 @@ const StackFilter = styled(Stack)(({ theme }) => ({
 })) as typeof Stack;
 
 export function BotListMobileHeader({
-  sortValue,
+  sortBy,
+  orderBy,
   totalBot = 0,
   callBackSortSelect,
   formik,
 }: {
-  callBackSortSelect: (value: BotSort) => void;
+  callBackSortSelect: (value: BotSort, sortBy?: Sort) => void;
   totalBot: number;
-  sortValue: BotSort;
+  orderBy: BotSort;
+  sortBy: Sort;
   formik: any;
 }) {
   const { open: showModalFilter, handleToggle: toggleBtnFilter } = useVisible();
@@ -44,7 +48,8 @@ export function BotListMobileHeader({
   const t = useTranslations('index');
 
   const handleChangeSelect = (event: SelectChangeEvent) => {
-    callBackSortSelect(event.target.value as BotSort);
+    const [orderBy, sortBy] = event.target.value.split('_');
+    callBackSortSelect(orderBy as BotSort, sortBy as Sort);
   };
 
   return (
@@ -63,14 +68,31 @@ export function BotListMobileHeader({
                 background: '#F9F9F9',
               },
             }}
-            value={sortValue || BotSort.topReturns}
+            value={`${orderBy}_${sortBy}`}
             onChange={handleChangeSelect}
             // disabled={!totalBot}
           >
-            <MenuItem value={BotSort.all}>All</MenuItem>
-            <MenuItem value={BotSort.topReturns}>Returns</MenuItem>
-            <MenuItem value={BotSort.topAum}>AUM</MenuItem>
-            <MenuItem value={BotSort.topGeneratedFee}>Earnings</MenuItem>
+            <MenuItem value={`${BotSort.all}_${sortBy}`}>{t('all')}</MenuItem>
+
+            <MenuItem value={`${BotSort.topReturns}_${Sort.DESC}`}>
+              {GenerateUtil.highestMsg(t, 'returns')}
+            </MenuItem>
+            <MenuItem value={`${BotSort.topReturns}_${Sort.ASC}`}>
+              {GenerateUtil.lowestMsg(t, 'returns')}
+            </MenuItem>
+            <MenuItem value={`${BotSort.topAum}_${Sort.DESC}`}>
+              {GenerateUtil.highestMsg(t, 'AUM')}
+            </MenuItem>
+            <MenuItem value={`${BotSort.topAum}_${Sort.ASC}`}>
+              {GenerateUtil.lowestMsg(t, 'AUM')}
+            </MenuItem>
+
+            <MenuItem value={`${BotSort.topGeneratedFee}_${Sort.DESC}`}>
+              {GenerateUtil.highestMsg(t, 'earnings')}
+            </MenuItem>
+            <MenuItem value={`${BotSort.topGeneratedFee}_${Sort.ASC}`}>
+              {GenerateUtil.lowestMsg(t, 'earnings')}
+            </MenuItem>
           </Select>
         </StackFilter>
       </AppGrid>

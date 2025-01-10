@@ -4,8 +4,10 @@ import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { FilterSvg } from '@/components/svgs/Filter';
 import { AlphaSort } from '@/dto/alpha-dto/alpha.enum';
+import { Sort } from '@/dto/common.dto';
 import { GetUserPStatisticsSort } from '@/dto/user-dto/user.enum';
 import { useVisible } from '@/hooks/use-visible';
+import { GenerateUtil } from '@/utils/generate';
 import {
   Button,
   MenuItem,
@@ -31,15 +33,17 @@ const StackFilter = styled(Stack)(({ theme }) => ({
 })) as typeof Stack;
 
 export interface IAlphaListMobileHeader {
-  sortValue: GetUserPStatisticsSort;
+  orderBy: GetUserPStatisticsSort;
+  sortBy: Sort;
   totalUser: number;
-  callBackSortSelect: (value: GetUserPStatisticsSort) => void;
+  callBackSortSelect: (value: GetUserPStatisticsSort, sortBy?: Sort) => void;
   formik: any;
   isFormBotProcess?: boolean;
 }
 
 export function AuthorListMobileHeader({
-  sortValue,
+  orderBy,
+  sortBy,
   totalUser = 0,
   callBackSortSelect,
   formik,
@@ -50,7 +54,8 @@ export function AuthorListMobileHeader({
   const t = useTranslations('index');
 
   const handleChangeSelect = (event: SelectChangeEvent) => {
-    callBackSortSelect(event.target.value as GetUserPStatisticsSort);
+    const [orderBy, sortBy] = event.target.value.split('_');
+    callBackSortSelect(orderBy as GetUserPStatisticsSort, sortBy as Sort);
   };
   return (
     <Fragment>
@@ -71,19 +76,44 @@ export function AuthorListMobileHeader({
                 background: '#F9F9F9',
               },
             }}
-            value={sortValue}
+            value={`${orderBy}_${sortBy}`}
             onChange={handleChangeSelect}
           >
-            <MenuItem value={GetUserPStatisticsSort.botAum}>Bot AUM</MenuItem>
-            <MenuItem value={GetUserPStatisticsSort.alphaAum}>
-              Alpha AUM
+            <MenuItem value={`${GetUserPStatisticsSort.all}_${sortBy}`}>
+              {t('all')}
             </MenuItem>
 
-            <MenuItem value={GetUserPStatisticsSort.topAlphaAnnualizedReturn}>
-              {t('alpha_annualized_return')}
+            <MenuItem value={`${GetUserPStatisticsSort.botAum}_${Sort.DESC}`}>
+              {GenerateUtil.highestMsg(t, 'bot_aum')}
             </MenuItem>
-            <MenuItem value={GetUserPStatisticsSort.topBotAnnualizedReturn}>
-              {t('bot_annualized_return')}
+            <MenuItem value={`${GetUserPStatisticsSort.botAum}_${Sort.ASC}`}>
+              {GenerateUtil.lowestMsg(t, 'bot_aum')}
+            </MenuItem>
+            <MenuItem value={`${GetUserPStatisticsSort.alphaAum}_${Sort.DESC}`}>
+              {GenerateUtil.highestMsg(t, 'alpha_aum')}
+            </MenuItem>
+            <MenuItem value={`${GetUserPStatisticsSort.alphaAum}_${Sort.ASC}`}>
+              {GenerateUtil.lowestMsg(t, 'alpha_aum')}
+            </MenuItem>
+            <MenuItem
+              value={`${GetUserPStatisticsSort.topAlphaAnnualizedReturn}_${Sort.DESC}`}
+            >
+              {GenerateUtil.highestMsg(t, 'alpha_annualized_return')}
+            </MenuItem>
+            <MenuItem
+              value={`${GetUserPStatisticsSort.topAlphaAnnualizedReturn}_${Sort.ASC}`}
+            >
+              {GenerateUtil.lowestMsg(t, 'alpha_annualized_return')}
+            </MenuItem>
+            <MenuItem
+              value={`${GetUserPStatisticsSort.topBotAnnualizedReturn}_${Sort.DESC}`}
+            >
+              {GenerateUtil.highestMsg(t, 'bot_annualized_return')}
+            </MenuItem>
+            <MenuItem
+              value={`${GetUserPStatisticsSort.topBotAnnualizedReturn}_${Sort.ASC}`}
+            >
+              {GenerateUtil.lowestMsg(t, 'bot_annualized_return')}
             </MenuItem>
           </Select>
         </StackFilter>

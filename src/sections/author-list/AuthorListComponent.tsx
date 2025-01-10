@@ -70,9 +70,8 @@ export const AuthorListComponent = () => {
           <AppGrid container spacing={2.5}>
             {isSmDown ? (
               <AuthorListMobileHeader
-                sortValue={
-                  paramsGetAuthorList.orderBy as GetUserPStatisticsSort
-                }
+                orderBy={paramsGetAuthorList.orderBy as GetUserPStatisticsSort}
+                sortBy={paramsGetAuthorList.sortBy}
                 totalUser={authorList?.meta?.itemCount || 0}
                 callBackSortSelect={handleChangeSort}
                 formik={formik}
@@ -85,9 +84,10 @@ export const AuthorListComponent = () => {
             <AppGrid xs={12} sm={9}>
               <Hidden smDown>
                 <AuthorListTopWrap
-                  sortValue={
+                  orderBy={
                     paramsGetAuthorList.orderBy as GetUserPStatisticsSort
                   }
+                  sortBy={paramsGetAuthorList.sortBy}
                   totalUser={authorList?.meta?.itemCount || 0}
                   callBackSortSelect={handleChangeSort}
                   enableCheckSelectAlpha={false}
