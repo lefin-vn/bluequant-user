@@ -444,6 +444,14 @@
     "profit": "Profit",
     "duration": "Duration",
     "review_performance_wait_approve": "Your performance is under review by the admin. Please wait while it is being approved.",
-    "processing_composition": "Processing composition"
+    "processing_composition": "Processing composition",
+    "payment_fee": "Payment for Service Fee",
+    "total_fee": "Total fee",
+    "payment_val": "Payment {value}",
+    "wait_update_billing": "Wait for update billing",
+    "error_not_enough_balance_payment_fee": "Insufficient funds in the account to pay the service fee.",
+    "payment_successfully": "Payment successfully",
+    "service_fee_detail": "Service Fee Details",
+    "payment_method": "Payment method"
   }
 }

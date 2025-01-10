@@ -43,3 +43,10 @@ export type VerifyTransactionDto = {
   type: TransactionType;
   txHash: string;
 };
+
+export enum PaymentFeeStatus {
+  WAIT_LOADING = 'wait_loading',
+  WAIT_ACCEPT_TRANSACTION = 'wait_accept_transaction',
+  CONFIRM_ACCEPT_TRANSACTION = 'confirm_accept_transaction',
+  WAIT_UPDATE_BILLING = 'wait_update_billing',
+}
