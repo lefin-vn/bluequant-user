@@ -42,6 +42,7 @@ import { BotDetailStats } from './BotDetailStats';
 import { BotDetailStructure } from './BotDetailStructure';
 import { BotDetailTab } from './BotDetailTab';
 import { EmailNotificationsAlphaBot } from '@/components/EmailNotificationsAlphaBot';
+import { useCheckBotIsWaitComposition } from '@/hooks/fetch/use-check-bot-wait-composition';
 
 export const MainBacktestProcess = styled(CardWhiteShadow)(({ theme }) => ({
   display: 'flex',
@@ -61,11 +62,13 @@ export const BotDetailComponent = () => {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
+  const { isBotWaitingComposition } = useCheckBotIsWaitComposition({
+    botId: bot?.id,
+  });
   const { myProfile } = useAppSelector(getUserSlice);
 
   const search = useSearchParams();
   const isBotTemporary = bot?.status === BotStatus.TEMPORARY;
-
   const tabSearch = search?.get('bot_tab');
   const tab = BotTabName[tabSearch || ''] || BotTabName.CHART;
 
@@ -172,6 +175,7 @@ export const BotDetailComponent = () => {
                         bot={bot}
                         isBotTemporary={isBotTemporary}
                         isCreatedBot={isCreatedBot}
+                        isBotWaitingComposition={isBotWaitingComposition}
                       />
                     )}
                   </Box>
@@ -190,6 +194,7 @@ export const BotDetailComponent = () => {
                           bot={bot as BotDto}
                           isCreatedBot={isCreatedBot}
                           myBotTransaction={haveCopied as BotUserStatistic}
+                          isBotWaitingComposition={isBotWaitingComposition}
                         />
                       </Box>
                     </AppGrid>

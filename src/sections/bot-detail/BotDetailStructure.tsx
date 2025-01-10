@@ -15,14 +15,19 @@ import { BotTemporaryAlphaCard } from './BotTemporaryAlphaCard';
 import { useAppSelector } from '@/redux/store';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useIntlRouter } from '@/navigation';
+import { useCheckBotIsWaitComposition } from '@/hooks/fetch/use-check-bot-wait-composition';
 
 type IBotDetailStructure = {
   bot?: BotDto;
   isCreatedBot?: boolean;
   isBotTemporary: boolean;
+  isBotWaitingComposition?: boolean;
 };
 // REFACTOR DON'T NEED SM MOBILE
-export const BotDetailStructure = ({ bot }: IBotDetailStructure) => {
+export const BotDetailStructure = ({
+  bot,
+  isBotWaitingComposition,
+}: IBotDetailStructure) => {
   const { myProfile } = useAppSelector(getUserSlice);
   const router = useIntlRouter();
   const {
@@ -79,6 +84,7 @@ export const BotDetailStructure = ({ bot }: IBotDetailStructure) => {
                   alpha={item.alpha}
                   structureVal={item.value}
                   isShowCompositionVal={bot?.status != BotStatus.TEMPORARY}
+                  isBotWaitingComposition={isBotWaitingComposition}
                 />
               </AppGrid>
             ))

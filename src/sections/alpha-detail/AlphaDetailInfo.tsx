@@ -28,8 +28,6 @@ import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
 import { HelperUtil } from '@/utils/helper';
-import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
-import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import RemoveShoppingCartIcon from '@mui/icons-material/RemoveShoppingCart';
 import SellIcon from '@mui/icons-material/Sell';
 import {
@@ -38,6 +36,7 @@ import {
   Badge,
   Button,
   Chip,
+  CircularProgress,
   Divider,
   Hidden,
   Theme,
@@ -495,6 +494,25 @@ export function AlphaDetailInfo() {
                 </Alert>
               </AppGrid>
             )}
+          {alpha?.pnlPath && alpha?.status == 'PENDING' && (
+            <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
+              <Alert
+                severity='info'
+                icon={
+                  <CircularProgress
+                    sx={{
+                      width: '19px !important',
+                      height: '19px !important',
+                      marginRight: '10px',
+                    }}
+                  />
+                }
+              >
+                {t('review_performance_wait_approve')}
+              </Alert>
+            </AppGrid>
+          )}
+
           {!alpha?.tokenId && (
             <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
               <Alert severity='warning' sx={{ padding: '3px 16px' }}>

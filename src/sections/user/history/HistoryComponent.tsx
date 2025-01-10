@@ -28,7 +28,7 @@ const HistoryContainer = styled(Box)(({ theme }) => ({
   } as SxProps,
 }));
 
-export const HistoryComponent = ({ userInfo }: Props) => {
+export const HistoryComponent = () => {
   const t = useTranslations('index');
   const route = useIntlRouter();
   const searchParams = useSearchParams();

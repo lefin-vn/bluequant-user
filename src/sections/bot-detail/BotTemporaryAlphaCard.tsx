@@ -11,8 +11,8 @@ import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import { CompositionState } from '@/utils/composition';
 import {
+  Alert,
   Box,
-  Button,
   Divider,
   InputAdornment,
   InputBase,
@@ -43,11 +43,11 @@ export function BotTemporaryAlphaCardComponent({
   showInputSetComposition,
   isShowCompositionVal = true,
   handleChangeComposition,
+  isBotWaitingComposition,
 }: IAlphaCardProps & ICompositionProps) {
   const [compositionVal, setCompositionVal] = useState(structureVal || 0);
   const isRedMode = (alphaStatistic?.rOneYear as number) < 0;
   const t = useTranslations('index');
-
   const { myProfile } = useAppSelector(getUserSlice);
 
   const calculate = () => {
@@ -83,7 +83,12 @@ export function BotTemporaryAlphaCardComponent({
       />
       <BottomStatus status={alpha?.status} />
       <Divider sx={{ my: 1.5 }} />
-      {!!structureVal && isShowCompositionVal && (
+      {isBotWaitingComposition && (
+        <Alert severity='info' sx={{ padding: '0 10px', fontSize: '13px' }}>
+          {t('processing_composition')}
+        </Alert>
+      )}
+      {!!structureVal && isShowCompositionVal && !isBotWaitingComposition && (
         <Stack>
           <Box
             sx={{ width: '6px', borderRadius: '2px', background: '#B1BCFF' }}

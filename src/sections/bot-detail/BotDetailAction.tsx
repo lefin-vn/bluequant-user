@@ -61,11 +61,13 @@ export function BotDetailAction({
   bot,
   isCreatedBot,
   myBotTransaction,
+  isBotWaitingComposition,
 }: {
   action: BotAction;
   bot: BotDto;
   isCreatedBot?: boolean;
   myBotTransaction: BotUserStatistic;
+  isBotWaitingComposition?: boolean;
 }) {
   const {
     open: visibleModalBackTest,
@@ -102,17 +104,6 @@ export function BotDetailAction({
     handleOpen: handleOpenModalDepositBot,
     handleClose: handleCloseModalDepositBot,
   } = useVisible();
-
-  const {
-    isBotWaitingComposition,
-    isLoading: isLoadingCheckBotWaitingComposition,
-  } = useCheckBotIsWaitComposition({ botId: bot?.id as any });
-
-  console.log(
-    'isBotWaitingComposition: ',
-    isBotWaitingComposition,
-    isLoadingCheckBotWaitingComposition
-  );
 
   const router = useIntlRouter();
 
