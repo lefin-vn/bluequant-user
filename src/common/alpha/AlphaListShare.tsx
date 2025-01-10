@@ -19,6 +19,7 @@ import {
 } from '@/sections/alpha-list/AlphaListTopWrap';
 import { Hidden, LinearProgress } from '@mui/material';
 import { CardAlphaGridShare } from './CardAlphaGrid';
+import { Sort } from '@/dto/common.dto';
 
 export const AlphaListShare = ({
   params = {},
@@ -38,7 +39,8 @@ export const AlphaListShare = ({
     useFetchAlphaList(params, apiType);
 
   const alphaListHeaderProps: IAlphaListTopWarp = {
-    sortValue: paramsGetAlphaMarketplace.orderBy as AlphaSort,
+    orderBy: paramsGetAlphaMarketplace.orderBy as AlphaSort,
+    sortBy: paramsGetAlphaMarketplace.sortBy as Sort,
     statusAlpha:
       paramsGetAlphaMarketplace.status || params.status || AlphaStatus.ALL,
     totalAlpha: alphaMarketplace?.meta?.itemCount || 0,

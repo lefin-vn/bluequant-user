@@ -14,7 +14,7 @@ export enum BotSort {
   topReturns = 'botStatistic.annualizedReturn',
   topAum = 'botStatistic.aum',
   topPrice = 'price',
-  topGeneratedFee = 'botStatistic.cumulativeGeneratedFee',
+  topGeneratedFee = 'botStatistic.generatedFee',
   topReturnMonth = 'botStatistic.rOneMonth',
   topReturnSinceDOB = 'botStatistic.rSinceDOB',
 }

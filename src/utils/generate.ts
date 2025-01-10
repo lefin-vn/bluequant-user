@@ -23,6 +23,12 @@ export class GenerateUtil {
   static pleaseMsg = (t: any, field: NestedKeyOf<IntlMessages['index']>) =>
     t('please_common', { field: t(field) });
 
+  static lowestMsg = (t: any, field: NestedKeyOf<IntlMessages['index']>) =>
+    t('lowest_common', { field: t(field) });
+
+  static highestMsg = (t: any, field: NestedKeyOf<IntlMessages['index']>) =>
+    t('highest_common', { field: t(field) });
+
   static url = (path) => {
     if (!path || RegexUtils.testUrl(path || '')) return path;
     return `${process.env.NEXT_PUBLIC_STORAGE_URL}/${path}`;

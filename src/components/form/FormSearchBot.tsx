@@ -90,7 +90,8 @@ export const FormSearchBots = ({
   const { open: returnAll, handleToggle: toggleBtnReturnMore } = useVisible();
   const { open: sharpeAll, handleToggle: toggleBtnSharpeMore } = useVisible();
   const { open: drawdown, handleToggle: toggleBtnDrawdownMore } = useVisible();
-
+  const { open: turnoverAll, handleToggle: toggleBtnTurnoverMore } =
+    useVisible();
   return (
     <CardWhiteShadow>
       <form noValidate onSubmit={formik.handleSubmit}>
@@ -382,7 +383,99 @@ export const FormSearchBots = ({
                 />
               </Stack>
             </Box>
+            <Box>
+              <FilterLabel component='label'>{t('one_week')}</FilterLabel>
+              <Stack spacing={1}>
+                <FormikInputField
+                  name='tOneWeekFrom'
+                  placeholder={t('from')}
+                  type='number'
+                  formik={formik}
+                  inputField={InputBase}
+                />
+                <FormikInputField
+                  name='tOneWeekTo'
+                  placeholder={t('to')}
+                  type='number'
+                  formik={formik}
+                  inputField={InputBase}
+                />
+              </Stack>
+            </Box>
+            {turnoverAll && (
+              <Fragment>
+                <Box>
+                  <FilterLabel component='label'>{t('one_month')}</FilterLabel>
+                  <Stack spacing={1}>
+                    <FormikInputField
+                      name='tOneMonthFrom'
+                      placeholder={t('from')}
+                      type='number'
+                      formik={formik}
+                      inputField={InputBase}
+                    />
+                    <FormikInputField
+                      name='tOneMonthTo'
+                      placeholder={t('to')}
+                      type='number'
+                      formik={formik}
+                      inputField={InputBase}
+                    />
+                  </Stack>
+                </Box>
+                <Box>
+                  <FilterLabel component='label'>
+                    {t('three_months')}
+                  </FilterLabel>
+                  <Stack spacing={1}>
+                    <FormikInputField
+                      name='tThreeMonthsFrom'
+                      placeholder={t('from')}
+                      type='number'
+                      formik={formik}
+                      inputField={InputBase}
+                    />
+                    <FormikInputField
+                      name='tThreeMonthsTo'
+                      placeholder={t('to')}
+                      type='number'
+                      formik={formik}
+                      inputField={InputBase}
+                    />
+                  </Stack>
+                </Box>
+                <Box>
+                  <FilterLabel component='label'>{t('one_year')}</FilterLabel>
+                  <Stack spacing={1}>
+                    <FormikInputField
+                      name='tOneYearFrom'
+                      placeholder={t('from')}
+                      type='number'
+                      formik={formik}
+                      inputField={InputBase}
+                    />
+                    <FormikInputField
+                      name='tOneYearTo'
+                      placeholder={t('to')}
+                      type='number'
+                      formik={formik}
+                      inputField={InputBase}
+                    />
+                  </Stack>
+                </Box>
+              </Fragment>
+            )}
+            <Button
+              onClick={toggleBtnTurnoverMore}
+              sx={{ mt: 2 }}
+              fullWidth
+              className='custom'
+              variant='outlined'
+            >
+              {turnoverAll ? `- ${t('hide')}` : `+ ${t('more')}`}
+            </Button>
           </Box>
+
           <DividerFilter />
           <Box>
             <TypeFilterLabel component='label'>

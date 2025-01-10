@@ -34,6 +34,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { CreateBotSelectAlphasFooter } from './CreateBotSelectAlphasFooter';
 import { CreateBotSelectAlphasHeader } from './CreateBotSelectAlphasHeader';
+import { Sort } from '@/dto/common.dto';
 
 export function CreateBotSelectAlphas({
   handleUpdateState,
@@ -128,7 +129,8 @@ export function CreateBotSelectAlphas({
             <AppGrid xs={12} sm={9}>
               <Hidden smDown>
                 <AlphaListTopWrap
-                  sortValue={paramsGetAlphaMarketplace.orderBy as AlphaSort}
+                  orderBy={paramsGetAlphaMarketplace.orderBy as AlphaSort}
+                  sortBy={paramsGetAlphaMarketplace.sortBy as Sort}
                   totalAlpha={alphaMarketplace?.meta?.itemCount || 0}
                   callBackSortSelect={handleChangeSort}
                   enableCheckSelectAlpha
@@ -166,7 +168,8 @@ export function CreateBotSelectAlphas({
         <CreateBotSelectAlphasHeader
           onBack={handleCancel}
           formik={formik}
-          sortValue={paramsGetAlphaMarketplace.orderBy as AlphaSort}
+          orderBy={paramsGetAlphaMarketplace.orderBy as AlphaSort}
+          sortBy={paramsGetAlphaMarketplace.sortBy as Sort}
           totalAlpha={alphaMarketplace?.meta?.itemCount || 0}
           callBackSortSelect={handleChangeSort}
           handleSelectAll={handleSelectAll}

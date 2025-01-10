@@ -30,9 +30,12 @@ export interface GetAuthorListDto extends QueryListDto {
   cAumFrom?: number;
   cAumTo?: number;
 
-  // PRICE
-  cPriceFrom?: number;
-  cPriceTo?: number;
+  // ANNUALIZED
+  alphaAnnualizedReturnFrom?: number;
+  alphaAnnualizedReturnTo?: number;
+
+  botAnnualizedReturnFrom?: number;
+  botAnnualizedReturnTo?: number;
 
   // SINCE_DOB
   sinceDOBFrom?: Date;

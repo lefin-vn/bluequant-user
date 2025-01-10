@@ -2,6 +2,8 @@
 
 import { CardWhiteShadow } from '@/components/card/Card';
 import { BotSort } from '@/dto/bot-dto/bot.enum';
+import { Sort } from '@/dto/common.dto';
+import { GenerateUtil } from '@/utils/generate';
 import {
   MenuItem,
   Select,
@@ -12,18 +14,21 @@ import {
 import { useTranslations } from 'next-intl';
 
 export function BotListTopWrap({
-  sortValue,
+  orderBy,
+  sortBy,
   totalBot = 0,
   callBackSortSelect,
 }: {
-  callBackSortSelect: (value: BotSort) => void;
+  callBackSortSelect: (value: BotSort, sortBy?: Sort) => void;
   totalBot: number;
-  sortValue: BotSort;
+  orderBy: BotSort;
+  sortBy: Sort;
 }) {
   const t = useTranslations('index');
 
   const handleChangeSelect = (event: SelectChangeEvent) => {
-    callBackSortSelect(event.target.value as BotSort);
+    const [orderBy, sortBy] = event.target.value.split('_');
+    callBackSortSelect(orderBy as BotSort, sortBy as Sort);
   };
 
   return (
@@ -48,15 +53,31 @@ export function BotListTopWrap({
             sx={{
               width: 222,
             }}
-            value={sortValue}
+            value={`${orderBy}_${sortBy}`}
             onChange={handleChangeSelect}
-            disabled={!totalBot}
+            // disabled={!totalBot}
           >
-            <MenuItem value={BotSort.all}>All</MenuItem>
-            <MenuItem value={BotSort.topReturns}>Returns</MenuItem>
-            <MenuItem value={BotSort.topAum}>AUM</MenuItem>
-            <MenuItem value={BotSort.topPrice}>Price</MenuItem>
-            <MenuItem value={BotSort.topGeneratedFee}>Earnings</MenuItem>
+            <MenuItem value={`${BotSort.all}_${sortBy}`}>{t('all')}</MenuItem>
+
+            <MenuItem value={`${BotSort.topReturns}_${Sort.DESC}`}>
+              {GenerateUtil.highestMsg(t, 'returns')}
+            </MenuItem>
+            <MenuItem value={`${BotSort.topReturns}_${Sort.ASC}`}>
+              {GenerateUtil.lowestMsg(t, 'returns')}
+            </MenuItem>
+            <MenuItem value={`${BotSort.topAum}_${Sort.DESC}`}>
+              {GenerateUtil.highestMsg(t, 'AUM')}
+            </MenuItem>
+            <MenuItem value={`${BotSort.topAum}_${Sort.ASC}`}>
+              {GenerateUtil.lowestMsg(t, 'AUM')}
+            </MenuItem>
+
+            <MenuItem value={`${BotSort.topGeneratedFee}_${Sort.DESC}`}>
+              {GenerateUtil.highestMsg(t, 'earnings')}
+            </MenuItem>
+            <MenuItem value={`${BotSort.topGeneratedFee}_${Sort.ASC}`}>
+              {GenerateUtil.lowestMsg(t, 'earnings')}
+            </MenuItem>
           </Select>
         </Stack>
       </Stack>

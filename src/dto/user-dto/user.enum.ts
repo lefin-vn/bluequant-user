@@ -57,8 +57,8 @@ export enum GetUserPStatisticsSort {
   all = 'all',
   botAum = 'userStatistic.botAum',
   alphaAum = 'userStatistic.alphaAum',
-  topReturns = 'userStatistic.annualizedReturn',
-  topGeneratedFee = 'userStatistic.cumulativeGeneratedFee',
+  topAlphaAnnualizedReturn = 'userStatistic.alphaAnnualizedReturn',
+  topBotAnnualizedReturn = 'userStatistic.botAnnualizedReturn',
 }
 
 export enum HistoryTab {

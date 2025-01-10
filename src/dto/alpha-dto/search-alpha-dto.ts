@@ -57,8 +57,24 @@ export interface SearchAlphaDto extends QueryListDto {
   // TURN_OVER
   tSinceDOBFrom?: number;
   tSinceDOBTo?: number;
+  tOneWeekFrom?: number;
+  tOneWeekTo?: number;
+  tOneMonthFrom?: number;
+  tOneMonthTo?: number;
+  tThreeMonthsFrom?: number;
+  tThreeMonthsTo?: number;
+  tOneYearFrom?: number;
+  tOneYearTo?: number;
 
   // DRAWDOWN
   ddSinceDOBFrom?: number;
   ddSinceDOBTo?: number;
+  ddOneWeekFrom?: number;
+  ddOneWeekTo?: number;
+  ddOneMonthFrom?: number;
+  ddOneMonthTo?: number;
+  ddThreeMonthsFrom?: number;
+  ddThreeMonthsTo?: number;
+  ddOneYearFrom?: number;
+  ddOneYearTo?: number;
 }

@@ -2,7 +2,9 @@
 
 import { CardWhiteShadow } from '@/components/card/Card';
 import { AppCheckbox } from '@/components/input/Checkbox';
+import { Sort } from '@/dto/common.dto';
 import { GetUserPStatisticsSort } from '@/dto/user-dto/user.enum';
+import { GenerateUtil } from '@/utils/generate';
 import {
   Box,
   MenuItem,
@@ -12,24 +14,27 @@ import {
   Typography,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
-
 export function AuthorListTopWrap({
-  sortValue,
+  orderBy,
   totalUser = 0,
   callBackSortSelect,
+  sortBy,
   enableSelectOwner = false,
   enableCheckSelectAlpha = false,
 }: {
-  callBackSortSelect: (value: GetUserPStatisticsSort) => void;
+  callBackSortSelect: (value: GetUserPStatisticsSort, sortBy?: Sort) => void;
   totalUser: number;
-  sortValue: GetUserPStatisticsSort;
+  orderBy: GetUserPStatisticsSort;
+  sortBy: Sort;
   enableSelectOwner?: boolean;
   enableCheckSelectAlpha?: boolean;
 }) {
   const t = useTranslations('index');
 
   const handleChangeSelect = (event: SelectChangeEvent) => {
-    callBackSortSelect(event.target.value as GetUserPStatisticsSort);
+    const [orderBy, sortBy] = event.target.value.split('_');
+
+    callBackSortSelect(orderBy as GetUserPStatisticsSort, sortBy as Sort);
   };
 
   return (
@@ -57,18 +62,44 @@ export function AuthorListTopWrap({
             sx={{
               width: 222,
             }}
-            value={sortValue}
+            value={`${orderBy}_${sortBy}`}
             onChange={handleChangeSelect}
           >
-            <MenuItem value={GetUserPStatisticsSort.botAum}>Bot AUM</MenuItem>
-            <MenuItem value={GetUserPStatisticsSort.alphaAum}>
-              Alpha AUM
+            <MenuItem value={`${GetUserPStatisticsSort.all}_${sortBy}`}>
+              {t('all')}
             </MenuItem>
-            <MenuItem value={GetUserPStatisticsSort.topGeneratedFee}>
-              Earnings
+
+            <MenuItem value={`${GetUserPStatisticsSort.botAum}_${Sort.DESC}`}>
+              {GenerateUtil.highestMsg(t, 'bot_aum')}
             </MenuItem>
-            <MenuItem value={GetUserPStatisticsSort.topReturns}>
-              Returns
+            <MenuItem value={`${GetUserPStatisticsSort.botAum}_${Sort.ASC}`}>
+              {GenerateUtil.lowestMsg(t, 'bot_aum')}
+            </MenuItem>
+            <MenuItem value={`${GetUserPStatisticsSort.alphaAum}_${Sort.DESC}`}>
+              {GenerateUtil.highestMsg(t, 'alpha_aum')}
+            </MenuItem>
+            <MenuItem value={`${GetUserPStatisticsSort.alphaAum}_${Sort.ASC}`}>
+              {GenerateUtil.lowestMsg(t, 'alpha_aum')}
+            </MenuItem>
+            <MenuItem
+              value={`${GetUserPStatisticsSort.topAlphaAnnualizedReturn}_${Sort.DESC}`}
+            >
+              {GenerateUtil.highestMsg(t, 'alpha_annualized_return')}
+            </MenuItem>
+            <MenuItem
+              value={`${GetUserPStatisticsSort.topAlphaAnnualizedReturn}_${Sort.ASC}`}
+            >
+              {GenerateUtil.lowestMsg(t, 'alpha_annualized_return')}
+            </MenuItem>
+            <MenuItem
+              value={`${GetUserPStatisticsSort.topBotAnnualizedReturn}_${Sort.DESC}`}
+            >
+              {GenerateUtil.highestMsg(t, 'bot_annualized_return')}
+            </MenuItem>
+            <MenuItem
+              value={`${GetUserPStatisticsSort.topBotAnnualizedReturn}_${Sort.ASC}`}
+            >
+              {GenerateUtil.lowestMsg(t, 'bot_annualized_return')}
             </MenuItem>
           </Select>
         </Stack>

@@ -22,7 +22,7 @@ export function useFetchAuthorList(
     page: 0,
     take: params.take || 12,
     sortBy: Sort.DESC,
-    orderBy: 'userStatistic.alphaAum',
+    orderBy: GetUserPStatisticsSort.alphaAum,
     ...params,
   };
 
@@ -56,10 +56,10 @@ export function useFetchAuthorList(
     );
   };
 
-  const handleChangeSort = (orderBy: GetUserPStatisticsSort) => {
+  const handleChangeSort = (orderBy: GetUserPStatisticsSort, sortBy?: Sort) => {
     fetchAuthorList({
       orderBy,
-      sortBy: Sort.DESC,
+      sortBy: sortBy || Sort.DESC,
       page: 0,
     });
   };
@@ -83,9 +83,14 @@ export function useFetchAuthorList(
       name: '',
       cAumFrom: '' as any,
       cAumTo: '' as any,
-      // PRICE
-      cPriceFrom: '' as any,
-      cPriceTo: '' as any,
+
+      // ANNUALIZED RETURN
+      alphaAnnualizedReturnFrom: '' as any,
+      alphaAnnualizedReturnTo: '' as any,
+
+      botAnnualizedReturnFrom: '' as any,
+      botAnnualizedReturnTo: '' as any,
+
       // SINCE_DOB
       sinceDOBFrom: '' as any,
       sinceDOBTo: '' as any,

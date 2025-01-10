@@ -32,6 +32,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { UpdateBotSelectAlphasFooter } from './UpdateBotSelectAlphasFooter';
 import { UpdateBotSelectAlphasHeader } from './UpdateBotSelectAlphasHeader';
+import { Sort } from '@/dto/common.dto';
 
 const MainComponent = styled('div')(({ theme }) => ({
   background: '#F4F4F4',
@@ -163,7 +164,8 @@ export function UpdateBotEditAlphasComponent({
             <AppGrid xs={12} sm={9}>
               <Hidden smDown>
                 <AlphaListTopWrap
-                  sortValue={paramsGetAlphaMarketplace.orderBy as AlphaSort}
+                  orderBy={paramsGetAlphaMarketplace.orderBy as AlphaSort}
+                  sortBy={paramsGetAlphaMarketplace.sortBy as Sort}
                   totalAlpha={alphaMarketplace.meta?.itemCount || 0}
                   callBackSortSelect={handleChangeSort}
                   enableCheckSelectAlpha
@@ -201,7 +203,8 @@ export function UpdateBotEditAlphasComponent({
           handleUpdateState={handleUpdateState}
           onBack={handleCancel}
           formik={formik}
-          sortValue={paramsGetAlphaMarketplace.orderBy as AlphaSort}
+          orderBy={paramsGetAlphaMarketplace.orderBy as AlphaSort}
+          sortBy={paramsGetAlphaMarketplace.sortBy as Sort}
           handleSelectAll={handleSelectAll}
           isChecked={isChecked()}
           totalAlpha={alphaMarketplace?.meta?.itemCount || 0}

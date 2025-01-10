@@ -3,6 +3,8 @@
 import { CardWhiteShadow } from '@/components/card/Card';
 import { AppCheckbox } from '@/components/input/Checkbox';
 import { AlphaStatus, AlphaSort } from '@/dto/alpha-dto/alpha.enum';
+import { Sort } from '@/dto/common.dto';
+import { GenerateUtil } from '@/utils/generate';
 import {
   Box,
   MenuItem,
@@ -16,18 +18,20 @@ import { useTranslations } from 'next-intl';
 export interface IAlphaListTopWarp {
   totalAlpha: number;
   statusAlpha?: AlphaStatus;
-  sortValue: AlphaSort;
+  orderBy: AlphaSort;
+  sortBy: Sort;
   isChecked?: boolean;
   enableSelectOwner?: boolean;
   enableCheckSelectAlpha?: boolean;
   enableFilterStatus?: boolean;
-  callBackSortSelect: (value: AlphaSort) => void;
+  callBackSortSelect: (value: AlphaSort, sortBy?: Sort) => void;
   callbackChangeStatus?: (status: AlphaStatus) => void;
   callBackSelect?: (value: boolean) => void;
 }
 
 export function AlphaListTopWrap({
-  sortValue,
+  orderBy,
+  sortBy,
   statusAlpha,
   totalAlpha = 0,
   isChecked = false,
@@ -40,7 +44,8 @@ export function AlphaListTopWrap({
 }: IAlphaListTopWarp) {
   const t = useTranslations('index');
   const handleChangeSelect = (event: SelectChangeEvent) => {
-    callBackSortSelect(event.target.value as AlphaSort);
+    const [orderBy, sortBy] = event.target.value.split('_');
+    callBackSortSelect(orderBy as AlphaSort, sortBy as Sort);
   };
   const onChangeStatus = (event: SelectChangeEvent) => {
     callbackChangeStatus &&
@@ -101,16 +106,35 @@ export function AlphaListTopWrap({
             sx={{
               width: 222,
             }}
-            value={sortValue}
+            value={`${orderBy}_${sortBy}`}
             onChange={handleChangeSelect}
-            disabled={!totalAlpha}
+            // disabled={!totalAlpha}
           >
-            <MenuItem value={AlphaSort.all}>{t('all')}</MenuItem>
-            <MenuItem value={AlphaSort.topReturns}>{t('returns')}</MenuItem>
-            <MenuItem value={AlphaSort.topAum}>AUM</MenuItem>
-            <MenuItem value={AlphaSort.topPrice}>{t('price')}</MenuItem>
-            <MenuItem value={AlphaSort.topGeneratedFee}>
-              {t('earnings')}
+            <MenuItem value={`${AlphaSort.all}_${sortBy}`}>{t('all')}</MenuItem>
+
+            <MenuItem value={`${AlphaSort.topReturns}_${Sort.DESC}`}>
+              {GenerateUtil.highestMsg(t, 'returns')}
+            </MenuItem>
+            <MenuItem value={`${AlphaSort.topReturns}_${Sort.ASC}`}>
+              {GenerateUtil.lowestMsg(t, 'returns')}
+            </MenuItem>
+            <MenuItem value={`${AlphaSort.topAum}_${Sort.DESC}`}>
+              {GenerateUtil.highestMsg(t, 'AUM')}
+            </MenuItem>
+            <MenuItem value={`${AlphaSort.topAum}_${Sort.ASC}`}>
+              {GenerateUtil.lowestMsg(t, 'AUM')}
+            </MenuItem>
+            <MenuItem value={`${AlphaSort.topPrice}_${Sort.DESC}`}>
+              {GenerateUtil.highestMsg(t, 'price')}
+            </MenuItem>
+            <MenuItem value={`${AlphaSort.topPrice}_${Sort.ASC}`}>
+              {GenerateUtil.lowestMsg(t, 'price')}
+            </MenuItem>
+            <MenuItem value={`${AlphaSort.topGeneratedFee}_${Sort.DESC}`}>
+              {GenerateUtil.highestMsg(t, 'earnings')}
+            </MenuItem>
+            <MenuItem value={`${AlphaSort.topGeneratedFee}_${Sort.ASC}`}>
+              {GenerateUtil.lowestMsg(t, 'earnings')}
             </MenuItem>
           </Select>
         </Stack>
@@ -121,7 +145,7 @@ export function AlphaListTopWrap({
             }}
             value={AlphaSort.all}
             onChange={handleChangeSelect}
-            disabled={!totalAlpha}
+            // disabled={!totalAlpha}
           >
             <MenuItem value={AlphaSort.all}>All own/not own</MenuItem>
           </Select>
