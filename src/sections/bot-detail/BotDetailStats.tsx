@@ -21,7 +21,7 @@ const unShowedAStats: SxProps = {
 export enum StatisticRange {
   ONE_WEEK = 'OneWeek',
   ONE_MONTH = 'OneMonth',
-  THREE_MONTHS = 'ThreeMonths',
+  THREE_MONTHS = 'ThreeMonth',
   ONE_YEAR = 'OneYear',
   SINCE_DOB = 'SinceDOB',
   ALL = 'All',

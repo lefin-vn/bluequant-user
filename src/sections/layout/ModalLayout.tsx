@@ -6,6 +6,7 @@ import { useModalLayout } from '@/hooks/use-modal-layout';
 import { ModalLayout } from '@/redux/slices/layout-slice';
 import { CreateBotComponent } from './create-bot/CreateBotComponent';
 import { UpdateBotComponent } from './update-bot/UpdateBotComponent';
+import { ModalNotificationEmail } from '@/components/modal/ModalNotificationEmail';
 
 export function ModalFullLayout() {
   const { visibleModalLayout, modalLayout, handleClose } = useModalLayout();
@@ -21,6 +22,12 @@ export function ModalFullLayout() {
     case ModalLayout.SUGGEST_LOGIN:
       return (
         <ModalVerifyLogin onClose={handleClose(ModalLayout.SUGGEST_LOGIN)} />
+      );
+    case ModalLayout.NOTIFICATION_EMAIL:
+      return (
+        <ModalNotificationEmail
+          onClose={handleClose(ModalLayout.NOTIFICATION_EMAIL)}
+        />
       );
 
     default:

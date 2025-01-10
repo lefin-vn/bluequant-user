@@ -92,10 +92,10 @@ export const BuyInfoStack = ({
             HelperUtil.checkLogin(() => buyAlpha());
           }}
         >
-          {t('buy')}
-          <Typography variant={'body2' as any} component='div' sx={{ ml: 1 }}>
-            {`(${alpha?.price} USDT)`}
+          <Typography variant={'body2' as any} component='div' sx={{ mr: 1 }}>
+            {t('buy')}
           </Typography>
+          {`(${alpha?.price} USDT)`}
         </Button>
       )}
       {!canBuy && !isOnProfile && <AlphaChipStatus status={alpha?.status} />}

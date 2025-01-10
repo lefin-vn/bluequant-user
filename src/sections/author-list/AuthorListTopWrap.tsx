@@ -82,22 +82,22 @@ export function AuthorListTopWrap({
               {GenerateUtil.lowestMsg(t, 'alpha_aum')}
             </MenuItem>
             <MenuItem
-              value={`${GetUserPStatisticsSort.topAlphaAnnualizedReturn}_${Sort.DESC}`}
+              value={`${GetUserPStatisticsSort.alphaAnnualizedReturn}_${Sort.DESC}`}
             >
               {GenerateUtil.highestMsg(t, 'alpha_annualized_return')}
             </MenuItem>
             <MenuItem
-              value={`${GetUserPStatisticsSort.topAlphaAnnualizedReturn}_${Sort.ASC}`}
+              value={`${GetUserPStatisticsSort.alphaAnnualizedReturn}_${Sort.ASC}`}
             >
               {GenerateUtil.lowestMsg(t, 'alpha_annualized_return')}
             </MenuItem>
             <MenuItem
-              value={`${GetUserPStatisticsSort.topBotAnnualizedReturn}_${Sort.DESC}`}
+              value={`${GetUserPStatisticsSort.botAnnualizedReturn}_${Sort.DESC}`}
             >
               {GenerateUtil.highestMsg(t, 'bot_annualized_return')}
             </MenuItem>
             <MenuItem
-              value={`${GetUserPStatisticsSort.topBotAnnualizedReturn}_${Sort.ASC}`}
+              value={`${GetUserPStatisticsSort.botAnnualizedReturn}_${Sort.ASC}`}
             >
               {GenerateUtil.lowestMsg(t, 'bot_annualized_return')}
             </MenuItem>

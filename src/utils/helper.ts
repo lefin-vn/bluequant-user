@@ -54,6 +54,21 @@ export class HelperUtil {
     }
   };
 
+  static checkAndVerifyEmail = (callback) => {
+    const { myProfile } = store.getState().userSlice;
+    if (!myProfile?.email || !myProfile?.isEmailVerify) {
+      store.dispatch(
+        setModalFullLayout({
+          visible: true,
+          modalLayout: ModalLayout.NOTIFICATION_EMAIL,
+          isHideMainContent: false,
+        })
+      );
+    } else {
+      callback();
+    }
+  };
+
   static getSenderOrReceiver = (
     userId: number,
     senderId: number,

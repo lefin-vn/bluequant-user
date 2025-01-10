@@ -11,6 +11,7 @@ export enum ModalLayout {
   CREATE_BOT = 'CREATE_BOT',
   UPDATE_BOT = 'UPDATE_BOT',
   SUGGEST_LOGIN = 'SUGGEST_LOGIN',
+  NOTIFICATION_EMAIL = 'NOTIFICATION_EMAIL',
 }
 
 export enum SnackBarMessage {

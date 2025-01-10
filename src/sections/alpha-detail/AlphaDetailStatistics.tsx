@@ -30,7 +30,7 @@ const unShowedAStats: SxProps = {
 export enum StatisticRange {
   ONE_WEEK = 'OneWeek',
   ONE_MONTH = 'OneMonth',
-  THREE_MONTHS = 'ThreeMonths',
+  THREE_MONTHS = 'ThreeMonth',
   ONE_YEAR = 'OneYear',
   SINCE_DOB = 'SinceDOB',
   ALL = 'All',
@@ -68,10 +68,10 @@ export function AlphaDetailStatistics() {
       dd: alphaStatistic?.ddOneMonth,
     },
     [StatisticRange.THREE_MONTHS]: {
-      return: alphaStatistic?.rThreeMonths,
-      sharpe: alphaStatistic?.sThreeMonths,
-      turnover: alphaStatistic?.tThreeMonths,
-      dd: alphaStatistic?.ddThreeMonths,
+      return: alphaStatistic?.rThreeMonth,
+      sharpe: alphaStatistic?.sThreeMonth,
+      turnover: alphaStatistic?.tThreeMonth,
+      dd: alphaStatistic?.ddThreeMonth,
     },
     [StatisticRange.ONE_YEAR]: {
       return: alphaStatistic?.rOneYear,
