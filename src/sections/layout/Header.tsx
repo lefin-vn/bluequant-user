@@ -30,6 +30,7 @@ import KeyIcon from '@mui/icons-material/Key';
 import SmartToyIcon from '@mui/icons-material/SmartToy';
 import WalletIcon from '@mui/icons-material/Wallet';
 import HistoryIcon from '@mui/icons-material/History';
+import ArticleIcon from '@mui/icons-material/Article';
 import {
   Box,
   Button,
@@ -53,6 +54,7 @@ import { useState } from 'react';
 import { IThemeCustom } from '../theme/theme';
 import { UserAvatar } from '../user/styles/user-component-style';
 import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
+
 const NavLinkTopTypography = styled(NavigationLink)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
   color: (theme as IThemeCustom).palette.neutral['600'],
@@ -447,6 +449,20 @@ export function Header({ height }) {
                                 />
                               </ListItemIcon>
                               <ListItemText>{t('api_key')}</ListItemText>
+                            </PopoverUserMenuItem>
+                            <PopoverUserMenuItem
+                              LinkComponent={IntLink}
+                              href='/my-profile?tab=BILLING'
+                              onClick={handleClose}
+                            >
+                              <ListItemIcon>
+                                <AppSvgIcon
+                                  width={24}
+                                  height={24}
+                                  icon={<ArticleIcon />}
+                                />
+                              </ListItemIcon>
+                              <ListItemText>{t('billing')}</ListItemText>
                             </PopoverUserMenuItem>
                             <Divider />
                             <PopoverUserMenuItem onClick={handleClose}>

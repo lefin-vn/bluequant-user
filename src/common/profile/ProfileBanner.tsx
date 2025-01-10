@@ -47,7 +47,6 @@ export const ProfileBannerShare = ({
           alignItems: 'center',
           textAlign: 'end',
           height: '300px',
-          marginTop: '40px',
           width: '100%',
           ...(isSmDown && {
             height: '110px',

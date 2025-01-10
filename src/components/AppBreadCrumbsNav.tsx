@@ -21,7 +21,7 @@ export const BreadCrumbsNavLink = styled(NavigationLink)(({ theme }) => ({
 
 export const AppBreadCrumbsNav = ({ children }) => {
   return (
-    <BreadCrumbsApp>
+    <BreadCrumbsApp sx={{ display: 'none' }}>
       <AppContainer maxWidth='xl'>
         <ChildPaddingContainer>
           <Breadcrumbs
