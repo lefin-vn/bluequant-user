@@ -27,8 +27,9 @@ import React, { useState } from 'react';
 import { IThemeCustom } from '../../theme/theme';
 import { ModalPaymentFee } from '@/components/modal/ModalPaymentFee';
 import { useVisible } from '@/hooks/use-visible';
-import { AppTooltip } from '@/components/tooltip/AppTooltip';
 import { UserFeeStatus } from '@/dto/user-fee/user-fee.enum';
+import { useAppSelector } from '@/redux/store';
+import { getUserSlice } from '@/redux/slices/user-slice';
 
 const TitleTableCell = styled(TableCell)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2,
@@ -41,7 +42,12 @@ const ChipStatus = styled(UserFeeStatusChip)(({ theme }) => ({
 }));
 
 export function BillingComponent() {
-  const { userFeeList, isLoading, handleChangePage } = useFetchUserFee({});
+  const { myProfile } = useAppSelector(getUserSlice);
+
+  const { userFeeList, isLoading, handleChangePage } = useFetchUserFee({
+    userId: myProfile?.id,
+    orderBy: 'startDate',
+  });
   const t = useTranslations('index');
 
   const [selectedBilling, setSelectedBilling] = useState<any | null>(null);
