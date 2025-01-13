@@ -184,51 +184,43 @@ export function ModalViewDetailInvest({
       width={600}
       sx={{ padding: '20px 1px' }}
     >
-      <Box className='main-modal-content'>
-        <ValidateApiKey />
-        <Typography
-          id='title'
-          variant='h5'
-          component='h1'
-          style={{ textAlign: 'center' }}
-        >
-          <BoxBotName spacing={2}>
-            <Avatar
-              src={
-                GenerateUtil.url(data?.avatar) || Constants.defaultAlphaImage
-              }
-              sx={{
-                width: 38,
-                height: 38,
-              }}
-              alt='robot avatar'
-            />
-            <LabelBotName>
-              <b>{GenerateUtil.generateBotName(data)}</b>
-            </LabelBotName>
-          </BoxBotName>
-        </Typography>
-        {isLoading ? (
-          <Box
+      <ValidateApiKey />
+      <Typography
+        id='title'
+        variant='h5'
+        component='h1'
+        style={{ textAlign: 'center', padding: '0px 12px 12px' }}
+      >
+        <BoxBotName spacing={2}>
+          <Avatar
+            src={GenerateUtil.url(data?.avatar) || Constants.defaultAlphaImage}
             sx={{
-              flexDirection: 'column',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              minHeight: { xs: 100, sm: 350 },
+              width: 38,
+              height: 38,
             }}
-          >
-            <CircularProgress />
-          </Box>
-        ) : (
-          <>
-            <Stack
-              flexDirection={'column'}
-              gap={2}
-              overflow={'auto'}
-              maxHeight={'80vh'}
-              mt={2}
-            >
+            alt='robot avatar'
+          />
+          <LabelBotName>
+            <b>{GenerateUtil.generateBotName(data)}</b>
+          </LabelBotName>
+        </BoxBotName>
+      </Typography>
+      {isLoading ? (
+        <Box
+          sx={{
+            flexDirection: 'column',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            minHeight: { xs: 100, sm: 350 },
+          }}
+        >
+          <CircularProgress />
+        </Box>
+      ) : (
+        <>
+          <Box className='main-modal-content'>
+            <Stack flexDirection={'column'} gap={2} mt={2}>
               <Stack justifyContent='space-between' alignItems='center'>
                 <TitleTotal component='span' fontSize={18}>
                   {`${t('investment')}: `}
@@ -393,26 +385,25 @@ export function ModalViewDetailInvest({
                 </BodyMetamask>
               </BodyMetamask>
             </Stack>
-
-            <Stack
-              justifyContent='center'
-              alignItems='center'
-              spacing={2}
-              style={{ marginTop: 24 }}
+          </Box>
+          <Stack
+            justifyContent='center'
+            alignItems='center'
+            spacing={2}
+            style={{ marginTop: 24 }}
+          >
+            <ButtonBack onClick={handleClose}>{t('back')}</ButtonBack>
+            <ButtonConfirm
+              color='error'
+              variant='contained'
+              onClick={handleStop}
+              disabled={!isConnectExchange}
             >
-              <ButtonBack onClick={handleClose}>{t('back')}</ButtonBack>
-              <ButtonConfirm
-                color='error'
-                variant='contained'
-                onClick={handleStop}
-                disabled={!isConnectExchange}
-              >
-                {t('stop')}
-              </ButtonConfirm>
-            </Stack>
-          </>
-        )}
-      </Box>
+              {t('stop')}
+            </ButtonConfirm>
+          </Stack>
+        </>
+      )}
     </AppModal>
   );
 }

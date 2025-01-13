@@ -27,7 +27,7 @@ import { AppBackdrop } from '../AppBackdrop';
 import { FormikInputField } from '../formik/FormikInputField';
 const LabelBotName = styled('div')(({ theme }) => ({
   fontSize: 14,
-  marginTop: 42,
+  marginTop: 30,
 }));
 
 const InputBox = styled(Box)(({ theme }) => ({
@@ -110,19 +110,20 @@ export function ModalSubmitBot({
       >
         <b> {t('submit_bot')}</b>
       </Typography>
-      <LabelBotName>
-        <b>{t('bot_name')}</b>
-      </LabelBotName>
-      <InputBox>
-        <FormikInputField
-          name='name'
-          type='text'
-          formik={formik}
-          inputField={InputBase}
-          placeholder={t('placeholder_common', { field: t('bot_name') })}
-        />
-      </InputBox>
-      {/* <Typography marginTop={1.5} variant='body2'>
+      <Box className='main-modal-content'>
+        <LabelBotName>
+          <b>{t('bot_name')}</b>
+        </LabelBotName>
+        <InputBox>
+          <FormikInputField
+            name='name'
+            type='text'
+            formik={formik}
+            inputField={InputBase}
+            placeholder={t('placeholder_common', { field: t('bot_name') })}
+          />
+        </InputBox>
+        {/* <Typography marginTop={1.5} variant='body2'>
         <b>{t('price')}</b>
       </Typography>
       <InputBox>
@@ -134,50 +135,51 @@ export function ModalSubmitBot({
           placeholder={t('placeholder_common', { field: t('price') })}
         />
       </InputBox> */}
-      <LabelAlgorithm>
-        <b>{t('algorithm')}</b>
-      </LabelAlgorithm>
-      <InputBox>
-        <FormControl fullWidth>
-          <Select
-            value={formik.values.algorithmId}
-            onChange={formik.handleChange}
-            name='algorithmId'
-            MenuProps={{
-              className: 'over-header app-select',
-            }}
-            sx={{
-              '& .MuiSelect-select': { backgroundColor: '#fff' },
-              borderRadius: 1.5,
-            }}
-          >
-            {React.Children.toArray(
-              algorithms.map((item) => (
-                <MenuItem value={item.id}>{item.name}</MenuItem>
-              ))
-            )}
-          </Select>
-        </FormControl>
-      </InputBox>
-      <LabelDescrible>
-        <b>{t('describe')}</b>
-      </LabelDescrible>
-      <InputBox>
-        <FormikInputField
-          name='description'
-          type='text'
-          multiline
-          rows={4}
-          formik={formik}
-          inputField={InputBase}
-          placeholder={t('write_something') + '...'}
-        />
-      </InputBox>
+        <LabelAlgorithm>
+          <b>{t('algorithm')}</b>
+        </LabelAlgorithm>
+        <InputBox>
+          <FormControl fullWidth>
+            <Select
+              value={formik.values.algorithmId}
+              onChange={formik.handleChange}
+              name='algorithmId'
+              MenuProps={{
+                className: 'over-header app-select',
+              }}
+              sx={{
+                '& .MuiSelect-select': { backgroundColor: '#fff' },
+                borderRadius: 1.5,
+              }}
+            >
+              {React.Children.toArray(
+                algorithms.map((item) => (
+                  <MenuItem value={item.id}>{item.name}</MenuItem>
+                ))
+              )}
+            </Select>
+          </FormControl>
+        </InputBox>
+        <LabelDescrible>
+          <b>{t('describe')}</b>
+        </LabelDescrible>
+        <InputBox>
+          <FormikInputField
+            name='description'
+            type='text'
+            multiline
+            rows={4}
+            formik={formik}
+            inputField={InputBase}
+            placeholder={t('write_something') + '...'}
+          />
+        </InputBox>
+      </Box>
       <Stack
         justifyContent='center'
         alignItems='center'
         spacing={2}
-        style={{ marginTop: 40, padding: '9px 16px ' }}
+        style={{ marginTop: 24, padding: '9px 16px ' }}
       >
         <ButtonCancel className='outlined' onClick={onClose}>
           {t('cancel')}

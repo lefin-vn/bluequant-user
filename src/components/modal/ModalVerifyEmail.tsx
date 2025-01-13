@@ -47,15 +47,15 @@ export const ModalVerifyEmail = ({ open, onClose, openConfirm, userInfo }) => {
             <Typography
               variant='h5'
               component='h1'
-              mb={1}
+              mb={1.5}
               sx={{ textAlign: 'center' }}
             >
               {t('title_verify_email')}
             </Typography>
-            <Typography mb={1} sx={{ textAlign: 'center' }}>
+            <Typography mb={1.5} sx={{ textAlign: 'center' }}>
               {`Email: ${userInfo?.email}`}
             </Typography>
-            <Stack justifyContent='center' alignItems='center' mb={3}>
+            <Stack justifyContent='center' alignItems='center' mb={1.5}>
               <Button
                 onClick={confirmEmailOtp}
                 variant='contained'

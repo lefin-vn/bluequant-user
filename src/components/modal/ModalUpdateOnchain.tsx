@@ -132,7 +132,7 @@ export const ModalUpdateOnchain = ({ open, handleClose, alpha, setAlpha }) => {
             </Box>
           ) : (
             <>
-              <DialogTitle textAlign={'center'}>
+              <DialogTitle textAlign={'center'} sx={{ pt: 0 }}>
                 <Typography variant='h5'>
                   {t('update_alpha_on-chain')}
                 </Typography>

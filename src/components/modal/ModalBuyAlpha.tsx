@@ -33,6 +33,7 @@ import { UserWalletMetamask } from '../svgs/MypageWalletMetamask';
 import { ModalAlphaSuccessfully } from './ModalAlphaSuccessfully';
 
 const TitleCreateApi = styled('h1')(({ theme }) => ({
+  marginTop: 0,
   fontSize: '24px',
   textAlign: 'center',
 }));
@@ -41,7 +42,6 @@ const BodyName = styled(Box)(({ theme }) => ({
   borderRadius: '9px',
   padding: '12px 16px ',
   background: '#F4F4F4',
-  marginTop: 24,
 }));
 const LabelAlphaName = styled('div')(({ theme }) => ({
   fontSize: '20px',
@@ -221,24 +221,24 @@ export function ModalBuyAlpha({
           left: 0,
         }}
       ></Box>
-      <AppModal open={open} onClose={handleClose} sx={{ padding: '20px 6px' }}>
-        <Box className='main-modal-content'>
-          {!!statusProcess ? (
-            <Stack
-              justifyContent='center'
-              alignItems='center'
-              height='100%'
-              minHeight={580}
-              flexDirection={'column'}
-            >
-              <CircularProgress />
-              <Typography variant='h6' sx={{ marginTop: 1 }}>
-                {GenerateUtil.pleaseMsg(t, statusProcess as BuyAlphaStatus)}
-              </Typography>
-            </Stack>
-          ) : (
-            <>
-              <TitleCreateApi>{t('buy_alpha')}</TitleCreateApi>
+      <AppModal open={open} onClose={handleClose}>
+        {!!statusProcess ? (
+          <Stack
+            justifyContent='center'
+            alignItems='center'
+            height='100%'
+            minHeight={580}
+            flexDirection={'column'}
+          >
+            <CircularProgress />
+            <Typography variant='h6' sx={{ marginTop: 1 }}>
+              {GenerateUtil.pleaseMsg(t, statusProcess as BuyAlphaStatus)}
+            </Typography>
+          </Stack>
+        ) : (
+          <>
+            <TitleCreateApi>{t('buy_alpha')}</TitleCreateApi>
+            <Box className='main-modal-content'>
               <BodyName>
                 <LabelAlphaName>
                   <b>{alpha?.name}</b>
@@ -295,28 +295,28 @@ export function ModalBuyAlpha({
                   </span>
                 }
               ></FormControlLabel>
-              <Stack
-                justifyContent={'center'}
-                spacing={2}
-                style={{ marginTop: '24px' }}
-              >
-                <Button sx={{ width: 110 }} onClick={handleClose}>
-                  {t('cancel')}
+            </Box>
+            <Stack
+              justifyContent={'center'}
+              spacing={2}
+              style={{ marginTop: '24px' }}
+            >
+              <Button sx={{ width: 110 }} onClick={handleClose}>
+                {t('cancel')}
+              </Button>
+              {!errorLoadData && (
+                <Button
+                  sx={{ width: 110 }}
+                  className='custom'
+                  variant='contained'
+                  onClick={handleBuyAlpha}
+                >
+                  {t('buy_alpha')}
                 </Button>
-                {!errorLoadData && (
-                  <Button
-                    sx={{ width: 110 }}
-                    className='custom'
-                    variant='contained'
-                    onClick={handleBuyAlpha}
-                  >
-                    {t('buy_alpha')}
-                  </Button>
-                )}
-              </Stack>
-            </>
-          )}
-        </Box>
+              )}
+            </Stack>
+          </>
+        )}
       </AppModal>
       <ModalAlphaSuccessfully
         handleClose={closeModalBuyAlphaSuccessfully}

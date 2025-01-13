@@ -56,7 +56,7 @@ export const ConfirmModal = ({
           <DialogTitle textAlign={'center'} sx={{ padding: 0 }} mb={2.5}>
             <Typography variant='h5'>{title}</Typography>
           </DialogTitle>
-          <Box>{children}</Box>
+          <Box className='main-modal-content'>{children}</Box>
           <Stack justifyContent='center' mt={3}>
             <Button onClick={() => onClose()} sx={{ minWidth: '120px' }}>
               {t('cancel')}

@@ -56,18 +56,19 @@ export const ModalConfirmOTP = ({
 
   return (
     <AppModal open={open} onClose={onClose}>
-      <Box sx={{ padding: '8px 25px' }}>
-        <Stack spacing={1} justifyContent='center'>
-          <Typography sx={{ fontSize: '24px', fontWeight: 600 }}>
-            {t('enter_verification_code')}
-          </Typography>
-        </Stack>
+      <Stack mb={1} justifyContent='center'>
+        <Typography sx={{ fontSize: '24px', fontWeight: 600 }}>
+          {t('enter_verification_code')}
+        </Typography>
+      </Stack>
+      <Box className='main-modal-content'>
         <Stack spacing={1} justifyContent='center' mb={1}>
           <Typography fontSize='14px'>
             {t('we_send_email_code_to')}
             <b>{userInfo?.email}</b>
           </Typography>
         </Stack>
+
         <OtpInput
           value={otp}
           onChange={(otp: string) => setOtp(otp)}

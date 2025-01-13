@@ -199,13 +199,13 @@ export const ModalUpdateAlphaInfo = ({
           </Box>
         ) : (
           <>
-            <DialogTitle textAlign={'center'} padding={1.5}>
+            <DialogTitle textAlign={'center'} padding={1.5} sx={{ pt: 0 }}>
               <Typography variant='h5'>{t('edit_alpha')}</Typography>
             </DialogTitle>
             <DialogContent
               sx={{
                 overflowY: 'auto',
-                maxHeight: '100%',
+                maxHeight: 'calc(100vh - 250px)',
                 padding: {
                   xs: 1.5,
                   sm: 3,
