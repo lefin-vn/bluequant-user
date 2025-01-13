@@ -456,6 +456,9 @@
     "bot_annualized_return": "Bot annualized return",
     "alpha_annualized_return": "Alpha annualized return",
     "lowest_common": "Lowest {field}",
-    "highest_common": "Highest {field}"
+    "highest_common": "Highest {field}",
+    "need_email_verify_copy_bot": "Please enter your email address and verify to receive notifications from the system during the bot copy process",
+    "email_not_verify_copy_bot": "Please verify your email to receive notifications from the system during the bot cloning process",
+    "add_val": "Add {value}"
   }
 }

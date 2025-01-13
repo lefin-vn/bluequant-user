@@ -28,12 +28,12 @@ const unShowedAStats: SxProps = {
 };
 
 export enum StatisticRange {
-  ONE_WEEK,
-  ONE_MONTH,
-  THREE_MONTHS,
-  ONE_YEAR,
-  SINCE_DOB,
-  ALL,
+  ONE_WEEK = 'OneWeek',
+  ONE_MONTH = 'OneMonth',
+  THREE_MONTHS = 'ThreeMonth',
+  ONE_YEAR = 'OneYear',
+  SINCE_DOB = 'SinceDOB',
+  ALL = 'All',
 }
 
 export interface StatisticsDto {
@@ -68,10 +68,10 @@ export function AlphaDetailStatistics() {
       dd: alphaStatistic?.ddOneMonth,
     },
     [StatisticRange.THREE_MONTHS]: {
-      return: alphaStatistic?.rThreeMonths,
-      sharpe: alphaStatistic?.sThreeMonths,
-      turnover: alphaStatistic?.tThreeMonths,
-      dd: alphaStatistic?.ddThreeMonths,
+      return: alphaStatistic?.rThreeMonth,
+      sharpe: alphaStatistic?.sThreeMonth,
+      turnover: alphaStatistic?.tThreeMonth,
+      dd: alphaStatistic?.ddThreeMonth,
     },
     [StatisticRange.ONE_YEAR]: {
       return: alphaStatistic?.rOneYear,
@@ -96,7 +96,6 @@ export function AlphaDetailStatistics() {
   const getSxShowStats = (range: StatisticRange) =>
     rangeStats === range ? showedAStats : unShowedAStats;
 
-  console.log('alpha', alpha);
   return (
     <CardWhiteShadow padding={2}>
       <CardDarkGrey sx={{ borderRadius: 3 }}>
@@ -107,7 +106,7 @@ export function AlphaDetailStatistics() {
           rowSpacing={1}
           sx={{ textAlign: 'center', cursor: 'pointer' }}
         >
-          <AppGrid xs={2.4} sx={{ pl: 0.5 }}>
+          <AppGrid xs={2} sx={{ pl: 0.5 }}>
             <Box
               sx={getSxShowStats(StatisticRange.ONE_WEEK)}
               onClick={() => setRangeStats(StatisticRange.ONE_WEEK)}
@@ -115,7 +114,7 @@ export function AlphaDetailStatistics() {
               <Typography variant={'body2Semi' as any}>{t('1w')}</Typography>
             </Box>
           </AppGrid>
-          <AppGrid xs={2.4}>
+          <AppGrid xs={2}>
             <Box
               sx={getSxShowStats(StatisticRange.ONE_MONTH)}
               onClick={() => setRangeStats(StatisticRange.ONE_MONTH)}
@@ -128,7 +127,7 @@ export function AlphaDetailStatistics() {
               </Typography>
             </Box>
           </AppGrid>
-          {/* <AppGrid xs={2.4}>
+          <AppGrid xs={2}>
             <Box
               sx={getSxShowStats(StatisticRange.THREE_MONTHS)}
               onClick={() => setRangeStats(StatisticRange.THREE_MONTHS)}
@@ -140,8 +139,8 @@ export function AlphaDetailStatistics() {
                 {t('3m')}
               </Typography>
             </Box>
-          </AppGrid> */}
-          <AppGrid xs={2.4} sx={{ pr: 0.5 }}>
+          </AppGrid>
+          <AppGrid xs={2} sx={{ pr: 0.5 }}>
             <Box
               sx={getSxShowStats(StatisticRange.ONE_YEAR)}
               onClick={() => {
@@ -156,7 +155,7 @@ export function AlphaDetailStatistics() {
               </Typography>
             </Box>
           </AppGrid>
-          <AppGrid xs={2.4} sx={{ pr: 0.5 }}>
+          <AppGrid xs={2} sx={{ pr: 0.5 }}>
             <Box
               sx={getSxShowStats(StatisticRange.SINCE_DOB)}
               onClick={() => {
@@ -171,7 +170,7 @@ export function AlphaDetailStatistics() {
               </Typography>
             </Box>
           </AppGrid>
-          <AppGrid xs={2.4} sx={{ pr: 0.5 }}>
+          <AppGrid xs={2} sx={{ pr: 0.5 }}>
             <Box
               sx={getSxShowStats(StatisticRange.ALL)}
               onClick={() => {

@@ -49,23 +49,30 @@ export interface BotStatisticDto extends AbstractTimeEntityDto {
   rSinceDOB?: number;
   rOneWeek?: number;
   rOneMonth?: number;
-  rThreeMonths?: number;
+  rThreeMonth?: number;
   rOneYear?: number;
+  rAll?: number;
   sSinceDOB?: number;
   sOneWeek?: number;
   sOneMonth?: number;
-  sThreeMonths?: number;
+  sThreeMonth?: number;
   sOneYear?: number;
+  sAll?: number;
+
   tSinceDOB?: number;
   tOneWeek?: number;
   tOneMonth?: number;
-  tThreeMonths?: number;
+  tThreeMonth?: number;
   tOneYear?: number;
+  tAll?: number;
+
   ddSinceDOB?: number;
   ddOneWeek?: number;
   ddOneMonth?: number;
-  ddThreeMonths?: number;
+  ddThreeMonth?: number;
   ddOneYear?: number;
+  ddAll?: number;
+
   aum?: number;
   aumOneMonth?: number;
   botId?: number;

@@ -155,7 +155,9 @@ export function BotDetailAction({
             color={isActionStop ? 'error' : 'inherit'}
             onClick={() => {
               if (action === BotAction.COPY_BOT) {
-                HelperUtil.checkLogin(openModalCopyBot);
+                HelperUtil.checkLogin(() =>
+                  HelperUtil.checkAndVerifyEmail(openModalCopyBot)
+                );
               }
               if (action === BotAction.RUN_BOT) {
                 HelperUtil.checkLogin(openModalRunBot);
