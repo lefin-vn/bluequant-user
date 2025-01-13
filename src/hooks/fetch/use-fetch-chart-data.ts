@@ -29,10 +29,13 @@ export const useFetchChartData = ({
 
   const fetchChartData = async (iTime = ITime.ONE_MONTH) => {
     const query = {
-      startDate: GenerateUtil.getTimeBefore(
-        iTime,
-        iTime === ITime.SINCE_DOB && dob ? dob : new Date()
-      ).toISOString(),
+      startDate:
+        iTime === ITime.ALL
+          ? ''
+          : GenerateUtil.getTimeBefore(
+              iTime,
+              iTime === ITime.SINCE_DOB && dob ? dob : new Date()
+            ).toISOString(),
     };
 
     const requestParams = FilterUtils.cleanObject(query);
@@ -56,7 +59,7 @@ export const useFetchChartData = ({
   }, []);
 
   const updateChartData = (cTime: ITime) => {
-    if (cTime !== ITime.SINCE_DOB) {
+    if (cTime === ITime.ONE_WEEK || cTime === ITime.ONE_MONTH) {
       const chartDataUpdated = extractChartData(chartData, cTime);
       setChartDataConvert(chartDataUpdated);
     } else {
