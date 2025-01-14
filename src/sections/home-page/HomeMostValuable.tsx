@@ -77,7 +77,7 @@ export const HomeMostValuable = () => {
           />
           <Stack sx={{ flex: 1 }} spacing={2} justifyContent='flex-end'>
             <NavigationLink
-              href={`/alpha-marketplaces?sortBy=${alphaSortToggle}`}
+              href={`/alpha-marketplace?sortBy=${alphaSortToggle}`}
             >
               <Button sx={{ width: 82 }} variant='outlined'>
                 {t('see_all')}

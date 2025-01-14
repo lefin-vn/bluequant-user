@@ -1,6 +1,13 @@
 import { ServerSideContextProvider } from '@/context/ServerSideContext';
 import { SSRequest } from '@/request/base/server-side';
 import { UpdateBotComponent } from '@/sections/layout/update-bot/UpdateBotComponent';
+import { Metadata } from 'next';
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: 'Submit Bot',
+  };
+}
 
 export default async function UpdateBotPage({
   params,

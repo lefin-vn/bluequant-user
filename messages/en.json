@@ -87,7 +87,7 @@
     "coinbase": "Coinbase",
     "please_install_metamask": "Please install Metamask extension",
     "this_month": "This month",
-    "top_author": "Top Authors",
+    "top_author": "Top Author",
     "rank": "Rank",
     "bot_aum": "Bot Aum",
     "alpha_aum": "Alpha AUM",
@@ -459,6 +459,17 @@
     "highest_common": "Highest {field}",
     "need_email_verify_copy_bot": "Please enter your email address and verify to receive notifications from the system during the bot copy process",
     "email_not_verify_copy_bot": "Please verify your email to receive notifications from the system during the bot cloning process",
-    "add_val": "Add {value}"
+    "add_val": "Add {value}",
+    "enum_NEW": "NEW",
+    "enum_PARTIALLY_FILLED": "PARTIALLY FILLED",
+    "enum_FILLED": "FILLED",
+    "enum_CANCELLED": "CANCELLED",
+    "enum_REJECTED": "REJECTED",
+    "enum_EXPIRED": "EXPIRED",
+    "enum_STOPPED": "STOPPED",
+    "enum_LIQUIDATED": "LIQUIDATED",
+    "enum_OCO": "OCO",
+    "enum_BUY": "BUY",
+    "enum_SELL": "SELL"
   }
 }
