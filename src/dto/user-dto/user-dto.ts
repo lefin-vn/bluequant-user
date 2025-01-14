@@ -1,24 +1,32 @@
 import { AbstractTimeEntityDto, QueryListDto } from '../common.dto';
 
+export enum UserStatus {
+  ACTIVE = 'ACTIVE',
+  INACTIVE = 'INACTIVE',
+}
+
 export interface UserDto extends AbstractTimeEntityDto {
-  name?: string;
+  username?: string;
   email?: string;
-  phoneNumber?: string;
-  coverPhoto?: string;
-  degree?: string;
-  region?: string;
-  description?: string;
-  bio?: string;
-  xUrl?: string;
-  instagramUrl?: string;
-  facebookUrl?: string;
-  linkedinUrl?: string;
+  password?: string;
+  name?: string;
   avatar?: string;
+  coverPhoto?: string;
+  status?: UserStatus;
+  facebookUrl?: string;
+  xUrl?: string;
+  linkedinUrl?: string;
+  instagramUrl?: string;
   evmAddress?: string;
-  id?: number;
+  isSupperAdmin?: boolean;
+  isEmailVerify?: boolean;
+  roleId?: number;
+  slug?: string;
+  bio?: string;
+
+  // RELATIONSHIP
   userFavorite?: UserFavoriteDto;
   userStatistic?: UserStatisticDto;
-  isEmailVerify?: boolean;
 }
 
 export interface GetAuthorListDto extends QueryListDto {

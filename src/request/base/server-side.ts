@@ -1,4 +1,6 @@
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
+import { BotDto } from '@/dto/bot-dto/bot-dto';
+import { UserDto } from '@/dto/user-dto/user-dto';
 import queryString from 'query-string';
 
 // server side request (fetch)
@@ -34,7 +36,7 @@ export class SSRequest {
     }
   };
 
-  static getAlphaDetailById = async (id): Promise<any> => {
+  static getAlphaDetailById = async (id): Promise<AlphaDto> => {
     // console.log(process.env.NODE_ENV);
     return await this.get(
       `${this.alphaUrl}/${id}`,
@@ -45,7 +47,7 @@ export class SSRequest {
       // }
     );
   };
-  static getUserById = async (id) => {
+  static getUserById = async (id): Promise<UserDto> => {
     return await this.get(`${this.userUrl}/${id}`, {}, { cache: 'no-cache' });
   };
 
@@ -60,7 +62,7 @@ export class SSRequest {
     );
   };
 
-  static getBotDetailById = async (id) => {
+  static getBotDetailById = async (id): Promise<BotDto> => {
     return await this.get(
       `${this.botUrl}/${id}`,
       {},
