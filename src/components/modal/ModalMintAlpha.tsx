@@ -87,7 +87,7 @@ export const ModalMintAlpha = ({ open, handleClose, alpha, setAlpha }) => {
               padding: '0 !important',
             }}
           >
-            <DialogTitle textAlign={'center'}>
+            <DialogTitle textAlign={'center'} sx={{ pt: 0 }}>
               <Typography variant='h5'> {t('mint_alpha')}</Typography>
             </DialogTitle>
             <DialogContent
@@ -96,7 +96,7 @@ export const ModalMintAlpha = ({ open, handleClose, alpha, setAlpha }) => {
                 // maxHeight: '400px',
               }}
             >
-              <Grid container spacing={2} mt={2} mb={4}>
+              <Grid container spacing={2} sx={{ mt: 1 }}>
                 <Grid item xs={12} sm={4}>
                   <Stack
                     direction='column'

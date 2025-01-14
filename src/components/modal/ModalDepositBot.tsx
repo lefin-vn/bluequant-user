@@ -86,7 +86,13 @@ export const ModalDepositBot = ({
   return (
     <AppModal open={open} onClose={handleClose} width={800}>
       <AppBackdrop isLoading={isLoading} />
-      <Typography variant={'h5' as any} component='p' align='center' id='title'>
+      <Typography
+        variant={'h5' as any}
+        component='p'
+        align='center'
+        id='title'
+        mb={2}
+      >
         {t('adjust_investment')}
       </Typography>
       <Box className='main-modal-content'>

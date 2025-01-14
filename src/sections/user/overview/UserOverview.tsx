@@ -14,6 +14,7 @@ import { ProfileStatisticShare } from '../../../common/profile/ProfilePerformanc
 import { UserOverviewTopAlpha } from './UserOverviewTopAlpha';
 import { UserOverviewTopBot } from './UserOverviewTopBot';
 import { ProfileAlphaAumChart } from '@/common/profile/ProfileAlphaAumChart';
+import { ProfileBotAumChart } from '@/common/profile/ProfileBotAumChart';
 
 type UserOverviewProps = {
   isMyProfile?: boolean;
@@ -50,6 +51,7 @@ export const UserOverview = ({
           <Stack direction='column' spacing={1}>
             {/* <ProfileAUMChartStatistic userInfo={userInfo} /> */}
             <ProfileAlphaAumChart userInfo={userInfo} />
+            <ProfileBotAumChart userInfo={userInfo} />
             <UserOverviewTopBot isMyProfile={isMyProfile} />
             <UserOverviewTopAlpha />
           </Stack>

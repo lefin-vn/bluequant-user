@@ -6,6 +6,7 @@ import { useAppSelector } from '@/redux/store';
 import { botAuthRequest } from '@/request/bot.request';
 import { GenerateUtil } from '@/utils/generate';
 import {
+  Box,
   Button,
   FormControl,
   MenuItem,
@@ -20,7 +21,7 @@ import { toast } from 'react-toastify';
 import { AppBackdrop } from '../AppBackdrop';
 const LabelAlgorithm = styled('div')(({ theme }) => ({
   fontSize: 14,
-  marginTop: 42,
+  marginTop: 30,
 }));
 const ButtonCancel = styled(Button)(({ theme }) => ({
   width: 100,
@@ -70,34 +71,35 @@ export function ModalBackTest({
       >
         <b> {t('backtest')}</b>
       </Typography>
-      <LabelAlgorithm>
-        <b>{t('algorithm')}</b>
-      </LabelAlgorithm>
-      <FormControl fullWidth>
-        <Select
-          value={algorithm}
-          onChange={(e) => setAlgorithm(e.target.value as number)}
-          MenuProps={{
-            className: 'over-header app-select',
-          }}
-          sx={{
-            '& .MuiSelect-select': { backgroundColor: '#fff' },
-            mt: 1.5,
-          }}
-        >
-          {React.Children.toArray(
-            algorithms.map((item) => (
-              <MenuItem value={item.id}>{item.name}</MenuItem>
-            ))
-          )}
-        </Select>
-      </FormControl>
-      <br />
+      <Box className='main-modal-content'>
+        <LabelAlgorithm>
+          <b>{t('algorithm')}</b>
+        </LabelAlgorithm>
+        <FormControl fullWidth>
+          <Select
+            value={algorithm}
+            onChange={(e) => setAlgorithm(e.target.value as number)}
+            MenuProps={{
+              className: 'over-header app-select',
+            }}
+            sx={{
+              '& .MuiSelect-select': { backgroundColor: '#fff' },
+              mt: 1.5,
+            }}
+          >
+            {React.Children.toArray(
+              algorithms.map((item) => (
+                <MenuItem value={item.id}>{item.name}</MenuItem>
+              ))
+            )}
+          </Select>
+        </FormControl>
+      </Box>
       <Stack
         justifyContent='center'
         alignItems='center'
         spacing={2}
-        style={{ marginTop: 40, padding: '9px 16px ' }}
+        style={{ marginTop: 24, padding: '9px 16px ' }}
       >
         <ButtonCancel variant='outlined' onClick={onClose}>
           {t('cancel')}

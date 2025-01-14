@@ -4,6 +4,7 @@ import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { HelperUtil } from '@/utils/helper';
 import {
+  Box,
   Button,
   DialogTitle,
   Stack,
@@ -52,71 +53,76 @@ export const AlphaHistoryModal = ({
       <DialogTitle textAlign={'center'} sx={{ padding: 0 }}>
         <Typography variant='h5'>{t('alpha_history')}</Typography>
       </DialogTitle>
+      <Box className='main-modal-content'>
+        <Table
+          aria-label='simple table'
+          sx={{ borderCollapse: 'collapse', mt: 1 }}
+        >
+          <TableHead sx={{ marginBottom: '16px !important' }}>
+            <TableRow sx={{ borderBottom: 'none !important' }}>
+              <TableCell width={'50%'}>{t('buyer_name')}</TableCell>
+              <TableCell
+                sx={{ textAlign: 'center' }}
+              >{`${t('amount')} (USDT)`}</TableCell>
+              <TableCell sx={{ textAlign: 'center' }}>{t('date')}</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {React.Children.toArray(
+              data?.map((row, index) => (
+                <TableRow>
+                  <TableCell sx={{ borderBottom: 'none' }}>
+                    <Stack alignItems='flex-start'>
+                      <UserAvatarAddress
+                        evmAddress={row?.sender?.evmAddress}
+                        name={row?.sender?.name}
+                        userId={row?.sender?.id}
+                        avatar={row?.sender?.avatar}
+                        sizeAvatar={30}
+                        fontSizeName={16}
+                        fontSizeAddress={15}
+                      />
+                    </Stack>
+                  </TableCell>
 
-      <Table aria-label='simple table' sx={{ borderCollapse: 'collapse' }}>
-        <TableHead sx={{ marginBottom: '16px !important' }}>
-          <TableRow sx={{ borderBottom: 'none !important' }}>
-            <TableCell width={'50%'}>{t('buyer_name')}</TableCell>
-            <TableCell
-              sx={{ textAlign: 'center' }}
-            >{`${t('amount')} (USDT)`}</TableCell>
-            <TableCell sx={{ textAlign: 'center' }}>{t('date')}</TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {React.Children.toArray(
-            data?.map((row, index) => (
-              <TableRow>
-                <TableCell sx={{ borderBottom: 'none' }}>
-                  <Stack alignItems='flex-start'>
-                    <UserAvatarAddress
-                      evmAddress={row?.sender?.evmAddress}
-                      name={row?.sender?.name}
-                      userId={row?.sender?.id}
-                      avatar={row?.sender?.avatar}
-                      sizeAvatar={30}
-                      fontSizeName={16}
-                      fontSizeAddress={15}
-                    />
-                  </Stack>
-                </TableCell>
+                  <TableCell sx={{ borderBottom: 'none' }}>
+                    <Stack alignItems='center' justifyContent='center'>
+                      <Typography
+                        sx={{
+                          textAlign: 'center',
+                          fontSize: '15px',
+                          fontWeight: '600 !important',
+                          maxWidth: '100px',
+                          cursor: 'pointer',
+                        }}
+                        className='ellipsis'
+                      >
+                        {`${FormatUtil.formatCurrency(HelperUtil.calcTxAmount(row))}`}
+                      </Typography>
+                      <span
+                        style={{
+                          color: 'rgb(0 0 0 / 77%)',
+                          fontWeight: 'normal',
+                          marginLeft: '3px',
+                        }}
+                      >
+                        $
+                      </span>
+                    </Stack>
+                  </TableCell>
+                  <TableCell sx={{ borderBottom: 'none' }}>
+                    {FormatUtil.formatDate(
+                      row.createdAt,
+                      Constants.formatOnlyFullDate
+                    )}
+                  </TableCell>
+                </TableRow>
+              ))
+            )}
+          </TableBody>
+        </Table>
+      </Box>
 
-                <TableCell sx={{ borderBottom: 'none' }}>
-                  <Stack alignItems='center' justifyContent='center'>
-                    <Typography
-                      sx={{
-                        textAlign: 'center',
-                        fontSize: '15px',
-                        fontWeight: '600 !important',
-                        maxWidth: '100px',
-                        cursor: 'pointer',
-                      }}
-                      className='ellipsis'
-                    >
-                      {`${FormatUtil.formatCurrency(HelperUtil.calcTxAmount(row))}`}
-                    </Typography>
-                    <span
-                      style={{
-                        color: 'rgb(0 0 0 / 77%)',
-                        fontWeight: 'normal',
-                        marginLeft: '3px',
-                      }}
-                    >
-                      $
-                    </span>
-                  </Stack>
-                </TableCell>
-                <TableCell sx={{ borderBottom: 'none' }}>
-                  {FormatUtil.formatDate(
-                    row.createdAt,
-                    Constants.formatOnlyFullDate
-                  )}
-                </TableCell>
-              </TableRow>
-            ))
-          )}
-        </TableBody>
-      </Table>
       {loading && <SkeletonComponent />}
       {loadMore && (
         <Stack alignItems='center' justifyContent='center'>

@@ -39,11 +39,11 @@ export const AppModal = forwardRef<Ref, Props>(
           sx={{
             ...style,
             maxWidth: width || 500,
+            padding: '26px 6px 20px ',
             '& .main-modal-content': {
               maxHeight: 'calc(100vh - 200px)',
-              overflow: 'auto',
               paddingX: 2,
-              mt: 2,
+              overflow: 'auto',
             },
           }}
           ref={ref}

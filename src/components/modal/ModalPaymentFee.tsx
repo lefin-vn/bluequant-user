@@ -35,6 +35,7 @@ import { ModalNotificationSuccessfully } from './ModalNotificationSuccessfully';
 import { UserFeeDto } from '@/dto/user-fee/user-fee-dto';
 
 const TitleCreateApi = styled('h1')(({ theme }) => ({
+  marginTop: 0,
   fontSize: '24px',
   textAlign: 'center',
 }));
@@ -43,7 +44,7 @@ const BodyName = styled(Box)(({ theme }) => ({
   borderRadius: '9px',
   padding: '12px 16px ',
   background: '#F4F4F4',
-  marginTop: 24,
+  marginTop: 8,
 }));
 const LabelAlphaName = styled('div')(({ theme }) => ({
   fontSize: '20px',
@@ -151,29 +152,29 @@ export function ModalPaymentFee({
         }}
       ></Box>
       <AppModal open={open} onClose={handleClose} sx={{ padding: '20px 6px' }}>
-        <Box
-          className='main-modal-content'
-          sx={{
-            mt: '0 !important',
-          }}
-        >
-          {!!statusProcess ? (
-            <Stack
-              justifyContent='center'
-              alignItems='center'
-              height='100%'
-              minHeight={580}
-              flexDirection={'column'}
+        {!!statusProcess ? (
+          <Stack
+            justifyContent='center'
+            alignItems='center'
+            height='100%'
+            minHeight={580}
+            flexDirection={'column'}
+          >
+            <CircularProgress />
+            <Typography variant='h6' sx={{ marginTop: 1 }}>
+              {GenerateUtil.pleaseMsg(t, statusProcess as PaymentFeeStatus)}
+            </Typography>
+          </Stack>
+        ) : (
+          <>
+            <TitleCreateApi>{t('payment_fee')}</TitleCreateApi>
+            <Box
+              className='main-modal-content'
+              sx={{
+                mt: '0 !important',
+              }}
             >
-              <CircularProgress />
-              <Typography variant='h6' sx={{ marginTop: 1 }}>
-                {GenerateUtil.pleaseMsg(t, statusProcess as PaymentFeeStatus)}
-              </Typography>
-            </Stack>
-          ) : (
-            <>
-              <TitleCreateApi>{t('payment_fee')}</TitleCreateApi>
-              <Box sx={{ width: '100%', marginTop: '15px' }}>
+              <Box sx={{ width: '100%', marginTop: '8px' }}>
                 <BodyName>
                   <Stack
                     justifyContent={'space-between'}
@@ -189,7 +190,7 @@ export function ModalPaymentFee({
                   </Stack>
                 </BodyName>
                 <Typography
-                  sx={{ fontWeight: 600, mt: 2, mb: 1, fontSize: '18px' }}
+                  sx={{ fontWeight: 600, mt: 2.5, mb: 1, fontSize: '18px' }}
                 >{`${t('service_fee_detail')}`}</Typography>
                 <Stack justifyContent={'space-between'}>
                   <Typography>{`${t('fee_alpha')} (60%)`}</Typography>
@@ -218,7 +219,7 @@ export function ModalPaymentFee({
                   />
                 </Stack>
               </Box>
-              <Typography fontSize={'18px'} sx={{ marginTop: 2 }}>
+              <Typography fontSize={'18px'} sx={{ marginTop: 2.5 }}>
                 {t('payment_method')}
               </Typography>
               <BodyMetamask>
@@ -259,28 +260,29 @@ export function ModalPaymentFee({
                   </span>
                 }
               ></FormControlLabel>
-              <Stack
-                justifyContent={'center'}
-                spacing={2}
-                style={{ marginTop: '24px' }}
-              >
-                <Button sx={{ width: 110 }} onClick={handleClose}>
-                  {t('cancel')}
+            </Box>
+
+            <Stack
+              justifyContent={'center'}
+              spacing={2}
+              style={{ marginTop: '12px' }}
+            >
+              <Button sx={{ width: 110 }} onClick={handleClose}>
+                {t('cancel')}
+              </Button>
+              {!errorLoadData && (
+                <Button
+                  sx={{ width: 110 }}
+                  className='custom'
+                  variant='contained'
+                  onClick={handlePayment}
+                >
+                  {t('payment_val', { value: '' })}
                 </Button>
-                {!errorLoadData && (
-                  <Button
-                    sx={{ width: 110 }}
-                    className='custom'
-                    variant='contained'
-                    onClick={handlePayment}
-                  >
-                    {t('payment_val', { value: '' })}
-                  </Button>
-                )}
-              </Stack>
-            </>
-          )}
-        </Box>
+              )}
+            </Stack>
+          </>
+        )}
       </AppModal>
       <ModalNotificationSuccessfully
         handleClose={closeModalPaymentSuccessfully}

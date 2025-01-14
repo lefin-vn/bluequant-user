@@ -1,6 +1,6 @@
 import { AppModal } from '@/components/modal/AppModal';
 import { useVisible } from '@/hooks/use-visible';
-import { Stack, styled } from '@mui/material';
+import { Stack, styled, Box } from '@mui/material';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useTranslations } from 'next-intl';
@@ -41,11 +41,7 @@ export function ModalListOfInvestments() {
       <Button onClick={openModalListOfInvestments}>
         {t('list_of_investments')}
       </Button>
-      <AppModal
-        open={visibleModalListOfInvestments}
-        width={371}
-        onClose={closeModalListOfInvestments}
-      >
+      <AppModal open={true} width={371} onClose={closeModalListOfInvestments}>
         <Typography
           id='title'
           variant='h5'
@@ -54,55 +50,57 @@ export function ModalListOfInvestments() {
         >
           {t('list_of_investments')}
         </Typography>
-        <BoxBotName>
-          <div style={{ width: '100%', padding: '12px' }}>
-            <Stack justifyContent='space-between'>
-              <LabelBotName> {t('bot_name')}</LabelBotName>
-              <LabelUsdt>
-                <b>USDT 50,000</b>
-              </LabelUsdt>
-            </Stack>
-          </div>
-          <div
-            style={{
-              width: '100%',
-              padding: '12px',
-              borderRadius: '10px',
-              background: '#F4F4F4',
-            }}
-          >
-            <Stack justifyContent='space-between'>
-              <LabelBotName> {t('bot_name')}</LabelBotName>{' '}
-              <LabelUsdt>
-                <b>USDT 50,000</b>{' '}
-              </LabelUsdt>
-            </Stack>
-          </div>
-          <div style={{ width: '100%', padding: '12px' }}>
-            <Stack justifyContent='space-between'>
-              <LabelBotName> {t('bot_name')}</LabelBotName>{' '}
-              <LabelUsdt>
-                <b>USDT 50,000</b>{' '}
-              </LabelUsdt>
-            </Stack>
-          </div>
-          <div style={{ width: '100%', padding: '12px' }}>
-            <Stack justifyContent='space-between'>
-              <LabelBotName> {t('bot_name')}</LabelBotName>{' '}
-              <LabelUsdt>
-                <b>USDT 50,000</b>{' '}
-              </LabelUsdt>
-            </Stack>
-          </div>
-          <div style={{ width: '100%', padding: '12px' }}>
-            <Stack justifyContent='space-between'>
-              <LabelBotName> {t('bot_name')}</LabelBotName>{' '}
-              <LabelUsdt>
-                <b>USDT 50,000</b>{' '}
-              </LabelUsdt>
-            </Stack>
-          </div>
-        </BoxBotName>
+        <Box className='main-modal-content'>
+          <BoxBotName>
+            <div style={{ width: '100%', padding: '12px' }}>
+              <Stack justifyContent='space-between'>
+                <LabelBotName> {t('bot_name')}</LabelBotName>
+                <LabelUsdt>
+                  <b>USDT 50,000</b>
+                </LabelUsdt>
+              </Stack>
+            </div>
+            <div
+              style={{
+                width: '100%',
+                padding: '12px',
+                borderRadius: '10px',
+                background: '#F4F4F4',
+              }}
+            >
+              <Stack justifyContent='space-between'>
+                <LabelBotName> {t('bot_name')}</LabelBotName>{' '}
+                <LabelUsdt>
+                  <b>USDT 50,000</b>{' '}
+                </LabelUsdt>
+              </Stack>
+            </div>
+            <div style={{ width: '100%', padding: '12px' }}>
+              <Stack justifyContent='space-between'>
+                <LabelBotName> {t('bot_name')}</LabelBotName>{' '}
+                <LabelUsdt>
+                  <b>USDT 50,000</b>{' '}
+                </LabelUsdt>
+              </Stack>
+            </div>
+            <div style={{ width: '100%', padding: '12px' }}>
+              <Stack justifyContent='space-between'>
+                <LabelBotName> {t('bot_name')}</LabelBotName>{' '}
+                <LabelUsdt>
+                  <b>USDT 50,000</b>{' '}
+                </LabelUsdt>
+              </Stack>
+            </div>
+            <div style={{ width: '100%', padding: '12px' }}>
+              <Stack justifyContent='space-between'>
+                <LabelBotName> {t('bot_name')}</LabelBotName>{' '}
+                <LabelUsdt>
+                  <b>USDT 50,000</b>{' '}
+                </LabelUsdt>
+              </Stack>
+            </div>
+          </BoxBotName>
+        </Box>
         <Stack justifyContent={'center'}>
           <ButtonClose
             onClick={closeModalListOfInvestments}

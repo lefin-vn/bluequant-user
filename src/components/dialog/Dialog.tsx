@@ -67,7 +67,7 @@ export const AppDialog = ({
       >
         <Grid container spacing={2} justifyContent='center' alignItems='center'>
           <Grid item>
-            <Title>
+            <Title sx={{ paddingTop: 1 }}>
               <Typography variant='h5'>{title}</Typography>
             </Title>
           </Grid>
@@ -82,7 +82,14 @@ export const AppDialog = ({
             <CircularProgress color='info' />
           </Stack>
         ) : (
-          <DialogContent>{children}</DialogContent>
+          <DialogContent
+            sx={{
+              maxHeight: 'calc(100vh - 200px)',
+              overflow: 'auto',
+            }}
+          >
+            {children}
+          </DialogContent>
         )}
 
         {error && (

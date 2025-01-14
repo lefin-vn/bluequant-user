@@ -27,8 +27,8 @@ export function ModalVerifyLogin({ onClose }) {
   const t = useTranslations('index');
 
   return (
-    <AppModal open={visibleModalLayout} onClose={onClose}>
-      <div style={{ padding: '10px 20px' }}>
+    <AppModal open={true} onClose={onClose}>
+      <div style={{ padding: '0px 20px 6px' }}>
         <Typography id='modal-modal-title' variant='h5' component='h2'>
           {t('title_verify_login')}
         </Typography>

@@ -29,10 +29,6 @@ class UserRequest extends AxiosCSRequest {
     return await this.get(`/${id}/aum-histories`, params);
   };
 
-  getAlphasAumHistories = async (id: number, params: any): Promise<any> => {
-    return await this.get(`/${id}/alphas-aum-histories`, params);
-  };
-
   getStatistic = async (id: number): Promise<UserStatisticDto> => {
     return await this.get(`/${id}/statistic`);
   };

@@ -148,123 +148,125 @@ export function ModalRunBot({
       >
         <b>{t('run_bot')}</b>
       </Typography>
-      <ValidateApiKey />
-      <Stack justifyContent='space-between' flexDirection='column'>
-        <Typography
-          id='title'
-          variant='h5'
-          component='h1'
-          style={{ textAlign: 'center' }}
-        >
-          <BoxBotName>
-            <Stack alignItems='center' spacing={2}>
-              <Avatar
-                src={
-                  GenerateUtil.url(bot?.avatar) || Constants.defaultAlphaImage
-                }
-                sx={{
-                  width: 38,
-                  height: 38,
-                }}
-                alt='robot avatar'
-              />
-
-              <LabelBotName>
-                <b>{GenerateUtil.generateBotName(bot)}</b>
-              </LabelBotName>
-            </Stack>
-          </BoxBotName>
-        </Typography>
-        <LabelAmount>
-          <LabelThere>{`${t('total_invest')}`}:</LabelThere>
+      <Box className='main-modal-content'>
+        <ValidateApiKey />
+        <Stack justifyContent='space-between' flexDirection='column'>
           <Typography
-            color={'rgb(25, 118, 210)'}
-            fontWeight={700}
-            fontSize={14}
+            id='title'
+            variant='h5'
+            component='h1'
+            style={{ textAlign: 'center' }}
           >
-            {`${FormatUtil.formatCurrency(totalInvest) || 0} `}
-            <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
+            <BoxBotName>
+              <Stack alignItems='center' spacing={2}>
+                <Avatar
+                  src={
+                    GenerateUtil.url(bot?.avatar) || Constants.defaultAlphaImage
+                  }
+                  sx={{
+                    width: 38,
+                    height: 38,
+                  }}
+                  alt='robot avatar'
+                />
+
+                <LabelBotName>
+                  <b>{GenerateUtil.generateBotName(bot)}</b>
+                </LabelBotName>
+              </Stack>
+            </BoxBotName>
           </Typography>
-        </LabelAmount>
-      </Stack>
-      <Stack justifyContent='space-between'>
-        <LabelAmount>
-          <b> {t('Deposit_into_bot')}</b>
-        </LabelAmount>
-        <BalanceLabelValue
-          balance={usdtExchange?.free || 0}
-          sx={{
-            marginTop: '24px',
-          }}
-        />
-      </Stack>
-      <Box1>
-        <Stack>
-          <LabelUsdt>USDT</LabelUsdt>
-          <PlaceholderUsdt
-            value={amount}
-            onChange={(e) => setAmount(e.target.value as any)}
-            type='number'
-            placeholder='0.00'
-          ></PlaceholderUsdt>
-        </Stack>
-      </Box1>
-      <div style={{ marginTop: 48 }}>
-        <b>{t('performance_fee_val', { value: 20 })}</b>
-        <div>({t('only_if_positive_returns')})</div>
-        <div style={{ marginTop: 12 }}>{t('in_which')}</div>
-        <Stack alignItems={'center'}>
-          <FiberManualRecordIcon
-            style={{ height: '6px', color: '#E45F35' }}
-          ></FiberManualRecordIcon>
-          <Stack spacing={1.3}>
-            <div style={{ color: '#E45F35' }}> 2%</div>
-            <div>{t('for_the_bot_owner')}</div>
-          </Stack>
-        </Stack>
-        <Stack alignItems={'center'}>
-          <FiberManualRecordIcon
-            style={{ height: '6px', color: '#E45F35' }}
-          ></FiberManualRecordIcon>
-          <Stack spacing={0.5}>
-            <div style={{ color: '#E45F35' }}> 16%</div>
-            <div>{t('for_the_alpha_owner')}</div>
-          </Stack>
-        </Stack>
-        <Stack alignItems={'center'}>
-          <FiberManualRecordIcon
-            style={{ height: '6px', color: '#E45F35' }}
-          ></FiberManualRecordIcon>
-          <Stack spacing={1.3}>
-            <div style={{ color: '#E45F35' }}> 2%</div>
-            <div>{t('for_bluequant_platform')}</div>
-          </Stack>
-        </Stack>
-      </div>
-      <FormControlLabel
-        style={{
-          marginTop: 24,
-        }}
-        control={
-          <Checkbox checked={checked} onClick={() => setChecked(!checked)} />
-        }
-        label={
-          <span>
-            <span style={{ fontWeight: 'bold' }}>{t('i_agree_with')}</span>
-            <NavigationLink
-              href={`/term-policy`}
-              target='_blank'
-              style={{
-                textDecoration: 'none',
-              }}
+          <LabelAmount>
+            <LabelThere>{`${t('total_invest')}`}:</LabelThere>
+            <Typography
+              color={'rgb(25, 118, 210)'}
+              fontWeight={700}
+              fontSize={14}
             >
-              <span style={{ fontWeight: 'bold', color: '#336AEA' }}>
-                {t('term_&_policy')}
-              </span>
-            </NavigationLink>
-          </span>
-        }
-      ></FormControlLabel>
+              {`${FormatUtil.formatCurrency(totalInvest) || 0} `}
+              <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
+            </Typography>
+          </LabelAmount>
+        </Stack>
+        <Stack justifyContent='space-between'>
+          <LabelAmount>
+            <b> {t('Deposit_into_bot')}</b>
+          </LabelAmount>
+          <BalanceLabelValue
+            balance={usdtExchange?.free || 0}
+            sx={{
+              marginTop: '24px',
+            }}
+          />
+        </Stack>
+        <Box1>
+          <Stack>
+            <LabelUsdt>USDT</LabelUsdt>
+            <PlaceholderUsdt
+              value={amount}
+              onChange={(e) => setAmount(e.target.value as any)}
+              type='number'
+              placeholder='0.00'
+            ></PlaceholderUsdt>
+          </Stack>
+        </Box1>
+        <div style={{ marginTop: 48 }}>
+          <b>{t('performance_fee_val', { value: 20 })}</b>
+          <div>({t('only_if_positive_returns')})</div>
+          <div style={{ marginTop: 12 }}>{t('in_which')}</div>
+          <Stack alignItems={'center'}>
+            <FiberManualRecordIcon
+              style={{ height: '6px', color: '#E45F35' }}
+            ></FiberManualRecordIcon>
+            <Stack spacing={1.3}>
+              <div style={{ color: '#E45F35' }}> 2%</div>
+              <div>{t('for_the_bot_owner')}</div>
+            </Stack>
+          </Stack>
+          <Stack alignItems={'center'}>
+            <FiberManualRecordIcon
+              style={{ height: '6px', color: '#E45F35' }}
+            ></FiberManualRecordIcon>
+            <Stack spacing={0.5}>
+              <div style={{ color: '#E45F35' }}> 16%</div>
+              <div>{t('for_the_alpha_owner')}</div>
+            </Stack>
+          </Stack>
+          <Stack alignItems={'center'}>
+            <FiberManualRecordIcon
+              style={{ height: '6px', color: '#E45F35' }}
+            ></FiberManualRecordIcon>
+            <Stack spacing={1.3}>
+              <div style={{ color: '#E45F35' }}> 2%</div>
+              <div>{t('for_bluequant_platform')}</div>
+            </Stack>
+          </Stack>
+        </div>
+        <FormControlLabel
+          style={{
+            marginTop: 24,
+          }}
+          control={
+            <Checkbox checked={checked} onClick={() => setChecked(!checked)} />
+          }
+          label={
+            <span>
+              <span style={{ fontWeight: 'bold' }}>{t('i_agree_with')}</span>
+              <NavigationLink
+                href={`/term-policy`}
+                target='_blank'
+                style={{
+                  textDecoration: 'none',
+                }}
+              >
+                <span style={{ fontWeight: 'bold', color: '#336AEA' }}>
+                  {t('term_&_policy')}
+                </span>
+              </NavigationLink>
+            </span>
+          }
+        ></FormControlLabel>
+      </Box>
       <Box>
         <Stack
           justifyContent='center'

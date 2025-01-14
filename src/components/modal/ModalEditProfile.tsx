@@ -116,27 +116,32 @@ export const ModalEditProfile = ({
   }, [open]);
   return (
     <AppModal open={open} onClose={onClose} sx={{ padding: '20px 0 20px 7px' }}>
-      <Box
-        sx={{
-          width: isSmDown ? '100%' : '100%',
-          minHeight: 220,
-        }}
-        className='main-modal-content'
-      >
-        {isLoading ? (
-          <Stack
-            justifyContent='center'
-            alignItems='center'
-            height='100%'
-            minHeight={220}
+      {isLoading ? (
+        <Stack
+          justifyContent='center'
+          alignItems='center'
+          height='100%'
+          minHeight={220}
+        >
+          <CircularProgress />
+        </Stack>
+      ) : (
+        <>
+          <DialogTitle
+            textAlign={'center'}
+            sx={{
+              py: 0,
+            }}
           >
-            <CircularProgress />
-          </Stack>
-        ) : (
-          <>
-            <DialogTitle textAlign={'center'}>
-              <Typography variant='h5'>{t('edit_profile')}</Typography>
-            </DialogTitle>
+            <Typography variant='h5'>{t('edit_profile')}</Typography>
+          </DialogTitle>
+          <Box
+            sx={{
+              width: isSmDown ? '100%' : '100%',
+              minHeight: 220,
+            }}
+            className='main-modal-content'
+          >
             <Box padding={1}>
               <DialogContentText id='alert-dialog-slide-description'>
                 <Box>
@@ -337,35 +342,38 @@ export const ModalEditProfile = ({
                 </Box>
               </DialogContentText>
             </Box>
-
-            <DialogActions>
-              <Stack
-                justifyContent='center'
-                alignItems='center'
-                spacing={2}
-                width={'100%'}
+          </Box>
+          <DialogActions
+            sx={{
+              pb: 0,
+            }}
+          >
+            <Stack
+              justifyContent='center'
+              alignItems='center'
+              spacing={2}
+              width={'100%'}
+            >
+              <Button
+                variant='text'
+                onClick={onClose}
+                sx={{ width: '30%' }}
+                className='custom'
               >
-                <Button
-                  variant='text'
-                  onClick={onClose}
-                  sx={{ width: '30%' }}
-                  className='custom'
-                >
-                  {t('cancel')}
-                </Button>
-                <Button
-                  className='custom'
-                  sx={{ width: '30%' }}
-                  variant='contained'
-                  onClick={() => formik.handleSubmit()}
-                >
-                  {t('confirm')}
-                </Button>
-              </Stack>
-            </DialogActions>
-          </>
-        )}
-      </Box>
+                {t('cancel')}
+              </Button>
+              <Button
+                className='custom'
+                sx={{ width: '30%' }}
+                variant='contained'
+                onClick={() => formik.handleSubmit()}
+              >
+                {t('confirm')}
+              </Button>
+            </Stack>
+          </DialogActions>
+        </>
+      )}
     </AppModal>
   );
 };

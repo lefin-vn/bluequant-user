@@ -3,6 +3,7 @@ import { SwapArrow } from '@/components/svgs/SwapArrow';
 import { BotCompositions } from '@/dto/bot-dto/bot-dto';
 import { FormatUtil } from '@/utils/format';
 import {
+  Box,
   Button,
   DialogTitle,
   Stack,
@@ -52,73 +53,77 @@ export const AlphaUsageModal = ({
       <DialogTitle textAlign={'center'} sx={{ padding: 0 }}>
         <Typography variant='h5'>{t('alpha_usage')}</Typography>
       </DialogTitle>
+      <Box className='main-modal-content'>
+        <Table
+          aria-label='simple table'
+          sx={{ borderCollapse: 'collapse', mt: 1 }}
+        >
+          <TableHead sx={{ marginBottom: '16px !important' }}>
+            <TableRow sx={{ borderBottom: 'none !important' }}>
+              <TableCell width={'50%'}>{t('bot_name')}</TableCell>
+              <TableCell sx={{ textAlign: 'center' }}>
+                <Stack>
+                  <Typography variant={'sub' as any} component='span'>
+                    {t('aum_usdt')}
+                  </Typography>
+                  <SwapArrow />
+                </Stack>
+              </TableCell>
+              <TableCell sx={{ textAlign: 'center' }}>{t('usage')}</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {React.Children.toArray(
+              data?.map((row) => (
+                <TableRow>
+                  <TableCell sx={{ borderBottom: 'none' }}>
+                    <Stack alignItems='flex-start'>
+                      <BotAvatarName bot={row} />
+                    </Stack>
+                  </TableCell>
 
-      <Table aria-label='simple table' sx={{ borderCollapse: 'collapse' }}>
-        <TableHead sx={{ marginBottom: '16px !important' }}>
-          <TableRow sx={{ borderBottom: 'none !important' }}>
-            <TableCell width={'50%'}>{t('bot_name')}</TableCell>
-            <TableCell sx={{ textAlign: 'center' }}>
-              <Stack>
-                <Typography variant={'sub' as any} component='span'>
-                  {t('aum_usdt')}
-                </Typography>
-                <SwapArrow />
-              </Stack>
-            </TableCell>
-            <TableCell sx={{ textAlign: 'center' }}>{t('usage')}</TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {React.Children.toArray(
-            data?.map((row) => (
-              <TableRow>
-                <TableCell sx={{ borderBottom: 'none' }}>
-                  <Stack alignItems='flex-start'>
-                    <BotAvatarName bot={row} />
-                  </Stack>
-                </TableCell>
-
-                <TableCell sx={{ borderBottom: 'none' }}>
-                  <Stack alignItems='center' justifyContent='center'>
+                  <TableCell sx={{ borderBottom: 'none' }}>
+                    <Stack alignItems='center' justifyContent='center'>
+                      <Typography
+                        sx={{
+                          textAlign: 'center',
+                          fontSize: '15px',
+                          fontWeight: '600 !important',
+                          maxWidth: '100px',
+                          cursor: 'pointer',
+                        }}
+                        className='ellipsis'
+                      >
+                        {FormatUtil.formatCurrency(row.aum, '0.00')}
+                      </Typography>
+                      <span
+                        style={{
+                          color: 'rgb(0 0 0 / 77%)',
+                          fontWeight: 'normal',
+                          marginLeft: '3px',
+                        }}
+                      >
+                        $
+                      </span>
+                    </Stack>
+                  </TableCell>
+                  <TableCell sx={{ borderBottom: 'none' }}>
                     <Typography
                       sx={{
                         textAlign: 'center',
                         fontSize: '15px',
-                        fontWeight: '600 !important',
-                        maxWidth: '100px',
-                        cursor: 'pointer',
+                        fontWeight: '600',
                       }}
-                      className='ellipsis'
                     >
-                      {FormatUtil.formatCurrency(row.aum, '0.00')}
+                      {`${FormatUtil.formatPercentage(row.value)}%`}
                     </Typography>
-                    <span
-                      style={{
-                        color: 'rgb(0 0 0 / 77%)',
-                        fontWeight: 'normal',
-                        marginLeft: '3px',
-                      }}
-                    >
-                      $
-                    </span>
-                  </Stack>
-                </TableCell>
-                <TableCell sx={{ borderBottom: 'none' }}>
-                  <Typography
-                    sx={{
-                      textAlign: 'center',
-                      fontSize: '15px',
-                      fontWeight: '600',
-                    }}
-                  >
-                    {`${FormatUtil.formatPercentage(row.value)}%`}
-                  </Typography>
-                </TableCell>
-              </TableRow>
-            ))
-          )}
-        </TableBody>
-      </Table>
+                  </TableCell>
+                </TableRow>
+              ))
+            )}
+          </TableBody>
+        </Table>
+      </Box>
       {loading && <SkeletonComponent />}
       {loadMore && (
         <Stack alignItems='center' justifyContent='center'>

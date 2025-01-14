@@ -96,27 +96,29 @@ export function ModalUpdateInformationBot({
                     width: '100%',
                   }}
                 >
-                  <Grid container spacing={2}>
-                    <FormGroup
-                      formik={formik}
-                      formFields={[
-                        {
-                          name: 'name',
-                          label: t('name'),
-                          gridItemProps: { xs: 12 },
-                        },
-                        {
-                          name: 'description',
-                          label: t('description'),
-                          gridItemProps: { xs: 12 },
-                          inputProps: {
-                            multiline: true,
-                            rows: 3,
+                  <Box className='main-modal-content'>
+                    <Grid container spacing={2}>
+                      <FormGroup
+                        formik={formik}
+                        formFields={[
+                          {
+                            name: 'name',
+                            label: t('name'),
+                            gridItemProps: { xs: 12 },
                           },
-                        },
-                      ]}
-                    />
-                  </Grid>
+                          {
+                            name: 'description',
+                            label: t('description'),
+                            gridItemProps: { xs: 12 },
+                            inputProps: {
+                              multiline: true,
+                              rows: 3,
+                            },
+                          },
+                        ]}
+                      />
+                    </Grid>
+                  </Box>
                   <Stack
                     justifyContent='center'
                     alignItems='center'

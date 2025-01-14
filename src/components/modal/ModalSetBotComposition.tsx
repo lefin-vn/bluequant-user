@@ -98,14 +98,15 @@ export function ModalSetBotComposition({
             {t('close')}
           </CloseBtn>
         </BoxNav>
-
-        <BotSetComposition
-          alphas={botCompositions.map((item) => item.alpha)}
-          stateComposition={stateComposition}
-          setStateComposition={setStateComposition}
-          setAlgorithm={setAlgorithm}
-          algorithm={algorithm}
-        />
+        <Box className='main-modal-content'>
+          <BotSetComposition
+            alphas={botCompositions.map((item) => item.alpha)}
+            stateComposition={stateComposition}
+            setStateComposition={setStateComposition}
+            setAlgorithm={setAlgorithm}
+            algorithm={algorithm}
+          />
+        </Box>
 
         <BoxNav height={64} bottom={0} justifyContent='space-between'>
           <Stack spacing={2}>

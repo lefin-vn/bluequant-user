@@ -109,86 +109,84 @@ export function ModalReviewSelectAlpha({
       ref={bottomRef}
     >
       <Box>
-        <BoxNav
-          paddingTop='8px !important'
-          justifyContent={'space-between'}
-          top={0}
-        >
+        <BoxNav justifyContent={'space-between'} top={0}>
           <Typography>Total {alphasChecked.length} alphas selected</Typography>
           <CloseBtn onClick={onClose}>
             <AppSvgIcon width={24} height={24} icon={<CloseSquareSvg />} />
             {t('close')}
           </CloseBtn>
         </BoxNav>
-        <Box paddingBottom={2} paddingX={{ xs: 1.5, sm: 3 }}>
-          {setAlgorithm && (
-            <Grid item xs={6}>
-              <Typography
-                variant={'body2Semi' as any}
-                sx={{ mb: 1 }}
-                component={'p'}
-              >
-                Algorithm
-              </Typography>
-              <FormControl fullWidth>
-                <Select
-                  value={algorithm}
-                  MenuProps={{
-                    className: 'over-header app-select',
-                  }}
-                  onChange={(e) => setAlgorithm(e.target.value as number)}
+        <Box className='main-modal-content'>
+          <Box paddingBottom={2} paddingX={{ xs: 1.5, sm: 3 }}>
+            {setAlgorithm && (
+              <Grid item xs={6}>
+                <Typography
+                  variant={'body2Semi' as any}
+                  sx={{ mb: 1 }}
+                  component={'p'}
                 >
-                  {React.Children.toArray(
-                    algorithms.map((item) => (
-                      <MenuItem value={item.id}>{item.name}</MenuItem>
-                    ))
-                  )}
-                </Select>
-              </FormControl>
-            </Grid>
-          )}
+                  Algorithm
+                </Typography>
+                <FormControl fullWidth>
+                  <Select
+                    value={algorithm}
+                    MenuProps={{
+                      className: 'over-header app-select',
+                    }}
+                    onChange={(e) => setAlgorithm(e.target.value as number)}
+                  >
+                    {React.Children.toArray(
+                      algorithms.map((item) => (
+                        <MenuItem value={item.id}>{item.name}</MenuItem>
+                      ))
+                    )}
+                  </Select>
+                </FormControl>
+              </Grid>
+            )}
 
-          {isShowChart && (
-            <>
+            {isShowChart && (
+              <>
+                <Typography
+                  variant={'body2Semi' as any}
+                  sx={{ marginY: 1 }}
+                  component={'p'}
+                >
+                  Backtest
+                </Typography>
+                <Grid container spacing={2}>
+                  <Grid item xs={12} sm={8}>
+                    <BotDetailPnlChart widthToggle={150} />
+                  </Grid>
+                  <Grid item xs={12} sm={4}>
+                    <BotDetailStats />
+                  </Grid>
+                </Grid>
+              </>
+            )}
+
+            <Box>
               <Typography
                 variant={'body2Semi' as any}
                 sx={{ marginY: 1 }}
                 component={'p'}
               >
-                Backtest
+                {t('alpha')}
               </Typography>
-              <Grid container spacing={2}>
-                <Grid item xs={12} sm={8}>
-                  <BotDetailPnlChart widthToggle={150} />
-                </Grid>
-                <Grid item xs={12} sm={4}>
-                  <BotDetailStats />
-                </Grid>
-              </Grid>
-            </>
-          )}
-
-          <Box>
-            <Typography
-              variant={'body2Semi' as any}
-              sx={{ marginY: 1 }}
-              component={'p'}
-            >
-              {t('alpha')}
-            </Typography>
-            <CardAlphaGridShare
-              itemProps={{ xs: 12, sm: 4 }}
-              alphas={alphas}
-              alphaCardProps={{
-                enableCheckBox: true,
-                enableFollowHeart: false,
-                showBtnBuy: false,
-                onCheckSelect: onSelect,
-                unCheckedRed: true,
-              }}
-              alphasChecked={alphasChecked}
-              overflowLazyLoad
-            />
+              <CardAlphaGridShare
+                itemProps={{ xs: 12, sm: 4 }}
+                alphas={alphas}
+                alphaCardProps={{
+                  enableCheckBox: true,
+                  enableFollowHeart: false,
+                  showBtnBuy: false,
+                  onCheckSelect: onSelect,
+                  unCheckedRed: true,
+                }}
+                alphasChecked={alphasChecked}
+                overflowLazyLoad
+              />
+            </Box>
           </Box>
         </Box>
 

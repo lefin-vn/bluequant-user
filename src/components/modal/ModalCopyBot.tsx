@@ -123,7 +123,8 @@ export function ModalCopyBot({
       >
         <b> {t('copy_bot')}</b>
       </Typography>
-      {/* <LabelRental>
+      <Box className='main-modal-content'>
+        {/* <LabelRental>
         <b>{t('rental_period')}</b>
       </LabelRental>
       <Select
@@ -175,23 +176,24 @@ export function ModalCopyBot({
         <MenuItem value={AlphaSort.topPrice}>DDD</MenuItem>
         <MenuItem value={AlphaSort.topGeneratedFee}>E</MenuItem>
       </Select> */}
-      <ValidateApiKey />
-      <Stack justifyContent='space-between' mt={2}>
-        <LabelAmount>{t('amount')}</LabelAmount>
-        <BalanceLabelValue balance={usdtExchange?.free || 0} />
-      </Stack>
-      <Box1>
-        <Stack>
-          <LabelUsdt>USDT</LabelUsdt>
-          <PlaceholderUsdt
-            value={amount}
-            onChange={(e) => setAmount(e.target.value as any)}
-            type='number'
-            placeholder='0.00'
-          ></PlaceholderUsdt>
+
+        <ValidateApiKey />
+        <Stack justifyContent='space-between' mt={2}>
+          <LabelAmount>{t('amount')}</LabelAmount>
+          <BalanceLabelValue balance={usdtExchange?.free || 0} />
         </Stack>
-      </Box1>
-      {/* <BoxFour>
+        <Box1>
+          <Stack>
+            <LabelUsdt>USDT</LabelUsdt>
+            <PlaceholderUsdt
+              value={amount}
+              onChange={(e) => setAmount(e.target.value as any)}
+              type='number'
+              placeholder='0.00'
+            ></PlaceholderUsdt>
+          </Stack>
+        </Box1>
+        {/* <BoxFour>
         <Stack alignItems='center' justifyContent='space-between'>
           <LabelThere style={{ fontWeight: 'bold', textAlign: 'center' }}>
             {t('there_is_no_api_available')}
@@ -204,62 +206,64 @@ export function ModalCopyBot({
           </Stack>
         </Stack>
       </BoxFour> */}
-      <div style={{ marginTop: 48 }}>
-        <b>{t('performance_fee_val', { value: 20 })}</b>
-        <div>({t('only_if_positive_returns')})</div>
-        <div style={{ marginTop: 12 }}>{t('in_which')}</div>
-        <Stack alignItems={'center'}>
-          <FiberManualRecordIcon
-            style={{ height: '6px', color: '#E45F35' }}
-          ></FiberManualRecordIcon>
-          <Stack spacing={1.3}>
-            <div style={{ color: '#E45F35' }}> 2%</div>
-            <div>{t('for_the_bot_owner')}</div>
+        <div style={{ marginTop: 48 }}>
+          <b>{t('performance_fee_val', { value: 20 })}</b>
+          <div>({t('only_if_positive_returns')})</div>
+          <div style={{ marginTop: 12 }}>{t('in_which')}</div>
+          <Stack alignItems={'center'}>
+            <FiberManualRecordIcon
+              style={{ height: '6px', color: '#E45F35' }}
+            ></FiberManualRecordIcon>
+            <Stack spacing={1.3}>
+              <div style={{ color: '#E45F35' }}> 2%</div>
+              <div>{t('for_the_bot_owner')}</div>
+            </Stack>
           </Stack>
-        </Stack>
-        <Stack alignItems={'center'}>
-          <FiberManualRecordIcon
-            style={{ height: '6px', color: '#E45F35' }}
-          ></FiberManualRecordIcon>
-          <Stack spacing={0.5}>
-            <div style={{ color: '#E45F35' }}> 16%</div>
-            <div>{t('for_the_alpha_owner')}</div>
+          <Stack alignItems={'center'}>
+            <FiberManualRecordIcon
+              style={{ height: '6px', color: '#E45F35' }}
+            ></FiberManualRecordIcon>
+            <Stack spacing={0.5}>
+              <div style={{ color: '#E45F35' }}> 16%</div>
+              <div>{t('for_the_alpha_owner')}</div>
+            </Stack>
           </Stack>
-        </Stack>
-        <Stack alignItems={'center'}>
-          <FiberManualRecordIcon
-            style={{ height: '6px', color: '#E45F35' }}
-          ></FiberManualRecordIcon>
-          <Stack spacing={1.3}>
-            <div style={{ color: '#E45F35' }}> 2%</div>
-            <div>{t('for_bluequant_platform')}</div>
+          <Stack alignItems={'center'}>
+            <FiberManualRecordIcon
+              style={{ height: '6px', color: '#E45F35' }}
+            ></FiberManualRecordIcon>
+            <Stack spacing={1.3}>
+              <div style={{ color: '#E45F35' }}> 2%</div>
+              <div>{t('for_bluequant_platform')}</div>
+            </Stack>
           </Stack>
-        </Stack>
-      </div>
-      <FormControlLabel
-        style={{
-          marginTop: 24,
-        }}
-        control={
-          <Checkbox checked={checked} onClick={() => setChecked(!checked)} />
-        }
-        label={
-          <span>
-            <span style={{ fontWeight: 'bold' }}>{t('i_agree_with')}</span>
-            <NavigationLink
-              href={`/term-policy`}
-              target='_blank'
-              style={{
-                textDecoration: 'none',
-              }}
-            >
-              <span style={{ fontWeight: 'bold', color: '#336AEA' }}>
-                {t('term_&_policy')}
-              </span>
-            </NavigationLink>
-          </span>
-        }
-      ></FormControlLabel>
+        </div>
+        <FormControlLabel
+          style={{
+            marginTop: 24,
+          }}
+          control={
+            <Checkbox checked={checked} onClick={() => setChecked(!checked)} />
+          }
+          label={
+            <span>
+              <span style={{ fontWeight: 'bold' }}>{t('i_agree_with')}</span>
+              <NavigationLink
+                href={`/term-policy`}
+                target='_blank'
+                style={{
+                  textDecoration: 'none',
+                }}
+              >
+                <span style={{ fontWeight: 'bold', color: '#336AEA' }}>
+                  {t('term_&_policy')}
+                </span>
+              </NavigationLink>
+            </span>
+          }
+        ></FormControlLabel>
+      </Box>
+
       <Box>
         <Stack
           justifyContent='center'
