@@ -10,13 +10,14 @@ import { NumUtil } from '@/utils/number';
 import { Box, Stack, Theme, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { ValueBalanceCurrency } from '../value-direction/ValueBalanceCurrency';
+import { botCompositionDailyRequest } from '@/request/bot-composition-daily.request';
 
 export const ProfileBotAumChart = ({ userInfo }) => {
   const t = useTranslations('index');
 
   const { isLoading, chartDataConvert, updateChartData } = useFetchChartData({
     entityId: userInfo.id,
-    apiFunction: userRequest.getBotsAumHistories,
+    apiFunction: botCompositionDailyRequest.getBotsAumHistories,
   });
 
   const isSmDown = useMediaQuery((theme: Theme) =>
