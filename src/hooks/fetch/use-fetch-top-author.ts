@@ -17,6 +17,8 @@ export const useFetchTopAuthor = (
     take: 10,
     orderBy: 'createdAt',
     sortBy: Sort.DESC,
+    isCreatorAlpha: true,
+    isCreatorBot: true,
     ...params,
   };
 

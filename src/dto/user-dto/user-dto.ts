@@ -33,6 +33,9 @@ export interface GetAuthorListDto extends QueryListDto {
   name?: string;
 
   userIds?: number[];
+
+  isCreatorBot?: boolean;
+  isCreatorAlpha?: boolean;
   // orderBy:
   // AUM
   cAumFrom?: number;
