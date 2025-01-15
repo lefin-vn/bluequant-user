@@ -47,14 +47,14 @@ export function AlphaDetailAumChart() {
           />
         </AppGrid>
       </AppGrid>
-      <Box mt={{ xs: 3, sm: 4 }}>
+      {/* <Box mt={{ xs: 3, sm: 4 }}>
         <Typography
           variant={'h4' as any}
           color={AumPrice < 0 ? '#D2311B' : '#0F8A6F'}
         >
           {AumPrice < 0 ? `-${Math.abs(AumPrice)}%` : `+${Math.abs(AumPrice)}%`}
         </Typography>
-      </Box>
+      </Box> */}
       <Box
         sx={{
           mt: 4,

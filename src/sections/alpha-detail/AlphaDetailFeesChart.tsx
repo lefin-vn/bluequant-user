@@ -43,14 +43,14 @@ export function AlphaDetailFeesChart() {
           <BtnTime updateTime={(cTime) => updateChartData(cTime)} />
         </AppGrid>
       </AppGrid>
-      <Box mt={{ xs: 3, sm: 4 }}>
+      {/* <Box mt={{ xs: 3, sm: 4 }}>
         <Typography
           variant={'h4' as any}
           color={FeePrice < 0 ? '#D2311B' : '#0F8A6F'}
         >
           {FeePrice < 0 ? `-${Math.abs(FeePrice)}%` : `+${Math.abs(FeePrice)}%`}
         </Typography>
-      </Box>
+      </Box> */}
       <Box
         sx={{
           mt: 4,
