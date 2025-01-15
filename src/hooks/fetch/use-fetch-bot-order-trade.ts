@@ -1,8 +1,7 @@
 import { AlphaSort } from '@/dto/alpha-dto/alpha.enum';
-import { SearchApiKeyDto } from '@/dto/api-key/search-api-key.dto';
 import { PageDto, Sort } from '@/dto/common.dto';
 import { GetOrderDto, IOrderTrade } from '@/dto/order-dto/order-dto';
-import { transactionAPI } from '@/request/transaction.request';
+import { orderExchangeRequest } from '@/request/orderExchange';
 import { FilterUtils } from '@/utils/filter';
 import { useEffect, useState } from 'react';
 
@@ -33,7 +32,8 @@ export function useFetchBotOrderTrade(
     requestParams = FilterUtils.cleanObject(requestParams);
     try {
       setIsLoading(true);
-      const response = await transactionAPI.getHistoryTrade(requestParams);
+      const response =
+        await orderExchangeRequest.getHistoryTrade(requestParams);
       setHistories(response);
     } catch (error) {
       console.log(error);
@@ -42,7 +42,7 @@ export function useFetchBotOrderTrade(
     }
   };
 
-  const handleFilter = (data: SearchApiKeyDto) => {
+  const handleFilter = (data: any) => {
     fetchOrderList({
       ...data,
       page: 0,
@@ -80,5 +80,6 @@ export function useFetchBotOrderTrade(
     handleFilter,
     histories,
     isLoading,
+    paramsState,
   };
 }

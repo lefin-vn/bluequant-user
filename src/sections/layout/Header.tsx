@@ -17,6 +17,7 @@ import { getUserSlice } from '@/redux/slices/user-slice';
 import {
   disconnectWallet,
   getWalletSlice,
+  setRedirectUrl,
   WalletStatus,
 } from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
@@ -54,6 +55,7 @@ import { useState } from 'react';
 import { IThemeCustom } from '../theme/theme';
 import { UserAvatar } from '../user/styles/user-component-style';
 import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
+import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 
 const NavLinkTopTypography = styled(NavigationLink)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -152,7 +154,14 @@ export function Header({ height }) {
 
   const open = Boolean(openAccountMenu);
   const id = open ? 'account-popover' : undefined;
-
+  const handleLoginRedirect = () => {
+    dispatch(
+      setModalFullLayout({
+        visible: false,
+        modalLayout: ModalLayout.SUGGEST_LOGIN,
+      })
+    );
+  };
   return (
     <>
       <HeaderApp>
@@ -491,7 +500,13 @@ export function Header({ height }) {
                     </>
                   )}
                   {showConnectButton && (
-                    <NavigationLink href='/login'>
+                    <NavigationLink
+                      href='/login'
+                      onClick={() => {
+                        dispatch(setRedirectUrl(window.location.href));
+                        handleLoginRedirect();
+                      }}
+                    >
                       <Button className='custom' variant='contained'>
                         {t('connect_wallet')}
                       </Button>

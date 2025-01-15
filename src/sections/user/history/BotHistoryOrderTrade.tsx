@@ -3,15 +3,22 @@ import { NavigationLink } from '@/components/NavigationLink';
 import { AppPagination } from '@/components/Pagination';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { OrderSideChip, OrderStatusChip } from '@/components/chip/AppChip';
+import { FormikInputField } from '@/components/formik/FormikInputField';
+import { StickyTableCell } from '@/components/table/StickyTableCell';
 import { useFetchBotOrderTrade } from '@/hooks/fetch/use-fetch-bot-order-trade';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
 import {
   Avatar,
   Box,
+  Button,
+  InputBase,
   LinearProgress,
   Paper,
+  SelectChangeEvent,
   Stack,
   Table,
   TableBody,
@@ -22,22 +29,53 @@ import {
   Typography,
   useTheme,
 } from '@mui/material';
+import { useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
 import React from 'react';
 import { TitleTableCell } from '../styles/user-investment-table-style';
-import { getUserSlice } from '@/redux/slices/user-slice';
-import { useAppSelector } from '@/redux/store';
-import { StickyTableCell } from '@/components/table/StickyTableCell';
+import { BotHistorySelectStatus } from './BotHistorySelectStatus';
+import { BotHistorySelectType } from './BotHistorySelectType';
 
 export function BotHistoryOrderTrade() {
   const { myProfile } = useAppSelector(getUserSlice);
-  const { histories, isLoading, handleChangePage } = useFetchBotOrderTrade({
-    userId: myProfile?.id,
-  });
-
+  const { histories, isLoading, handleChangePage, handleFilter, paramsState } =
+    useFetchBotOrderTrade({
+      userId: myProfile?.id,
+    });
+  const handleSearch = async (data) => {
+    try {
+      handleFilter({
+        ...paramsState,
+        botName: data.botName ? data.botName : undefined,
+        tokenCode: data.tokenCode ? data.tokenCode : undefined,
+        status: data.status == 'ALL' ? undefined : data.status,
+        side: data.side == 'ALL' ? undefined : data.side,
+      });
+    } catch (error: any) {}
+  };
   const t = useTranslations('index');
   const theme = useTheme();
-
+  const formik = useFormik({
+    initialValues: {
+      botName: '',
+      tokenCode: '',
+      status: '',
+      side: '',
+    },
+    onSubmit: handleSearch,
+  });
+  const handleChangeStatus = (event: SelectChangeEvent) => {
+    formik.setFieldValue(
+      'status',
+      event.target.value === 'ALL' ? '' : event.target.value
+    );
+  };
+  const handleChangeType = (event: SelectChangeEvent) => {
+    formik.setFieldValue(
+      'side',
+      event.target.value === 'ALL' ? '' : event.target.value
+    );
+  };
   return (
     <Box marginTop={3}>
       <CardWhiteShadow mt={1} sx={{ paddingY: 3 }}>
@@ -45,6 +83,53 @@ export function BotHistoryOrderTrade() {
           <Typography variant={'h5' as any} component='span'>
             {t('history')}
           </Typography>
+          <Stack gap={1.5} flexDirection='row'>
+            <Box>
+              <FormikInputField
+                name='botName'
+                placeholder={'Enter Bot Name'}
+                formik={formik}
+                inputField={InputBase}
+                sx={{
+                  input: {
+                    borderRadius: '4px !important',
+                    height: '37px',
+                  },
+                }}
+              />
+            </Box>
+            <Box>
+              <FormikInputField
+                name='tokenCode'
+                placeholder={'Enter Token'}
+                formik={formik}
+                inputField={InputBase}
+                sx={{
+                  input: {
+                    borderRadius: '4px !important',
+                    height: '37px',
+                  },
+                }}
+              />
+            </Box>
+            <BotHistorySelectType onChange={handleChangeType} />
+            <BotHistorySelectStatus
+              sx={{ width: 200 }}
+              onChange={handleChangeStatus}
+            />
+            <Stack justifyContent='center' alignItems='center'>
+              <Button
+                variant='contained'
+                className='custom'
+                sx={{ width: '110px' }}
+                onClick={() => {
+                  formik.handleSubmit();
+                }}
+              >
+                {t('search')}
+              </Button>
+            </Stack>
+          </Stack>
           {isLoading && <LinearProgress sx={{ marginBottom: 1 }} />}
           <TableContainer className='app-table' component={Paper}>
             <Table sx={{ minWidth: 900 }} aria-label='simple table'>
@@ -119,7 +204,7 @@ export function BotHistoryOrderTrade() {
                             <Stack spacing={2} alignItems={'center'}>
                               <Avatar
                                 src={
-                                  GenerateUtil.url(row?.token?.avatar) ||
+                                  GenerateUtil.url(row?.token?.imageUrl) ||
                                   Constants.defaultAlphaImage
                                 }
                                 sx={{

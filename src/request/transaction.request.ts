@@ -21,10 +21,6 @@ class TransactionAPI extends AxiosCSRequest {
   searchTransaction = async (params: GetTransactionsDto): Promise<any> => {
     return await this.get(`/search`, params);
   };
-
-  getHistoryTrade = async (params: GetOrderDto): Promise<any> => {
-    return await this.get(`/history-trade`, params);
-  };
 }
 
 export const transactionAPI = new TransactionAPI(SSRequest.transactionAPIUrl);

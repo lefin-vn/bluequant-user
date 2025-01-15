@@ -10,6 +10,7 @@ export class SSRequest {
   static alphaAuthUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/alpha-auth`;
   static userUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/user`;
   static userFeeUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/user-fee`;
+  static orderExchangeUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/order_exchange`;
   static userAuthUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/user-auth`;
   static botUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/bot`;
   static storageUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/storage`;
