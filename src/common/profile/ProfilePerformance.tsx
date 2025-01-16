@@ -77,7 +77,7 @@ export function ProfileStatisticShare() {
                 variant={'body1Medium' as any}
                 fontSize={15}
               >
-                {t('alpha_generated_fess')}
+                {t('alpha_generated_fees')}
               </Typography>
             </AppGrid>
             <AppGrid xs={6} textAlign='end'>

@@ -55,6 +55,7 @@ import { CustomTooltip } from '@/components/card/AlphaCard/CustomTooltip';
 import { EmailNotificationsAlphaBot } from '@/components/EmailNotificationsAlphaBot';
 import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
 import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDirectionMonthLabel';
+import { toast } from 'react-toastify';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit ? (
@@ -300,14 +301,18 @@ export function AlphaDetailInfo() {
               <AppSvgIcon
                 height={40}
                 width={40}
-                onClick={() =>
-                  HelperUtil.checkLogin(() =>
-                    handleFavoriteAlpha(
-                      myProfile?.userFavorite?.alphaIds || [],
-                      alpha?.id
-                    )
-                  )
-                }
+                onClick={() => {
+                  if (alpha?.status == AlphaStatus.APPROVE) {
+                    HelperUtil.checkLogin(() =>
+                      handleFavoriteAlpha(
+                        myProfile?.userFavorite?.alphaIds || [],
+                        alpha?.id
+                      )
+                    );
+                  } else {
+                    toast.error(t('alpha_approve_favorite'));
+                  }
+                }}
                 icon={
                   isFavorite ? (
                     <BiggerRedHeartBorder />
@@ -449,14 +454,18 @@ export function AlphaDetailInfo() {
               <AppSvgIcon
                 height={40}
                 width={40}
-                onClick={() =>
-                  HelperUtil.checkLogin(() =>
-                    handleFavoriteAlpha(
-                      myProfile?.userFavorite?.alphaIds || [],
-                      alpha?.id
-                    )
-                  )
-                }
+                onClick={() => {
+                  if (alpha?.status == AlphaStatus.APPROVE) {
+                    HelperUtil.checkLogin(() =>
+                      handleFavoriteAlpha(
+                        myProfile?.userFavorite?.alphaIds || [],
+                        alpha?.id
+                      )
+                    );
+                  } else {
+                    toast.error('alpha_approve_favorite');
+                  }
+                }}
                 icon={
                   isFavorite ? (
                     <BiggerRedHeartBorder />

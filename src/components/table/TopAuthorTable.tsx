@@ -31,7 +31,7 @@ import { StickyTableCell } from './StickyTableCell';
 import { ValueBalanceCurrency } from '@/common/value-direction/ValueBalanceCurrency';
 import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
 
-const TableHeadTopAuthor = styled(TableHead)(({ theme }) => ({
+export const TableHeadTopAuthor = styled(TableHead)(({ theme }) => ({
   [`& .${tableCellClasses.root}.sortAble`]: {
     cursor: 'pointer',
   } as SxProps,
@@ -135,7 +135,7 @@ export function TopAuthorTable({
               className={renderClassSortAble(ITopAuthorField.alphaGeneratedFee)}
               onClick={changeOrder(ITopAuthorField.alphaGeneratedFee)}
             >
-              {`${t('alpha_generated_fess')}`}
+              {`${t('alpha_generated_fees')}`}
             </TableCell>
             <TableCell
               align={alginNumber}

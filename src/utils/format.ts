@@ -20,8 +20,9 @@ export class FormatUtil {
 
   static formatDate = (
     date: string | Date,
-    format = Constants.formatDateTimeSortYear
-  ) => dayjs(date).format(format);
+    format = Constants.formatDateTimeSortYear,
+    defaultValue = ''
+  ) => (date ? dayjs(date).format(format) : defaultValue);
 
   static ellipsisCenter = (
     value: string,

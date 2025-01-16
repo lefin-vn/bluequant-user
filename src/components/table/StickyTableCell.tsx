@@ -12,5 +12,6 @@ export const StickyTableCell = styled(TableCell, {
   left: `${left}px`,
   zIndex: 2,
   background: '#fff',
+  color: '#6F767E',
   ...(width && { width }),
 }));

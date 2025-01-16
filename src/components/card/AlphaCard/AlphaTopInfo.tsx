@@ -83,7 +83,9 @@ export const AlphaTopInfo = ({
           stopPropagation
         />
       )}
-      {enableFollowHeart && <IconFavoriteAlpha id={alpha?.id} />}
+      {enableFollowHeart && (
+        <IconFavoriteAlpha id={alpha?.id} status={alpha?.status} />
+      )}
     </Stack>
   );
 };

@@ -35,6 +35,12 @@ import React from 'react';
 import { TitleTableCell } from '../styles/user-investment-table-style';
 import { BotHistorySelectStatus } from './BotHistorySelectStatus';
 import { BotHistorySelectType } from './BotHistorySelectType';
+import { IBotHistoryField } from '@/dto/user-dto/user.enum';
+import clsx from 'clsx';
+import { TableHeadTopAuthor } from '@/components/table/TopAuthorTable';
+import { AppSvgIcon } from '@/components/icon/SvgIcon';
+import { ClearBtn } from '@/components/form/FormSearchAlpha';
+import { FilterSvg } from '@/components/svgs/Filter';
 
 export function BotHistoryOrderTrade() {
   const { myProfile } = useAppSelector(getUserSlice);
@@ -76,6 +82,18 @@ export function BotHistoryOrderTrade() {
       event.target.value === 'ALL' ? '' : event.target.value
     );
   };
+  const renderClassSortAble = (field) =>
+    clsx(orderBy === field && 'active', 'sortAble hv');
+  const orderBy = paramsState.orderBy;
+
+  const changeOrder = (order: IBotHistoryField) => () => {
+    const newOrderBy = orderBy !== order ? order : '';
+    handleFilter({
+      ...paramsState,
+      orderBy: newOrderBy,
+    });
+  };
+
   return (
     <Box marginTop={3}>
       <CardWhiteShadow mt={1} sx={{ paddingY: 3 }}>
@@ -118,10 +136,22 @@ export function BotHistoryOrderTrade() {
               onChange={handleChangeStatus}
             />
             <Stack justifyContent='center' alignItems='center'>
+              <ClearBtn
+                onClick={() => {
+                  formik.resetForm();
+                }}
+                className={
+                  !(formik.isValid && formik.dirty) ? 'disabled-pointer ' : ''
+                }
+                variant='outlined'
+              >
+                <AppSvgIcon width={22} height={16} icon={<FilterSvg />} />
+                {t('clear')}
+              </ClearBtn>
               <Button
                 variant='contained'
                 className='custom'
-                sx={{ width: '110px' }}
+                sx={{ width: '110px', marginLeft: '10px' }}
                 onClick={() => {
                   formik.handleSubmit();
                 }}
@@ -135,22 +165,47 @@ export function BotHistoryOrderTrade() {
             <Table sx={{ minWidth: 900 }} aria-label='simple table'>
               {histories.data && histories?.data.length > 0 ? (
                 <>
-                  <TableHead>
+                  <TableHeadTopAuthor>
                     <TableRow>
-                      <StickyTableCell>Order ID</StickyTableCell>
-                      <StickyTableCell left={91.5}>
+                      <StickyTableCell
+                        className={renderClassSortAble(
+                          IBotHistoryField.orderId
+                        )}
+                        onClick={changeOrder(IBotHistoryField.orderId)}
+                      >
+                        Order ID
+                      </StickyTableCell>
+                      <StickyTableCell
+                        left={91.5}
+                        className={renderClassSortAble(
+                          IBotHistoryField.botName
+                        )}
+                        onClick={changeOrder(IBotHistoryField.botName)}
+                      >
                         {t('bot_name')}
                       </StickyTableCell>
-                      <TitleTableCell align='right'>
-                        {t('amount')}
+                      <TitleTableCell
+                        align='right'
+                        className={renderClassSortAble(
+                          IBotHistoryField.origQty
+                        )}
+                        onClick={changeOrder(IBotHistoryField.origQty)}
+                      >
+                        Quantity
                       </TitleTableCell>
-                      <TitleTableCell>{t('date')}</TitleTableCell>
+                      <TitleTableCell
+                        align='center'
+                        className={renderClassSortAble(IBotHistoryField.date)}
+                        onClick={changeOrder(IBotHistoryField.date)}
+                      >
+                        {t('date')}
+                      </TitleTableCell>
                       <TitleTableCell>Token</TitleTableCell>
                       <TitleTableCell>{t('type')}</TitleTableCell>
                       <TitleTableCell>{t('exchange')}</TitleTableCell>
                       <TitleTableCell>{t('status')}</TitleTableCell>
                     </TableRow>
-                  </TableHead>
+                  </TableHeadTopAuthor>
                   <TableBody>
                     {React.Children.toArray(
                       histories.data.map((row, index) => (
@@ -192,9 +247,9 @@ export function BotHistoryOrderTrade() {
                               fontWeight: 'bold !important',
                             }}
                           >
-                            {`${FormatUtil.formatCurrency(row?.cummulativeQuoteQty) || 0} USDT`}
+                            {`${FormatUtil.formatCurrency(row?.origQty) || 0}`}
                           </TableCell>
-                          <TableCell>
+                          <TableCell width={140} align='center'>
                             {FormatUtil.formatDate(
                               row?.createdAt,
                               Constants.formatDateTime
@@ -208,8 +263,8 @@ export function BotHistoryOrderTrade() {
                                   Constants.defaultAlphaImage
                                 }
                                 sx={{
-                                  width: 38,
-                                  height: 38,
+                                  width: 28,
+                                  height: 28,
                                 }}
                                 alt='token avatar'
                               />

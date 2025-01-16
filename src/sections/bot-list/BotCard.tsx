@@ -153,7 +153,7 @@ export function BotCard({
       <StyleBotCard className='cm-hv-card'>
         <Stack justifyContent='space-between'>
           <BotInfo bot={bot} />
-          <IconFavoriteBot id={bot.id} preventDefault />
+          <IconFavoriteBot bot={bot} preventDefault />
         </Stack>
         <AppGrid mt={2} mb={1} container>
           <AppGrid
