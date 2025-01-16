@@ -118,10 +118,10 @@ export const BotDetailPnlChartComponent = ({
           />
         </AppGrid>
       </AppGrid>
-      <Box sx={{ mt: isSmDown ? 3 : 4 }}>
+      {/* <Box sx={{ mt: isSmDown ? 3 : 4 }}>
         <PercentageChangeDisplay percentage={botStatisticData.rOneMonth} />
         <Typography>{t('return_from_30_days')}</Typography>
-      </Box>
+      </Box> */}
       <Box
         sx={{
           mt: 4,

@@ -55,7 +55,7 @@ export const ProfileAlphaAumChart = ({ userInfo }) => {
           </AppGrid>
         </AppGrid>
         <AppGrid justifyContent='space-between' container rowGap={3}>
-          <AppGrid xs={12} sm={6}>
+          {/* <AppGrid xs={12} sm={6}>
             <Stack direction='column'>
               <Typography variant={'body' as any}>{t('total_aum')}</Typography>
 
@@ -66,11 +66,11 @@ export const ProfileAlphaAumChart = ({ userInfo }) => {
                 )}
               />
 
-              {/* <ValueDirectionMonthLabelShare
+              <ValueDirectionMonthLabelShare
                 percentage={statisticData?.pMonthAum}
-            /> */}
+            />
             </Stack>
-          </AppGrid>
+          </AppGrid> */}
           <AppGrid xs={12} sm={6}>
             {/* <Stack direction='column'>
               <Typography variant={'body' as any}>{t('returns')}</Typography>
