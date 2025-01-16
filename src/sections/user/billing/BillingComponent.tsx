@@ -27,7 +27,10 @@ import React, { useState } from 'react';
 import { IThemeCustom } from '../../theme/theme';
 import { ModalPaymentFee } from '@/components/modal/ModalPaymentFee';
 import { useVisible } from '@/hooks/use-visible';
-import { UserFeeStatus } from '@/dto/user-fee/user-fee.enum';
+import {
+  UserFeeStatus,
+  UserFeeStatusLabelMap,
+} from '@/dto/user-fee/user-fee.enum';
 import { useAppSelector } from '@/redux/store';
 import { getUserSlice } from '@/redux/slices/user-slice';
 
@@ -137,7 +140,9 @@ export function BillingComponent() {
                         </TableCell>
                         <TableCell sx={{ textAlign: 'center' }}>
                           <ChipStatus
-                            label={row?.status}
+                            label={
+                              row.status && t(UserFeeStatusLabelMap[row.status])
+                            }
                             className={row?.status}
                           />
                         </TableCell>

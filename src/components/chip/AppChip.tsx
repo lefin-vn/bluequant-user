@@ -50,6 +50,7 @@ const UserFeeColors = {
   [UserFeeStatus.PENDING]: '#E45F35',
   [UserFeeStatus.CREATED]: '#0F8A6F',
   [UserFeeStatus.PAID]: '#D2311B',
+  [UserFeeStatus.NO_FEE]: '#674ee594',
 };
 const contractDtoColors = {
   [BotTransactionStatus.RUNNING]: '#0F8A6F',

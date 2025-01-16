@@ -473,6 +473,8 @@
     "enum_SELL": "SELL",
     "alpha_approve_favorite": "Alpha must be approved to be a favorite",
     "creator_val": "Creator {val}",
-    "user_creator_alpha_or_bot": "User Creator (Alpha/Bot)"
+    "user_creator_alpha_or_bot": "User Creator (Alpha/Bot)",
+    "no_fee": "No Fee",
+    "paid": "Paid"
   }
 }
