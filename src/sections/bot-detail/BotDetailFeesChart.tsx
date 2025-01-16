@@ -59,11 +59,11 @@ export function BotDetailFeesChart() {
           <BtnTime updateTime={(cTime) => updateChartData(cTime)} />
         </AppGrid>
       </AppGrid>
-      <Box sx={{ mt: isSmDown ? 3 : 4 }}>
+      {/* <Box sx={{ mt: isSmDown ? 3 : 4 }}>
         <Typography variant='h4'>
           {t('amount_usdt_value', { value: 0 })}
         </Typography>
-      </Box>
+      </Box> */}
       <Box
         sx={{
           mt: 4,

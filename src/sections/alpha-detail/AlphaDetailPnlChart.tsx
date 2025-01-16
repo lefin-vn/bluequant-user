@@ -124,10 +124,10 @@ export function AlphaDetailPnlChartComponent({
           />
         </AppGrid>
       </AppGrid>
-      <Box mt={{ xs: 3, sm: 4 }}>
+      {/* <Box mt={{ xs: 3, sm: 4 }}>
         <PercentageChangeDisplay percentage={PNLPrice as number} variant='h4' />
         <Typography mt={0.5}>{t('return_from_30_days')}</Typography>
-      </Box>
+      </Box> */}
       <Box
         sx={{
           mt: 4,
