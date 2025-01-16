@@ -107,14 +107,15 @@ export const BotDetailComponent = () => {
             text={
               <Box>
                 {t('backtest_in_process')}
-                {myProfile?.email && myProfile?.isEmailVerify ? (
-                  <Box>{t('email_notifications_process_completed')}</Box>
-                ) : (
-                  <EmailNotificationsAlphaBot
-                    textNoEmail={t('need_email_verify_process_completed')}
-                    textNoVerify={t('email_not_verify_process_completed')}
-                  />
-                )}
+                {isCreatedBot &&
+                  (myProfile?.email && myProfile?.isEmailVerify ? (
+                    <Box>{t('email_notifications_process_completed')}</Box>
+                  ) : (
+                    <EmailNotificationsAlphaBot
+                      textNoEmail={t('need_email_verify_process_completed')}
+                      textNoVerify={t('email_not_verify_process_completed')}
+                    />
+                  ))}
               </Box>
             }
           />
