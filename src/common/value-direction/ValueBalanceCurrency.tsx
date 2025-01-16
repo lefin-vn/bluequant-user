@@ -13,7 +13,18 @@ export const ValueBalanceCurrency = ({
   ...props
 }: Props) => {
   return (
-    <Typography variant='h5' component='span' fontSize={22} {...props}>
+    <Typography
+      variant='h5'
+      component='span'
+      fontSize={22}
+      {...props}
+      sx={{
+        '&.highlight-number > span:last-child': {
+          color: 'text.primary',
+          fontWeight: 500,
+        },
+      }}
+    >
       <span style={{ color: color }}>
         {` ${FormatUtil.formatCurrency(value, 0)} `}
       </span>
