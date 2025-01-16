@@ -28,6 +28,8 @@ import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
 import React, { useMemo } from 'react';
 import { StickyTableCell } from './StickyTableCell';
+import { ValueBalanceCurrency } from '@/common/value-direction/ValueBalanceCurrency';
+import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
 
 const TableHeadTopAuthor = styled(TableHead)(({ theme }) => ({
   [`& .${tableCellClasses.root}.sortAble`]: {
@@ -175,25 +177,39 @@ export function TopAuthorTable({
                   />
                 </StickyTableCell>
                 <TableCell align={alginNumber}>
-                  <Typography>{`${FormatUtil.formatCurrency(row.botAum, 0)} USDT`}</Typography>
+                  <ValueBalanceCurrency
+                    value={row.botAum}
+                    fontSize={16}
+                    className='highlight-number'
+                  />
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  <Typography>
-                    {`${FormatUtil.formatCurrency(row.alphaAum, 0)} USDT`}
-                  </Typography>
+                  <ValueBalanceCurrency
+                    value={row.alphaAum}
+                    fontSize={16}
+                    className='highlight-number'
+                  />
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  <Typography>{`${FormatUtil.formatCurrency(row.alphaGeneratedFee, 0)} USDT`}</Typography>
+                  <ValueBalanceCurrency
+                    value={row.alphaGeneratedFee}
+                    fontSize={16}
+                    className='highlight-number'
+                  />
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  <Typography>
-                    {`${FormatUtil.formatPercentage(row.alphaAnnualizedReturn, 0)} %`}
-                  </Typography>
+                  <PercentageChangeDisplay
+                    variant='title2Semi'
+                    percentage={row.alphaAnnualizedReturn}
+                    sx={{ fontSize: 16 }}
+                  />
                 </TableCell>
                 <TableCell align={alginNumber}>
-                  <Typography>
-                    {`${FormatUtil.formatPercentage(row.botAnnualizedReturn, 0)} %`}
-                  </Typography>
+                  <PercentageChangeDisplay
+                    variant='title2Semi'
+                    sx={{ fontSize: 16 }}
+                    percentage={row.botAnnualizedReturn}
+                  />
                 </TableCell>
               </TableRow>
             ))
