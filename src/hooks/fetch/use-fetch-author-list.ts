@@ -84,6 +84,9 @@ export function useFetchAuthorList(
       cAumFrom: '' as any,
       cAumTo: '' as any,
 
+      isCreatorAlpha: true,
+      isCreatorBot: true,
+
       // ANNUALIZED RETURN
       alphaAnnualizedReturnFrom: '' as any,
       alphaAnnualizedReturnTo: '' as any,

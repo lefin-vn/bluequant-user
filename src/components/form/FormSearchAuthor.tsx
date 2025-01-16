@@ -20,6 +20,8 @@ import {
   Typography,
   styled,
   FormHelperText,
+  FormControlLabel,
+  Checkbox,
 } from '@mui/material';
 import { FormikProps } from 'formik';
 import { useTranslations } from 'next-intl';
@@ -118,6 +120,59 @@ export const FormSearchAuthor = ({
         )}
         <DividerFilter />
         <ScrollSearchAuthor>
+          <Box>
+            <TypeFilterLabel component='label'>
+              {t('user_creator_alpha_or_bot')}
+            </TypeFilterLabel>
+
+            <Stack flexDirection={{ xs: 'row', sm: 'column' }}>
+              <Box mt={{ xs: 0, sm: 1 }} flex={1}>
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      checked={formik.values.isCreatorAlpha}
+                      onChange={formik.handleChange}
+                      name='isCreatorAlpha'
+                      sx={{
+                        paddingY: 0,
+                      }}
+                    />
+                  }
+                  label={
+                    <Typography
+                      variant={'body2Semi' as any}
+                      color='textPrimary'
+                    >
+                      {t('creator_val', { val: 'Alpha' })}
+                    </Typography>
+                  }
+                />
+              </Box>
+              <Box mt={{ xs: 0, sm: 1 }} flex={1}>
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      checked={formik.values.isCreatorBot}
+                      onChange={formik.handleChange}
+                      name='isCreatorBot'
+                      sx={{
+                        paddingY: 0,
+                      }}
+                    />
+                  }
+                  label={
+                    <Typography
+                      variant={'body2Semi' as any}
+                      color='textPrimary'
+                    >
+                      {t('creator_val', { val: 'Bot' })}
+                    </Typography>
+                  }
+                />
+              </Box>
+            </Stack>
+          </Box>
+          <DividerFilter />
           <Box>
             <TypeFilterLabel component='label'>
               {t('asset_under_management_usdt')}

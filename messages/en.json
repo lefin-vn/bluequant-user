@@ -470,6 +470,9 @@
     "enum_LIQUIDATED": "LIQUIDATED",
     "enum_OCO": "OCO",
     "enum_BUY": "BUY",
-    "enum_SELL": "SELL"
+    "enum_SELL": "SELL",
+    "alpha_approve_favorite": "Alpha must be approved to be a favorite",
+    "creator_val": "Creator {val}",
+    "user_creator_alpha_or_bot": "User Creator (Alpha/Bot)"
   }
 }
