@@ -65,8 +65,8 @@ export function BotHistoryOrderTrade() {
     initialValues: {
       botName: '',
       tokenCode: '',
-      status: '',
-      side: '',
+      status: 'ALL',
+      side: 'ALL',
     },
     onSubmit: handleSearch,
   });
@@ -130,15 +130,21 @@ export function BotHistoryOrderTrade() {
                 }}
               />
             </Box>
-            <BotHistorySelectType onChange={handleChangeType} />
+            <BotHistorySelectType
+              value={formik.values.side}
+              onChange={handleChangeType}
+            />
             <BotHistorySelectStatus
               sx={{ width: 200 }}
+              value={formik.values.status}
               onChange={handleChangeStatus}
             />
             <Stack justifyContent='center' alignItems='center'>
               <ClearBtn
                 onClick={() => {
                   formik.resetForm();
+                  formik.setFieldValue('status', 'ALL');
+                  formik.setFieldValue('side', 'ALL');
                 }}
                 className={
                   !(formik.isValid && formik.dirty) ? 'disabled-pointer ' : ''

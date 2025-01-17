@@ -3,16 +3,18 @@ import { MenuItem, Select, SxProps, Theme } from '@mui/material';
 import { useTranslations } from 'next-intl';
 
 export const BotHistorySelectStatus = ({
+  value,
   onChange,
   sx,
 }: {
+  value: any;
   onChange: any;
   sx?: SxProps<Theme>;
 }) => {
   const t = useTranslations('index');
 
   return (
-    <Select sx={sx} defaultValue={'ALL'} onChange={onChange}>
+    <Select sx={sx} onChange={onChange} value={value}>
       <MenuItem value={'ALL'}>{t(`all`)}</MenuItem>
       <MenuItem value={IOrderStatus.NEW}>
         {t(`enum_${IOrderStatus.NEW}` as any)}

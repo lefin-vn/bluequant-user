@@ -2,13 +2,13 @@ import { IOrderSide } from '@/dto/order-dto/order-dto';
 import { MenuItem, Select } from '@mui/material';
 import { useTranslations } from 'next-intl';
 
-export const BotHistorySelectType = ({ onChange }) => {
+export const BotHistorySelectType = ({ value, onChange }) => {
   const t = useTranslations('index');
 
   return (
     <Select
+      value={value}
       onChange={onChange}
-      defaultValue='ALL'
       sx={{
         width: 150,
       }}
