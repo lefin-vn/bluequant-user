@@ -1,7 +1,7 @@
 import { ProfileAUMChartStatistic } from '@/common/profile/ProfileAUMChartStatistic';
 import { ProfileInfoShare } from '@/common/profile/ProfileInfo';
 import { AppGrid } from '@/components/Grid';
-import { AlphaSort } from '@/dto/alpha-dto/alpha.enum';
+import { AlphaSort, AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
@@ -15,6 +15,7 @@ import { UserOverviewTopAlpha } from './UserOverviewTopAlpha';
 import { UserOverviewTopBot } from './UserOverviewTopBot';
 import { ProfileAlphaAumChart } from '@/common/profile/ProfileAlphaAumChart';
 import { ProfileBotAumChart } from '@/common/profile/ProfileBotAumChart';
+import { BotStatus } from '@/dto/bot-dto/bot.enum';
 
 type UserOverviewProps = {
   isMyProfile?: boolean;
@@ -27,14 +28,17 @@ export const UserOverview = ({
 }: UserOverviewProps) => {
   const dispatch = useAppDispatch();
   useFetchAlphaList({
-    ownerId: userInfo.id,
+    creatorId: userInfo.id,
     take: 6,
     orderBy: AlphaSort.topReturnMonth,
+    status: AlphaStatus.APPROVE,
   });
   useFetchBotList({
     take: 6,
     creatorId: userInfo.id,
     orderBy: 'botStatistic.rOneMonth',
+    status: BotStatus.REGULAR,
+    isApproved: true,
   });
   useEffect(() => {
     userInfo.id && dispatch(getUserStatisticStart({ id: userInfo.id }));
