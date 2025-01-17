@@ -1,8 +1,8 @@
 'use client';
+import { axiosCachePnl } from '@/request/axios-cache-pnl';
 import { ChartUtils } from '@/utils/chart';
 import { GenerateUtil } from '@/utils/generate';
 import { Box, Skeleton } from '@mui/material';
-import axios from 'axios';
 import dayjs from 'dayjs';
 import { useCallback, useEffect, useState } from 'react';
 import { PnlChartTrading } from './PnlChartTrading';
@@ -24,7 +24,7 @@ export function BotPnlChart({
         try {
           setIsLoading(true);
           const pnlPath = GenerateUtil.url(dataFilePath);
-          const response = await axios.get(pnlPath);
+          const response = await axiosCachePnl.get(pnlPath);
           let pnlValue = 0;
           const convertList = response.data
             .split('\n')
