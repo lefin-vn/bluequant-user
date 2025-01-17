@@ -137,7 +137,7 @@ export function BillingComponent() {
                         </TableCell>
                         <TableCell sx={{ textAlign: 'center' }}>
                           <ChipStatus
-                            label={row?.status}
+                            label={t(`user_fee_status_${row.status}` as any)}
                             className={row?.status}
                           />
                         </TableCell>
