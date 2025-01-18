@@ -6,16 +6,15 @@ import { PnlChartTrading } from '@/components/chart/PnlChartTrading';
 import { AppGrid } from '@/components/Grid';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { ITime } from '@/dto/storage-dto/storage.enum';
+import { axiosCachePnl } from '@/request/axios-cache-pnl';
 import { ChartUtils } from '@/utils/chart';
 import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
 import { Box, Typography } from '@mui/material';
-import axios from 'axios';
 import dayjs from 'dayjs';
 import { useTranslations } from 'next-intl';
 import { memo, useContext, useEffect, useState } from 'react';
 import { theme } from '../theme/theme';
-import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
 
 type PnlChartProps = {
   isShowSinceDOB?: boolean;
@@ -37,7 +36,7 @@ export function AlphaDetailPnlChartComponent({
     const fetchData = async () => {
       try {
         const pnlPath = GenerateUtil.url(alpha?.pnlPath);
-        const response = await axios.get(pnlPath);
+        const response = await axiosCachePnl.get(pnlPath);
         let pnlValue = 0;
         const convertList = response.data
           .split('\n')

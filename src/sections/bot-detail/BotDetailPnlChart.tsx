@@ -1,17 +1,15 @@
 'use client';
 
-import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
 import { BtnTime } from '@/components/button/BtnTime';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { PnlChartTrading } from '@/components/chart/PnlChartTrading';
 import { AppGrid } from '@/components/Grid';
 import { ServerSideContext } from '@/context/ServerSideContext';
-import { botStatisticData } from '@/data/bot-detail-data';
 import { ITime } from '@/dto/storage-dto/storage.enum';
+import { axiosCachePnl } from '@/request/axios-cache-pnl';
 import { ChartUtils } from '@/utils/chart';
 import { GenerateUtil } from '@/utils/generate';
 import { Box, Theme, Typography, useMediaQuery } from '@mui/material';
-import axios from 'axios';
 import dayjs from 'dayjs';
 import { useTranslations } from 'next-intl';
 import React, { useContext, useEffect, useState } from 'react';
@@ -37,7 +35,7 @@ export const BotDetailPnlChartComponent = ({
     const fetchData = async () => {
       try {
         const pnlPath = GenerateUtil.url(bot?.pnlPath);
-        const response = await axios.get(pnlPath);
+        const response = await axiosCachePnl.get(pnlPath);
         let pnlValue = 0;
         const convertList = response.data
           .split('\n')

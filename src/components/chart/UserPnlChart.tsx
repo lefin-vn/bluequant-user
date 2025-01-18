@@ -6,12 +6,11 @@ import { CardWhiteShadow } from '@/components/card/Card';
 import { PnlChartTrading } from '@/components/chart/PnlChartTrading';
 import { AppGrid } from '@/components/Grid';
 import { botStatisticData } from '@/data/bot-detail-data';
-import { listChartData, startTime } from '@/data/chartdata';
 import { ITime } from '@/dto/storage-dto/storage.enum';
+import { axiosCachePnl } from '@/request/axios-cache-pnl';
 import { ChartUtils } from '@/utils/chart';
 import { GenerateUtil } from '@/utils/generate';
 import { Box, Skeleton, Typography } from '@mui/material';
-import axios from 'axios';
 import dayjs from 'dayjs';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
@@ -29,7 +28,7 @@ export const UserPnlChart = ({ dataFilePath }: { dataFilePath?: string }) => {
       try {
         setIsLoading(true);
         const pnlPath = GenerateUtil.url(dataFilePath);
-        const response = await axios.get(pnlPath);
+        const response = await axiosCachePnl.get(pnlPath);
         let pnlValue = 0;
         const convertList = response.data
           .split('\n')
