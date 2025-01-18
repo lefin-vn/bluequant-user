@@ -174,7 +174,7 @@ export function UserWallet({ userInfo }: { userInfo: UserDto }) {
               {t('history')}
             </Typography>
             <Stack gap={1.5}>
-              <TransactionSelectType onChange={handleChangeType} />{' '}
+              <TransactionSelectType onChange={handleChangeType} />
               <TransactionSelectStatus
                 sx={{ width: 222 }}
                 onChange={handleChangeStatus}

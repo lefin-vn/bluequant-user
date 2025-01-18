@@ -30,6 +30,7 @@ import { useVisible } from '@/hooks/use-visible';
 import { UserFeeStatus } from '@/dto/user-fee/user-fee.enum';
 import { useAppSelector } from '@/redux/store';
 import { getUserSlice } from '@/redux/slices/user-slice';
+import { MainUserContentTab } from '../styles/user-component-style';
 
 const TitleTableCell = styled(TableCell)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2,
@@ -59,127 +60,133 @@ export function BillingComponent() {
   } = useVisible();
 
   return (
-    <CardWhiteShadow>
-      <TableContainer className='app-table' component={Paper}>
-        <Table sx={{ minWidth: 900 }} aria-label='simple table'>
-          {userFeeList?.data && userFeeList.data?.length > 0 ? (
-            <>
-              <TableHead>
-                <TableRow>
-                  <TitleTableCell sx={{ width: '25%' }}>
-                    {t('duration')}
-                  </TitleTableCell>
-                  <TitleTableCell sx={{ textAlign: 'left', width: '16.66%' }}>
-                    {t('profit')}
-                  </TitleTableCell>
-                  <TitleTableCell sx={{ textAlign: 'left', width: '16.66%' }}>
-                    {t('fee')}
-                  </TitleTableCell>
-                  <TitleTableCell sx={{ textAlign: 'center', width: '16.66%' }}>
-                    {t('status')}
-                  </TitleTableCell>
-                  <TitleTableCell sx={{ textAlign: 'center', width: '10%' }}>
-                    {t('actions')}
-                  </TitleTableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {React.Children.toArray(
-                  userFeeList?.data?.map((row: UserFeeDto, index) => {
-                    return (
-                      <TableRow
-                        sx={{
-                          borderBottom: '1px solid rgba(224, 224, 224, 0.5)',
-                        }}
-                      >
-                        <TableCell
+    <MainUserContentTab>
+      <CardWhiteShadow>
+        <TableContainer className='app-table' component={Paper}>
+          <Table sx={{ minWidth: 900 }} aria-label='simple table'>
+            {userFeeList?.data && userFeeList.data?.length > 0 ? (
+              <>
+                <TableHead>
+                  <TableRow>
+                    <TitleTableCell sx={{ width: '25%' }}>
+                      {t('duration')}
+                    </TitleTableCell>
+                    <TitleTableCell sx={{ textAlign: 'left', width: '16.66%' }}>
+                      {t('profit')}
+                    </TitleTableCell>
+                    <TitleTableCell sx={{ textAlign: 'left', width: '16.66%' }}>
+                      {t('fee')}
+                    </TitleTableCell>
+                    <TitleTableCell
+                      sx={{ textAlign: 'center', width: '16.66%' }}
+                    >
+                      {t('status')}
+                    </TitleTableCell>
+                    <TitleTableCell sx={{ textAlign: 'center', width: '10%' }}>
+                      {t('actions')}
+                    </TitleTableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {React.Children.toArray(
+                    userFeeList?.data?.map((row: UserFeeDto, index) => {
+                      return (
+                        <TableRow
                           sx={{
-                            textAlign: 'left',
-                            display: 'flex',
-                            justifyContent: 'flex-start',
-                            paddingBottom: '12px !important',
+                            borderBottom: '1px solid rgba(224, 224, 224, 0.5)',
                           }}
                         >
-                          <Stack flexDirection='column' alignItems='center'>
-                            {FormatUtil.formatDate(
-                              row?.startDate as string,
-                              Constants.formatDateTimeSortYear
-                            )}
-                            <ArrowDownwardIcon fontSize='small' />
-                            {FormatUtil.formatDate(
-                              row.endDate as string,
-                              Constants.formatDateTimeSortYear
-                            )}
-                          </Stack>
-                        </TableCell>
-                        <TableCell
-                          sx={{
-                            paddingBottom: '12px',
-                          }}
-                        >
-                          <Typography
-                            variant={'body2Semi' as any}
-                            color='#0F8A6F'
-                          >
-                            {`${FormatUtil.formatCurrency(row.profit, 0, 2)} `}{' '}
-                            USDT
-                          </Typography>
-                        </TableCell>
-
-                        <TableCell>
-                          <Typography
-                            variant={'body2Semi' as any}
-                            color='#D2311B'
-                          >
-                            {`${FormatUtil.formatCurrency(row.fee, 0, 2)} `}{' '}
-                            USDT
-                          </Typography>
-                        </TableCell>
-                        <TableCell sx={{ textAlign: 'center' }}>
-                          <ChipStatus
-                            label={t(`user_fee_status_${row.status}` as any)}
-                            className={row?.status}
-                          />
-                        </TableCell>
-                        <TableCell sx={{ textAlign: 'center' }}>
-                          <Button
-                            variant='contained'
-                            className='custom'
+                          <TableCell
                             sx={{
-                              height: '36px',
+                              textAlign: 'left',
+                              display: 'flex',
+                              justifyContent: 'flex-start',
+                              paddingBottom: '12px !important',
                             }}
-                            onClick={(e) => {
-                              setSelectedBilling(row);
-                              openModalPayment();
-                            }}
-                            disabled={row?.status !== UserFeeStatus.PENDING}
                           >
-                            {t('payment_val', { value: '' })}
-                          </Button>
-                        </TableCell>
-                      </TableRow>
-                    );
-                  })
-                )}
-              </TableBody>
-            </>
-          ) : (
-            <EmptyData />
-          )}
-          <ModalPaymentFee
-            handleClose={closeModalPayment}
-            open={visibleModalPayment}
-            billing={selectedBilling}
+                            <Stack flexDirection='column' alignItems='center'>
+                              {FormatUtil.formatDate(
+                                row?.startDate as string,
+                                Constants.formatDateTimeSortYear,
+                                '......'
+                              )}
+                              <ArrowDownwardIcon fontSize='small' />
+                              {FormatUtil.formatDate(
+                                row.endDate as string,
+                                Constants.formatDateTimeSortYear,
+                                '......'
+                              )}
+                            </Stack>
+                          </TableCell>
+                          <TableCell
+                            sx={{
+                              paddingBottom: '12px',
+                            }}
+                          >
+                            <Typography
+                              variant={'body2Semi' as any}
+                              color='#0F8A6F'
+                            >
+                              {`${FormatUtil.formatCurrency(row.profit, 0, 2)} `}{' '}
+                              USDT
+                            </Typography>
+                          </TableCell>
+
+                          <TableCell>
+                            <Typography
+                              variant={'body2Semi' as any}
+                              color='#D2311B'
+                            >
+                              {`${FormatUtil.formatCurrency(row.fee, 0, 2)} `}{' '}
+                              USDT
+                            </Typography>
+                          </TableCell>
+                          <TableCell sx={{ textAlign: 'center' }}>
+                            <ChipStatus
+                              label={row?.status}
+                              className={row?.status}
+                            />
+                          </TableCell>
+                          <TableCell sx={{ textAlign: 'center' }}>
+                            <Button
+                              variant='contained'
+                              className='custom'
+                              sx={{
+                                height: '36px',
+                              }}
+                              onClick={(e) => {
+                                setSelectedBilling(row);
+                                openModalPayment();
+                              }}
+                              disabled={row?.status !== UserFeeStatus.PENDING}
+                            >
+                              {t('payment_val', { value: '' })}
+                            </Button>
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })
+                  )}
+                </TableBody>
+              </>
+            ) : (
+              <EmptyData />
+            )}
+            <ModalPaymentFee
+              handleClose={closeModalPayment}
+              open={visibleModalPayment}
+              billing={selectedBilling}
+            />
+          </Table>
+        </TableContainer>
+        {!!userFeeList?.meta?.itemCount && (
+          <AppPagination
+            callbackChangePage={handleChangePage}
+            count={userFeeList?.meta?.pageCount}
+            page={userFeeList?.meta?.page + 1}
           />
-        </Table>
-      </TableContainer>
-      {!!userFeeList?.meta?.itemCount && (
-        <AppPagination
-          callbackChangePage={handleChangePage}
-          count={userFeeList?.meta?.pageCount}
-          page={userFeeList?.meta?.page + 1}
-        />
-      )}
-    </CardWhiteShadow>
+        )}
+      </CardWhiteShadow>
+    </MainUserContentTab>
   );
 }

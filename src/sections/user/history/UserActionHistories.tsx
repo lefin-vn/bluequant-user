@@ -53,9 +53,11 @@ export function UserActionHistories() {
                     <TableRow>
                       <StickyTableCell>{t('bot_name')}</StickyTableCell>
                       <TitleTableCell align='right'>
-                        {t('amount')} (USDT)
+                        {t('amount')}
                       </TitleTableCell>
-                      <TitleTableCell>{t('date')}</TitleTableCell>
+                      <TitleTableCell align='center'>
+                        {t('date')}
+                      </TitleTableCell>
                       <TitleTableCell>{t('type')}</TitleTableCell>
                       <TitleTableCell>{t('exchange')}</TitleTableCell>
                       <TitleTableCell>{t('status')}</TitleTableCell>
@@ -99,7 +101,7 @@ export function UserActionHistories() {
                           >
                             {`${FormatUtil.formatCurrency(row?.value) || 0} USDT`}
                           </TableCell>
-                          <TableCell>
+                          <TableCell width={150} align='center'>
                             {FormatUtil.formatDate(
                               row?.createdAt,
                               Constants.formatDateTime

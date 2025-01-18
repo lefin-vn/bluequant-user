@@ -53,25 +53,31 @@ import { Fragment, useContext } from 'react';
 import { toast } from 'react-toastify';
 
 const BotDetailSvg = ({
-  id,
+  bot,
   myProfile,
 }: {
-  id?: number;
+  bot?: BotDto;
   myProfile?: UserDto;
 }) => {
   const { handleFavoriteBot } = useFavoriteBot();
+  const t = useTranslations('index');
 
   return (
     <AppSvgIcon
       height={40}
       width={40}
-      onClick={() =>
-        HelperUtil.checkLogin(() =>
-          handleFavoriteBot(myProfile?.userFavorite?.botIds || [], id)
-        )
-      }
+      onClick={() => {
+        if (bot?.approveStatus == 'APPROVE') {
+          HelperUtil.checkLogin(() =>
+            handleFavoriteBot(myProfile?.userFavorite?.botIds || [], bot?.id)
+          );
+        } else {
+          toast.error(t('bot_approve_favorite'));
+        }
+      }}
       icon={
-        !!id && (myProfile?.userFavorite?.botIds || []).includes(id) ? (
+        !!bot?.id &&
+        (myProfile?.userFavorite?.botIds || []).includes(bot?.id) ? (
           <BiggerRedHeartBorder />
         ) : (
           <BiggerHeartBorderSvg />
@@ -272,7 +278,7 @@ export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
               )}
             </AppGrid>
             <AppGrid xs={6} sx={{ pr: 0, textAlign: 'end' }}>
-              <BotDetailSvg id={bot?.id} myProfile={myProfile} />
+              <BotDetailSvg bot={bot} myProfile={myProfile} />
             </AppGrid>
             <AppGrid xs={12}>
               {botName}
@@ -337,7 +343,7 @@ export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
             </AppGrid>
             <Hidden smDown>
               <AppGrid xs={1} sx={{ pr: 0, textAlign: 'end' }}>
-                <BotDetailSvg id={bot?.id} myProfile={myProfile} />
+                <BotDetailSvg bot={bot} myProfile={myProfile} />
               </AppGrid>
             </Hidden>
           </Fragment>

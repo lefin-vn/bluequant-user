@@ -54,7 +54,7 @@ const FilterLabel = styled(Typography)(({ theme }) => ({
   display: 'block',
 })) as typeof Typography;
 
-const ClearBtn = styled(Button)(({ theme }) => ({
+export const ClearBtn = styled(Button)(({ theme }) => ({
   '& svg': {
     marginRight: 6,
     marginTop: 5,

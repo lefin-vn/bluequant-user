@@ -49,10 +49,10 @@ export interface IOrderTrade {
 }
 
 export interface GetOrderDto extends QueryListDto {
-  status?: IOrderStatus;
+  status?: IOrderStatus | string;
   orderId?: number;
-  side?: IOrderSide;
-  type?: ITypeTrading;
+  side?: IOrderSide | string;
+  type?: ITypeTrading | string;
   symbol?: string;
   userId?: number;
 }

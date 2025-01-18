@@ -52,7 +52,12 @@ export enum ITopAuthorField {
   botAnnualizedReturn = 'botAnnualizedReturn',
   alphaAnnualizedReturn = 'alphaAnnualizedReturn',
 }
-
+export enum IBotHistoryField {
+  orderId = 'orderId',
+  botName = 'bot.name',
+  date = 'createdAt',
+  origQty = 'origQty',
+}
 export enum GetUserPStatisticsSort {
   all = 'all',
   botAum = 'userStatistic.botAum',
