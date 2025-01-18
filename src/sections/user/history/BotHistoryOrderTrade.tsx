@@ -71,16 +71,10 @@ export function BotHistoryOrderTrade() {
     onSubmit: handleSearch,
   });
   const handleChangeStatus = (event: SelectChangeEvent) => {
-    formik.setFieldValue(
-      'status',
-      event.target.value === 'ALL' ? '' : event.target.value
-    );
+    formik.setFieldValue('status', event.target.value);
   };
   const handleChangeType = (event: SelectChangeEvent) => {
-    formik.setFieldValue(
-      'side',
-      event.target.value === 'ALL' ? '' : event.target.value
-    );
+    formik.setFieldValue('side', event.target.value);
   };
   const renderClassSortAble = (field) =>
     clsx(orderBy === field && 'active', 'sortAble hv');
