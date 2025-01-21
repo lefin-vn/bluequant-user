@@ -1,7 +1,6 @@
 import { NavigationLink } from '@/components/NavigationLink';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
-import Constants from '@/utils/constant';
 import { GenerateUtil } from '@/utils/generate';
 import { Avatar, Stack, Typography } from '@mui/material';
 import { UserAddress } from './UserAddress';
@@ -78,7 +77,7 @@ export const UserAvatarAddress = ({
           <UserAddress
             evmAddress={evmAddress as string}
             url={`${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${evmAddress}`}
-            evmAddresscolor={takeAll ? '#000000ad' : ''}
+            evmAddressColor={takeAll ? '#000000ad' : ''}
             fontSizeAddress={fontSizeAddress}
           />
         </Typography>

@@ -1,5 +1,3 @@
-import { useIntlRouter } from '@/navigation';
-import { useAppDispatch } from '@/redux/store';
 import { userAuthRequest } from '@/request/user.request';
 import MailOutlineIcon from '@mui/icons-material/MailOutline';
 import {
@@ -7,7 +5,9 @@ import {
   Button,
   CircularProgress,
   Stack,
+  Theme,
   Typography,
+  useMediaQuery,
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -17,6 +17,9 @@ import { AppModal } from './AppModal';
 export const ModalVerifyEmail = ({ open, onClose, openConfirm, userInfo }) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const t = useTranslations('index');
+  const isSmDown = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down('sm')
+  );
   const confirmEmailOtp = async () => {
     try {
       setIsLoading(true);
@@ -31,7 +34,12 @@ export const ModalVerifyEmail = ({ open, onClose, openConfirm, userInfo }) => {
   };
 
   return (
-    <AppModal open={open} onClose={onClose} width={350}>
+    <AppModal
+      open={open}
+      onClose={onClose}
+      width={350}
+      sx={{ width: isSmDown ? '80%' : '100%' }}
+    >
       <Box>
         {isLoading ? (
           <Stack

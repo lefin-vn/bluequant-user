@@ -26,7 +26,9 @@ import {
   TableContainer,
   TableHead,
   TableRow,
+  Theme,
   Typography,
+  useMediaQuery,
   useTheme,
 } from '@mui/material';
 import { useFormik } from 'formik';
@@ -60,6 +62,9 @@ export function BotHistoryOrderTrade() {
     } catch (error: any) {}
   };
   const t = useTranslations('index');
+  const isSmDown = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down('sm')
+  );
   const theme = useTheme();
   const formik = useFormik({
     initialValues: {
@@ -95,45 +100,49 @@ export function BotHistoryOrderTrade() {
           <Typography variant={'h5' as any} component='span'>
             {t('history')}
           </Typography>
-          <Stack gap={1.5} flexDirection='row'>
-            <Box>
-              <FormikInputField
-                name='botName'
-                placeholder={'Enter Bot Name'}
-                formik={formik}
-                inputField={InputBase}
-                sx={{
-                  input: {
-                    borderRadius: '4px !important',
-                    height: '37px',
-                  },
-                }}
+          <Stack gap={1.5} flexDirection={isSmDown ? 'column' : 'row'}>
+            <Stack gap={1.5}>
+              <Box>
+                <FormikInputField
+                  name='botName'
+                  placeholder={'Enter Bot Name'}
+                  formik={formik}
+                  inputField={InputBase}
+                  sx={{
+                    input: {
+                      borderRadius: '4px !important',
+                      height: '37px',
+                    },
+                  }}
+                />
+              </Box>
+              <Box>
+                <FormikInputField
+                  name='tokenCode'
+                  placeholder={'Enter Token'}
+                  formik={formik}
+                  inputField={InputBase}
+                  sx={{
+                    input: {
+                      borderRadius: '4px !important',
+                      height: '37px',
+                    },
+                  }}
+                />
+              </Box>
+            </Stack>
+            <Stack gap={1.5}>
+              <BotHistorySelectType
+                value={formik.values.side}
+                onChange={handleChangeType}
               />
-            </Box>
-            <Box>
-              <FormikInputField
-                name='tokenCode'
-                placeholder={'Enter Token'}
-                formik={formik}
-                inputField={InputBase}
-                sx={{
-                  input: {
-                    borderRadius: '4px !important',
-                    height: '37px',
-                  },
-                }}
+              <BotHistorySelectStatus
+                sx={{ width: 200 }}
+                value={formik.values.status}
+                onChange={handleChangeStatus}
               />
-            </Box>
-            <BotHistorySelectType
-              value={formik.values.side}
-              onChange={handleChangeType}
-            />
-            <BotHistorySelectStatus
-              sx={{ width: 200 }}
-              value={formik.values.status}
-              onChange={handleChangeStatus}
-            />
-            <Stack justifyContent='center' alignItems='center'>
+            </Stack>
+            <Stack>
               <ClearBtn
                 onClick={() => {
                   formik.resetForm();

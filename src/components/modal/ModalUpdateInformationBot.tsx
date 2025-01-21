@@ -66,7 +66,7 @@ export function ModalUpdateInformationBot({
     }
   };
   return (
-    <AppModal width={500} open={open} onClose={onClose}>
+    <AppModal width={480} open={open} onClose={onClose}>
       {isLoading ? (
         <Stack
           justifyContent='center'
@@ -77,7 +77,7 @@ export function ModalUpdateInformationBot({
           <CircularProgress />
         </Stack>
       ) : (
-        <Box sx={{ padding: '0 20px' }}>
+        <Box>
           <Stack justifyContent='center' alignItems='center' width={'100%'}>
             <Typography variant={'h6' as any}>{t('edit_bot')}</Typography>
           </Stack>

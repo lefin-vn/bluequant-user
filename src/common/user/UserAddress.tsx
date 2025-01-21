@@ -8,7 +8,7 @@ export const UserAddress = ({
   showTooltip = false,
   evmAddress,
   url,
-  evmAddresscolor = '',
+  evmAddressColor = '',
   fontSizeAddress,
   fontWeightAddress,
   linkToAuthor = false,
@@ -18,7 +18,7 @@ export const UserAddress = ({
   linkToAuthor?: boolean;
   evmAddress: string;
   url: string;
-  evmAddresscolor?: string;
+  evmAddressColor?: string;
   fontSizeAddress?: number;
   fontWeightAddress?: number;
   preventDefault?: boolean;
@@ -50,7 +50,7 @@ export const UserAddress = ({
                   className='hover'
                   style={{
                     textDecoration: 'none',
-                    color: evmAddresscolor ? evmAddresscolor : '#000000d9',
+                    color: evmAddressColor ? evmAddressColor : '#000000d9',
                   }}
                 >
                   {FormatUtil.ellipsisAddress(evmAddress as any)}
@@ -64,7 +64,7 @@ export const UserAddress = ({
                 className='hover'
                 style={{
                   textDecoration: 'none',
-                  color: evmAddresscolor ? evmAddresscolor : '#000000d9',
+                  color: evmAddressColor ? evmAddressColor : '#000000d9',
                 }}
               >
                 {FormatUtil.ellipsisAddress(evmAddress as any)}
