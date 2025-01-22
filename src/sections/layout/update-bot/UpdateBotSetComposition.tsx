@@ -3,6 +3,7 @@ import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
+import { FormGroup } from '@/components/form/FormGroup';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { useIntlRouter } from '@/navigation';
@@ -15,10 +16,12 @@ import { useAppDispatch } from '@/redux/store';
 import { botAuthRequest } from '@/request/bot.request';
 import { CompositionState, CompositionUtil } from '@/utils/composition';
 import { GenerateUtil } from '@/utils/generate';
-import { Box, Stack, SxProps, Typography, styled } from '@mui/material';
+import { Box, Grid, Stack, SxProps, Typography, styled } from '@mui/material';
+import { useFormik } from 'formik';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
+import * as Yup from 'yup';
 import { BotSetComposition } from '../create-bot/BotSetComposition';
 import { UpdateBotSetCompositionFooter } from './UpdateBotSetCompositionFooter';
 
@@ -60,6 +63,19 @@ export const UpdateBotSetComposition = ({
   const [algorithm, setAlgorithm] = useState(bot?.algorithmId || 0);
   const route = useIntlRouter();
   const dispatch = useAppDispatch();
+
+  const formik = useFormik<any>({
+    initialValues: {
+      name: '',
+      description: '',
+    },
+    validationSchema: Yup.object({
+      name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
+    }),
+    onSubmit: () => {},
+    validateOnBlur: false,
+  });
+
   const recalculatePercentages = () => {
     const newComposition =
       CompositionUtil.recalculatePercentages(stateComposition);
@@ -94,6 +110,7 @@ export const UpdateBotSetComposition = ({
       const alphaIds = alphasChecked.map((i) => i.id);
       const compositions = stateComposition.map((i) => i.percent);
       let postData: any = {
+        ...formik.values,
         alphaIds,
         compositions,
       };
@@ -156,6 +173,30 @@ export const UpdateBotSetComposition = ({
               },
             })}
           >
+            <Box sx={{ py: 2, px: 3, pb: 0 }}>
+              <Grid container spacing={2}>
+                <FormGroup
+                  formik={formik}
+                  formFields={[
+                    {
+                      name: 'name',
+                      label: t('name'),
+                      gridItemProps: { xs: 12 },
+                    },
+                    {
+                      name: 'description',
+                      label: t('description'),
+                      gridItemProps: { xs: 12 },
+                      inputProps: {
+                        multiline: true,
+                        rows: 3,
+                      },
+                    },
+                  ]}
+                />
+              </Grid>
+            </Box>
+
             <Box>
               <BotSetComposition
                 alphas={alphasChecked}
