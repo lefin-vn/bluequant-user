@@ -14,7 +14,6 @@ import { GenerateUtil } from '@/utils/generate';
 import { NumUtil } from '@/utils/number';
 import {
   Avatar,
-  Backdrop,
   Box,
   CircularProgress,
   Divider,
@@ -184,226 +183,234 @@ export function ModalViewDetailInvest({
       width={600}
       sx={{ padding: '20px 1px' }}
     >
-      <ValidateApiKey />
-      <Typography
-        id='title'
-        variant='h5'
-        component='h1'
-        style={{ textAlign: 'center', padding: '0px 12px 12px' }}
-      >
-        <BoxBotName spacing={2}>
-          <Avatar
-            src={GenerateUtil.url(data?.avatar) || Constants.defaultAlphaImage}
-            sx={{
-              width: 38,
-              height: 38,
-            }}
-            alt='robot avatar'
-          />
-          <LabelBotName>
-            <b>{GenerateUtil.generateBotName(data)}</b>
-          </LabelBotName>
-        </BoxBotName>
-      </Typography>
-      {isLoading ? (
-        <Box
-          sx={{
-            flexDirection: 'column',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            minHeight: { xs: 100, sm: 350 },
-          }}
+      <Box className='main-modal-content'>
+        <ValidateApiKey />
+        <Typography
+          id='title'
+          variant='h5'
+          component='h1'
+          style={{ textAlign: 'center', padding: '0px 12px 12px' }}
         >
-          <CircularProgress />
-        </Box>
-      ) : (
-        <>
-          <Box className='main-modal-content'>
-            <Stack flexDirection={'column'} gap={2} mt={2}>
-              <Stack justifyContent='space-between' alignItems='center'>
-                <TitleTotal component='span' fontSize={18}>
-                  {`${t('investment')}: `}
-                </TitleTotal>
-                <Stack flexDirection='column' textAlign='right'>
-                  <CurrencyAmount money={botTransactionDetail?.totalDeposit} />
-                  <Stack justifyContent='flex-end' alignItems='flex-end'>
-                    <CustomTooltip title='Amount used'>
-                      <Typography
-                        sx={{
-                          cursor: 'pointer',
-                          fontSize: '17px',
-                          color: 'purple',
-                          fontWeight: 600,
+          <BoxBotName spacing={2}>
+            <Avatar
+              src={
+                GenerateUtil.url(data?.avatar) || Constants.defaultAlphaImage
+              }
+              sx={{
+                width: 38,
+                height: 38,
+              }}
+              alt='robot avatar'
+            />
+            <LabelBotName>
+              <b>{GenerateUtil.generateBotName(data)}</b>
+            </LabelBotName>
+          </BoxBotName>
+        </Typography>
+        {isLoading ? (
+          <Box
+            sx={{
+              flexDirection: 'column',
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              minHeight: { xs: 100, sm: 350 },
+            }}
+          >
+            <CircularProgress />
+          </Box>
+        ) : (
+          <>
+            <Box>
+              <Stack flexDirection={'column'} gap={2} mt={2}>
+                <Stack justifyContent='space-between' alignItems='center'>
+                  <TitleTotal component='span' fontSize={18}>
+                    {`${t('investment')}: `}
+                  </TitleTotal>
+                  <Stack flexDirection='column' textAlign='right'>
+                    <CurrencyAmount
+                      money={botTransactionDetail?.totalDeposit}
+                    />
+                    <Stack justifyContent='flex-end' alignItems='flex-end'>
+                      <CustomTooltip title='Amount used'>
+                        <Typography
+                          sx={{
+                            cursor: 'pointer',
+                            fontSize: '17px',
+                            color: 'purple',
+                            fontWeight: 600,
+                          }}
+                        >
+                          {`${FormatUtil.formatCurrency(botTransactionDetail?.totalTrade, 0)} `}
+                        </Typography>
+                      </CustomTooltip>
+                      <span
+                        style={{
+                          color: 'rgb(69,100,132)',
+                          fontSize: '15px',
+                          marginLeft: '5px',
                         }}
                       >
-                        {`${FormatUtil.formatCurrency(botTransactionDetail?.totalTrade, 0)} `}
-                      </Typography>
-                    </CustomTooltip>
-                    <span
-                      style={{
-                        color: 'rgb(69,100,132)',
-                        fontSize: '15px',
-                        marginLeft: '5px',
-                      }}
-                    >
-                      {`(${NumUtil.percentage(botTransactionDetail?.totalTrade, botTransactionDetail?.totalDeposit)}%)`}
-                    </span>
+                        {`(${NumUtil.percentage(botTransactionDetail?.totalTrade, botTransactionDetail?.totalDeposit)}%)`}
+                      </span>
+                    </Stack>
                   </Stack>
                 </Stack>
-              </Stack>
-              <Stack justifyContent='space-between'>
-                <TitleTotal
-                  component='span'
-                  fontSize={18}
-                >{`${t('last_run')}: `}</TitleTotal>
-                <Typography fontSize={18}>
-                  {FormatUtil.formatDate(
-                    botTransactionDetail?.lastDateRun as string,
-                    Constants.formatDateTime
-                  )}
-                </Typography>
-              </Stack>
-              <Stack justifyContent='space-between'>
-                <TitleTotal
-                  component='span'
-                  fontSize={18}
-                >{`${t('status')}: `}</TitleTotal>
-                <ChipStatus
-                  label={botTransactionDetail?.status}
-                  className={botTransactionDetail?.status}
-                />
-              </Stack>
-              <Stack justifyContent='space-between'>
-                <TitleTotal
-                  component='span'
-                  fontSize={18}
-                >{`PNL: `}</TitleTotal>
-                <Typography
-                  variant={'body2Semi' as any}
-                  fontSize={18}
-                  color={
-                    Number(botTransactionDetail?.tradeInfo?.profit) < 0
-                      ? '#D2311B'
-                      : '#0F8A6F'
-                  }
-                >
-                  {`${Number(botTransactionDetail?.tradeInfo?.profit) < 0 ? '' : '+'}${FormatUtil.formatCurrency(botTransactionDetail?.tradeInfo?.profit, 0)} USDT`}
-                </Typography>
-              </Stack>
-              <Stack justifyContent='space-between'>
-                <TitleTotal
-                  component='span'
-                  fontSize={18}
-                >{`${t('profit_rate')}: `}</TitleTotal>
-                <Typography
-                  variant={'body2Semi' as any}
-                  fontSize={18}
-                  color={
-                    Number(botTransactionDetail?.tradeInfo?.profit) < 0
-                      ? '#D2311B'
-                      : '#0F8A6F'
-                  }
-                >
-                  {`${FormatUtil.formatCurrency(botTransactionDetail?.tradeInfo?.profitRate, 0, 2)} %`}
-                </Typography>
-              </Stack>
-
-              <Typography
-                align='center'
-                sx={{ fontWeight: 'bold', fontSize: '20px' }}
-              >
-                {t('statistic_month')}
-              </Typography>
-              <BodyMetamask>
-                <Stack justifyContent='space-between' mb={1}>
-                  <Stack spacing={1.3}>
-                    <div style={{ fontWeight: 500 }}>{t('total_profit')}:</div>
-                  </Stack>
-                  <CurrencyAmount
-                    money={objStatistic?.totalProfit}
-                    color={
-                      Number(monthFeeStatistic?.totalProfit) >= 0
-                        ? '#0F8A6F'
-                        : 'red'
-                    }
-                    sign
+                <Stack justifyContent='space-between'>
+                  <TitleTotal
+                    component='span'
+                    fontSize={18}
+                  >{`${t('last_run')}: `}</TitleTotal>
+                  <Typography fontSize={18}>
+                    {FormatUtil.formatDate(
+                      botTransactionDetail?.lastDateRun as string,
+                      Constants.formatDateTime
+                    )}
+                  </Typography>
+                </Stack>
+                <Stack justifyContent='space-between'>
+                  <TitleTotal
+                    component='span'
+                    fontSize={18}
+                  >{`${t('status')}: `}</TitleTotal>
+                  <ChipStatus
+                    label={botTransactionDetail?.status}
+                    className={botTransactionDetail?.status}
                   />
                 </Stack>
-                <Stack justifyContent='space-between' mb={1}>
-                  <Stack spacing={1.3}>
-                    <div style={{ color: '#E45F35' }}>2%</div>
-                    <div style={{ fontWeight: 500 }}>
-                      {t('for_the_bot_owner')}:
-                    </div>
-                  </Stack>
-                  <CurrencyAmount money={objStatistic?.feeBot} />
+                <Stack justifyContent='space-between'>
+                  <TitleTotal
+                    component='span'
+                    fontSize={18}
+                  >{`PNL: `}</TitleTotal>
+                  <Typography
+                    variant={'body2Semi' as any}
+                    fontSize={18}
+                    color={
+                      Number(botTransactionDetail?.tradeInfo?.profit) < 0
+                        ? '#D2311B'
+                        : '#0F8A6F'
+                    }
+                  >
+                    {`${Number(botTransactionDetail?.tradeInfo?.profit) < 0 ? '' : '+'}${FormatUtil.formatCurrency(botTransactionDetail?.tradeInfo?.profit, 0)} USDT`}
+                  </Typography>
                 </Stack>
-                <Stack justifyContent='space-between' mb={1}>
-                  <Stack spacing={0.5}>
-                    <div style={{ color: '#E45F35' }}>12%</div>
-                    <div style={{ fontWeight: 500 }}>
-                      {t('for_the_alpha_owner')}:
-                    </div>
-                  </Stack>
-                  <CurrencyAmount money={objStatistic?.totalFeeAlpha} />
+                <Stack justifyContent='space-between'>
+                  <TitleTotal
+                    component='span'
+                    fontSize={18}
+                  >{`${t('profit_rate')}: `}</TitleTotal>
+                  <Typography
+                    variant={'body2Semi' as any}
+                    fontSize={18}
+                    color={
+                      Number(botTransactionDetail?.tradeInfo?.profit) < 0
+                        ? '#D2311B'
+                        : '#0F8A6F'
+                    }
+                  >
+                    {`${FormatUtil.formatCurrency(botTransactionDetail?.tradeInfo?.profitRate, 0, 2)} %`}
+                  </Typography>
                 </Stack>
-                <Stack justifyContent='space-between' mb={1}>
-                  <Stack spacing={1.3}>
-                    <div style={{ color: '#E45F35' }}>6%</div>
-                    <div style={{ fontWeight: 500 }}>
-                      {t('for_bluequant_platform')}:
-                    </div>
-                  </Stack>
-                  <CurrencyAmount money={objStatistic?.feePlatform} />
-                </Stack>
-                <Divider />
-                <Stack justifyContent='space-between' mb={1} mt={2}>
-                  <Stack spacing={1.3} fontSize={18} fontWeight={600}>
-                    <div style={{ color: '#E45F35' }}>20%</div>
-                    <div style={{ fontWeight: 600 }}>
-                      {t('performance_fees')}:
-                    </div>
-                  </Stack>
-                  <CurrencyAmount money={objStatistic?.total} color='red' />
-                </Stack>
-                <BodyMetamask
-                  sx={{ padding: '9px', backgroundColor: '#eec3725e' }}
+
+                <Typography
+                  align='center'
+                  sx={{ fontWeight: 'bold', fontSize: '20px' }}
                 >
-                  <Stack justifyContent='space-between'>
+                  {t('statistic_month')}
+                </Typography>
+                <BodyMetamask>
+                  <Stack justifyContent='space-between' mb={1}>
                     <Stack spacing={1.3}>
-                      <div style={{ fontWeight: 600, fontSize: '18px' }}>
-                        {t('earnings')}:
+                      <div style={{ fontWeight: 500 }}>
+                        {t('total_profit')}:
                       </div>
                     </Stack>
                     <CurrencyAmount
-                      money={objStatistic?.earning}
-                      color='#0F8A6F'
+                      money={objStatistic?.totalProfit}
+                      color={
+                        Number(monthFeeStatistic?.totalProfit) >= 0
+                          ? '#0F8A6F'
+                          : 'red'
+                      }
                       sign
                     />
                   </Stack>
+                  <Stack justifyContent='space-between' mb={1}>
+                    <Stack spacing={1.3}>
+                      <div style={{ color: '#E45F35' }}>2%</div>
+                      <div style={{ fontWeight: 500 }}>
+                        {t('for_the_bot_owner')}:
+                      </div>
+                    </Stack>
+                    <CurrencyAmount money={objStatistic?.feeBot} />
+                  </Stack>
+                  <Stack justifyContent='space-between' mb={1}>
+                    <Stack spacing={0.5}>
+                      <div style={{ color: '#E45F35' }}>12%</div>
+                      <div style={{ fontWeight: 500 }}>
+                        {t('for_the_alpha_owner')}:
+                      </div>
+                    </Stack>
+                    <CurrencyAmount money={objStatistic?.totalFeeAlpha} />
+                  </Stack>
+                  <Stack justifyContent='space-between' mb={1}>
+                    <Stack spacing={1.3}>
+                      <div style={{ color: '#E45F35' }}>6%</div>
+                      <div style={{ fontWeight: 500 }}>
+                        {t('for_bluequant_platform')}:
+                      </div>
+                    </Stack>
+                    <CurrencyAmount money={objStatistic?.feePlatform} />
+                  </Stack>
+                  <Divider />
+                  <Stack justifyContent='space-between' mb={1} mt={2}>
+                    <Stack spacing={1.3} fontSize={18} fontWeight={600}>
+                      <div style={{ color: '#E45F35' }}>20%</div>
+                      <div style={{ fontWeight: 600 }}>
+                        {t('performance_fees')}:
+                      </div>
+                    </Stack>
+                    <CurrencyAmount money={objStatistic?.total} color='red' />
+                  </Stack>
+                  <BodyMetamask
+                    sx={{ padding: '9px', backgroundColor: '#eec3725e' }}
+                  >
+                    <Stack justifyContent='space-between'>
+                      <Stack spacing={1.3}>
+                        <div style={{ fontWeight: 600, fontSize: '18px' }}>
+                          {t('earnings')}:
+                        </div>
+                      </Stack>
+                      <CurrencyAmount
+                        money={objStatistic?.earning}
+                        color='#0F8A6F'
+                        sign
+                      />
+                    </Stack>
+                  </BodyMetamask>
                 </BodyMetamask>
-              </BodyMetamask>
-            </Stack>
-          </Box>
-          <Stack
-            justifyContent='center'
-            alignItems='center'
-            spacing={2}
-            style={{ marginTop: 24 }}
-          >
-            <ButtonBack onClick={handleClose}>{t('back')}</ButtonBack>
-            <ButtonConfirm
-              color='error'
-              variant='contained'
-              onClick={handleStop}
-              disabled={!isConnectExchange}
+              </Stack>
+            </Box>
+            <Stack
+              justifyContent='center'
+              alignItems='center'
+              spacing={2}
+              style={{ marginTop: 24 }}
             >
-              {t('stop')}
-            </ButtonConfirm>
-          </Stack>
-        </>
-      )}
+              <ButtonBack onClick={handleClose}>{t('back')}</ButtonBack>
+              <ButtonConfirm
+                color='error'
+                variant='contained'
+                onClick={handleStop}
+                disabled={!isConnectExchange}
+              >
+                {t('stop')}
+              </ButtonConfirm>
+            </Stack>
+          </>
+        )}
+      </Box>
     </AppModal>
   );
 }

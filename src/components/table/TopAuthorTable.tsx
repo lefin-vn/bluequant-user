@@ -10,6 +10,7 @@ import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import {
   Hidden,
+  LinearProgress,
   Paper,
   SxProps,
   Table,
@@ -66,7 +67,7 @@ export function TopAuthorTable({
     theme.breakpoints.down('sm')
   );
 
-  const { topAuthorList, paramsGetTopAuthorList } =
+  const { loadingTopAuthorList, topAuthorList, paramsGetTopAuthorList } =
     useAppSelector(getUserSlice);
 
   const orderBy = paramsGetTopAuthorList.orderBy;
@@ -101,6 +102,7 @@ export function TopAuthorTable({
       className='app-table'
       component={Paper}
     >
+      {loadingTopAuthorList && <LinearProgress sx={{ marginBottom: 2 }} />}
       <Table sx={{ minWidth: 900 }} aria-label='simple table'>
         <TableHeadTopAuthor>
           <TableRow>

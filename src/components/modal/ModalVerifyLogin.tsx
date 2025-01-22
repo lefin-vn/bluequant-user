@@ -1,5 +1,3 @@
-import { useModalLayout } from '@/hooks/use-modal-layout';
-import { useIntlRouter } from '@/navigation';
 import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
 import { useAppDispatch } from '@/redux/store';
 import Button from '@mui/material/Button';
@@ -11,9 +9,7 @@ import { NavigationLink } from '../NavigationLink';
 import { setRedirectUrl } from '@/redux/slices/wallet-slice';
 
 export function ModalVerifyLogin({ onClose }) {
-  const { visibleModalLayout } = useModalLayout();
   const dispatch = useAppDispatch();
-  const router = useIntlRouter();
 
   const handleLoginRedirect = () => {
     dispatch(
@@ -27,7 +23,7 @@ export function ModalVerifyLogin({ onClose }) {
   const t = useTranslations('index');
 
   return (
-    <AppModal open={true} onClose={onClose}>
+    <AppModal open={true} onClose={onClose} sx={{ width: 'max-content' }}>
       <div style={{ padding: '0px 20px 6px' }}>
         <Typography id='modal-modal-title' variant='h5' component='h2'>
           {t('title_verify_login')}

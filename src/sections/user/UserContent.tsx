@@ -16,7 +16,6 @@ import { LinkedinSvg } from '@/components/svgs/Linkedin';
 import { TwitterSvg } from '@/components/svgs/Twitter';
 import useUserFavorite from '@/hooks/use-favorite-user';
 import { useVisible } from '@/hooks/use-visible';
-import { useAppDispatch } from '@/redux/store';
 import { GenerateUtil } from '@/utils/generate';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import BorderColorIcon from '@mui/icons-material/BorderColor';
@@ -72,7 +71,7 @@ const UserAvatarInfo = ({
           <UserAddress
             evmAddress={userInfo?.evmAddress}
             url={`${process.env.NEXT_PUBLIC_ETHER_SCAN_URL}/address/${userInfo?.evmAddress}`}
-            evmAddresscolor='rgba(0, 0, 0, 0.68)'
+            evmAddressColor='rgba(0, 0, 0, 0.68)'
           />
         </Box>
       </Stack>
@@ -238,7 +237,7 @@ const UserChildContent = ({
         <Stack
           sx={{
             gap: 2,
-            alignItems: 'flex-end',
+            alignItems: isSmDown ? 'center' : 'flex-end',
             ...(isSmDown && {
               width: '100%',
               flexDirection: 'column',
