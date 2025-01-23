@@ -71,7 +71,7 @@ export function ModalAddCapital() {
           component='h1'
           style={{ textAlign: 'center' }}
         >
-          <b> {t('title')}</b>
+          {/* <b> {t('title')}</b> */}
         </Typography>
         <BoxBotName>
           <LabelBotName>

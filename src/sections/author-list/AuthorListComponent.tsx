@@ -10,6 +10,7 @@ import {
   ChildPaddingContainer,
 } from '@/components/card/Container';
 import { FormSearchAuthor } from '@/components/form/FormSearchAuthor';
+import { GetUserPStatisticsSort } from '@/dto/user-dto/user.enum';
 import { useFetchAuthorList } from '@/hooks/fetch/use-fetch-author-list';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
@@ -24,20 +25,10 @@ import {
 } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React from 'react';
+import { TextTitleListPage } from '../alpha-list/AlphaMarketplacesComponent';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { AuthorListMobileHeader } from './AuthorListMobileHeader';
 import { AuthorListTopWrap } from './AuthorListTopWrap';
-import { GetUserPStatisticsSort } from '@/dto/user-dto/user.enum';
-const Title = styled('div')(({ theme }) => ({
-  marginTop: 40,
-  fontSize: 40,
-  marginBottom: 24,
-  [theme.breakpoints.down('sm')]: {
-    fontSize: 24,
-    marginTop: 0,
-    marginBottom: 0,
-  } as SxProps,
-}));
 
 export const BoxTwo = styled('div')(({ theme }) => ({
   borderRadius: '6px',
@@ -64,9 +55,9 @@ export const AuthorListComponent = () => {
       <BreadCrumbsNav />
       <AppContainer sx={{ pt: 10, pb: 20 }} maxWidth='xl'>
         <ChildPaddingContainer>
-          <Title>
-            <b>Authors</b>
-          </Title>
+          <TextTitleListPage variant='h3' component='h1'>
+            <b>{t('author_list')}</b>
+          </TextTitleListPage>
           <AppGrid container spacing={2.5}>
             {isSmDown ? (
               <AuthorListMobileHeader

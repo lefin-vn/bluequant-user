@@ -4,21 +4,20 @@ import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
-import { DefaultLayout } from '../layout/DefaultLayout';
-import {
-  Typography,
-  Box,
-  styled,
-  Stack,
-  InputBase,
-  FormHelperText,
-} from '@mui/material';
-import { useTranslations } from 'next-intl';
-import { GenerateUtil } from '@/utils/generate';
-import * as Yup from 'yup';
-import { IThemeCustom } from '../theme/theme';
 import { FormikInputField } from '@/components/formik/FormikInputField';
+import {
+  Box,
+  FormHelperText,
+  InputBase,
+  Stack,
+  Typography,
+  styled,
+} from '@mui/material';
 import { useFormik } from 'formik';
+import { useTranslations } from 'next-intl';
+import * as Yup from 'yup';
+import { DefaultLayout } from '../layout/DefaultLayout';
+import { IThemeCustom } from '../theme/theme';
 import { BlogEditor } from './BlogEditor';
 const FilterLabel = styled(Typography)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2Semi,
@@ -36,7 +35,7 @@ export const BlogEditorComponent = () => {
       title: '',
     },
     validationSchema: Yup.object({
-      title: Yup.string().required(GenerateUtil.requireMsg(t, 'title')),
+      // title: Yup.string().required(GenerateUtil.requireMsg(t, 'title')),
     }),
     onSubmit: () => {},
     validateOnBlur: false,
