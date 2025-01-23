@@ -6,7 +6,7 @@ import {
   AppContainer,
   ChildPaddingContainer,
 } from '@/components/card/Container';
-import { AlphaStatus, AlphaSort } from '@/dto/alpha-dto/alpha.enum';
+import { AlphaSort, AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 import { Sort } from '@/dto/common.dto';
 import { SxProps, Typography, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
@@ -14,7 +14,7 @@ import { useSearchParams } from 'next/navigation';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { IThemeCustom } from '../theme/theme';
 
-const TextTitle = styled(Typography)(({ theme }) => ({
+export const TextTitleListPage = styled(Typography)(({ theme }) => ({
   marginBottom: 24,
   [theme.breakpoints.down('sm')]: {
     ...(theme as IThemeCustom).typography.h5,
@@ -36,9 +36,9 @@ export const AlphaMarketplacesComponent = () => {
       <BreadCrumbsNav />
       <AppContainer sx={{ pt: 10, pb: 20 }} maxWidth='xl'>
         <ChildPaddingContainer>
-          <TextTitle variant='h3' component='h1'>
+          <TextTitleListPage variant='h3' component='h1'>
             {t('alpha_marketplace')}
-          </TextTitle>
+          </TextTitleListPage>
           <AlphaListShare
             params={{
               status: AlphaStatus.APPROVE,

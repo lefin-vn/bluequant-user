@@ -9,35 +9,18 @@ import {
 } from '@/components/card/Container';
 import { FormSearchBots } from '@/components/form/FormSearchBot';
 import { BotSort } from '@/dto/bot-dto/bot.enum';
+import { Sort } from '@/dto/common.dto';
 import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
 import { getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
-import {
-  Hidden,
-  LinearProgress,
-  SxProps,
-  Theme,
-  Typography,
-  styled,
-  useMediaQuery,
-} from '@mui/material';
+import { Hidden, LinearProgress, Theme, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
+import { TextTitleListPage } from '../alpha-list/AlphaMarketplacesComponent';
 import { DefaultLayout } from '../layout/DefaultLayout';
-import { IThemeCustom } from '../theme/theme';
 import { BotListByStatistic } from './BotListByPerformanceStatistics';
 import { BotListMobileHeader } from './BotListMobileHeader';
 import { BotListTopWrap } from './BotListTopWrap';
-import { Sort } from '@/dto/common.dto';
-
-const TextTitle = styled(Typography)(({ theme }) => ({
-  marginBottom: 24,
-
-  [theme.breakpoints.down('sm')]: {
-    ...(theme as IThemeCustom).typography.h5,
-    marginBottom: 4,
-  } as SxProps,
-})) as typeof Typography;
 
 export const BotListComponent = () => {
   const isSmDown = useMediaQuery((theme: Theme) =>
@@ -59,9 +42,9 @@ export const BotListComponent = () => {
       <BreadCrumbsNav />
       <AppContainer sx={{ pt: 10, pb: 20 }} maxWidth='xl'>
         <ChildPaddingContainer>
-          <TextTitle variant='h3' component='h1'>
-            {t('title')}
-          </TextTitle>
+          <TextTitleListPage variant='h3' component='h1'>
+            {t('bot_list')}
+          </TextTitleListPage>
           <AppGrid container spacing={2.5}>
             {isSmDown ? (
               <BotListMobileHeader
