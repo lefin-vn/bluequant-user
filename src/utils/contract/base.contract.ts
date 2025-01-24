@@ -100,7 +100,7 @@ export class ContractService {
       return receipt;
     } catch (error: any) {
       await this.handleWriteErrorLog({
-        type: TransactionType.BUY_ALPHA,
+        type: type,
         error: error?.toString(),
       });
       if (this.isRevert(error)) {
