@@ -63,19 +63,6 @@ export const UpdateBotSetComposition = ({
   const [algorithm, setAlgorithm] = useState(bot?.algorithmId || 0);
   const route = useIntlRouter();
   const dispatch = useAppDispatch();
-
-  const formik = useFormik<any>({
-    initialValues: {
-      name: '',
-      description: '',
-    },
-    validationSchema: Yup.object({
-      name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')),
-    }),
-    onSubmit: () => {},
-    validateOnBlur: false,
-  });
-
   const recalculatePercentages = () => {
     const newComposition =
       CompositionUtil.recalculatePercentages(stateComposition);
@@ -97,6 +84,18 @@ export const UpdateBotSetComposition = ({
       handleUpdateBot(algorithm);
     }
   };
+
+  const formik = useFormik<any>({
+    initialValues: {
+      name: '',
+      description: '',
+    },
+    validationSchema: Yup.object({
+      name: Yup.string().required(GenerateUtil.requireMsg(t, 'bot_name')),
+    }),
+    onSubmit: onConfirm,
+    validateOnBlur: false,
+  });
 
   const handleCalculateEqual = () => {
     const newComposition = CompositionUtil.equalWeight(stateComposition);
@@ -211,7 +210,7 @@ export const UpdateBotSetComposition = ({
       </MainContainer>
       <UpdateBotSetCompositionFooter
         onCancel={handleCancel}
-        onConfirm={onConfirm}
+        onConfirm={() => formik.handleSubmit()}
         isOverComposition={isOverComposition}
         recalculatePercentages={recalculatePercentages}
         onCalculateEqual={handleCalculateEqual}

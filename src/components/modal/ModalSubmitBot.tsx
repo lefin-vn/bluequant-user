@@ -73,7 +73,9 @@ export function ModalSubmitBot({
       algorithmId: bot?.algorithmId,
     },
     validationSchema: Yup.object({
-      name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')).max(50),
+      name: Yup.string()
+        .required(GenerateUtil.requireMsg(t, 'bot_name'))
+        .max(50),
       price: Yup.string().required(GenerateUtil.requireMsg(t, 'price')).min(1),
       description: Yup.string().max(200),
     }),

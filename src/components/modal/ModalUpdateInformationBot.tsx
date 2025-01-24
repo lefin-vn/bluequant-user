@@ -43,7 +43,7 @@ export function ModalUpdateInformationBot({
   const [isLoading, setIsLoading] = useState(false);
 
   const validationSchema = Yup.object({
-    name: Yup.string().required(GenerateUtil.requireMsg(t, 'name')).max(50),
+    name: Yup.string().required(GenerateUtil.requireMsg(t, 'bot_name')).max(50),
     description: Yup.string().max(200),
   });
 

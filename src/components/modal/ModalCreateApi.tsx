@@ -246,7 +246,7 @@ export function ModalCreateApi() {
                   variant='contained'
                   className='custom'
                   sx={{ width: '110px' }}
-                  type='submit'
+                  onClick={() => handleSubmit()}
                 >
                   {t('create_api')}
                 </Button>
