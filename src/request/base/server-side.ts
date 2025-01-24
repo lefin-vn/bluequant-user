@@ -23,6 +23,7 @@ export class SSRequest {
   static apiKeyUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/api_key`;
   static blogUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/blog`;
   static botCompositionDailyUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/bot-composition-daily`;
+  static botFeeAuthUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/bot-fee-auth`;
   // revalidate
   static reRenderExample = Number(process.env.REVALIDATE_ALPHA_LIST);
   // static reRenderBotList = Number(process.env.REVALIDATE_BOT_LIST);

@@ -12,6 +12,7 @@ export enum TransactionType {
   TOKEN_WITHDRAW = 'TOKEN_WITHDRAW',
   MINT_BOT = 'MINT_BOT',
   UPDATE_ALPHA = 'UPDATE_ALPHA',
+  PAYMENT_FEE = 'PAYMENT_FEE',
 }
 
 export enum TransactionFilterType {

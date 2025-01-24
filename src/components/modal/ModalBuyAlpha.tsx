@@ -113,6 +113,7 @@ export function ModalBuyAlpha({
       return await usdtContract.approve({
         spender: buyNFTAddress,
         amount: MaxUint256,
+        successMsg: t('success_approve'),
       });
     }
     return true;

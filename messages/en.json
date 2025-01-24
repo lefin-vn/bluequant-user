@@ -477,6 +477,7 @@
     "user_fee_status_CREATED": "Created",
     "user_fee_status_PENDING": "Pending",
     "user_fee_status_PAID": "Paid",
-    "user_fee_status_NO_FEE": "No Cost"
+    "user_fee_status_NO_FEE": "No Cost",
+    "success_approve": "Approval was successful"
   }
 }

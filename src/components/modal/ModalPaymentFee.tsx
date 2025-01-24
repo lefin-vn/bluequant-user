@@ -23,7 +23,7 @@ import {
   Typography,
   styled,
 } from '@mui/material';
-import { ethers } from 'ethers';
+import { ethers, MaxUint256, parseUnits } from 'ethers';
 import { NestedKeyOf, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -33,6 +33,9 @@ import { ValueBalanceCurrency } from '@/common/value-direction/ValueBalanceCurre
 import { useVisible } from '@/hooks/use-visible';
 import { ModalNotificationSuccessfully } from './ModalNotificationSuccessfully';
 import { UserFeeDto } from '@/dto/user-fee/user-fee-dto';
+import { ERC20Contract } from '@/utils/contract/erc20.contract';
+import { botFeeAuth } from '@/request/bot-fee.request';
+import { TransactionType } from '@/dto/transaction-dto/transaction.enum';
 
 const TitleCreateApi = styled('h1')(({ theme }) => ({
   marginTop: 0,
@@ -104,14 +107,30 @@ export function ModalPaymentFee({
     verifyBalance();
   }, [billing, usdtBalance]);
 
+  const verifyAllowance = async (price) => {
+    const usdtContract = new ERC20Contract(
+      new ethers.BrowserProvider(window.ethereum) as any,
+      usdtAddress
+    );
+
+    const allowance = await usdtContract.getAllowance(
+      wallet as any,
+      buyNFTAddress
+    );
+
+    if (allowance < price) {
+      return await usdtContract.approve({
+        spender: buyNFTAddress,
+        amount: MaxUint256,
+        successMsg: t('success_approve'),
+      });
+    }
+    return true;
+  };
+
   const verifyBalance = async () => {
     try {
       setStatusProcess(PaymentFeeStatus.WAIT_LOADING);
-
-      // const bqMarketContract = new BQMarketContract(
-      //   new ethers.BrowserProvider(window.ethereum) as any,
-      //   buyNFTAddress
-      // );
 
       if (!NumUtil.isGreaterThanOrEqual(usdtBalance, billing?.fee)) {
         setErrorLoadData('error_not_enough_balance_payment_fee');
@@ -127,9 +146,30 @@ export function ModalPaymentFee({
   const handlePayment = async () => {
     try {
       setStatusProcess(PaymentFeeStatus.WAIT_ACCEPT_TRANSACTION);
-      // todo
 
-      openModalPaymentSuccessfully();
+      const isOkAllowance = await verifyAllowance(
+        parseUnits(String(billing?.fee as any), 18)
+      );
+
+      if (!isOkAllowance) return;
+
+      const response = await botFeeAuth.encodePaymentFee(billing?.id as number);
+
+      const bqMarketContract = new BQMarketContract(
+        new ethers.BrowserProvider(window.ethereum) as any,
+        buyNFTAddress
+      );
+
+      const receipt = await bqMarketContract.sendTransaction(
+        response,
+        buyNFTAddress,
+        TransactionType.PAYMENT_FEE,
+        () => {
+          setStatusProcess(PaymentFeeStatus.CONFIRM_ACCEPT_TRANSACTION);
+        }
+      );
+      handleClose();
+      receipt && openModalPaymentSuccessfully();
     } catch (e: any) {
       console.log('e: ', e);
     } finally {
