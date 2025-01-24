@@ -9,7 +9,7 @@
     "create_successfully_common": "Create {field} successfully",
     "update_successfully_common": "Update {field} successfully",
     "placeholder_common": "Enter {field} ",
-    "required_common": "This {field} is require",
+    "required_common": "Please enter {field}.",
     "please_common": "Please {field}",
     "author": "Author",
     "alpha": "Alpha",

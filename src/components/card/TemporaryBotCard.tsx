@@ -28,8 +28,8 @@ export const BotInfo = ({ bot }: { bot: BotDto }) => {
   const router = useIntlRouter();
 
   const linkToDetail = bot?.slug
-    ? `/bot/${bot?.slug}_${bot?.id}`
-    : `/bot/${bot?.id}`;
+    ? `/submit-bot/${bot?.slug}_${bot?.id}`
+    : `/submit-bot/${bot?.id}`;
   return (
     <Stack alignItems='center' spacing={1}>
       <Avatar
