@@ -108,9 +108,18 @@ export const BotInfo = ({ bot }: { bot?: BotDto }) => {
             color: 'unset',
           }}
         >
-          <OwnerNameTypography component='h3'>
-            {bot?.owner?.name || bot?.creator?.name || 'Owner name'}
-          </OwnerNameTypography>
+          <Chip
+            label={bot?.owner?.name || bot?.creator?.name || 'Owner name'}
+            color='primary'
+            variant='outlined'
+            sx={{
+              height: '18px',
+              fontSize: '11px',
+              '& .MuiChip-label': {
+                padding: '0 7px !important',
+              },
+            }}
+          />
         </NavigationLink>
       </Box>
     </Stack>
@@ -128,6 +137,7 @@ export function BotCard({
   isMyProfile?: boolean;
   botUserStatistic?: BotUserStatistic;
 }) {
+  console.log(bot);
   const t = useTranslations('index');
   const botStatistic = bot?.botStatistic as BotStatisticDto;
 
@@ -139,11 +149,9 @@ export function BotCard({
   const haveCopied = !!botUserStatistic;
 
   const haveOwned = bot?.creator?.id == myProfile?.id;
-
-  const botOwnedStatus = haveOwned
-    ? botUserStatistic?.status || BotTransactionStatus.STOPPED
-    : botUserStatistic?.status;
-
+  // const botOwnedStatus = haveOwned
+  //   ? bot?.approveStatus || BotTransactionStatus.STOPPED
+  //   : bot?.approveStatus;
   const enableCopy =
     bot.status === BotStatus.REGULAR &&
     bot.approveStatus === IAppStatus.APPROVED;
@@ -201,11 +209,9 @@ export function BotCard({
                   {t('status')}
                 </Typography>
                 <Chip
-                  label={botOwnedStatus}
+                  label={bot?.approveStatus}
                   color={
-                    botOwnedStatus === BotTransactionStatus.STOPPED
-                      ? 'error'
-                      : 'primary'
+                    bot?.approveStatus === 'PENDING' ? 'warning' : 'success'
                   }
                   variant='outlined'
                   sx={{
