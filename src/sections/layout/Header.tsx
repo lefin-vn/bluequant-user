@@ -93,6 +93,8 @@ const PopoverUserAnchor = styled(Popover)(({ theme }) => ({
     top: `70px !important`,
     boxShadow: 'rgba(0, 0, 0, 0.2) 0px 6px 32px',
     borderRadius: 12,
+    maxHeight: '60vh',
+    overflow: 'auto',
     [`${theme.breakpoints.down('sm')}`]: {
       left: 'unset !important',
       right: 30,
@@ -337,7 +339,6 @@ export function Header({ height }) {
                           open={open}
                           anchorEl={openAccountMenu}
                           onClose={handleClose}
-                          disableScrollLock
                           anchorOrigin={{
                             vertical: 'bottom',
                             horizontal: 'right',

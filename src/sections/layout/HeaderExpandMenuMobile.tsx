@@ -35,6 +35,9 @@ import {
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { IThemeCustom } from '../theme/theme';
+import { UserAvatar } from '../user/styles/user-component-style';
+import { GenerateUtil } from '@/utils/generate';
+import { getUserSlice } from '@/redux/slices/user-slice';
 
 const BoxFour = styled('div')(({ theme }) => ({
   borderRadius: 16,
@@ -92,10 +95,11 @@ const PopoverUserAnchor = styled(Popover)(({ theme }) => ({
 }));
 
 export function HeaderExpandMenu({ visible, onClose }) {
-  const t = useTranslations('index');
-  const { botTemporaries } = useAppSelector(getBotSlice);
   const [openCreateMenu, setOpenCreateDrawer] =
     useState<HTMLButtonElement | null>(null);
+  const { myProfile } = useAppSelector(getUserSlice);
+  const { botTemporaries } = useAppSelector(getBotSlice);
+  const t = useTranslations('index');
 
   const {
     open: isOpenCreate,
@@ -171,10 +175,19 @@ export function HeaderExpandMenu({ visible, onClose }) {
                 </Number>
               </Stack>
             </BoxFive>
-            <Image2
-              src='/images/background/login-back-ground5.png'
-              alt=''
-            ></Image2>
+            <UserAvatar
+              className='user-avatar'
+              alt={myProfile?.avatar || ''}
+              src={GenerateUtil.url(myProfile?.avatar) || ''}
+              sx={{
+                width: 40,
+                height: 40,
+                marginTop: 3,
+                marginLeft: 2,
+                border: '2px solid #ffffff',
+                cursor: 'pointer',
+              }}
+            />
           </Stack>
         )}
 
@@ -211,8 +224,6 @@ export function HeaderExpandMenu({ visible, onClose }) {
         <Box
           sx={{
             padding: 4,
-            bottom: 0,
-            position: 'absolute',
             width: '100%',
           }}
         >

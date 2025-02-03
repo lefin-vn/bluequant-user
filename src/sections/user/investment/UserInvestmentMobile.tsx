@@ -154,7 +154,7 @@ export function UserInvestmentMobile({
         <Stack mt={3} gap={1.5} flexDirection='column'>
           {React.Children.toArray(
             botTransactions.data?.map((item) => {
-              const profit = Number((item as any)?.statistic?.profit);
+              const profit = Number((item as any)?.tradeInfo?.profit);
 
               return (
                 <CardWhiteShadow borderRadius={0}>

@@ -4,6 +4,7 @@ import { Stack } from '@mui/material';
 import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { TypeCardComponent } from './SwiperTypeCard';
+import { Pagination } from 'swiper/modules';
 
 export const SwiperManyRow = ({
   numberRow,
@@ -17,7 +18,15 @@ export const SwiperManyRow = ({
   type: string;
 }) => {
   return (
-    <Swiper slidesPerView='auto' spaceBetween={spaceBetween}>
+    <Swiper
+      slidesPerView='auto'
+      spaceBetween={spaceBetween}
+      pagination={{
+        clickable: true,
+        dynamicBullets: true,
+      }}
+      modules={[Pagination]}
+    >
       {React.Children.toArray(
         listData?.map((current, index, array) => {
           if (index % numberRow == 0) {

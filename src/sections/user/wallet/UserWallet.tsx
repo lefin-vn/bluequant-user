@@ -134,17 +134,25 @@ export function UserWallet({ userInfo }: { userInfo: UserDto }) {
                 justifyContent='space-between'
                 width='100%'
               >
-                <Stack alignItems='center' p={0.4} gap={1}>
-                  <LabelAmount variant={'body' as any} component='span'>
-                    {t('total_amount')}
-                  </LabelAmount>
-                  <BoxTotal>
-                    <AppSvgIcon
-                      width={20}
-                      height={18}
-                      icon={<UserWalletMetamask />}
-                    />
-                    <Divider orientation='vertical' flexItem />
+                {isSmDown ? (
+                  <Stack p={0.4} gap={1} flexDirection='column' width='100%'>
+                    <Stack alignItems='center' justifyContent='space-between'>
+                      <Stack alignItems='center'>
+                        <LabelAmount
+                          variant={'body' as any}
+                          component='span'
+                          sx={{ marginRight: '7px' }}
+                        >
+                          {t('total_amount')}
+                        </LabelAmount>
+                        <AppSvgIcon
+                          width={20}
+                          height={18}
+                          icon={<UserWalletMetamask />}
+                          sx={{ marginLeft: '3px' }}
+                        />
+                      </Stack>
+                    </Stack>
                     <Typography
                       variant={isSmDown ? 'h5' : ('h3' as any)}
                       component='span'
@@ -152,18 +160,65 @@ export function UserWallet({ userInfo }: { userInfo: UserDto }) {
                       <span style={{ color: '#1976d2' }}>
                         {FormatUtil.formatCurrency(usdtBalance, 0)}
                       </span>
-                      {isSmDown && <br />}
-                      <span style={{ color: 'rgb(69,100,132)' }}>USDT</span>
+                      <span
+                        style={{
+                          color: 'rgb(69,100,132)',
+                          marginLeft: '4px',
+                        }}
+                      >
+                        USDT
+                      </span>
                     </Typography>
-                  </BoxTotal>
-                </Stack>
-                <Button
-                  variant='contained'
-                  className='custom'
-                  onClick={addBuyToken}
-                >
-                  {t('view_on_metamask')}
-                </Button>
+                    <Button
+                      variant='contained'
+                      className='custom'
+                      onClick={addBuyToken}
+                      sx={{ width: '200px' }}
+                    >
+                      {t('view_on_metamask')}
+                    </Button>
+                  </Stack>
+                ) : (
+                  <>
+                    <Stack alignItems='center' p={0.4} gap={1}>
+                      <LabelAmount variant={'body' as any} component='span'>
+                        {t('total_amount')}
+                      </LabelAmount>
+                      <BoxTotal>
+                        <AppSvgIcon
+                          width={20}
+                          height={18}
+                          icon={<UserWalletMetamask />}
+                        />
+                        <Divider orientation='vertical' flexItem />
+                        <Typography
+                          variant={isSmDown ? 'h5' : ('h3' as any)}
+                          component='span'
+                        >
+                          <span style={{ color: '#1976d2' }}>
+                            {FormatUtil.formatCurrency(usdtBalance, 0)}
+                          </span>
+                          {isSmDown && <br />}
+                          <span
+                            style={{
+                              color: 'rgb(69,100,132)',
+                              marginLeft: '3px',
+                            }}
+                          >
+                            USDT
+                          </span>
+                        </Typography>
+                      </BoxTotal>
+                    </Stack>
+                    <Button
+                      variant='contained'
+                      className='custom'
+                      onClick={addBuyToken}
+                    >
+                      {t('view_on_metamask')}
+                    </Button>
+                  </>
+                )}
               </Stack>
             </CardWhiteShadow>
           </AppGrid>
