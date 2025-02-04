@@ -132,6 +132,20 @@ export const FormSearchAlphas = ({
         )}
         <DividerFilter />
         <ScrollSearchAlpha>
+          <Stack alignItems='center'>
+            <FormControl>
+              <Checkbox
+                checked={formik.values.isSelling}
+                onChange={(e) =>
+                  formik.setFieldValue('isSelling', e.target.checked)
+                }
+                aria-label='Is Selling'
+              />
+            </FormControl>
+            <FilterLabel component='label' sx={{ margin: 0 }}>
+              {t('is_selling')}
+            </FilterLabel>
+          </Stack>
           {isOnProfile && (
             <Fragment>
               <Stack alignItems='center'>
@@ -148,9 +162,9 @@ export const FormSearchAlphas = ({
                   {t('alpha_is_minted')}
                 </FilterLabel>
               </Stack>
-              <DividerFilter />
             </Fragment>
           )}
+          <DividerFilter />
 
           <Box>
             <TypeFilterLabel component='label'>
