@@ -86,7 +86,7 @@ export const AlphaStateInfoStack = ({ alpha }) => {
               marginTop: '2px',
               padding: '1px 0',
             }}
-            label={alpha?.tokenId ? 'Minted' : 'Not mint'}
+            label={alpha?.tokenId ? 'Minted' : 'Not minted'}
             color={alpha?.tokenId ? 'primary' : 'warning'}
           />
         </CustomTooltip>

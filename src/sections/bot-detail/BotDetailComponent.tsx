@@ -72,9 +72,10 @@ export const BotDetailComponent = () => {
   const tabSearch = search?.get('bot_tab');
   const tab = BotTabName[tabSearch || ''] || BotTabName.CHART;
 
-  const haveCopied = bot?.botUserStatistics?.find(
-    (item) => item.userId === myProfile?.id
-  );
+  const haveCopied = bot?.botUserStatistics
+    ?.slice()
+    .reverse()
+    .find((item) => item.userId === myProfile?.id);
 
   const botAction =
     haveCopied && haveCopied.status === BotTransactionStatus.RUNNING

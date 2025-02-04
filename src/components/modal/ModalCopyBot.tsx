@@ -18,7 +18,10 @@ import { ValidateApiKey } from '@/common/user/ValidateApiKey';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { useIntlRouter } from '@/navigation';
-import { getWalletSlice } from '@/redux/slices/wallet-slice';
+import {
+  getUsdtExchangeStart,
+  getWalletSlice,
+} from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
 import { useContext, useState } from 'react';
@@ -96,6 +99,7 @@ export function ModalCopyBot({
       } else {
         router.push(`/bot/${bot?.slug}_${bot?.id}`);
       }
+      dispatch(getUsdtExchangeStart());
       setIsLoading(false);
       handleClose();
     } catch (e: any) {

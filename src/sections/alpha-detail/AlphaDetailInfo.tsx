@@ -414,11 +414,11 @@ export function AlphaDetailInfo() {
               <Typography variant={'title1Semi' as any}>
                 {`${FormatUtil.formatCurrency(alphaStatistic?.aum, 0)} USDT`}
               </Typography>
-              {!!alphaStatistic?.aumOneMonth && (
+              {/* {!!alphaStatistic?.aumOneMonth && (
                 <ValueDirectionMonthLabelShare
                   percentage={alphaStatistic?.aumOneMonth}
                 />
-              )}
+              )} */}
             </Stack>
           </AppGrid>
           <AppGrid xs={6} sm={3.5}>
@@ -442,11 +442,11 @@ export function AlphaDetailInfo() {
                 />
               </Typography>
 
-              {!!alphaStatistic?.rOneMonth && (
+              {/* {!!alphaStatistic?.rOneMonth && (
                 <ValueDirectionMonthLabelShare
                   percentage={alphaStatistic?.rOneMonth}
                 />
-              )}
+              )} */}
             </Stack>
           </AppGrid>
           <Hidden smDown>
