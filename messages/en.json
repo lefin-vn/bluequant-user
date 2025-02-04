@@ -478,6 +478,7 @@
     "user_fee_status_PENDING": "Pending",
     "user_fee_status_PAID": "Paid",
     "user_fee_status_NO_FEE": "No Cost",
-    "success_approve": "Approval was successful"
+    "success_approve": "Approval was successful",
+    "bot_is_awaiting_approval": "Bot is awaiting approval"
   }
 }

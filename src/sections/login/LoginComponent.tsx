@@ -73,7 +73,6 @@ export default function LoginComponent() {
   const t = useTranslations('index');
   const router = useIntlRouter();
   const { redirectUrl } = useAppSelector(getWalletSlice);
-  console.log(redirectUrl);
   const listen = useMetamaskListen();
   const toastErrorSupportNetwork = debounce(() => {
     toast.warning(t('error_un_support_network'), { position: 'bottom-center' });

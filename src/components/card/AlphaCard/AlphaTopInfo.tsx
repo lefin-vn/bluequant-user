@@ -3,7 +3,7 @@ import { AppCheckbox } from '@/components/input/Checkbox';
 import Constants from '@/utils/constant';
 import { GenerateUtil } from '@/utils/generate';
 import { HelperUtil } from '@/utils/helper';
-import { Avatar, Box, Stack } from '@mui/material';
+import { Avatar, Box, Chip, Stack } from '@mui/material';
 import { IconCreated } from './IconCreated';
 import { IconFavoriteAlpha } from './IconFarvoiteAlpha';
 import { AlphaTopInfoProps } from './interface';
@@ -63,9 +63,18 @@ export const AlphaTopInfo = ({
                 color: 'unset',
               }}
             >
-              <CreatorNameText component='h3'>
-                {ownerAlpha?.name || alpha?.creator?.name}
-              </CreatorNameText>
+              <Chip
+                label={ownerAlpha?.name || alpha?.creator?.name || 'Unknown'}
+                color='primary'
+                variant='outlined'
+                sx={{
+                  height: '18px',
+                  fontSize: '11px',
+                  '& .MuiChip-label': {
+                    padding: '0 7px !important',
+                  },
+                }}
+              />
             </NavigationLink>
 
             {HelperUtil.isCreatorByYou(myProfile?.id, alpha?.creator?.id) && (

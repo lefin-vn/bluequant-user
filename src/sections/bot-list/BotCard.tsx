@@ -34,6 +34,7 @@ import { BotPnlChart } from '../../components/chart/BotPnlChart';
 import { IThemeCustom } from '../theme/theme';
 import { IconFavoriteBot } from './IconFarvoiteBot';
 import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
+import { CustomTooltip } from '@/components/card/AlphaCard/CustomTooltip';
 
 const StyleBotCard = styled(CardWhiteShadow)(({ theme }) => ({
   height: '100%',
@@ -72,10 +73,6 @@ const BotValueDesTypography = styled(Typography)(({ theme }) => ({
 export const BotInfo = ({ bot }: { bot?: BotDto }) => {
   const { myProfile } = useAppSelector(getUserSlice);
 
-  const linkToDetail = bot?.slug
-    ? `/bot/${bot?.slug}_${bot?.id}`
-    : `/bot/${bot?.id}`;
-
   return (
     <Stack alignItems='center' spacing={1}>
       <Avatar
@@ -108,9 +105,18 @@ export const BotInfo = ({ bot }: { bot?: BotDto }) => {
             color: 'unset',
           }}
         >
-          <OwnerNameTypography component='h3'>
-            {bot?.owner?.name || bot?.creator?.name || 'Owner name'}
-          </OwnerNameTypography>
+          <Chip
+            label={bot?.owner?.name || bot?.creator?.name || 'Owner name'}
+            color='primary'
+            variant='outlined'
+            sx={{
+              height: '18px',
+              fontSize: '11px',
+              '& .MuiChip-label': {
+                padding: '0 7px !important',
+              },
+            }}
+          />
         </NavigationLink>
       </Box>
     </Stack>
@@ -139,14 +145,19 @@ export function BotCard({
   const haveCopied = !!botUserStatistic;
 
   const haveOwned = bot?.creator?.id == myProfile?.id;
-
-  const botOwnedStatus = haveOwned
-    ? botUserStatistic?.status || BotTransactionStatus.STOPPED
-    : botUserStatistic?.status;
-
+  // const botOwnedStatus = haveOwned
+  //   ? bot?.approveStatus || BotTransactionStatus.STOPPED
+  //   : bot?.approveStatus;
   const enableCopy =
     bot.status === BotStatus.REGULAR &&
     bot.approveStatus === IAppStatus.APPROVED;
+
+  const titleStatusTooltip = (status) => {
+    switch (status) {
+      case 'PENDING':
+        return t('bot_is_awaiting_approval');
+    }
+  };
 
   return (
     <MainNavigation href={`/bot/${bot.slug}_${bot.id}`}>
@@ -192,60 +203,26 @@ export function BotCard({
           </AppGrid>
         </AppGrid>
         {(haveOwned || haveCopied) && isMyProfile && !isOverview && (
-          <AppGrid mb={2} container>
+          <AppGrid mb={1} container>
             <AppGrid xs={6}>
-              <Box>
-                <Typography
-                  sx={{ fontWeight: 400, fontSize: '12px', color: 'black' }}
-                >
-                  {t('status')}
-                </Typography>
+              <CustomTooltip title={titleStatusTooltip(bot?.approveStatus)}>
                 <Chip
-                  label={botOwnedStatus}
+                  label={bot?.approveStatus}
                   color={
-                    botOwnedStatus === BotTransactionStatus.STOPPED
-                      ? 'error'
-                      : 'primary'
+                    bot?.approveStatus === 'PENDING' ? 'warning' : 'success'
                   }
-                  variant='outlined'
                   sx={{
+                    fontWeight: '600',
+                    height: 'unset',
+                    color: '#fff',
+                    borderRadius: '6px',
                     cursor: 'pointer',
                     fontSize: 10,
-                    height: 15,
                     marginTop: '2px',
-                    borderRadius: 1,
-                    '& .MuiChip-label': {
-                      padding: '0 5px',
-                    },
+                    padding: '1px 0',
                   }}
                 />
-              </Box>
-            </AppGrid>
-
-            <AppGrid xs={6}>
-              <Box
-                sx={{
-                  display: 'inline-block',
-                }}
-              >
-                <Typography
-                  sx={{
-                    fontWeight: 400,
-                    fontSize: '12px',
-                    marginBottom: '2px',
-                    color: 'black',
-                  }}
-                >
-                  {FormatUtil.capitalizeFirstLetter(t('push_for_sale'))}
-                </Typography>
-                <Stack justifyContent={'center'}>
-                  {bot?.status === BotStatus.REGULAR ? (
-                    <CheckIcon sx={{ color: '#66aee3', fontSize: '15px' }} />
-                  ) : (
-                    <CloseIcon sx={{ color: '#ff00009e', fontSize: '15px' }} />
-                  )}
-                </Stack>
-              </Box>
+              </CustomTooltip>
             </AppGrid>
           </AppGrid>
         )}

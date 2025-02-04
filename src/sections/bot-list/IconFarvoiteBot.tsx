@@ -12,7 +12,6 @@ export const IconFavoriteBot = ({ bot, preventDefault }) => {
   const { handleFavoriteBot } = useFavoriteBot();
   const { myProfile } = useAppSelector(getUserSlice);
   const t = useTranslations('index');
-  console.log(bot);
   return (
     <AppSvgIcon
       height={24}
