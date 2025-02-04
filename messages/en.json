@@ -479,6 +479,11 @@
     "user_fee_status_PAID": "Paid",
     "user_fee_status_NO_FEE": "No Cost",
     "success_approve": "Approval was successful",
-    "bot_is_awaiting_approval": "Bot is awaiting approval"
+    "bot_is_awaiting_approval": "Bot is awaiting approval",
+    "minted": "Minted",
+    "alpha_need_minted": "Alpha needs to be minted",
+    "not_minted": "Not minted",
+    "currently_being_sold": "Currently being sold",
+    "please_update_the_selling_status": "Please update the selling status"
   }
 }
