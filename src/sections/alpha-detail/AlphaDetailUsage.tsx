@@ -79,7 +79,7 @@ export const AlphaDetailUsage = () => {
                   <TableCell>
                     <Stack alignItems='flex-start'>
                       <BotAvatarName
-                        bot={row}
+                        bot={row.bot as any}
                         sizeAvatar={20}
                         fontSizeName={13}
                         maxWidthName={70}

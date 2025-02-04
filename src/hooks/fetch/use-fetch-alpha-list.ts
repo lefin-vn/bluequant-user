@@ -154,6 +154,7 @@ export function useFetchAlphaList(
       ddOneYearFrom: '' as any,
       ddOneYearTo: '' as any,
       isMinted: '' as any,
+      isSelling: '' as any,
     },
     validationSchema: Yup.object({
       alphaName: Yup.string().max(50),

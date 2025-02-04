@@ -274,9 +274,9 @@
     "user_information": "User information",
     "pending_alpha": "Pending Alpha",
     "earnings": "Earnings",
-    "approval": "Approval",
+    "approval": "Approved",
     "created": "Created",
-    "reject": "Reject",
+    "reject": "Rejected",
     "wait_loading": "wait for loading data",
     "wait_accept_transaction": "accept your transaction",
     "confirm_accept_transaction": "wait for transaction confirmation",
@@ -479,6 +479,11 @@
     "user_fee_status_PAID": "Paid",
     "user_fee_status_NO_FEE": "No Cost",
     "success_approve": "Approval was successful",
-    "bot_is_awaiting_approval": "Bot is awaiting approval"
+    "bot_is_awaiting_approval": "Bot is awaiting approval",
+    "minted": "Minted",
+    "alpha_need_minted": "Alpha needs to be minted",
+    "not_minted": "Not minted",
+    "currently_being_sold": "Currently being sold",
+    "please_update_the_selling_status": "Please update the selling status"
   }
 }

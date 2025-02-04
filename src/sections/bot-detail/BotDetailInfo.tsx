@@ -319,11 +319,11 @@ export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
                 <Typography variant={'title1Semi' as any}>
                   {FormatUtil.formatCurrency(bot?.botStatistic?.aum, 0)} USDT
                 </Typography>
-                {botStatisticData?.aumOneMonth && (
+                {/* {botStatisticData?.aumOneMonth && (
                   <ValueDirectionMonthLabelShare
                     percentage={bot?.botStatistic?.aumOneMonth as number}
                   />
-                )}
+                )} */}
               </Stack>
             </AppGrid>
             <AppGrid xs={6} sm={3.5}>
@@ -334,11 +334,11 @@ export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
                 <Typography variant={'title1Semi' as any}>
                   {`${FormatUtil.formatPercentage(bot?.botStatistic?.rSinceDOB)} %`}
                 </Typography>
-                {bot?.botStatistic?.rOneMonth && (
+                {/* {bot?.botStatistic?.rOneMonth && (
                   <ValueDirectionMonthLabelShare
                     percentage={bot?.botStatistic?.rOneMonth}
                   />
-                )}
+                )} */}
               </Stack>
             </AppGrid>
             <Hidden smDown>

@@ -23,7 +23,7 @@ export const RenderStatusContent = ({
   switch (status) {
     case BotTransactionStatus.RUNNING:
       return (
-        <Stack direction='row' alignItems='center'>
+        <Stack direction='row' alignItems='center' width={'100%'}>
           <BtnEdit
             className='custom'
             variant='contained'
@@ -33,7 +33,7 @@ export const RenderStatusContent = ({
           >
             {t('invest_more')}
           </BtnEdit>
-          <Button
+          {/* <Button
             variant='contained'
             onClick={openViewDetail}
             sx={{
@@ -48,7 +48,7 @@ export const RenderStatusContent = ({
             }}
           >
             {t('view_detail')}
-          </Button>
+          </Button> */}
         </Stack>
       );
     case BotTransactionStatus.STOPPED:

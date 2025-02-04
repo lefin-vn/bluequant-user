@@ -51,8 +51,8 @@ export const AlphaStateInfoStack = ({ alpha }) => {
         <CustomTooltip
           title={
             alpha?.isSelling
-              ? 'Currently being sold'
-              : 'Please update the selling status'
+              ? t('currently_being_sold')
+              : t('please_update_the_selling_status')
           }
         >
           <Chip
@@ -73,7 +73,7 @@ export const AlphaStateInfoStack = ({ alpha }) => {
       </Stack>
       <Stack direction='column' alignItems='center'>
         <CustomTooltip
-          title={alpha?.tokenId ? 'Minted' : 'Alpha needs to be minted'}
+          title={alpha?.tokenId ? t('minted') : t('alpha_need_minted')}
         >
           <Chip
             sx={{
@@ -86,7 +86,7 @@ export const AlphaStateInfoStack = ({ alpha }) => {
               marginTop: '2px',
               padding: '1px 0',
             }}
-            label={alpha?.tokenId ? 'Minted' : 'Not mint'}
+            label={alpha?.tokenId ? t('minted') : t('not_minted')}
             color={alpha?.tokenId ? 'primary' : 'warning'}
           />
         </CustomTooltip>
