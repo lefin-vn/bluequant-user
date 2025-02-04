@@ -143,7 +143,7 @@ export const FormSearchAlphas = ({
               />
             </FormControl>
             <FilterLabel component='label' sx={{ margin: 0 }}>
-              {t('is_selling')}
+              {t('is_for_sale')}
             </FilterLabel>
           </Stack>
           {isOnProfile && (
