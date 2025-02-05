@@ -63,18 +63,9 @@ export const AlphaTopInfo = ({
                 color: 'unset',
               }}
             >
-              <Chip
-                label={ownerAlpha?.name || alpha?.creator?.name || 'Unknown'}
-                color='primary'
-                variant='outlined'
-                sx={{
-                  height: '18px',
-                  fontSize: '11px',
-                  '& .MuiChip-label': {
-                    padding: '0 7px !important',
-                  },
-                }}
-              />
+              <CreatorNameText component='h3'>
+                {ownerAlpha?.name || alpha?.creator?.name}
+              </CreatorNameText>
             </NavigationLink>
 
             {HelperUtil.isCreatorByYou(myProfile?.id, alpha?.creator?.id) && (

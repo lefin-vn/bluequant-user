@@ -105,18 +105,9 @@ export const BotInfo = ({ bot }: { bot?: BotDto }) => {
             color: 'unset',
           }}
         >
-          <Chip
-            label={bot?.owner?.name || bot?.creator?.name || 'Owner name'}
-            color='primary'
-            variant='outlined'
-            sx={{
-              height: '18px',
-              fontSize: '11px',
-              '& .MuiChip-label': {
-                padding: '0 7px !important',
-              },
-            }}
-          />
+          <OwnerNameTypography component='h3'>
+            {bot?.owner?.name || bot?.creator?.name || 'Owner name'}
+          </OwnerNameTypography>
         </NavigationLink>
       </Box>
     </Stack>
@@ -159,6 +150,18 @@ export function BotCard({
     }
   };
 
+  const colorStatus = (status: string) => {
+    switch (status) {
+      case 'REJECTED':
+        return 'error';
+      case 'PENDING':
+        return 'warning';
+      case 'FAIL':
+        return 'error';
+      case 'APPROVE':
+        return 'success';
+    }
+  };
   return (
     <MainNavigation href={`/bot/${bot.slug}_${bot.id}`}>
       <StyleBotCard className='cm-hv-card'>
@@ -208,9 +211,7 @@ export function BotCard({
               <CustomTooltip title={titleStatusTooltip(bot?.approveStatus)}>
                 <Chip
                   label={bot?.approveStatus}
-                  color={
-                    bot?.approveStatus === 'PENDING' ? 'warning' : 'success'
-                  }
+                  color={colorStatus(bot?.approveStatus as string)}
                   sx={{
                     fontWeight: '600',
                     height: 'unset',
