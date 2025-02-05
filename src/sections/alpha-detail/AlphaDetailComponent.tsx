@@ -26,6 +26,7 @@ import { useTranslations } from 'next-intl';
 import { useContext } from 'react';
 import { AlphaDetailHistory } from './AlphaDetailHistory';
 import { AlphaDetailUsage } from './AlphaDetailUsage';
+import { NotPermissionAccess } from '@/common/NotPermissionAccess';
 
 const MainContainer = styled(AppContainer)(({ theme }) => ({
   paddingTop: 80,
@@ -44,6 +45,12 @@ export function AlphaDetailComponent({
   // useFetchAlphaList({ take: 8 });
   const { myProfile } = useAppSelector(getUserSlice);
   const { alpha } = useContext(ServerSideContext);
+
+  if (
+    alpha?.status !== AlphaStatus.APPROVE &&
+    myProfile?.id !== alpha?.creatorId
+  )
+    return <NotPermissionAccess />;
 
   return (
     <DefaultLayout>

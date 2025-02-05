@@ -23,7 +23,7 @@ export const AlphaBodyStatisticInfo = ({
           variant='h6'
         />
         <AlphaValueDesText component='label'>
-          {t('monthly_returns')}
+          {t('annual_returns')}
         </AlphaValueDesText>
       </AppGrid>
       <AppGrid xs={6}>
