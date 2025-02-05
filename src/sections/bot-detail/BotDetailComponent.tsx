@@ -43,6 +43,8 @@ import { BotDetailStructure } from './BotDetailStructure';
 import { BotDetailTab } from './BotDetailTab';
 import { EmailNotificationsAlphaBot } from '@/components/EmailNotificationsAlphaBot';
 import { useCheckBotIsWaitComposition } from '@/hooks/fetch/use-check-bot-wait-composition';
+import { NotPermissionAccess } from '@/common/NotPermissionAccess';
+import { IAppStatus } from '@/dto/common.dto';
 
 export const MainBacktestProcess = styled(CardWhiteShadow)(({ theme }) => ({
   display: 'flex',
@@ -132,6 +134,13 @@ export const BotDetailComponent = () => {
       </Fragment>
     );
   };
+
+  if (
+    !isCreatedBot &&
+    (bot?.status === BotStatus.TEMPORARY ||
+      bot?.approveStatus !== IAppStatus.APPROVED)
+  )
+    return <NotPermissionAccess />;
 
   return (
     <DefaultLayout>

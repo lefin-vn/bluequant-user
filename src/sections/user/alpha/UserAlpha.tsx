@@ -13,6 +13,7 @@ import {
   UserSubTabContainer,
 } from '../styles/user-component-style';
 import { AlphaHistory } from './AlphaHistory';
+import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
 
 export const UserAlpha = ({
   userInfo,
@@ -33,7 +34,7 @@ export const UserAlpha = ({
   const isOwnerFilter = alphaOwnerTab === IUserAlphaBtn.OWNED_ALPHA;
 
   const query: SearchAlphaDto = {
-    status: undefined,
+    status: !isMyProfile ? AlphaStatus.APPROVE : undefined,
     ownerId: isOwnerFilter ? userInfo?.id : undefined,
     creatorId: isOwnerFilter ? undefined : userInfo.id,
   };
@@ -75,7 +76,11 @@ export const UserAlpha = ({
       <MainUserContentTab>
         {(alphaOwnerTab === IUserAlphaBtn.CREATED_ALPHA ||
           alphaOwnerTab === IUserAlphaBtn.OWNED_ALPHA) && (
-          <AlphaListShare params={query} isOnProfile />
+          <AlphaListShare
+            params={query}
+            isOnProfile
+            enableFilterStatus={isMyProfile}
+          />
         )}
         {alphaOwnerTab === IUserAlphaBtn.ALPHA_HISTORY && (
           <AlphaHistory userInfo={userInfo} />

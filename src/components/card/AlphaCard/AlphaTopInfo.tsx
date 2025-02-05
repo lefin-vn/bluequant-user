@@ -7,7 +7,7 @@ import { Avatar, Box, Chip, Stack } from '@mui/material';
 import { IconCreated } from './IconCreated';
 import { IconFavoriteAlpha } from './IconFarvoiteAlpha';
 import { AlphaTopInfoProps } from './interface';
-import { AlphaNameText, CreatorNameText } from './style';
+import { AlphaNameText } from './style';
 
 export const AlphaTopInfo = ({
   alpha,
