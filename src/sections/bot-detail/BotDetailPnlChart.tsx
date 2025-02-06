@@ -29,7 +29,7 @@ export const BotDetailPnlChartComponent = ({
   const [pnlData, setPnlData] = useState<any>([]);
   const [xData, setXData] = useState<string[]>([]);
   const [yData, setYData] = useState<string[]>([]);
-  const maxPoints = 500; // Số lượng điểm muốn vẽ
+  const maxPoints = 1000; // Số lượng điểm muốn vẽ
 
   useEffect(() => {
     const fetchData = async () => {

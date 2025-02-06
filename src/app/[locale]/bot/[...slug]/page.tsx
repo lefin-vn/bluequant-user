@@ -16,9 +16,9 @@ export async function generateMetadata({
   const bot = await SSRequest.getBotDetailById(id);
 
   // Return the metadata dynamically based on the fetched data
-  const title = bot.name || 'Bot Detail';
-  const description = bot.description || '';
-  const images = bot.avatar ? [{ url: bot.avatar, alt: description }] : [];
+  const title = bot?.name || 'Bot Detail';
+  const description = bot?.description || '';
+  const images = bot?.avatar ? [{ url: bot?.avatar, alt: description }] : [];
 
   return {
     title,

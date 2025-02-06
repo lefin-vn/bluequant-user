@@ -4,12 +4,13 @@ import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { ConfirmModal } from '@/components/modal/ModalConfirm';
 import { ModalCreateApi } from '@/components/modal/ModalCreateApi';
 import { DeleteIconSvg } from '@/components/svgs/DeleteIcon';
+import { StickyTableCell } from '@/components/table/StickyTableCell';
 import { UserDto } from '@/dto/user-dto/user-dto';
 import { useVisible } from '@/hooks/use-visible';
 import { getApiKeySlice, getApiKeyStart } from '@/redux/slices/api-key-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { apiKeyAuthRequest } from '@/request/apiKey.request';
-import { FormatUtil } from '@/utils/format';
+import { HashUtil } from '@/utils/hash';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import {
   Box,
@@ -36,7 +37,7 @@ import {
   BtnRun,
   BtnStop,
 } from '../styles/user-investment-status-content-style';
-import { StickyTableCell } from '@/components/table/StickyTableCell';
+import { VisibleDotWithEye } from './VisibleDotWithEye';
 
 export const UserApi = ({
   userInfo,
@@ -191,7 +192,7 @@ export const UserApi = ({
                               }}
                             >
                               {visibleApiKey.includes(row.id)
-                                ? FormatUtil.ellipsisAddress(row.apiKey)
+                                ? HashUtil.aesDecrypt(row.apiKey)
                                 : '******'}
                             </Typography>
                             <IconButton
@@ -231,7 +232,7 @@ export const UserApi = ({
                               }}
                             >
                               {visibleSecretRows.includes(row.id)
-                                ? row.secretKey
+                                ? HashUtil.aesDecrypt(row.secretKey)
                                 : '******'}
                             </Typography>
                             <IconButton
@@ -270,7 +271,13 @@ export const UserApi = ({
                           scope='row'
                           sx={{ width: '20%' }}
                         >
-                          <Stack
+                          <VisibleDotWithEye
+                            visible={visiblePassphrases.includes(row.id)}
+                            value={HashUtil.aesDecrypt(row.passphrase)}
+                            callbackToggle={() => toggleShowPassphrase(row.id)}
+                          />
+
+                          {/* <Stack
                             style={{ paddingBottom: '20px' }}
                             alignItems='center'
                           >
@@ -284,7 +291,7 @@ export const UserApi = ({
                               }}
                             >
                               {visiblePassphrases.includes(row.id)
-                                ? row.passphrase
+                                ? HashUtil.aesDecrypt(row.passphrase)
                                 : '******'}
                             </Typography>
                             <IconButton
@@ -302,7 +309,7 @@ export const UserApi = ({
                                 />
                               )}
                             </IconButton>
-                          </Stack>
+                          </Stack> */}
                         </TableCell>
                         <TableCell
                           component='th'
