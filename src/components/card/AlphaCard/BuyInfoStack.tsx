@@ -76,14 +76,10 @@ export const BuyInfoStack = ({
     alpha?.status === AlphaStatus.APPROVE && alpha?.tokenId && alpha?.isSelling;
 
   return (
-    <Stack
-      justifyContent='center'
-      sx={{ width: '100%', mt: 1.8 }}
-      alignItems='center'
-    >
+    <Stack justifyContent='center' sx={{ width: '100%' }} alignItems='center'>
       {showBtnBuy && canBuy && (
         <Button
-          sx={{ height: 30, width: '80%' }}
+          sx={{ height: 30, width: '80%', mt: 1.8 }}
           disabled={isOwner}
           className='custom'
           variant='contained'

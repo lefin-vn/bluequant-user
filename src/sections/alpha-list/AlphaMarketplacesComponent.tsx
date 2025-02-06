@@ -46,6 +46,7 @@ export const AlphaMarketplacesComponent = () => {
               take: 12,
               orderBy: orderBy,
               sortBy: Sort.DESC,
+              isMinted: true,
             }}
             enableFilterStatus={false}
           />

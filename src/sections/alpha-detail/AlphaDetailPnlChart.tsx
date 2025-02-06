@@ -30,7 +30,6 @@ export function AlphaDetailPnlChartComponent({
   const [pnlData, setPnlData] = useState<any>([]);
   const [xData, setXData] = useState<string[]>([]);
   const [yData, setYData] = useState<string[]>([]);
-  const maxPoints = 1000; // Số lượng điểm muốn vẽ
 
   useEffect(() => {
     const fetchData = async () => {
@@ -58,8 +57,8 @@ export function AlphaDetailPnlChartComponent({
 
         const oXAxisData = convertList.map((item) => item.timestamp);
         const oYAxisData = convertList.map((item) => item.profit_and_loss);
-        setXData(downSampleData(oXAxisData, maxPoints));
-        setYData(downSampleData(oYAxisData, maxPoints));
+        setXData(oXAxisData);
+        setYData(oYAxisData);
         setPnlData(convertList);
       } catch (err: any) {
         console.log(err);
@@ -84,18 +83,9 @@ export function AlphaDetailPnlChartComponent({
       oYAxisData,
       alpha?.dob
     );
-    if (cTime === ITime.ALL || cTime === ITime.SINCE_DOB) {
-      setXData(downSampleData(chartData.xAxisData, maxPoints));
-      setYData(downSampleData(chartData.yAxisData, maxPoints));
-    } else {
-      setXData(chartData.xAxisData);
-      setYData(chartData.yAxisData);
-    }
-  };
 
-  const downSampleData = (data, maxPoints) => {
-    const step = Math.ceil(data.length / maxPoints);
-    return data.filter((_, index) => index % step === 0);
+    setXData(chartData.xAxisData);
+    setYData(chartData.yAxisData);
   };
 
   const PNLPrice = FormatUtil.formatPercentage(

@@ -22,7 +22,7 @@ function AlphaPnlChartComponent({
 }) {
   const [pnlData, setPnlData] = useState<any>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const maxPoints = 500; // Số lối điểm muốn vẽ
+  // const maxPoints = 500; // Số lối điểm muốn vẽ
 
   useEffect(() => {
     const getDataByFilePath = async () => {
@@ -59,24 +59,18 @@ function AlphaPnlChartComponent({
     };
     getDataByFilePath();
   }, []);
-  const downSampleData = useCallback((data, maxPoints) => {
-    const step = Math.ceil(data.length / maxPoints);
-    return data.filter((_, index) => index % step === 0);
-  }, []);
+  // const downSampleData = useCallback((data, maxPoints) => {
+  //   const step = Math.ceil(data.length / maxPoints);
+  //   return data.filter((_, index) => index % step === 0);
+  // }, []);
 
   const oXAxisData = isMonthDataPnl
     ? pnlData?.map((item) => item?.timestamp).slice(-30)
-    : downSampleData(
-        pnlData?.map((item) => item?.timestamp),
-        maxPoints
-      );
+    : pnlData?.map((item) => item?.timestamp);
 
   const oYAxisData = isMonthDataPnl
     ? pnlData?.map((item) => item?.profit_and_loss).slice(-30)
-    : downSampleData(
-        pnlData?.map((item) => item?.profit_and_loss),
-        maxPoints
-      );
+    : pnlData?.map((item) => item?.profit_and_loss);
 
   return (
     <Box
