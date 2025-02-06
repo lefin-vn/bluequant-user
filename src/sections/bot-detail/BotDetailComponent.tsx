@@ -2,6 +2,7 @@
 
 import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { AlertTextAndLoading } from '@/common/info/AlertTextAndLoading';
+import { EmailNotificationsAlphaBot } from '@/components/EmailNotificationsAlphaBot';
 import { AppGrid } from '@/components/Grid';
 import { CardWhiteShadow } from '@/components/card/Card';
 import {
@@ -18,6 +19,7 @@ import {
   BotTabName,
   BotTransactionStatus,
 } from '@/dto/bot-dto/bot.enum';
+import { useCheckBotIsWaitComposition } from '@/hooks/fetch/use-check-bot-wait-composition';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import { DefaultLayout } from '@/sections/layout/DefaultLayout';
@@ -41,10 +43,6 @@ import { BotDetailPnlChart } from './BotDetailPnlChart';
 import { BotDetailStats } from './BotDetailStats';
 import { BotDetailStructure } from './BotDetailStructure';
 import { BotDetailTab } from './BotDetailTab';
-import { EmailNotificationsAlphaBot } from '@/components/EmailNotificationsAlphaBot';
-import { useCheckBotIsWaitComposition } from '@/hooks/fetch/use-check-bot-wait-composition';
-import { NotPermissionAccess } from '@/common/NotPermissionAccess';
-import { IAppStatus } from '@/dto/common.dto';
 
 export const MainBacktestProcess = styled(CardWhiteShadow)(({ theme }) => ({
   display: 'flex',
@@ -135,12 +133,12 @@ export const BotDetailComponent = () => {
     );
   };
 
-  if (
-    !isCreatedBot &&
-    (bot?.status === BotStatus.TEMPORARY ||
-      bot?.approveStatus !== IAppStatus.APPROVED)
-  )
-    return <NotPermissionAccess />;
+  // if (
+  //   !isCreatedBot &&
+  //   (bot?.status === BotStatus.TEMPORARY ||
+  //     bot?.approveStatus !== IAppStatus.APPROVED)
+  // )
+  //   return <NotPermissionAccess />;
 
   return (
     <DefaultLayout>

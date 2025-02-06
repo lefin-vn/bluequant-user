@@ -10,7 +10,6 @@ import {
 } from '@/components/card/Container';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { AlphaStatus } from '@/dto/alpha-dto/alpha.enum';
-import { useFetchAlphaList } from '@/hooks/fetch/use-fetch-alpha-list';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
 import { AlphaDetailAumChart } from '@/sections/alpha-detail/AlphaDetailAumChart';
@@ -26,7 +25,6 @@ import { useTranslations } from 'next-intl';
 import { useContext } from 'react';
 import { AlphaDetailHistory } from './AlphaDetailHistory';
 import { AlphaDetailUsage } from './AlphaDetailUsage';
-import { NotPermissionAccess } from '@/common/NotPermissionAccess';
 
 const MainContainer = styled(AppContainer)(({ theme }) => ({
   paddingTop: 80,
@@ -46,11 +44,11 @@ export function AlphaDetailComponent({
   const { myProfile } = useAppSelector(getUserSlice);
   const { alpha } = useContext(ServerSideContext);
 
-  if (
-    alpha?.status !== AlphaStatus.APPROVE &&
-    myProfile?.id !== alpha?.creatorId
-  )
-    return <NotPermissionAccess />;
+  // if (
+  //   alpha?.status !== AlphaStatus.APPROVE &&
+  //   myProfile?.id !== alpha?.creatorId
+  // )
+  //   return <NotPermissionAccess />;
 
   return (
     <DefaultLayout>
