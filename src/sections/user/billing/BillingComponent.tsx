@@ -2,15 +2,19 @@ import { EmptyData } from '@/components/EmptyData';
 import { AppPagination } from '@/components/Pagination';
 import { CardWhiteShadow } from '@/components/card/Card';
 import { UserFeeStatusChip } from '@/components/chip/AppChip';
+import { ModalPaymentFee } from '@/components/modal/ModalPaymentFee';
 import { UserFeeDto } from '@/dto/user-fee/user-fee-dto';
+import { UserFeeStatus } from '@/dto/user-fee/user-fee.enum';
 import { useFetchUserFee } from '@/hooks/fetch/use-fetch-user-fee';
+import { useVisible } from '@/hooks/use-visible';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppSelector } from '@/redux/store';
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
-import PaymentsIcon from '@mui/icons-material/Payments';
 import {
   Button,
-  IconButton,
+  Chip,
   Paper,
   Stack,
   Table,
@@ -25,11 +29,6 @@ import {
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 import { IThemeCustom } from '../../theme/theme';
-import { ModalPaymentFee } from '@/components/modal/ModalPaymentFee';
-import { useVisible } from '@/hooks/use-visible';
-import { UserFeeStatus } from '@/dto/user-fee/user-fee.enum';
-import { useAppSelector } from '@/redux/store';
-import { getUserSlice } from '@/redux/slices/user-slice';
 import { MainUserContentTab } from '../styles/user-component-style';
 
 const TitleTableCell = styled(TableCell)(({ theme }) => ({
@@ -125,7 +124,14 @@ export function BillingComponent() {
                           >
                             <Typography
                               variant={'body2Semi' as any}
-                              color='#0F8A6F'
+                              sx={{
+                                minWidth: '100px',
+                                color:
+                                  Number(row.profit) >= 0
+                                    ? 'rgb(15, 138, 111)'
+                                    : '#ff0303d4 ',
+                                fontWeight: 'bold ',
+                              }}
                             >
                               {`${FormatUtil.formatCurrency(row.profit, 0, 2)} `}{' '}
                               USDT
@@ -133,13 +139,31 @@ export function BillingComponent() {
                           </TableCell>
 
                           <TableCell>
-                            <Typography
-                              variant={'body2Semi' as any}
-                              color='#D2311B'
-                            >
-                              {`${FormatUtil.formatCurrency(row.fee, 0, 2)} `}{' '}
-                              USDT
-                            </Typography>
+                            {Number(row.fee) > 0 ? (
+                              <Typography
+                                variant={'body2Semi' as any}
+                                sx={{
+                                  minWidth: '100px',
+                                  color: '#ff0303d4 ',
+                                  fontWeight: 'bold ',
+                                }}
+                              >
+                                {`${FormatUtil.formatCurrency(row.fee, 0, 2)} `}{' '}
+                                USDT
+                              </Typography>
+                            ) : (
+                              <Chip
+                                label='NO FEE'
+                                sx={{
+                                  background: '#1976d2',
+                                  color: 'white',
+                                  fontWeight: 600,
+                                  padding: '1px 12px',
+                                  height: 'unset',
+                                  borderRadius: '6px',
+                                }}
+                              />
+                            )}
                           </TableCell>
                           <TableCell sx={{ textAlign: 'center' }}>
                             <ChipStatus
