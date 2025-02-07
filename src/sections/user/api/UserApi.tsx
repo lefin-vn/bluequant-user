@@ -11,11 +11,9 @@ import { getApiKeySlice, getApiKeyStart } from '@/redux/slices/api-key-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
 import { apiKeyAuthRequest } from '@/request/apiKey.request';
 import { HashUtil } from '@/utils/hash';
-import { Visibility, VisibilityOff } from '@mui/icons-material';
 import {
   Box,
   Hidden,
-  IconButton,
   Paper,
   Stack,
   Table,
@@ -178,79 +176,22 @@ export const UserApi = ({
                           scope='row'
                           sx={{ width: '15%' }}
                         >
-                          <Stack
-                            style={{ paddingBottom: '20px' }}
-                            alignItems='center'
-                          >
-                            <Typography
-                              variant={'body2Semi' as any}
-                              minWidth={49}
-                              maxWidth={130}
-                              sx={{
-                                wordWrap: 'break-word',
-                                overflowWrap: 'break-word',
-                              }}
-                            >
-                              {visibleApiKey.includes(row.id)
-                                ? HashUtil.aesDecrypt(row.apiKey)
-                                : '******'}
-                            </Typography>
-                            <IconButton
-                              onClick={() => toggleShowApiKey(row.id)}
-                              sx={{ marginLeft: '7px' }}
-                            >
-                              {visibleApiKey.includes(row.id) ? (
-                                <VisibilityOff sx={{ fontSize: '17px' }} />
-                              ) : (
-                                <Visibility
-                                  sx={{
-                                    fontSize: '17px',
-                                    paddingBottom: '2px',
-                                  }}
-                                />
-                              )}
-                            </IconButton>
-                          </Stack>
+                          <VisibleDotWithEye
+                            visible={visibleApiKey.includes(row.id)}
+                            value={HashUtil.aesDecrypt(row.apiKey)}
+                            callbackToggle={() => toggleShowApiKey(row.id)}
+                          />
                         </TableCell>
-
                         <TableCell
                           component='th'
                           scope='row'
                           sx={{ width: '20%' }}
                         >
-                          <Stack
-                            style={{ paddingBottom: '20px' }}
-                            alignItems='center'
-                          >
-                            <Typography
-                              variant={'body2Semi' as any}
-                              minWidth={50}
-                              maxWidth={130}
-                              sx={{
-                                wordWrap: 'break-word',
-                                overflowWrap: 'break-word',
-                              }}
-                            >
-                              {visibleSecretRows.includes(row.id)
-                                ? HashUtil.aesDecrypt(row.secretKey)
-                                : '******'}
-                            </Typography>
-                            <IconButton
-                              onClick={() => toggleShowSecret(row.id)}
-                              sx={{ marginLeft: '7px' }}
-                            >
-                              {visibleSecretRows.includes(row.id) ? (
-                                <VisibilityOff sx={{ fontSize: '17px' }} />
-                              ) : (
-                                <Visibility
-                                  sx={{
-                                    fontSize: '17px',
-                                    paddingBottom: '2px',
-                                  }}
-                                />
-                              )}
-                            </IconButton>
-                          </Stack>
+                          <VisibleDotWithEye
+                            visible={visibleSecretRows.includes(row.id)}
+                            value={HashUtil.aesDecrypt(row.secretKey)}
+                            callbackToggle={() => toggleShowSecret(row.id)}
+                          />
                         </TableCell>
                         <TableCell
                           component='th'
@@ -276,40 +217,6 @@ export const UserApi = ({
                             value={HashUtil.aesDecrypt(row.passphrase)}
                             callbackToggle={() => toggleShowPassphrase(row.id)}
                           />
-
-                          {/* <Stack
-                            style={{ paddingBottom: '20px' }}
-                            alignItems='center'
-                          >
-                            <Typography
-                              variant={'body2Semi' as any}
-                              minWidth={50}
-                              maxWidth={130}
-                              sx={{
-                                wordWrap: 'break-word',
-                                overflowWrap: 'break-word',
-                              }}
-                            >
-                              {visiblePassphrases.includes(row.id)
-                                ? HashUtil.aesDecrypt(row.passphrase)
-                                : '******'}
-                            </Typography>
-                            <IconButton
-                              onClick={() => toggleShowPassphrase(row.id)}
-                              sx={{ marginLeft: '7px' }}
-                            >
-                              {visiblePassphrases.includes(row.id) ? (
-                                <VisibilityOff sx={{ fontSize: '17px' }} />
-                              ) : (
-                                <Visibility
-                                  sx={{
-                                    fontSize: '17px',
-                                    paddingBottom: '2px',
-                                  }}
-                                />
-                              )}
-                            </IconButton>
-                          </Stack> */}
                         </TableCell>
                         <TableCell
                           component='th'

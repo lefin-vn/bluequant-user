@@ -1,4 +1,3 @@
-import { HashUtil } from '@/utils/hash';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import { IconButton, Stack, Typography } from '@mui/material';
 
@@ -14,7 +13,7 @@ export const VisibleDotWithEye = ({ visible, value, callbackToggle }) => {
           overflowWrap: 'break-word',
         }}
       >
-        {visible ? HashUtil.aesDecrypt(value) : '******'}
+        {visible ? value : '******'}
       </Typography>
       <IconButton onClick={callbackToggle} sx={{ marginLeft: '7px' }}>
         {visible ? (

@@ -139,7 +139,7 @@ export function BillingComponent() {
                           </TableCell>
 
                           <TableCell>
-                            {Number(row.fee) > 0 ? (
+                            {Number(row.fee) > 0 && Number(row.profit) > 0 ? (
                               <Typography
                                 variant={'body2Semi' as any}
                                 sx={{
