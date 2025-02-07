@@ -16,6 +16,7 @@ export function BotPnlChart({
 }) {
   const [pnlData, setPnlData] = useState<any>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const maxPoints = 1000; // Số lối điểm muốn vẽ
 
   useEffect(() => {
     const getDataByFilePath = async () => {
@@ -53,9 +54,19 @@ export function BotPnlChart({
     getDataByFilePath();
   }, []);
 
-  const oXAxisData = pnlData?.map((item) => item?.timestamp);
-  const oYAxisData = pnlData?.map((item) => item?.profit_and_loss);
+  const downSampleData = useCallback((data, maxPoints) => {
+    const step = Math.ceil(data.length / maxPoints);
+    return data.filter((_, index) => index % step === 0);
+  }, []);
+  const oXAxisData = downSampleData(
+    pnlData?.map((item) => item?.timestamp),
+    maxPoints
+  );
 
+  const oYAxisData = downSampleData(
+    pnlData?.map((item) => item?.profit_and_loss),
+    maxPoints
+  );
   return (
     <Box
       sx={{

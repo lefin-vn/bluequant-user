@@ -22,6 +22,7 @@ export const UserPnlChart = ({ dataFilePath }: { dataFilePath?: string }) => {
   const [xData, setXData] = useState<string[]>([]);
   const [yData, setYData] = useState<string[]>([]);
 
+  const maxPoints = 1000;
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -62,14 +63,19 @@ export const UserPnlChart = ({ dataFilePath }: { dataFilePath?: string }) => {
     fetchData();
   }, []);
 
+  const downSampleData = (data, maxPoints) => {
+    const step = Math.ceil(data.length / maxPoints);
+    return data.filter((_, index) => index % step === 0);
+  };
+
   const updateChartData = (cTime: ITime) => {
     const oXAxisData = pnlData.map((item) => item?.timestamp);
     const oYAxisData = pnlData.map((item) => item?.profit_and_loss);
     const chartData = ChartUtils.getChartData(cTime, oXAxisData, oYAxisData);
 
     if (cTime === ITime.SINCE_TRADING) {
-      setXData(chartData.xAxisData);
-      setYData(chartData.yAxisData);
+      setXData(downSampleData(chartData.xAxisData, maxPoints));
+      setYData(downSampleData(chartData.yAxisData, maxPoints));
     } else {
       setXData(chartData.xAxisData);
       setYData(chartData.yAxisData);
