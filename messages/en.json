@@ -485,7 +485,7 @@
     "not_minted": "Not minted",
     "currently_being_sold": "Currently being sold",
     "please_update_the_selling_status": "Please update the selling status",
-    "is_for_sale": "Is For Sale",
+    "is_for_sale": "Show purchasable",
     "annual_returns": "Annual returns",
     "not_permission_access": "You do not have permission to access this content."
   }

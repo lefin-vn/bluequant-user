@@ -146,6 +146,20 @@ export const FormSearchAlphas = ({
               {t('is_for_sale')}
             </FilterLabel>
           </Stack>
+          <Stack alignItems='center'>
+            <FormControl>
+              <Checkbox
+                checked={formik.values.isMinted}
+                onChange={(e) =>
+                  formik.setFieldValue('isMinted', e.target.checked)
+                }
+                aria-label='Is Minted'
+              />
+            </FormControl>
+            <FilterLabel component='label' sx={{ margin: 0 }}>
+              {t('is_minted')}
+            </FilterLabel>
+          </Stack>
           {isOnProfile && (
             <Fragment>
               <Stack alignItems='center'>
