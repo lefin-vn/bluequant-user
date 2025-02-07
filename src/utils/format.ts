@@ -15,8 +15,11 @@ const fmt = {
 
 BigNumber.config({ FORMAT: fmt });
 export class FormatUtil {
-  static formatCurrency = (value, defaultValue: any = '', fixed = 2) =>
-    value ? new BigNumber(value.toString()).toFormat(fixed) : defaultValue;
+  static formatCurrency = (value, defaultValue: any = '', fixed = 2) => {
+    if (!value) return defaultValue;
+    const num = new BigNumber(value.toString());
+    return num.toFormat(Math.abs(num.toNumber()) < 1 ? 5 : fixed);
+  };
 
   static formatDate = (
     date: string | Date,
