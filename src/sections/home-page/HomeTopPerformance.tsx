@@ -37,7 +37,13 @@ export const HomeTopStatistic = () => {
   );
 
   const stateStatistic =
-    botAlphaToggleState === 'bot' ? BotSort.topReturns : AlphaSort.topReturns;
+    orderBy === ITime.ONE_MONTH
+      ? botAlphaToggleState === 'bot'
+        ? BotSort.topReturnMonth
+        : AlphaSort.topReturnMonth
+      : botAlphaToggleState === 'bot'
+        ? BotSort.topReturnSinceDOB
+        : AlphaSort.topReturnSinceDOB;
 
   const homeListTopComponentProps: IHomeListTop = {
     type: botAlphaToggleState,
@@ -92,7 +98,7 @@ export const HomeTopStatistic = () => {
               />
             </Hidden>
             <NavigationLink
-              href={`/${botAlphaToggleState}-marketplaces?sortBy=${stateStatistic}`}
+              href={`/${botAlphaToggleState}-${botAlphaToggleState === 'bot' ? 'list' : 'marketplace'}?sortBy=${stateStatistic}`}
             >
               <Button sx={{ width: 82 }} variant='outlined'>
                 {t('see_all')}

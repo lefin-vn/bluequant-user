@@ -76,7 +76,7 @@ export const HomeTopAum = () => {
           />
           <Stack sx={{ flex: 1 }} spacing={2} justifyContent='flex-end'>
             <NavigationLink
-              href={`/${botAlphaToggleState}-marketplaces?sortBy=${stateStatistic}`}
+              href={`/${botAlphaToggleState}-${botAlphaToggleState === 'bot' ? 'list' : 'marketplace'}?sortBy=${stateStatistic}`}
             >
               <Button sx={{ width: 82 }} variant='outlined'>
                 {t('see_all')}
