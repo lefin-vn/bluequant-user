@@ -40,7 +40,6 @@ export class BQMarketContract extends ContractService {
 
       return receipt;
     } catch (error: any) {
-      console.log('Error in updateAlphaMarket:', error);
       await this.handleWriteErrorLog({
         type: TransactionType.UPDATE_ALPHA,
         error: error?.toString(),
