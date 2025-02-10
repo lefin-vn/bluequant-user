@@ -23,7 +23,6 @@ export const ProfileAlphaAumChart = ({ userInfo }) => {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
   );
-  console.log('chartDataConvert', chartDataConvert);
   return (
     <CardTopItem sx={{ p: isSmDown ? 2 : 3, position: 'relative' }}>
       <LoadingChart isLoading={isLoading} />

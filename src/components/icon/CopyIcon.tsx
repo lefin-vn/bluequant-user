@@ -16,7 +16,6 @@ export const CopyIcon = ({ CopyValue, preventDefault }) => {
             snackbarMessage: SnackBarMessage.COPY_SUCCESS,
           })
         );
-        console.log('Text copied to clipboard!');
       },
       (err) => {
         console.error('Failed to copy text: ', err);
