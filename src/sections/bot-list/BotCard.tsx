@@ -177,7 +177,7 @@ export function BotCard({
             display={'flex'}
           >
             <PercentageChangeDisplay
-              percentage={botStatistic?.rOneYear as number}
+              percentage={botStatistic?.annualizedReturn as number}
               variant='h6'
             />
             <BotValueDesTypography component='label'>
