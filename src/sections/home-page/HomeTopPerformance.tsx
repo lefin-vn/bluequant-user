@@ -37,13 +37,7 @@ export const HomeTopStatistic = () => {
   );
 
   const stateStatistic =
-    orderBy === ITime.ONE_MONTH
-      ? botAlphaToggleState === 'bot'
-        ? BotSort.topReturnMonth
-        : AlphaSort.topReturnMonth
-      : botAlphaToggleState === 'bot'
-        ? BotSort.topReturnSinceDOB
-        : AlphaSort.topReturnSinceDOB;
+    botAlphaToggleState === 'bot' ? BotSort.topReturns : AlphaSort.topReturns;
 
   const homeListTopComponentProps: IHomeListTop = {
     type: botAlphaToggleState,
