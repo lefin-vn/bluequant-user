@@ -9,6 +9,8 @@ import {
 import { ITime } from '@/dto/storage-dto/storage.enum';
 import dayjs from 'dayjs';
 import { GenerateUtil } from './generate';
+import { FormatUtil } from './format';
+import Constants from './constant';
 
 export class ChartUtils {
   static getChosenChartData(
@@ -62,7 +64,7 @@ export class ChartUtils {
       case ITime.ONE_YEAR:
         const date = GenerateUtil.getTimeBefore(time);
 
-        if (dayjs(date).isBefore(dayjs(xData[0]))) {
+        if (dayjs(date).isBefore(xData[0])) {
           return {
             xAxisData: xData,
             yAxisData: yData,
@@ -86,14 +88,16 @@ export class ChartUtils {
         };
 
       case ITime.SINCE_DOB:
-        if (dayjs(dayjs(dob)).isBefore(dayjs(xData[0]))) {
+        if (dayjs(dob).isBefore(xData[0])) {
           return {
             xAxisData: xData,
             yAxisData: yData,
           };
         }
         const indexDob = xData.findIndex((item) => {
-          return dayjs(dob).isSame(dayjs(item));
+          return dayjs(
+            FormatUtil.formatDate(dob as Date, Constants.formatOnlyFullDate)
+          ).isSame(FormatUtil.formatDate(item, Constants.formatOnlyFullDate));
         });
 
         if (indexDob === -1) {
@@ -151,5 +155,32 @@ export class ChartUtils {
     data?.length > 0 && filledData.push(data[data?.length - 1]);
 
     return filledData;
+  };
+
+  static convertResponse = (data: any) => {
+    const oXAxisData: any[] = [];
+    const oYAxisData: any[] = [];
+    let pnlValue = 0;
+    const convertList = data
+      .split('\n')
+      .slice(0, -1)
+      .map((item) => {
+        const listItem = item.split(',');
+        if (!listItem || listItem.length == 0) return;
+        const timestamp = dayjs(listItem[0])
+          .format('YYYY-MM-DDTHH:mm:ss[Z]')
+          .toString();
+        const profit_and_loss = listItem[listItem.length - 1];
+        if (timestamp == 'Invalid Date') return;
+        pnlValue = pnlValue + Number(profit_and_loss || 0);
+        oXAxisData.push(timestamp);
+        oYAxisData.push(pnlValue);
+        return {
+          timestamp,
+          profit_and_loss: pnlValue,
+        };
+      });
+
+    return { convertList, oXAxisData, oYAxisData };
   };
 }

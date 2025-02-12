@@ -2,14 +2,14 @@
 
 import Constants from '@/utils/constant';
 import { FormatUtil } from '@/utils/format';
+import { Theme, useMediaQuery } from '@mui/material';
+import dayjs from 'dayjs';
 import dynamic from 'next/dynamic';
+import React from 'react';
 import { Props as ApexChartProps } from 'react-apexcharts';
 import { renderToString } from 'react-dom/server';
 import { EmptyData } from '../EmptyData';
 import { LineChartIcon } from '../svgs/LineChartIcon';
-import dayjs from 'dayjs';
-import React from 'react';
-import { useMediaQuery, Theme } from '@mui/material';
 const ApexChart = dynamic(() => import('react-apexcharts'), { ssr: false });
 
 export function PnlChartTradingComponent({

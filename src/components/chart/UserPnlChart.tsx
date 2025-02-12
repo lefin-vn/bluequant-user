@@ -11,7 +11,6 @@ import { axiosCachePnl } from '@/request/axios-cache-pnl';
 import { ChartUtils } from '@/utils/chart';
 import { GenerateUtil } from '@/utils/generate';
 import { Box, Skeleton, Typography } from '@mui/material';
-import dayjs from 'dayjs';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
@@ -29,27 +28,8 @@ export const UserPnlChart = ({ dataFilePath }: { dataFilePath?: string }) => {
         setIsLoading(true);
         const pnlPath = GenerateUtil.url(dataFilePath);
         const response = await axiosCachePnl.get(pnlPath);
-        let pnlValue = 0;
-        const convertList = response.data
-          .split('\n')
-          .slice(0, -1)
-          .map((item) => {
-            const listItem = item.split(',');
-            if (!listItem || listItem.length == 0) return;
-            const timestamp = dayjs(listItem[0])
-              .format('YYYY-MM-DDTHH:mm:ss[Z]')
-              .toString();
-            const profit_and_loss = listItem[listItem.length - 1];
-            if (timestamp == 'Invalid Date') return;
-            pnlValue = pnlValue + Number(profit_and_loss || 0);
-            return {
-              timestamp,
-              profit_and_loss: pnlValue,
-            };
-          });
-
-        const oXAxisData = convertList.map((item) => item.timestamp);
-        const oYAxisData = convertList.map((item) => item.profit_and_loss);
+        const { convertList, oXAxisData, oYAxisData } =
+          ChartUtils.convertResponse(response.data);
         setXData(oXAxisData?.slice(-30));
         setYData(oYAxisData?.slice(-30));
         setPnlData(convertList);

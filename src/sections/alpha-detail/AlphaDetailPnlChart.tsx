@@ -8,10 +8,8 @@ import { ServerSideContext } from '@/context/ServerSideContext';
 import { ITime } from '@/dto/storage-dto/storage.enum';
 import { axiosCachePnl } from '@/request/axios-cache-pnl';
 import { ChartUtils } from '@/utils/chart';
-import { FormatUtil } from '@/utils/format';
 import { GenerateUtil } from '@/utils/generate';
 import { Box, Typography } from '@mui/material';
-import dayjs from 'dayjs';
 import { useTranslations } from 'next-intl';
 import { memo, useContext, useEffect, useState } from 'react';
 import { theme } from '../theme/theme';
@@ -36,27 +34,8 @@ export function AlphaDetailPnlChartComponent({
       try {
         const pnlPath = GenerateUtil.url(alpha?.pnlPath);
         const response = await axiosCachePnl.get(pnlPath);
-        let pnlValue = 0;
-        const convertList = response.data
-          .split('\n')
-          .slice(0, -1)
-          .map((item) => {
-            const listItem = item.split(',');
-            if (!listItem || listItem.length == 0) return;
-            const timestamp = dayjs(listItem[0])
-              .format('YYYY-MM-DDTHH:mm:ss[Z]')
-              .toString();
-            const profit_and_loss = listItem[listItem.length - 1];
-            if (timestamp == 'Invalid Date') return;
-            pnlValue = pnlValue + Number(profit_and_loss || 0);
-            return {
-              timestamp,
-              profit_and_loss: pnlValue,
-            };
-          });
-
-        const oXAxisData = convertList.map((item) => item.timestamp);
-        const oYAxisData = convertList.map((item) => item.profit_and_loss);
+        const { convertList, oXAxisData, oYAxisData } =
+          ChartUtils.convertResponse(response.data);
         setXData(oXAxisData);
         setYData(oYAxisData);
         setPnlData(convertList);
@@ -67,12 +46,6 @@ export function AlphaDetailPnlChartComponent({
 
     fetchData();
   }, []);
-
-  // const originalChartData = StorageUtils.CSVContentToJSON(
-  //   pnlAlphaDetailData
-  // ) as PnlChartInterface[];
-  // const oXAxisData = originalChartData.map((item) => item.timestamp);
-  // const oYAxisData = originalChartData.map((item) => item.profit_and_loss);
 
   const updateChartData = (cTime: ITime) => {
     const oXAxisData = pnlData.map((item) => item?.timestamp);
@@ -87,10 +60,6 @@ export function AlphaDetailPnlChartComponent({
     setXData(chartData.xAxisData);
     setYData(chartData.yAxisData);
   };
-
-  const PNLPrice = FormatUtil.formatPercentage(
-    alpha?.alphaStatistic?.rOneMonth
-  );
 
   return (
     <CardWhiteShadow>
