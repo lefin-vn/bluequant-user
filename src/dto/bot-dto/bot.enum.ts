@@ -11,7 +11,7 @@ export enum BotTabName {
 
 export enum BotSort {
   all = 'all',
-  topReturns = 'botStatistic.annualizedReturn',
+  topReturns = 'botStatistic.rAll',
   topAum = 'botStatistic.aum',
   topPrice = 'price',
   topGeneratedFee = 'botStatistic.generatedFee',

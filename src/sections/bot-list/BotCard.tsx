@@ -177,11 +177,11 @@ export function BotCard({
             display={'flex'}
           >
             <PercentageChangeDisplay
-              percentage={botStatistic?.annualizedReturn as number}
+              percentage={botStatistic?.rAll as number}
               variant='h6'
             />
             <BotValueDesTypography component='label'>
-              {t('annual_returns')}
+              {t('returns_all')}
             </BotValueDesTypography>
           </AppGrid>
           <AppGrid

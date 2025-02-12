@@ -487,6 +487,7 @@
     "please_update_the_selling_status": "Please update the selling status",
     "is_for_sale": "Show purchasable",
     "annual_returns": "Annual returns",
-    "not_permission_access": "You do not have permission to access this content."
+    "not_permission_access": "You do not have permission to access this content.",
+    "returns_all": "Returns All"
   }
 }
