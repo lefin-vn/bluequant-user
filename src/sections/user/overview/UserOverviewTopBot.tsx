@@ -21,8 +21,9 @@ import { BoxSwiperHorizontal } from '@/components/swiper/BoxSwiper';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useDispatch } from 'react-redux';
 import 'swiper/css';
+import { NavigationLink } from '@/components/NavigationLink';
 
-export function UserOverviewTopBot({ isMyProfile }) {
+export function UserOverviewTopBot({ isMyProfile, relativePathUrl }) {
   const { botList } = useAppSelector(getBotSlice);
   const { myProfile } = useAppSelector(getUserSlice);
   const dispatch = useDispatch();
@@ -84,20 +85,22 @@ export function UserOverviewTopBot({ isMyProfile }) {
       </Hidden>
       {botList?.meta?.hasNextPage && (
         <Box textAlign='center'>
-          <Button
-            sx={{ mt: 1.5, width: isSmDown ? '100%' : '100px' }}
-            variant='outlined'
-            onClick={() =>
-              dispatch(
-                getBotListStart({
-                  take: 1000,
-                  creatorId: myProfile?.id,
-                })
-              )
-            }
-          >
-            {t('see_all')}
-          </Button>
+          <NavigationLink href={`${relativePathUrl}?tab=BOT`}>
+            <Button
+              sx={{ mt: 1.5, width: isSmDown ? '100%' : '100px' }}
+              variant='outlined'
+              onClick={() =>
+                dispatch(
+                  getBotListStart({
+                    take: 12,
+                    creatorId: myProfile?.id,
+                  })
+                )
+              }
+            >
+              {t('see_all')}
+            </Button>
+          </NavigationLink>
         </Box>
       )}
     </Stack>

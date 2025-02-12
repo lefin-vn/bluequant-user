@@ -20,11 +20,13 @@ import { BotStatus } from '@/dto/bot-dto/bot.enum';
 type UserOverviewProps = {
   isMyProfile?: boolean;
   userInfo: UserDto;
+  relativePathUrl: string;
 };
 
 export const UserOverview = ({
   isMyProfile = false,
   userInfo,
+  relativePathUrl,
 }: UserOverviewProps) => {
   const dispatch = useAppDispatch();
   useFetchAlphaList({
@@ -56,8 +58,11 @@ export const UserOverview = ({
             {/* <ProfileAUMChartStatistic userInfo={userInfo} /> */}
             <ProfileAlphaAumChart userInfo={userInfo} />
             <ProfileBotAumChart userInfo={userInfo} />
-            <UserOverviewTopBot isMyProfile={isMyProfile} />
-            <UserOverviewTopAlpha />
+            <UserOverviewTopBot
+              isMyProfile={isMyProfile}
+              relativePathUrl={relativePathUrl}
+            />
+            <UserOverviewTopAlpha relativePathUrl={relativePathUrl} />
           </Stack>
         </AppGrid>
       </AppGrid>

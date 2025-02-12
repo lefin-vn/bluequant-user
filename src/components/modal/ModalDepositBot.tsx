@@ -84,7 +84,7 @@ export const ModalDepositBot = ({
   const t = useTranslations('index');
 
   return (
-    <AppModal open={open} onClose={handleClose} width={800}>
+    <AppModal open={open} onClose={handleClose} width={500}>
       <AppBackdrop isLoading={isLoading} />
       <Typography
         variant={'h5' as any}
@@ -139,11 +139,10 @@ export const ModalDepositBot = ({
               ></CapitalModalInput>
             </Stack>
           </Stack>
-          <UserPnlChart dataFilePath={bot?.pnlPath} />
         </Stack>
       </Box>
       <Box>
-        <Stack mt={2} gap={2} justifyContent='center'>
+        <Stack mt={4} gap={2} justifyContent='center'>
           <BtnModalCancel variant='outlined' onClick={handleClose}>
             {t('cancel')}
           </BtnModalCancel>

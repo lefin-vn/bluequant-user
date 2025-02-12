@@ -66,7 +66,10 @@ export const UserComponent = ({
           />
 
           {tab === IUserPageTab.OVERVIEW && (
-            <UserOverview userInfo={userInfo} />
+            <UserOverview
+              userInfo={userInfo}
+              relativePathUrl={relativePathUrl}
+            />
           )}
           {tab === IUserPageTab.BOT && (
             <UserBot
