@@ -19,7 +19,7 @@ export const AlphaBodyStatisticInfo = ({
     <AppGrid mt={2} mb={1} container>
       <AppGrid xs={6}>
         <PercentageChangeDisplay
-          percentage={alphaStatistic?.rOneYear as number}
+          percentage={alphaStatistic?.annualizedReturn as number}
           variant='h6'
         />
         <AlphaValueDesText component='label'>
