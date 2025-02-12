@@ -20,7 +20,7 @@ export function AlphaDetailFeesChart() {
 
   const { isLoading, chartDataConvert, updateChartData } = useFetchChartData({
     entityId: alpha?.id,
-    apiFunction: botCompositionDailyRequest.getFeeHistories,
+    apiFunction: botCompositionDailyRequest.getAlphaFeeHistoriesById,
     oyKey: 'fee',
   });
 

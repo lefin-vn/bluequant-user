@@ -20,7 +20,7 @@ export function AlphaDetailAumChart() {
   const { alpha } = useContext(ServerSideContext);
   const { isLoading, chartDataConvert, updateChartData } = useFetchChartData({
     entityId: alpha?.id,
-    apiFunction: botCompositionDailyRequest.getAumHistories,
+    apiFunction: botCompositionDailyRequest.getAlphaAumHistoriesById,
     dob: alpha?.dob as any,
   });
 
