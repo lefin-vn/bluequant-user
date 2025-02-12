@@ -8,6 +8,7 @@ import { AppGrid } from '@/components/Grid';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { useFetchChartData } from '@/hooks/fetch/use-fetch-chart-data';
 import { alphaRequest } from '@/request/alpha.request';
+import { botCompositionDailyRequest } from '@/request/bot-composition-daily.request';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useContext } from 'react';
@@ -19,7 +20,7 @@ export function AlphaDetailFeesChart() {
 
   const { isLoading, chartDataConvert, updateChartData } = useFetchChartData({
     entityId: alpha?.id,
-    apiFunction: alphaRequest.getFeeHistories,
+    apiFunction: botCompositionDailyRequest.getFeeHistories,
     oyKey: 'fee',
   });
 

@@ -4,7 +4,7 @@ import {
 } from '@/redux/slices/layout-slice';
 import { getMyProfileSuccess, getUserSlice } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { userAuthRequest } from '@/request/user.request';
+import { userFavoriteAuthRequest } from '@/request/user-favotite.request';
 import { cloneDeep } from 'lodash';
 import { useCallback } from 'react';
 
@@ -15,7 +15,7 @@ export const useFavoriteBot = () => {
   const handleFavoriteBot = useCallback(
     async (botFavorite: number[], botId?: number) => {
       if (!botId) return;
-      const newBotIds = await userAuthRequest.changeFavoriteBot(
+      const newBotIds = await userFavoriteAuthRequest.changeFavoriteBot(
         botId,
         botFavorite.includes(botId)
       );

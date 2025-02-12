@@ -5,17 +5,16 @@ import { AppGrid } from '@/components/Grid';
 import { CardTopItem } from '@/components/card/Card';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { BotStatus } from '@/dto/bot-dto/bot.enum';
-import { botRequest } from '@/request/bot.request';
+import { useIntlRouter } from '@/navigation';
+import { getUserSlice } from '@/redux/slices/user-slice';
+import { useAppSelector } from '@/redux/store';
+import { botCompositionRequest } from '@/request/bot-composition.request';
 import { Box, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React, { useEffect } from 'react';
 import 'swiper/css';
 import useSWR from 'swr';
 import { BotTemporaryAlphaCard } from './BotTemporaryAlphaCard';
-import { useAppSelector } from '@/redux/store';
-import { getUserSlice } from '@/redux/slices/user-slice';
-import { useIntlRouter } from '@/navigation';
-import { useCheckBotIsWaitComposition } from '@/hooks/fetch/use-check-bot-wait-composition';
 
 type IBotDetailStructure = {
   bot?: BotDto;
@@ -36,7 +35,7 @@ export const BotDetailStructure = ({
     isLoading,
   } = useSWR(
     myProfile?.id == bot?.creatorId ? 'fetchBotComposition' : null,
-    () => botRequest.getBotComposition(bot?.id as number)
+    () => botCompositionRequest.getBotComposition(bot?.id as number)
   );
   const t = useTranslations('index');
   useEffect(() => {

@@ -1,9 +1,4 @@
-import {
-  BotAlgorithm,
-  BotDto,
-  GetBotTransactionDto,
-  SearchBotDto,
-} from '@/dto/bot-dto/bot-dto';
+import { BotDto, SearchBotDto } from '@/dto/bot-dto/bot-dto';
 import { PageDto } from '@/dto/common.dto';
 import { AxiosCSRequest } from './base/axios';
 import { SSRequest } from './base/server-side';
@@ -17,35 +12,16 @@ class BotRequest extends AxiosCSRequest {
     return await this.get('/all', params);
   };
 
-  getAllAlgorithm = async (): Promise<BotAlgorithm[]> => {
-    return await this.get('/all-algorithm');
-  };
-
   getDetail = async (id: number): Promise<any> => {
     return await this.get(`/${id}`);
-  };
-
-  getAumHistories = async (id: number, params: any): Promise<any> => {
-    return await this.get(`/${id}/aum-histories`, params);
   };
 
   getTotalInvestUser = async (id?: number): Promise<number> => {
     return await this.get(`/${id}/total-invest`);
   };
 
-  getBotTransaction = async (params: GetBotTransactionDto): Promise<any> => {
-    return await this.get(`/bot-transaction/search`, params);
-  };
-
-  getBotComposition = async (id: number): Promise<any> => {
-    return await this.get(`/${id}/composition`);
-  };
-
   getBotIsWaitComposition = async (id: number): Promise<boolean> => {
     return await this.get(`/${id}/is-wait-composition`);
-  };
-  getBotTransactionDetail = async (params: any): Promise<any> => {
-    return await this.get(`/bot-transaction/detail`, params);
   };
 }
 

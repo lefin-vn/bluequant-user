@@ -1,7 +1,8 @@
-import { alphaAuthRequest, alphaRequest } from '@/request/alpha.request';
-import { put, takeLatest } from 'redux-saga/effects';
 import { SearchAlphaDto } from '@/dto/alpha-dto/alpha-dto';
 import { ALPHA_LIST_TYPE } from '@/dto/alpha-dto/alpha.enum';
+import { alphaRequest } from '@/request/alpha.request';
+import { userFavoriteAuthRequest } from '@/request/user-favotite.request';
+import { put, takeLatest } from 'redux-saga/effects';
 import {
   getAllAlphaStart,
   getAlphaListError,
@@ -16,7 +17,9 @@ function* watchGetAlphaList({
   try {
     let response;
     if (payload.apiType === ALPHA_LIST_TYPE.FAVORITE) {
-      response = yield alphaAuthRequest.getFavoriteAlphaList(payload.params);
+      response = yield userFavoriteAuthRequest.getFavoriteAlphaList(
+        payload.params
+      );
     } else {
       response = yield alphaRequest.search(payload.params);
     }

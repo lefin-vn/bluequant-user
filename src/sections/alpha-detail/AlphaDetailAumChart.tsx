@@ -8,6 +8,7 @@ import { LoadingChart } from '@/components/chart/loadingChart';
 import { ServerSideContext } from '@/context/ServerSideContext';
 import { useFetchChartData } from '@/hooks/fetch/use-fetch-chart-data';
 import { alphaRequest } from '@/request/alpha.request';
+import { botCompositionDailyRequest } from '@/request/bot-composition-daily.request';
 import { ChartUtils } from '@/utils/chart';
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
@@ -19,7 +20,7 @@ export function AlphaDetailAumChart() {
   const { alpha } = useContext(ServerSideContext);
   const { isLoading, chartDataConvert, updateChartData } = useFetchChartData({
     entityId: alpha?.id,
-    apiFunction: alphaRequest.getAumHistories,
+    apiFunction: botCompositionDailyRequest.getAumHistories,
     dob: alpha?.dob as any,
   });
 

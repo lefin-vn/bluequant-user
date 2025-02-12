@@ -7,6 +7,7 @@ import { LoadingChart } from '@/components/chart/loadingChart';
 import { AppGrid } from '@/components/Grid';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { useFetchChartData } from '@/hooks/fetch/use-fetch-chart-data';
+import { botUserStatisticDailyRequest } from '@/request/bot-user-statistic-daily.request';
 import { botRequest } from '@/request/bot.request';
 import { ChartUtils } from '@/utils/chart';
 import { Box, Typography } from '@mui/material';
@@ -21,7 +22,7 @@ export function BotDetailAumChart({ bot }: Props) {
 
   const { isLoading, chartDataConvert, updateChartData } = useFetchChartData({
     entityId: bot.id,
-    apiFunction: botRequest.getAumHistories,
+    apiFunction: botUserStatisticDailyRequest.getBotAumHistories,
     dob: bot?.dob as any,
   });
 

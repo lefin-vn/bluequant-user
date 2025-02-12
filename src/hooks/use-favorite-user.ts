@@ -1,9 +1,8 @@
-import { useState, useEffect } from 'react';
-import { useVisible } from './use-visible';
-import { alphaRequest } from '@/request/alpha.request';
 import { Sort } from '@/dto/common.dto';
 import { UserDto } from '@/dto/user-dto/user-dto';
-import { userRequest } from '@/request/user.request';
+import { userFavoriteRequest } from '@/request/user-favotite.request';
+import { useState } from 'react';
+import { useVisible } from './use-visible';
 
 const useUserFavorite = (id: number) => {
   const [data, setData] = useState<UserDto[]>([]);
@@ -17,7 +16,7 @@ const useUserFavorite = (id: number) => {
     sortBy: Sort.DESC,
   };
   const fetchData = async () => {
-    const response = await userRequest.getUserFavorite(id, {
+    const response = await userFavoriteRequest.getUserFavorite(id, {
       ...paramsDefault,
     });
     setData(response.data as UserDto[]);
@@ -25,7 +24,7 @@ const useUserFavorite = (id: number) => {
   };
 
   const onLoadMore = async (page) => {
-    const response = await userRequest.getUserFavorite(id, {
+    const response = await userFavoriteRequest.getUserFavorite(id, {
       ...paramsDefault,
       page: page,
     });

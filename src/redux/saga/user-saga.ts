@@ -12,6 +12,7 @@ import {
   getUserStatisticStart,
   getUserStatisticSuccess,
 } from '@/redux/slices/user-slice';
+import { userStatisticRequest } from '@/request/user-statistic.request';
 import { userAuthRequest, userRequest } from '@/request/user.request';
 import { put, takeLatest } from 'redux-saga/effects';
 import { LoginByWallet } from '../actions/auth-action';
@@ -19,6 +20,7 @@ import {
   GetTopAuthorListStart,
   GetUserStatisticStart,
 } from '../actions/user-action';
+import { getApiKeyStart } from '../slices/api-key-slice';
 import {
   loginByWallet,
   loginByWalletError,
@@ -30,7 +32,6 @@ import {
   getUsdtExchangeStart,
   getUsdtExchangeSuccess,
 } from '../slices/wallet-slice';
-import { getApiKeyStart } from '../slices/api-key-slice';
 
 function* watchLoginByWallet({ payload }: LoginByWallet) {
   try {
@@ -72,7 +73,7 @@ function* watchGetTopAuthorList({ payload }: GetTopAuthorListStart) {
 
 function* watchGetUserStatistic({ payload }: GetUserStatisticStart) {
   try {
-    const response = yield userRequest.getStatistic(payload.id);
+    const response = yield userStatisticRequest.getStatistic(payload.id);
     yield put(getUserStatisticSuccess(response));
   } catch (error: any) {
     yield put(getUserStatisticError(error));

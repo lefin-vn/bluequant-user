@@ -11,9 +11,8 @@ import { UserDto } from '@/dto/user-dto/user-dto';
 import { useFetchChartData } from '@/hooks/fetch/use-fetch-chart-data';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppSelector } from '@/redux/store';
-import { userRequest } from '@/request/user.request';
+import { botUserStatisticDailyRequest } from '@/request/bot-user-statistic-daily.request';
 import { ChartUtils } from '@/utils/chart';
-import { FormatUtil } from '@/utils/format';
 import { Box, Stack, Theme, Typography, useMediaQuery } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { PercentageChangeDisplay } from '../PercentageChangeDisplay';
@@ -30,7 +29,7 @@ export function ProfileAUMChartStatistic({
 
   const { isLoading, chartDataConvert, updateChartData } = useFetchChartData({
     entityId: userInfo.id,
-    apiFunction: userRequest.getAumHistories,
+    apiFunction: botUserStatisticDailyRequest.getUserAumHistories,
   });
 
   const isSmDown = useMediaQuery((theme: Theme) =>

@@ -9,6 +9,14 @@ class BotCompositionDaily extends AxiosCSRequest {
   getBotsAumHistories = async (id: number, params: any): Promise<any> => {
     return await this.get(`/${id}/search-bots-aum`, params);
   };
+
+  getAumHistories = async (id, params): Promise<any> => {
+    return await this.get(`/${id}/aum-histories`, params);
+  };
+
+  getFeeHistories = async (id, params): Promise<any> => {
+    return await this.get(`/${id}/fee-histories`, params);
+  };
 }
 
 export const botCompositionDailyRequest = new BotCompositionDaily(

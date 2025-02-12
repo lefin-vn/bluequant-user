@@ -16,6 +16,7 @@ import {
   getBotTransactionSuccess,
 } from '../slices/bot-slice';
 import { store } from '../store';
+import { botUserStatisticRequest } from '@/request/bot-user-statistic.request';
 
 function* watchGetBotList({ payload }: GetBotPStatisticsStart) {
   try {
@@ -28,7 +29,7 @@ function* watchGetBotList({ payload }: GetBotPStatisticsStart) {
 
 function* watchGetBotTransactionStart({ payload }: GetBotTransactionStart) {
   try {
-    const response = yield botRequest.getBotTransaction(payload);
+    const response = yield botUserStatisticRequest.getBotTransaction(payload);
     yield put(getBotTransactionSuccess(response));
   } catch (error: any) {
     yield put(getBotListError(error));

@@ -1,8 +1,16 @@
 import { ValidateApiKey } from '@/common/user/ValidateApiKey';
 import { AppModal } from '@/components/modal/AppModal';
+import { ServerSideContext } from '@/context/ServerSideContext';
 import { BotTransactionDetailDto } from '@/dto/bot-dto/bot-dto';
+import { BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
+import { getBotSlice, getBotTransactionStart } from '@/redux/slices/bot-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
+import {
+  getUsdtExchangeStart,
+  getWalletSlice,
+} from '@/redux/slices/wallet-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
+import { botUserStatisticRequest } from '@/request/bot-user-statistic.request';
 import { botAuthRequest, botRequest } from '@/request/bot.request';
 import {
   ChipStatus,
@@ -24,15 +32,8 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { useTranslations } from 'next-intl';
 import { useContext, useEffect, useState } from 'react';
-import { CustomTooltip } from '../card/AlphaCard/CustomTooltip';
-import { getBotSlice, getBotTransactionStart } from '@/redux/slices/bot-slice';
-import {
-  getUsdtExchangeStart,
-  getWalletSlice,
-} from '@/redux/slices/wallet-slice';
 import { toast } from 'react-toastify';
-import { BotTransactionStatus } from '@/dto/bot-dto/bot.enum';
-import { ServerSideContext } from '@/context/ServerSideContext';
+import { CustomTooltip } from '../card/AlphaCard/CustomTooltip';
 
 const BoxBotName = styled(Stack)(({ theme }) => ({
   width: '100%',
@@ -163,7 +164,7 @@ export function ModalViewDetailInvest({
     const fetchData = async () => {
       try {
         setIsLoading(true);
-        const response = await botRequest.getBotTransactionDetail({
+        const response = await botUserStatisticRequest.getBotTransactionDetail({
           botId: data?.id as number,
           userId: myProfile?.id,
         });
