@@ -2,6 +2,7 @@
 
 import { EmptyData } from '@/components/EmptyData';
 import { AppGrid } from '@/components/Grid';
+import { NavigationLink } from '@/components/NavigationLink';
 import { AlphaCard } from '@/components/card/AlphaCard';
 import { SwiperAlphaCardMobile } from '@/components/swiper/BoxSwiperAlphaCardMobile';
 import { AlphaDto } from '@/dto/alpha-dto/alpha-dto';
@@ -23,7 +24,7 @@ import { useTranslations } from 'next-intl';
 import { useDispatch } from 'react-redux';
 import 'swiper/css';
 
-export const UserOverviewTopAlpha = () => {
+export const UserOverviewTopAlpha = ({ relativePathUrl }) => {
   const { alphaMarketplace } = useAppSelector(getAlphaSlice);
   const { myProfile } = useAppSelector(getUserSlice);
   const dispatch = useDispatch();
@@ -70,26 +71,28 @@ export const UserOverviewTopAlpha = () => {
       </Hidden>
       {alphaMarketplace?.meta?.hasNextPage && (
         <Box textAlign='center'>
-          <Button
-            sx={{ mt: 1.5, width: isSmDown ? '100%' : '100px' }}
-            variant='outlined'
-            onClick={() =>
-              dispatch(
-                getAllAlphaStart({
-                  params: {
-                    page: 0,
-                    take: 1000,
-                    ownerId: myProfile?.id,
-                    orderBy: AlphaSort.topReturnMonth,
-                    sortBy: Sort.DESC,
-                  },
-                  apiType: ALPHA_LIST_TYPE.SEARCH,
-                })
-              )
-            }
-          >
-            {t('see_all')}
-          </Button>
+          <NavigationLink href={`${relativePathUrl}?tab=ALPHA`}>
+            <Button
+              sx={{ mt: 1.5, width: isSmDown ? '100%' : '100px' }}
+              variant='outlined'
+              onClick={() =>
+                dispatch(
+                  getAllAlphaStart({
+                    params: {
+                      page: 0,
+                      take: 12,
+                      ownerId: myProfile?.id,
+                      orderBy: AlphaSort.topReturns,
+                      sortBy: Sort.DESC,
+                    },
+                    apiType: ALPHA_LIST_TYPE.SEARCH,
+                  })
+                )
+              }
+            >
+              {t('see_all')}
+            </Button>
+          </NavigationLink>
         </Box>
       )}
     </Stack>
