@@ -119,7 +119,7 @@ export function UserRegularBotCard({ bot }: { bot: BotDto }) {
             {botStatistic.rOneYear}%
           </BotValueTypography>
           <BotValueDesTypography component='label'>
-            {t('annual_returns')}
+            {t('returns_all')}
           </BotValueDesTypography>
         </AppGrid>
         <AppGrid xs={6}>
