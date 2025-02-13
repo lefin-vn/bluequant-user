@@ -488,6 +488,7 @@
     "is_for_sale": "Show purchasable",
     "annual_returns": "Annual returns",
     "not_permission_access": "You do not have permission to access this content.",
-    "returns_all": "Returns All"
+    "returns_all": "Returns All",
+    "returns_month": "Returns month"
   }
 }

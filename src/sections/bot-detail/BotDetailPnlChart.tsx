@@ -110,7 +110,6 @@ export const BotDetailPnlChartComponent = ({
           stokeWidth={1.5}
           DOB={bot?.dob}
           isMmmDd={xData?.length < 365}
-          background={ChartUtils.pnlChartBgColor(isRedMode)}
           colorAfter='purple'
         />
       </Box>
