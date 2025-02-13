@@ -90,7 +90,7 @@ export function HomeBanner() {
                 {t('copy_global_elite_traders')}
               </LabelGlobalTraders>
               <LabelTotalUsed>
-                {t('description_banner_ladingpage_val', {
+                {t('description_banner_landingpage_val', {
                   value: topAuthorList?.meta?.itemCount || 0,
                 })}
               </LabelTotalUsed>
