@@ -82,7 +82,7 @@ export const UserOverviewTopAlpha = ({ relativePathUrl }) => {
                       page: 0,
                       take: 12,
                       ownerId: myProfile?.id,
-                      orderBy: AlphaSort.topReturns,
+                      orderBy: AlphaSort.topReturnMonth,
                       sortBy: Sort.DESC,
                     },
                     apiType: ALPHA_LIST_TYPE.SEARCH,

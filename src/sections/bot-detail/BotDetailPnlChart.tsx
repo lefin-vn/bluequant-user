@@ -5,7 +5,7 @@ import { CardWhiteShadow } from '@/components/card/Card';
 import { PnlChartTrading } from '@/components/chart/PnlChartTrading';
 import { AppGrid } from '@/components/Grid';
 import { ServerSideContext } from '@/context/ServerSideContext';
-import { ITime } from '@/dto/storage-dto/storage.enum';
+import { ITime, timeMapStatistic } from '@/dto/storage-dto/storage.enum';
 import { axiosCachePnl } from '@/request/axios-cache-pnl';
 import { ChartUtils } from '@/utils/chart';
 import { GenerateUtil } from '@/utils/generate';
@@ -28,6 +28,7 @@ export const BotDetailPnlChartComponent = ({
   const [pnlData, setPnlData] = useState<any>([]);
   const [xData, setXData] = useState<string[]>([]);
   const [yData, setYData] = useState<string[]>([]);
+  const [isRedMode, setIsRedMode] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -59,6 +60,9 @@ export const BotDetailPnlChartComponent = ({
 
     setXData(chartData.xAxisData);
     setYData(chartData.yAxisData);
+
+    bot?.botStatistic &&
+      setIsRedMode(bot?.botStatistic[timeMapStatistic[cTime]] < 0);
   };
 
   const isSmDown = useMediaQuery((theme: Theme) =>
@@ -101,11 +105,13 @@ export const BotDetailPnlChartComponent = ({
         <PnlChartTrading
           xAxisData={xData}
           yAxisData={yData}
-          lineColor={ChartUtils.pnlChartLineColor(false)}
+          lineColor={ChartUtils.pnlChartLineColor(isRedMode)}
           isShowNoData
           stokeWidth={1.5}
           DOB={bot?.dob}
           isMmmDd={xData?.length < 365}
+          background={ChartUtils.pnlChartBgColor(isRedMode)}
+          colorAfter='purple'
         />
       </Box>
     </CardWhiteShadow>

@@ -14,3 +14,12 @@ export enum UploadAlphaType {
   alphaConfig = 'ALPHA_CONFIG',
   alphaCode = 'ALPHA_CODE',
 }
+
+export const timeMapStatistic: Record<ITime, string> = {
+  [ITime.ONE_MONTH]: 'rOneMonth',
+  [ITime.ONE_WEEK]: 'rOneWeek',
+  [ITime.ONE_YEAR]: 'rOneYear',
+  [ITime.SINCE_DOB]: 'rSinceDOB',
+  [ITime.ALL]: 'rAll',
+  [ITime.SINCE_TRADING]: 'rSinceTrading',
+};
