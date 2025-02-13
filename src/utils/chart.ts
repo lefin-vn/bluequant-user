@@ -183,4 +183,17 @@ export class ChartUtils {
 
     return { convertList, oXAxisData, oYAxisData };
   };
+
+  reduceDataChart = (xData: any[], yData: any[], maxPoints: number) => {
+    const step = Math.ceil(xData.length / maxPoints);
+    const oXAxisData: any[] = [];
+    const oYAxisData: any[] = [];
+
+    for (let i = 0; i < xData.length; i += step) {
+      oXAxisData.push(xData[i]);
+      oYAxisData.push(yData[i]);
+    }
+
+    return { oXAxisData, oYAxisData };
+  };
 }

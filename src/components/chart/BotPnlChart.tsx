@@ -3,7 +3,7 @@ import { axiosCachePnl } from '@/request/axios-cache-pnl';
 import { ChartUtils } from '@/utils/chart';
 import { GenerateUtil } from '@/utils/generate';
 import { Box, Skeleton } from '@mui/material';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PnlChartTrading } from './PnlChartTrading';
 
 export function BotPnlChart({
@@ -13,9 +13,9 @@ export function BotPnlChart({
   dataFilePath?: string;
   dob?: Date;
 }) {
-  const [pnlData, setPnlData] = useState<any>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const maxPoints = 1000; // Số lối điểm muốn vẽ
+  const [xData, setXData] = useState<string[]>([]);
+  const [yData, setYData] = useState<string[]>([]);
 
   useEffect(() => {
     const getDataByFilePath = async () => {
@@ -24,8 +24,11 @@ export function BotPnlChart({
           setIsLoading(true);
           const pnlPath = GenerateUtil.url(dataFilePath);
           const response = await axiosCachePnl.get(pnlPath);
-          const { convertList } = ChartUtils.convertResponse(response.data);
-          setPnlData(convertList);
+          const { oXAxisData, oYAxisData } = ChartUtils.convertResponse(
+            response.data
+          );
+          setXData(oXAxisData);
+          setYData(oYAxisData);
         } catch (err: any) {
           console.log(err);
         } finally {
@@ -36,19 +39,10 @@ export function BotPnlChart({
     getDataByFilePath();
   }, []);
 
-  const downSampleData = useCallback((data, maxPoints) => {
-    const step = Math.ceil(data.length / maxPoints);
-    return data.filter((_, index) => index % step === 0);
-  }, []);
-  const oXAxisData = downSampleData(
-    pnlData?.map((item) => item?.timestamp),
-    maxPoints
-  );
+  const oXAxisData = xData.slice(-30);
 
-  const oYAxisData = downSampleData(
-    pnlData?.map((item) => item?.profit_and_loss),
-    maxPoints
-  );
+  const oYAxisData = yData.slice(-30);
+
   return (
     <Box
       sx={{
