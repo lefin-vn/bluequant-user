@@ -23,11 +23,11 @@ export function PnlChartTradingComponent({
   enableSparkline = false,
   background = 'transparent',
   lineColor = '#0F8A6F',
-  type = 'line',
+  type = 'area',
   isShowNoData = false,
   DOB,
-  colorBefore = '#D2311B',
-  colorAfter = '#0F8A6F',
+  colorBefore,
+  colorAfter,
   isMmmDd = false,
   isAnimation = false,
 }: {
@@ -152,40 +152,43 @@ export function PnlChartTradingComponent({
         dataLabels: {
           enabled: false,
         },
+        colors: [lineColor],
         stroke: {
           width: stokeWidth,
           curve: 'smooth',
-        },
-        fill: {
-          type: 'gradient',
-          gradient: {
-            shadeIntensity: 1,
-            inverseColors: false,
-            opacityFrom: 0.5,
-            opacityTo: 0.5,
-            stops: [0, 90, 100, 100],
-            colorStops: [
-              {
-                offset: 0,
-                color: colorBefore,
-                opacity: 1,
-              },
-              {
-                offset: (indexDOB * 100) / xAxisData.length,
-                color: colorBefore,
-                opacity: 1,
-              },
-              {
-                offset: (indexDOB * 100) / xAxisData.length,
-                color: colorAfter,
-                opacity: 1,
-              },
-              {
-                offset: 100,
-                color: colorAfter,
-                opacity: 1,
-              },
-            ],
+          fill: {
+            type: 'gradient',
+            gradient: {
+              shade: 'light',
+              type: 'horizontal',
+              shadeIntensity: 1,
+              inverseColors: false,
+              opacityFrom: 0.5,
+              opacityTo: 0.5,
+              stops: [0, 90, 100, 100],
+              colorStops: [
+                {
+                  offset: 0,
+                  color: colorBefore || lineColor,
+                  opacity: 1,
+                },
+                {
+                  offset: (indexDOB * 100) / xAxisData.length,
+                  color: colorBefore || lineColor,
+                  opacity: 1,
+                },
+                {
+                  offset: (indexDOB * 100) / xAxisData.length,
+                  color: colorAfter || lineColor,
+                  opacity: 1,
+                },
+                {
+                  offset: 100,
+                  color: colorAfter || lineColor,
+                  opacity: 1,
+                },
+              ],
+            },
           },
         },
         tooltip: {
@@ -224,7 +227,7 @@ export function PnlChartTradingComponent({
                   }}
                 >
                   <LineChartIcon
-                    color={yAxisData > 0 ? colorAfter : colorBefore}
+                    color={yAxisData > 0 ? '#0F8A6F' : '#D2311B'}
                   />
                   <div>{`${FormatUtil.formatCurrency(yAxisData, 0)} USDT`}</div>
                 </div>

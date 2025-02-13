@@ -123,7 +123,7 @@ export class ChartUtils {
     isRedMode ? 'rgba(228, 181, 181, 0.15)' : 'rgba(181, 228, 202, 0.15)';
 
   static pnlChartLineColor = (isRedMode) =>
-    isRedMode ? 'rgba(210, 49, 27, 1)' : 'rgba(15, 138, 111, 1)';
+    isRedMode ? 'rgb(214, 88, 71)' : 'rgb(53, 188, 159)';
 
   static fillMissingDays = (data) => {
     const filledData: any[] = [];

@@ -59,10 +59,10 @@ export function BotListTopWrap({
           >
             <MenuItem value={`${BotSort.all}_${sortBy}`}>{t('all')}</MenuItem>
 
-            <MenuItem value={`${BotSort.topReturns}_${Sort.DESC}`}>
+            <MenuItem value={`${BotSort.topReturnMonth}_${Sort.DESC}`}>
               {GenerateUtil.highestMsg(t, 'returns')}
             </MenuItem>
-            <MenuItem value={`${BotSort.topReturns}_${Sort.ASC}`}>
+            <MenuItem value={`${BotSort.topReturnMonth}_${Sort.ASC}`}>
               {GenerateUtil.lowestMsg(t, 'returns')}
             </MenuItem>
             <MenuItem value={`${BotSort.topAum}_${Sort.DESC}`}>

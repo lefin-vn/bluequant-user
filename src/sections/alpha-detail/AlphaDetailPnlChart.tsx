@@ -5,7 +5,7 @@ import { CardWhiteShadow } from '@/components/card/Card';
 import { PnlChartTrading } from '@/components/chart/PnlChartTrading';
 import { AppGrid } from '@/components/Grid';
 import { ServerSideContext } from '@/context/ServerSideContext';
-import { ITime } from '@/dto/storage-dto/storage.enum';
+import { ITime, timeMapStatistic } from '@/dto/storage-dto/storage.enum';
 import { axiosCachePnl } from '@/request/axios-cache-pnl';
 import { ChartUtils } from '@/utils/chart';
 import { GenerateUtil } from '@/utils/generate';
@@ -28,6 +28,7 @@ export function AlphaDetailPnlChartComponent({
   const [pnlData, setPnlData] = useState<any>([]);
   const [xData, setXData] = useState<string[]>([]);
   const [yData, setYData] = useState<string[]>([]);
+  const [isRedMode, setIsRedMode] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -59,6 +60,9 @@ export function AlphaDetailPnlChartComponent({
 
     setXData(chartData.xAxisData);
     setYData(chartData.yAxisData);
+
+    alpha?.alphaStatistic &&
+      setIsRedMode(alpha?.alphaStatistic[timeMapStatistic[cTime]] < 0);
   };
 
   return (
@@ -99,11 +103,12 @@ export function AlphaDetailPnlChartComponent({
         <PnlChartTrading
           xAxisData={xData}
           yAxisData={yData}
-          lineColor={ChartUtils.pnlChartLineColor(false)}
+          lineColor={ChartUtils.pnlChartLineColor(isRedMode)}
           isShowNoData
           stokeWidth={1.5}
           DOB={alpha?.dob}
           isMmmDd={xData.length < 365}
+          colorAfter='purple'
         />
       </Box>
     </CardWhiteShadow>

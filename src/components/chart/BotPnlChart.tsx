@@ -9,9 +9,11 @@ import { PnlChartTrading } from './PnlChartTrading';
 export function BotPnlChart({
   dataFilePath,
   dob,
+  isRedMode,
 }: {
   dataFilePath?: string;
   dob?: Date;
+  isRedMode?: boolean;
 }) {
   const [isLoading, setIsLoading] = useState(false);
   const [xData, setXData] = useState<string[]>([]);
@@ -55,7 +57,7 @@ export function BotPnlChart({
         <PnlChartTrading
           xAxisData={oXAxisData || []}
           yAxisData={oYAxisData || []}
-          lineColor={ChartUtils.pnlChartLineColor(false)}
+          lineColor={ChartUtils.pnlChartLineColor(isRedMode)}
           isShowNoData
           enableToolbar={false}
           enableXAxis={false}
@@ -64,7 +66,7 @@ export function BotPnlChart({
           stokeWidth={1}
           enableSparkline
           DOB={dob}
-          background={ChartUtils.pnlChartBgColor(false)}
+          background={ChartUtils.pnlChartBgColor(isRedMode)}
         />
       )}
     </Box>

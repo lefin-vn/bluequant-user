@@ -30,7 +30,7 @@ export const AlphaMarketplacesComponent = () => {
 
   const orderBy = searchParamsSortBy
     ? searchParamsSortBy
-    : AlphaSort.topReturns;
+    : AlphaSort.topReturnMonth;
   return (
     <DefaultLayout>
       <BreadCrumbsNav />

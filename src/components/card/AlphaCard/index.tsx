@@ -30,7 +30,7 @@ export function AlphaCardComponent({
   onCheckSelect = () => {},
   isMonthDataPnl = false,
 }: IAlphaCardProps) {
-  const isRedMode = (alphaStatistic?.rOneYear as number) < 0;
+  const isRedMode = (alphaStatistic?.rOneMonth as number) < 0;
 
   const { myProfile } = useAppSelector(getUserSlice);
   const isOwner = GenerateUtil.isOwnerAlpha(myProfile?.id, alpha);

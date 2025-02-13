@@ -68,7 +68,7 @@ function AlphaPnlChartComponent({
         <PnlChartTrading
           xAxisData={oXAxisData || []}
           yAxisData={oYAxisData || []}
-          lineColor={ChartUtils.pnlChartLineColor(false)}
+          lineColor={ChartUtils.pnlChartLineColor(isRedMode)}
           isShowNoData
           enableToolbar={false}
           enableXAxis={false}
@@ -77,7 +77,7 @@ function AlphaPnlChartComponent({
           stokeWidth={1}
           enableSparkline
           DOB={dob}
-          background={ChartUtils.pnlChartBgColor(false)}
+          background={ChartUtils.pnlChartBgColor(isRedMode)}
           isMmmDd={isMonthDataPnl}
         />
       )}

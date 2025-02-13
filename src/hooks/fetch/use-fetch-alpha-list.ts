@@ -23,7 +23,7 @@ export function useFetchAlphaList(
   const paramsDefault: SearchAlphaDto = {
     page: 0,
     take: params.take || 12,
-    orderBy: AlphaSort.topReturns as any,
+    orderBy: AlphaSort.topReturnMonth as any,
     sortBy: Sort.DESC,
     ...params,
   };

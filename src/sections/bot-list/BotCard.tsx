@@ -128,7 +128,7 @@ export function BotCard({
   const t = useTranslations('index');
   const botStatistic = bot?.botStatistic as BotStatisticDto;
 
-  const isRedMode = Number(botStatistic?.rOneYear) < 0;
+  const isRedMode = Number(botStatistic?.rOneMonth) < 0;
   const { myProfile } = useAppSelector(getUserSlice);
 
   const router = useIntlRouter();
@@ -177,11 +177,11 @@ export function BotCard({
             display={'flex'}
           >
             <PercentageChangeDisplay
-              percentage={botStatistic?.rAll as number}
+              percentage={botStatistic?.rOneMonth as number}
               variant='h6'
             />
             <BotValueDesTypography component='label'>
-              {t('returns_all')}
+              {t('returns_month')}
             </BotValueDesTypography>
           </AppGrid>
           <AppGrid
@@ -227,7 +227,11 @@ export function BotCard({
             </AppGrid>
           </AppGrid>
         )}
-        <BotPnlChart dataFilePath={bot.pnlPath} dob={bot.dob} />
+        <BotPnlChart
+          dataFilePath={bot.pnlPath}
+          dob={bot.dob}
+          isRedMode={isRedMode}
+        />
         {enableCopy && (
           <Button
             sx={{

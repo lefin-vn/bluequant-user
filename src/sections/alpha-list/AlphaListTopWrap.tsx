@@ -112,10 +112,10 @@ export function AlphaListTopWrap({
           >
             <MenuItem value={`${AlphaSort.all}_${sortBy}`}>{t('all')}</MenuItem>
 
-            <MenuItem value={`${AlphaSort.topReturns}_${Sort.DESC}`}>
+            <MenuItem value={`${AlphaSort.topReturnMonth}_${Sort.DESC}`}>
               {GenerateUtil.highestMsg(t, 'returns')}
             </MenuItem>
-            <MenuItem value={`${AlphaSort.topReturns}_${Sort.ASC}`}>
+            <MenuItem value={`${AlphaSort.topReturnMonth}_${Sort.ASC}`}>
               {GenerateUtil.lowestMsg(t, 'returns')}
             </MenuItem>
             <MenuItem value={`${AlphaSort.topAum}_${Sort.DESC}`}>
