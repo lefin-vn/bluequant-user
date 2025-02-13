@@ -120,7 +120,7 @@ export function CreateBotSelectAlphasFooter({
                   },
                 }}
               >
-                {t('save_to_the_bot_as_temporary')}
+                {t('save_the_bot_as_temporary')}
               </Alert>
               <StackBtnGroup alignItems='center' gap={1}>
                 <Hidden smUp>

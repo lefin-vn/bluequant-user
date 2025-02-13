@@ -143,7 +143,7 @@ export const FormSearchAuthor = ({
                       variant={'body2Semi' as any}
                       color='textPrimary'
                     >
-                      {t('creator_val', { val: 'Alpha' })}
+                      {t('val_creator', { val: 'Alpha' })}
                     </Typography>
                   }
                 />
@@ -165,7 +165,7 @@ export const FormSearchAuthor = ({
                       variant={'body2Semi' as any}
                       color='textPrimary'
                     >
-                      {t('creator_val', { val: 'Bot' })}
+                      {t('val_creator', { val: 'Bot' })}
                     </Typography>
                   }
                 />
