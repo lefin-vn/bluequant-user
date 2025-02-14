@@ -181,7 +181,7 @@ export function BotCard({
               variant='h6'
             />
             <BotValueDesTypography component='label'>
-              {t('returns_month')}
+              {t('monthly_returns')}
             </BotValueDesTypography>
           </AppGrid>
           <AppGrid
