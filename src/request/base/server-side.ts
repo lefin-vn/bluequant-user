@@ -24,6 +24,15 @@ export class SSRequest {
   static blogUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/blog`;
   static botCompositionDailyUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/bot-composition-daily`;
   static botFeeAuthUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/bot-fee-auth`;
+  static botUserStatisticUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/bot-user-statistic`;
+  static botTransactionAuthUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/bot-transaction-auth`;
+  static userFavoriteUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/user-favorite`;
+  static botCompositionUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/bot-composition`;
+  static botAlgorithmUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/bot-algorithm`;
+  static botUserStatisticDailyUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/bot-user-statistic-daily`;
+  static userStatisticUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/user-statistic`;
+  static userFavoriteAuthUrl = `${process.env.NEXT_PUBLIC_API_DOMAIN}/api/user-favorite-auth`;
+
   // revalidate
   static reRenderExample = Number(process.env.REVALIDATE_ALPHA_LIST);
   // static reRenderBotList = Number(process.env.REVALIDATE_BOT_LIST);

@@ -14,7 +14,8 @@ import {
 } from '@/redux/slices/bot-slice';
 import { getUserSlice } from '@/redux/slices/user-slice';
 import { useAppDispatch, useAppSelector } from '@/redux/store';
-import { botAuthRequest, botRequest } from '@/request/bot.request';
+import { botCompositionRequest } from '@/request/bot-composition.request';
+import { botAuthRequest } from '@/request/bot.request';
 import { useSearchParams } from 'next/navigation';
 import { useContext, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -67,7 +68,9 @@ export function UpdateBotComponent() {
   const fetchBotCompositions = async () => {
     try {
       setIsLoading(true);
-      const compositions = await botRequest.getBotComposition(bot?.id || 0);
+      const compositions = await botCompositionRequest.getBotComposition(
+        bot?.id || 0
+      );
       setBot((prev) => ({ ...prev, compositions }));
     } catch (error: any) {
       toast.error(error?.data?.message);

@@ -10,17 +10,6 @@ class AlphaRequest extends AxiosCSRequest {
   alphaDetail = async (id): Promise<any> => {
     return await this.get(`/${id}`);
   };
-  alphaUsage = async (id, params): Promise<any> => {
-    return await this.get(`/${id}/usage`, params);
-  };
-
-  getAumHistories = async (id, params): Promise<any> => {
-    return await this.get(`/${id}/aum-histories`, params);
-  };
-
-  getFeeHistories = async (id, params): Promise<any> => {
-    return await this.get(`/${id}/fee-histories`, params);
-  };
 }
 
 class AlphaAuth extends AxiosCSRequest {
@@ -38,13 +27,6 @@ class AlphaAuth extends AxiosCSRequest {
 
   changeAlpha = async (id, body): Promise<any> => {
     return await this.put(`/${id}`, body);
-  };
-
-  favoriteAlpha = async (): Promise<number[]> => {
-    return await this.get(`/favorites-ids`);
-  };
-  getFavoriteAlphaList = async (param): Promise<number[]> => {
-    return await this.get(`/favorites`, param);
   };
 }
 

@@ -15,6 +15,7 @@ import { CircularProgress } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useCallback, useState } from 'react';
 import { StyleCardActions } from './style';
+import { userFavoriteAuthRequest } from '@/request/user-favotite.request';
 
 export const AuthorCardActionBottom = ({ author }: { author: UserDto }) => {
   const t = useTranslations('index');
@@ -30,10 +31,8 @@ export const AuthorCardActionBottom = ({ author }: { author: UserDto }) => {
     if (!author?.id || !myProfile?.id) return;
     setLoading(true);
 
-    const newFavoriteUserIds = await userAuthRequest.changeFavoriteAuthor(
-      author.id,
-      isFavorite
-    );
+    const newFavoriteUserIds =
+      await userFavoriteAuthRequest.changeFavoriteAuthor(author.id, isFavorite);
 
     dispatch(
       updateAuthorList({

@@ -1,6 +1,7 @@
 import { AlphaSort } from '@/dto/alpha-dto/alpha.enum';
 import { SearchApiKeyDto } from '@/dto/api-key/search-api-key.dto';
 import { PageDto, QueryListDto, Sort } from '@/dto/common.dto';
+import { botTransactionAuthRequest } from '@/request/bot-transaction.request';
 import { userAuthRequest } from '@/request/user.request';
 import { FilterUtils } from '@/utils/filter';
 import { useEffect, useState } from 'react';
@@ -36,7 +37,9 @@ export function useFetchUserTransactionHistories(
     try {
       setIsLoading(true);
       const response =
-        await userAuthRequest.getUserTransactionHistories(requestParams);
+        await botTransactionAuthRequest.getUserTransactionHistories(
+          requestParams
+        );
       setHistories(response);
     } catch (error) {
       console.log(error);

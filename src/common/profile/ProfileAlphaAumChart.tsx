@@ -17,7 +17,7 @@ export const ProfileAlphaAumChart = ({ userInfo }) => {
 
   const { isLoading, chartDataConvert, updateChartData } = useFetchChartData({
     entityId: userInfo.id,
-    apiFunction: botCompositionDailyRequest.getAlphasAumHistories,
+    apiFunction: botCompositionDailyRequest.getAlphasAumHistoryForUser,
   });
 
   const isSmDown = useMediaQuery((theme: Theme) =>

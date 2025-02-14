@@ -20,18 +20,6 @@ class UserRequest extends AxiosCSRequest {
   getTopAuthorList = async (params: any): Promise<GetAuthorListSuccess> => {
     return await this.get(`/leader-board`, params);
   };
-
-  getUserFavorite = async (id, body): Promise<PageDto<UserDto>> => {
-    return await this.get(`/${id}/followers`, body);
-  };
-
-  getAumHistories = async (id: number, params: any): Promise<any> => {
-    return await this.get(`/${id}/aum-histories`, params);
-  };
-
-  getStatistic = async (id: number): Promise<UserStatisticDto> => {
-    return await this.get(`/${id}/statistic`);
-  };
 }
 
 class UserAuthRequest extends AxiosCSRequest {
@@ -43,37 +31,10 @@ class UserAuthRequest extends AxiosCSRequest {
     return await this.get('/profile');
   };
 
-  changeFavoriteAuthor = async (
-    authorId: number,
-    /**current favorite status of author */
-    status: boolean
-  ): Promise<number[]> => {
-    return await this.post(`/${authorId}/favorite-user/${status}`);
-  };
-
-  changeFavoriteBot = async (
-    botId: number,
-    /**current favorite status of bot */
-    status: boolean
-  ): Promise<number[]> => {
-    return await this.post(`/${botId}/favorite-bot/${status}`);
-  };
-
-  changeFavoriteAlpha = async (
-    alphaId: number,
-    /**current favorite status of alpha */
-    status: boolean
-  ): Promise<number[]> => {
-    return await this.post(`/${alphaId}/favorite-alpha/${status}`);
-  };
-
   getExchangeBinance = async (): Promise<any> => {
     return await this.get(`/exchange-binance`);
   };
 
-  getUserTransactionHistories = async (params: QueryListDto): Promise<any> => {
-    return await this.get(`/deposit-histories`, params);
-  };
   sendMailOtp = async (body): Promise<boolean> => {
     return await this.post('/send-otp', body);
   };
