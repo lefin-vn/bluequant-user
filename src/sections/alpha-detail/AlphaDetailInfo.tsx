@@ -490,7 +490,8 @@ export function AlphaDetailInfo() {
               </Typography>
             </CardDarkGrey>
           </AppGrid>
-          {alpha?.pnlPath &&
+          {myProfile?.id == alpha?.creatorId &&
+            alpha?.pnlPath &&
             alpha.status == AlphaStatus.PENDING &&
             ((myProfile?.email && !myProfile?.isEmailVerify) ||
               !myProfile?.email) && (
@@ -503,26 +504,28 @@ export function AlphaDetailInfo() {
                 </Alert>
               </AppGrid>
             )}
-          {alpha?.pnlPath && alpha?.status == 'PENDING' && (
-            <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
-              <Alert
-                severity='info'
-                icon={
-                  <CircularProgress
-                    sx={{
-                      width: '19px !important',
-                      height: '19px !important',
-                      marginRight: '10px',
-                    }}
-                  />
-                }
-              >
-                {t('review_performance_wait_approve')}
-              </Alert>
-            </AppGrid>
-          )}
+          {myProfile?.id == alpha?.creatorId &&
+            alpha?.pnlPath &&
+            alpha?.status == 'PENDING' && (
+              <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
+                <Alert
+                  severity='info'
+                  icon={
+                    <CircularProgress
+                      sx={{
+                        width: '19px !important',
+                        height: '19px !important',
+                        marginRight: '10px',
+                      }}
+                    />
+                  }
+                >
+                  {t('review_performance_wait_approve')}
+                </Alert>
+              </AppGrid>
+            )}
 
-          {!alpha?.tokenId && (
+          {myProfile?.id == alpha?.creatorId && !alpha?.tokenId && (
             <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>
               <Alert severity='warning' sx={{ padding: '3px 16px' }}>
                 {!alpha?.price

@@ -1,10 +1,8 @@
 'use client';
 
 import { UserAvatarAddress } from '@/common/user/UserAvatarAddress';
-import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDirectionMonthLabel';
 import { EmailNotificationsAlphaBot } from '@/components/EmailNotificationsAlphaBot';
 import { AppGrid } from '@/components/Grid';
-import { NavigationLink } from '@/components/NavigationLink';
 import { ChangeAvatarComponent } from '@/components/avatar/ChangeAvatarComponent';
 import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import { ChipBotApproveStatus, ChipBotStatus } from '@/components/chip/AppChip';
@@ -14,7 +12,6 @@ import { BadgeCameraSvg } from '@/components/svgs/BadgeCamera';
 import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';
 import { BiggerRedHeartBorder } from '@/components/svgs/BiggerRedHeartBorder';
 import { ServerSideContext } from '@/context/ServerSideContext';
-import { botStatisticData } from '@/data/bot-detail-data';
 import { AvatarType } from '@/dto/avatar';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { BotStatus } from '@/dto/bot-dto/bot.enum';
@@ -361,7 +358,8 @@ export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
               </Typography>
             </CardDarkGrey>
           </AppGrid>
-          {bot?.pnlPath &&
+          {myProfile?.id == bot?.creatorId &&
+            bot?.pnlPath &&
             ((myProfile?.email && !myProfile?.isEmailVerify) ||
               !myProfile?.email) && (
               <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>

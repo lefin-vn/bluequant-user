@@ -1,7 +1,8 @@
 'use client';
-import { styled } from '@mui/material';
+import { Box, styled } from '@mui/material';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
+import { useTranslations } from 'next-intl';
 
 const TitleTermPolicy = styled('h1')(({ theme }) => ({
   textAlign: 'center',
@@ -12,60 +13,144 @@ const TitleTermPolicy = styled('h1')(({ theme }) => ({
     marginTop: 80,
   },
 }));
-const Box1 = styled('div')(({ theme }) => ({
+
+const Container = styled('div')(({ theme }) => ({
   margin: 'auto',
   maxWidth: 771,
   width: '100%',
   padding: '0 16px',
   marginBottom: 120,
-  // '& br': {
-  //    lineHeight: '20px',
-  //   marginBottom: '100px',
-  // },
 }));
 
+const H2Styled = styled('h2')({
+  marginBottom: '0',
+  marginTop: '0',
+});
+
+const UlStyled = styled('ul')({
+  marginTop: '8px',
+  marginBottom: '8px',
+});
+
 export const TermPolicyComponent = () => {
-  //   const t = useTranslations('TermPolicy_Component');
-  //   const isSmDOwn = useMediaQuery((theme: Theme) =>
-  //     theme.breakpoints.down('sm')
-  //   );
+  const t = useTranslations('index');
+
   return (
     <DefaultLayout background={'#FFFFFF'}>
       <BreadCrumbsNav />
-      <TitleTermPolicy>Term & Policy</TitleTermPolicy>
-      <Box1>
+      <TitleTermPolicy>{t('title_term_policy')}</TitleTermPolicy>
+      <Container>
         <p>
-          K’Sante wipes his forehead, his bloodied fingers catching sweat and
-          dirt. He stands with his back hunched, and wounds fresh, but still
-          towers over the tensome attackers surrounding him. Beside them, fallen
-          bodies lie baking in the Shuriman heat—all crazed followers of the
-          Ascended who’ve been seeking K’Sante’s death.
-          <br />
-          <br />
-          The remaining zealots raise their swords. K’Sante sees glints of light
-          on their blades. He knows the sun is watching overhead, its gaze
-          awaiting his next move. He entertains the thought of dying here and
-          spits on the ground. It was a simple ambush. He hadn’t become the
-          Pride of Nazumah just to perish in the very savanna where his
-          ancestors had overcome even grander foes. These were raiders at
-          best—lost in some deranged sorcerer’s delusions of conquest.
-          <br />
-          <br />
-          The zealots holler and charge, shrublands echoing the rumble of their
-          feet. K’Sante watches their movements. There’s no strategy here—only
-          bloodlust. He grits his teeth, and, despite his battered legs, a
-          bruised chest, and the taste of his own blood in his mouth, braces
-          himself. <br />
-          <br />
-          Metal clashes against metal. K’Sante’s ntofos block a lethal slash. He
-          growls as he pushes against the zealot’s blade, the weight of his own
-          weapons working in his favor. K’Sante had constructed them with that
-          in mind, their hefty rectangular structure built from cobra-lion
-          armor—one of the strongest materials in all of Shurima.
-          <br />
-          <br />A zealot sneaks in with a sword and slices K’Sante’s cheek.
+          <H2Styled>{t('term_policy_introduction')}</H2Styled>
+          <p style={{ marginBottom: '8px', marginTop: '8px' }}>
+            {t('term_policy_content_introduction')}
+          </p>
+
+          <H2Styled>{t('term_policy_definitions')}</H2Styled>
+          <UlStyled
+            dangerouslySetInnerHTML={{
+              __html: t.raw('term_policy_content_definitions'),
+            }}
+          />
+
+          <H2Styled>{t('term_policy_account_registration')}</H2Styled>
+          <UlStyled
+            dangerouslySetInnerHTML={{
+              __html: t.raw('term_policy_content_account_registration'),
+            }}
+          />
+          <H2Styled>{t('term_policy_services')}</H2Styled>
+          <H2Styled>{t('term_policy_trading_automation')}</H2Styled>
+          <UlStyled
+            dangerouslySetInnerHTML={{
+              __html: t.raw('term_policy_content_trading_automation'),
+            }}
+          />
+
+          <H2Styled>{t('term_policy_alpha_marketplace')}</H2Styled>
+          <UlStyled
+            dangerouslySetInnerHTML={{
+              __html: t.raw('term_policy_content_alpha_marketplace'),
+            }}
+          />
+
+          <H2Styled>{t('term_policy_fees')}</H2Styled>
+          <UlStyled
+            dangerouslySetInnerHTML={{
+              __html: t.raw('term_policy_content_fees'),
+            }}
+          />
+
+          <H2Styled>{t('term_policy_payment_withdrawal')}</H2Styled>
+          <UlStyled
+            dangerouslySetInnerHTML={{
+              __html: t.raw('term_policy_content_payment_withdrawal'),
+            }}
+          />
+
+          <H2Styled>{t('term_policy_user_responsibilities')}</H2Styled>
+          <UlStyled
+            dangerouslySetInnerHTML={{
+              __html: t.raw('term_policy_content_user_responsibilities'),
+            }}
+          />
+
+          <H2Styled>{t('term_policy_intellectual_property')}</H2Styled>
+          <UlStyled
+            dangerouslySetInnerHTML={{
+              __html: t.raw('term_policy_content_intellectual_property'),
+            }}
+          />
+
+          <H2Styled>{t('term_policy_security_privacy')}</H2Styled>
+          <UlStyled
+            dangerouslySetInnerHTML={{
+              __html: t.raw('term_policy_content_security_privacy'),
+            }}
+          />
+
+          <H2Styled>{t('term_policy_disclaimer_risk_acknowledgment')}</H2Styled>
+          <UlStyled
+            dangerouslySetInnerHTML={{
+              __html: t.raw(
+                'term_policy_content_disclaimer_risk_acknowledgment'
+              ),
+            }}
+          />
+
+          <H2Styled>{t('term_policy_termination_suspension')}</H2Styled>
+          <UlStyled
+            dangerouslySetInnerHTML={{
+              __html: t.raw('term_policy_content_termination_suspension'),
+            }}
+          />
+
+          <H2Styled>{t('term_policy_amendments_to_terms')}</H2Styled>
+          <UlStyled
+            dangerouslySetInnerHTML={{
+              __html: t.raw('term_policy_content_amendments_to_terms'),
+            }}
+          />
+
+          <H2Styled>
+            {t('term_policy_governing_law_dispute_resolution')}
+          </H2Styled>
+          <UlStyled
+            dangerouslySetInnerHTML={{
+              __html: t.raw(
+                'term_policy_content_governing_law_and_dispute_resolution'
+              ),
+            }}
+          />
+
+          <H2Styled>{t('term_policy_contact_information')}</H2Styled>
+          <Box
+            dangerouslySetInnerHTML={{
+              __html: t.raw('term_policy_content_contact_information'),
+            }}
+          />
         </p>
-      </Box1>
+      </Container>
     </DefaultLayout>
   );
 };
