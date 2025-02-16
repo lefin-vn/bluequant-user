@@ -23,12 +23,13 @@ const TitleFaq = styled('h2')(({ theme }) => ({
   borderRadius: 4,
   fontSize: 48,
   lineHeight: `48px`,
+  textAlign: 'center',
   letterSpacing: `-2px`,
-  margin: `120px 0 40px 0`,
+  margin: `120px 0 100px 0`,
   [theme.breakpoints.down('sm')]: {
     fontSize: 24,
     lineHeight: `36px`,
-    margin: `40px 0 40px 0`,
+    margin: `40px 0 10px 0`,
   } as SxProps,
 }));
 
@@ -66,11 +67,10 @@ export function FaqComponent() {
         <BreadCrumbsNav />
         <MainContainer maxWidth='xl'>
           <ChildPaddingContainer>
-            <TitleMainLeft>
-              <TitleFaq>
-                {t('FAQ')} -
-                <br /> {t('what_you_need_to_know')}
-              </TitleFaq>
+            <TitleFaq>
+              {t('FAQ')} - {t('what_you_need_to_know')}
+            </TitleFaq>
+            {/* <TitleMainLeft>
               <SearchInputWrap>
                 <InputSearch>
                   <SearchIconWrapper>
@@ -82,12 +82,12 @@ export function FaqComponent() {
                   />
                 </InputSearch>
               </SearchInputWrap>
-            </TitleMainLeft>
+            </TitleMainLeft> */}
             <Stack
               direction={{ sm: 'row', xs: 'column-reverse' }}
               justifyContent={{ sm: 'space-between' }}
             >
-              <FaqContentLeft />
+              {/* <FaqContentLeft /> */}
               <FaqContentRight />
             </Stack>
           </ChildPaddingContainer>

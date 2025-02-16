@@ -5,7 +5,7 @@ import { SxProps, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
 
 const ContentRight = styled('div')(({ theme }) => ({
-  width: 551,
+  width: '100%',
   fontSize: 14,
   marginTop: -49,
   marginBottom: 120,

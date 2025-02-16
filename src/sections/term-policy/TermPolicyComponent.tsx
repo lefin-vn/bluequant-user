@@ -27,6 +27,11 @@ const H2Styled = styled('h2')({
   marginTop: '0',
 });
 
+const H3Styled = styled('h3')({
+  marginBottom: '0',
+  marginTop: '0',
+});
+
 const UlStyled = styled('ul')({
   marginTop: '8px',
   marginBottom: '8px',
@@ -60,21 +65,21 @@ export const TermPolicyComponent = () => {
             }}
           />
           <H2Styled>{t('term_policy_services')}</H2Styled>
-          <H2Styled>{t('term_policy_trading_automation')}</H2Styled>
+          <H3Styled>{t('term_policy_trading_automation')}</H3Styled>
           <UlStyled
             dangerouslySetInnerHTML={{
               __html: t.raw('term_policy_content_trading_automation'),
             }}
           />
 
-          <H2Styled>{t('term_policy_alpha_marketplace')}</H2Styled>
+          <H3Styled>{t('term_policy_alpha_marketplace')}</H3Styled>
           <UlStyled
             dangerouslySetInnerHTML={{
               __html: t.raw('term_policy_content_alpha_marketplace'),
             }}
           />
 
-          <H2Styled>{t('term_policy_fees')}</H2Styled>
+          <H3Styled>{t('term_policy_fees')}</H3Styled>
           <UlStyled
             dangerouslySetInnerHTML={{
               __html: t.raw('term_policy_content_fees'),
