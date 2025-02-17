@@ -28,8 +28,8 @@ const H2Styled = styled('h2')({
 });
 
 const H3Styled = styled('h3')({
-  marginBottom: '0',
-  marginTop: '0',
+  marginBottom: '8px',
+  marginTop: '8px',
 });
 
 const UlStyled = styled('ul')({
