@@ -1,16 +1,20 @@
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { ListItemContent, ManualImage, ManualList } from './Manual.style';
+import {
+  ListItemContent,
+  ManualImage,
+  ManualList,
+  TitleDocument,
+  TitleSection,
+} from './Manual.style';
 
 export const ManualAlphaBuySell = () => {
   const t = useTranslations('index');
   return (
     <Box>
-      <Typography variant='h5'>{t('buy_sell_alpha')}</Typography>
+      <TitleDocument variant='h4'>{t('document')}</TitleDocument>
       <Box mt={2}>
-        <Typography
-          variant={'body' as any}
-        >{`1. ${t('sell_alpha')}`}</Typography>
+        <TitleSection>{`1. ${t('sell_alpha')}`}</TitleSection>
         <ManualList>
           <li>
             <ListItemContent flexDirection={'column'} gap={2}>

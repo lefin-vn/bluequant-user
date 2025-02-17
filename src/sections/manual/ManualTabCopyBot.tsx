@@ -1,14 +1,20 @@
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { ListItemContent, ManualImage, ManualList } from './Manual.style';
+import {
+  ListItemContent,
+  ManualImage,
+  ManualList,
+  TitleDocument,
+  TitleSection,
+} from './Manual.style';
 
 export const ManualCopyBot = () => {
   const t = useTranslations('index');
   return (
     <Box>
-      <Typography variant='h5'>{t('copy_bot')}</Typography>
+      <TitleDocument variant='h4'>{t('document')}</TitleDocument>
       <Box mt={2}>
-        <Typography variant={'body' as any}>{`1. ${t('copy_bot')}`}</Typography>
+        <TitleSection>{`1. ${t('copy_bot')}`}</TitleSection>
         <ManualList>
           <li>
             <ListItemContent flexDirection={'column'} gap={2}>
@@ -114,9 +120,7 @@ export const ManualCopyBot = () => {
         </ManualList>
       </Box>
       <Box mt={2}>
-        <Typography
-          variant={'body' as any}
-        >{`2. ${t('bot_usage_fee')}`}</Typography>
+        <TitleSection>{`2. ${t('bot_usage_fee')}`}</TitleSection>
         <ManualList>
           <li>
             <Typography variant={'body1Medium' as any}>

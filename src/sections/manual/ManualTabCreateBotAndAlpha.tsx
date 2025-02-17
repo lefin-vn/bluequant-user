@@ -1,16 +1,20 @@
 import { Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { ListItemContent, ManualImage, ManualList } from './Manual.style';
+import {
+  ListItemContent,
+  ManualImage,
+  ManualList,
+  TitleDocument,
+  TitleSection,
+} from './Manual.style';
 
 export const ManualCreateBotAndAlpha = () => {
   const t = useTranslations('index');
   return (
     <Box>
-      <Typography variant='h5'>{t('manual_create_new_alpha')}</Typography>
+      <TitleDocument variant='h4'>{t('document')}</TitleDocument>
       <Box mt={2}>
-        <Typography
-          variant={'body' as any}
-        >{`1. ${t('create_trading_bot_title')}`}</Typography>
+        <TitleSection>{`1. ${t('create_trading_bot_title')}`}</TitleSection>
         <ManualList>
           <li>
             <ListItemContent flexDirection={'column'} gap={2}>
@@ -75,9 +79,7 @@ export const ManualCreateBotAndAlpha = () => {
         </ManualList>
       </Box>
       <Box mt={2}>
-        <Typography
-          variant={'body' as any}
-        >{`2. ${t('create_new_alpha')}`}</Typography>
+        <TitleSection>{`2. ${t('create_new_alpha')}`}</TitleSection>
         <ManualList>
           <li>
             <ListItemContent flexDirection={'column'} gap={2}>
@@ -130,7 +132,7 @@ export const ManualCreateBotAndAlpha = () => {
           </li>
         </ManualList>
         <Box>
-          <Typography variant={'h5' as any}>{t('note')}</Typography>
+          <TitleSection>{t('note')}</TitleSection>
 
           <ManualList>
             <li>

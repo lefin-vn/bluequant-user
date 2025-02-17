@@ -13,7 +13,14 @@ import { ManualCreateBotAndAlpha } from './ManualTabCreateBotAndAlpha';
 import { ManualCopyBot } from './ManualTabCopyBot';
 import { ManualAlphaBuySell } from './ManualTabAlphaBuySell';
 import { TextTitleListPage } from '../alpha-list/AlphaMarketplacesComponent';
+import styled from '@emotion/styled';
 
+const TabPanelApp = styled(TabPanel)(({ theme }) => ({
+  '& .MuiBox-root': {
+    paddingTop: 0,
+    paddingLeft: 20,
+  },
+}));
 export const ManualComponent = () => {
   const [value, setValue] = React.useState(0);
 
@@ -47,9 +54,14 @@ export const ManualComponent = () => {
               sx={{
                 borderRight: 1,
                 borderColor: 'divider',
-                minWidth: '280px',
+                minWidth: '265px',
                 '& .MuiButtonBase-root': {
                   alignItems: 'start',
+                  textTransform: 'none',
+                  fontWeight: '600',
+                  fontSize: '16px',
+                  padding: '8px 12px',
+                  minHeight: 'unset',
                 },
               }}
             >
@@ -58,18 +70,18 @@ export const ManualComponent = () => {
               <Tab label={t('copy_bot')} {...a11yProps(2)} />
               <Tab label={t('buy_sell_alpha')} {...a11yProps(3)} />
             </Tabs>
-            <TabPanel value={value} index={0}>
+            <TabPanelApp value={value} index={0}>
               <ManualSignUp />
-            </TabPanel>
-            <TabPanel value={value} index={1}>
+            </TabPanelApp>
+            <TabPanelApp value={value} index={1}>
               <ManualCreateBotAndAlpha />
-            </TabPanel>
-            <TabPanel value={value} index={2}>
+            </TabPanelApp>
+            <TabPanelApp value={value} index={2}>
               <ManualCopyBot />
-            </TabPanel>
-            <TabPanel value={value} index={3}>
+            </TabPanelApp>
+            <TabPanelApp value={value} index={3}>
               <ManualAlphaBuySell />
-            </TabPanel>
+            </TabPanelApp>
           </Box>
         </ChildPaddingContainer>
       </AppContainer>

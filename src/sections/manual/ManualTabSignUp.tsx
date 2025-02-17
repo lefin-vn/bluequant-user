@@ -1,17 +1,20 @@
-import { Box, Stack, Typography } from '@mui/material';
+import { Box, Typography, Grid } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { ListItemContent, ManualImage, ManualList } from './Manual.style';
+import {
+  ListItemContent,
+  ManualImage,
+  ManualList,
+  TitleDocument,
+  TitleSection,
+} from './Manual.style';
 
 export const ManualSignUp = () => {
   const t = useTranslations('index');
   return (
     <Box>
-      <Typography variant='h5'>{t('sign_up_for_an_account')}</Typography>
+      <TitleDocument variant='h4'>{t('document')}</TitleDocument>
       <Box mt={2}>
-        <Typography
-          variant={'body' as any}
-          component={'p'}
-        >{`1 ${t('sign_up_for_an_account')}`}</Typography>
+        <TitleSection>{`1. ${t('sign_up_for_an_account')}`}</TitleSection>
         <ManualList>
           <li>
             <ListItemContent>
@@ -24,7 +27,6 @@ export const ManualSignUp = () => {
                   ),
                 })}
               </Typography>
-
               <ManualImage
                 width='100%'
                 src='/images/manual/connect-wallet.png'
@@ -37,7 +39,6 @@ export const ManualSignUp = () => {
               <Typography variant={'body1Medium' as any} component={'p'}>
                 {t('selects_the_wallet')}
               </Typography>
-
               <ManualImage
                 width='50%'
                 src='/images/manual/connect-metamask.png'
@@ -50,16 +51,14 @@ export const ManualSignUp = () => {
               <Typography variant={'body1Medium' as any} component={'p'}>
                 {t('allows_login')}
               </Typography>
-
               <ManualImage width='35%' src='/images/manual/allow-login.png' />
             </ListItemContent>
           </li>
         </ManualList>
       </Box>
+
       <Box mt={2}>
-        <Typography
-          variant={'body' as any}
-        >{`2. ${t('update_information')}`}</Typography>
+        <TitleSection>{`2. ${t('update_information')}`}</TitleSection>
         <ManualList>
           <li>
             <ListItemContent>
@@ -72,7 +71,6 @@ export const ManualSignUp = () => {
                   ),
                 })}
               </Typography>
-
               <ManualImage
                 width='35%'
                 src='/images/manual/update-information.png'
