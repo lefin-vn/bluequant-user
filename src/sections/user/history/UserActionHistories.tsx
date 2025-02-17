@@ -29,10 +29,13 @@ import { useTranslations } from 'next-intl';
 import React from 'react';
 import { TitleTableCell } from '../styles/user-investment-table-style';
 import { StickyTableCell } from '@/components/table/StickyTableCell';
+import { UserDto } from '@/dto/user-dto/user-dto';
 
-export function UserActionHistories() {
+export function UserActionHistories({ userInfo }: { userInfo?: UserDto }) {
   const { histories, isLoading, handleChangePage } =
-    useFetchUserTransactionHistories({});
+    useFetchUserTransactionHistories({
+      userId: userInfo?.id,
+    });
 
   const t = useTranslations('index');
   const theme = useTheme();

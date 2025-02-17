@@ -28,7 +28,7 @@ const HistoryContainer = styled(Box)(({ theme }) => ({
   } as SxProps,
 }));
 
-export const HistoryComponent = () => {
+export const HistoryComponent = ({ userInfo }: { userInfo?: UserDto }) => {
   const t = useTranslations('index');
   const route = useIntlRouter();
   const searchParams = useSearchParams();
@@ -59,8 +59,12 @@ export const HistoryComponent = () => {
       </UserSubTabContainer>
       <MainUserContentTab>
         <HistoryContainer maxWidth='xl'>
-          {exchangeTab === HistoryTab.USER && <UserActionHistories />}
-          {exchangeTab === HistoryTab.BOT && <BotHistoryOrderTrade />}
+          {exchangeTab === HistoryTab.USER && (
+            <UserActionHistories userInfo={userInfo} />
+          )}
+          {exchangeTab === HistoryTab.BOT && (
+            <BotHistoryOrderTrade userInfo={userInfo} />
+          )}
           {exchangeTab === HistoryTab.ALPHA && (
             <>
               <CardWhiteShadow mt={1} sx={{ paddingY: 3 }}>

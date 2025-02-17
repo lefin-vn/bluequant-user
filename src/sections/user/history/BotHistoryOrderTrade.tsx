@@ -43,12 +43,12 @@ import { TableHeadTopAuthor } from '@/components/table/TopAuthorTable';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { ClearBtn } from '@/components/form/FormSearchAlpha';
 import { FilterSvg } from '@/components/svgs/Filter';
+import { UserDto } from '@/dto/user-dto/user-dto';
 
-export function BotHistoryOrderTrade() {
-  const { myProfile } = useAppSelector(getUserSlice);
+export function BotHistoryOrderTrade({ userInfo }: { userInfo?: UserDto }) {
   const { histories, isLoading, handleChangePage, handleFilter, paramsState } =
     useFetchBotOrderTrade({
-      userId: myProfile?.id,
+      userId: userInfo?.id,
     });
   const handleSearch = async (data) => {
     try {
