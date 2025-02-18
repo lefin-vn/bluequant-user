@@ -1,12 +1,14 @@
 'use client';
-import { Box, styled } from '@mui/material';
+import { Box, styled, Typography } from '@mui/material';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { useTranslations } from 'next-intl';
 
-const TitleTermPolicy = styled('h1')(({ theme }) => ({
+const TitleTermPolicy = styled(Typography)(({ theme }) => ({
   textAlign: 'center',
-  marginTop: 120,
+  marginTop: 60,
+  ...(theme as any).typography.h3,
+  color: (theme as any).palette.primary.main,
   [theme.breakpoints.down('sm')]: {
     fontSize: 24,
     textAlign: 'center',
@@ -16,25 +18,31 @@ const TitleTermPolicy = styled('h1')(({ theme }) => ({
 
 const Container = styled('div')(({ theme }) => ({
   margin: 'auto',
-  maxWidth: 771,
+  maxWidth: 800,
   width: '100%',
   padding: '0 16px',
   marginBottom: 120,
+  marginTop: 40,
 }));
 
 const H2Styled = styled('h2')({
+  fontSize: '18px',
   marginBottom: '0',
   marginTop: '0',
 });
 
 const H3Styled = styled('h3')({
+  fontSize: '16px',
   marginBottom: '8px',
   marginTop: '8px',
 });
 
 const UlStyled = styled('ul')({
-  marginTop: '8px',
-  marginBottom: '8px',
+  marginTop: 8,
+  marginBottom: 24,
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 8,
 });
 
 export const TermPolicyComponent = () => {
@@ -47,7 +55,7 @@ export const TermPolicyComponent = () => {
       <Container>
         <p>
           <H2Styled>{t('term_policy_introduction')}</H2Styled>
-          <p style={{ marginBottom: '8px', marginTop: '8px' }}>
+          <p style={{ marginBottom: '24px', marginTop: '8px' }}>
             {t('term_policy_content_introduction')}
           </p>
 
