@@ -82,14 +82,18 @@ export function ProfileStatisticShare() {
             </AppGrid>
             <AppGrid xs={6} textAlign='end'>
               <CustomTooltip
-                title={`${FormatUtil.formatCurrency(statistic?.alphaGeneratedFee, 0)} USDT`}
+                title={`${FormatUtil.formatFeeCurrency(statistic?.alphaGeneratedFee)} USDT`}
               >
                 <Typography
                   sx={{ textAlign: 'end', fontWeight: 600, cursor: 'pointer' }}
                   className='ellipsis'
                 >
                   <AmountChangeDisplay
-                    amount={statistic?.alphaGeneratedFee as number}
+                    amount={
+                      FormatUtil.formatFeeCurrency(
+                        statistic?.alphaGeneratedFee
+                      ) as number
+                    }
                     variant='h7'
                   />
                 </Typography>

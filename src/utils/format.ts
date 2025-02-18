@@ -81,4 +81,13 @@ export class FormatUtil {
     }
     return value.toString() + ' $';
   };
+
+  static formatFeeCurrency = (value, defaultValue: any = 0, fixed = 2) => {
+    if (value === undefined || value === null) return defaultValue;
+
+    const num = new BigNumber(value);
+    if (num.isNaN() || num.isLessThan(0)) return defaultValue;
+
+    return num.toFormat(num.abs().isLessThan(1) ? 5 : fixed);
+  };
 }

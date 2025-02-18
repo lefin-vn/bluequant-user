@@ -101,7 +101,9 @@ export const UserComponent = ({
           {tab === IUserPageTab.FAVORITE && (
             <UserFavorite isMyProfile={isMyProfile} userInfo={userInfo} />
           )}
-          {tab === IUserPageTab.HISTORY && <HistoryComponent />}
+          {tab === IUserPageTab.HISTORY && (
+            <HistoryComponent userInfo={userInfo} />
+          )}
           {tab === IUserPageTab.BILLING && <BillingComponent />}
         </UserContent>
       </DefaultLayout>

@@ -1,16 +1,19 @@
 import { AlphaSort } from '@/dto/alpha-dto/alpha.enum';
 import { SearchApiKeyDto } from '@/dto/api-key/search-api-key.dto';
 import { PageDto, QueryListDto, Sort } from '@/dto/common.dto';
+import { SearchUserTransactionDto } from '@/dto/user-dto/user-transaction.dto';
 import { botTransactionAuthRequest } from '@/request/bot-transaction.request';
 import { userAuthRequest } from '@/request/user.request';
 import { FilterUtils } from '@/utils/filter';
 import { useEffect, useState } from 'react';
 
 export function useFetchUserTransactionHistories(
-  params: QueryListDto,
+  params: SearchUserTransactionDto,
   isFirstGetData: boolean = true
 ) {
-  const [paramsState, setParamsState] = useState<QueryListDto>(params || {});
+  const [paramsState, setParamsState] = useState<SearchUserTransactionDto>(
+    params || {}
+  );
   const [isLoading, setIsLoading] = useState(false);
   const [histories, setHistories] = useState<PageDto<any> | any>({});
   const paramsDefault: QueryListDto = {
@@ -21,10 +24,10 @@ export function useFetchUserTransactionHistories(
   };
 
   useEffect(() => {
-    isFirstGetData && fetchApiKeyList(paramsDefault, true);
+    isFirstGetData && fetchUserTransaction(paramsDefault, true);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const fetchApiKeyList = async (
+  const fetchUserTransaction = async (
     params: SearchApiKeyDto,
     filterReset = false
   ) => {
@@ -49,14 +52,14 @@ export function useFetchUserTransactionHistories(
   };
 
   const handleFilter = (data: SearchApiKeyDto) => {
-    fetchApiKeyList({
+    fetchUserTransaction({
       ...data,
       page: 0,
     });
   };
 
   const handleResetFilter = () => {
-    fetchApiKeyList(
+    fetchUserTransaction(
       {
         ...paramsDefault,
         orderBy: paramsState?.orderBy,
@@ -66,7 +69,7 @@ export function useFetchUserTransactionHistories(
   };
 
   const handleChangeSort = (orderBy: AlphaSort) => {
-    fetchApiKeyList({
+    fetchUserTransaction({
       orderBy,
       sortBy: Sort.DESC,
       page: 0,
@@ -74,7 +77,7 @@ export function useFetchUserTransactionHistories(
   };
 
   const handleChangePage = (page: number) => {
-    fetchApiKeyList({
+    fetchUserTransaction({
       ...paramsState,
       page: page - 1,
     });
