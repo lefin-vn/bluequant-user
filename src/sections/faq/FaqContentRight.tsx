@@ -7,7 +7,6 @@ import { useTranslations } from 'next-intl';
 const ContentRight = styled('div')(({ theme }) => ({
   width: '100%',
   fontSize: 14,
-  marginTop: -49,
   marginBottom: 120,
   [theme.breakpoints.down('sm')]: {
     marginTop: 40,

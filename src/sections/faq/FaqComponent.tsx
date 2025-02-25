@@ -45,6 +45,7 @@ export function FaqComponent() {
             <Stack
               direction={{ sm: 'row', xs: 'column-reverse' }}
               justifyContent={{ sm: 'space-between' }}
+              sx={{ marginTop: '40px' }}
             >
               {/* <FaqContentLeft /> */}
               <FaqContentRight />

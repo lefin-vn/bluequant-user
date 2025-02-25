@@ -6,8 +6,8 @@ import { useTranslations } from 'next-intl';
 import { DefaultLayout } from '../layout/DefaultLayout';
 
 const Container = styled('div')(({ theme }) => ({
+  maxWidth: '1110px',
   margin: 'auto',
-  maxWidth: 800,
   width: '100%',
   padding: '0 16px',
   marginBottom: 120,
