@@ -1,4 +1,4 @@
-import { Box, Typography } from '@mui/material';
+import { Alert, Box, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import {
   ListItemContent,
@@ -132,20 +132,32 @@ export const ManualCreateBotAndAlpha = () => {
           </li>
         </ManualList>
         <Box>
-          <TitleSection>{t('note')}</TitleSection>
+          <Alert
+            severity='info'
+            icon={false}
+            variant='filled'
+            sx={{
+              marginY: 1,
+              borderRadius: '8px',
+              '& .MuiAlert-icon': { alignItems: 'center' },
+              '& .MuiAlert-message': { width: '100%' },
+            }}
+          >
+            <TitleSection>{t('note')}:</TitleSection>
 
-          <ManualList>
-            <li>
-              <Typography variant={'body1Medium' as any} fontWeight={600}>
-                {t('note_submit_alpha_first')}
-              </Typography>
-            </li>
-            <li>
-              <Typography variant={'body1Medium' as any} fontWeight={600}>
-                {t('note_submit_alpha_second')}
-              </Typography>
-            </li>
-          </ManualList>
+            <ManualList>
+              <li>
+                <Typography variant={'body1Medium' as any} fontWeight={600}>
+                  {t('note_submit_alpha_first')}
+                </Typography>
+              </li>
+              <li>
+                <Typography variant={'body1Medium' as any} fontWeight={600}>
+                  {t('note_submit_alpha_second')}
+                </Typography>
+              </li>
+            </ManualList>
+          </Alert>
         </Box>
       </Box>
     </Box>

@@ -1,10 +1,9 @@
 'use client';
 
+import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
 import { UserAvatarAddress } from '@/common/user/UserAvatarAddress';
-import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDirectionMonthLabel';
 import { EmailNotificationsAlphaBot } from '@/components/EmailNotificationsAlphaBot';
 import { AppGrid } from '@/components/Grid';
-import { NavigationLink } from '@/components/NavigationLink';
 import { ChangeAvatarComponent } from '@/components/avatar/ChangeAvatarComponent';
 import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import { ChipBotApproveStatus, ChipBotStatus } from '@/components/chip/AppChip';
@@ -14,7 +13,6 @@ import { BadgeCameraSvg } from '@/components/svgs/BadgeCamera';
 import { BiggerHeartBorderSvg } from '@/components/svgs/BiggerHeartBorder';
 import { BiggerRedHeartBorder } from '@/components/svgs/BiggerRedHeartBorder';
 import { ServerSideContext } from '@/context/ServerSideContext';
-import { botStatisticData } from '@/data/bot-detail-data';
 import { AvatarType } from '@/dto/avatar';
 import { BotDto } from '@/dto/bot-dto/bot-dto';
 import { BotStatus } from '@/dto/bot-dto/bot.enum';
@@ -319,11 +317,6 @@ export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
                 <Typography variant={'title1Semi' as any}>
                   {FormatUtil.formatCurrency(bot?.botStatistic?.aum, 0)} USDT
                 </Typography>
-                {/* {botStatisticData?.aumOneMonth && (
-                  <ValueDirectionMonthLabelShare
-                    percentage={bot?.botStatistic?.aumOneMonth as number}
-                  />
-                )} */}
               </Stack>
             </AppGrid>
             <AppGrid xs={6} sm={3.5}>
@@ -332,13 +325,11 @@ export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
                   {t('returns_since_dob')}
                 </Typography>
                 <Typography variant={'title1Semi' as any}>
-                  {`${FormatUtil.formatPercentage(bot?.botStatistic?.rSinceDOB)} %`}
-                </Typography>
-                {/* {bot?.botStatistic?.rOneMonth && (
-                  <ValueDirectionMonthLabelShare
-                    percentage={bot?.botStatistic?.rOneMonth}
+                  <PercentageChangeDisplay
+                    percentage={bot?.botStatistic?.rSinceDOB as number}
+                    variant='h7'
                   />
-                )} */}
+                </Typography>
               </Stack>
             </AppGrid>
             <Hidden smDown>
@@ -361,7 +352,8 @@ export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
               </Typography>
             </CardDarkGrey>
           </AppGrid>
-          {bot?.pnlPath &&
+          {myProfile?.id == bot?.creatorId &&
+            bot?.pnlPath &&
             ((myProfile?.email && !myProfile?.isEmailVerify) ||
               !myProfile?.email) && (
               <AppGrid xs={12} sx={{ pl: 0, pr: 0 }}>

@@ -2,7 +2,7 @@ import { Stack, styled, Typography } from '@mui/material';
 
 export const ManualList = styled('ul')(({ theme }) => ({
   display: 'flex',
-  gap: 24,
+  gap: 8,
   flexDirection: 'column',
 }));
 
@@ -15,6 +15,7 @@ export const ManualImage = styled('img')(({ theme }) => ({
   alignSelf: 'center',
   maxWidth: '100%',
   height: 'auto',
+  marginBottom: 12,
 }));
 
 export const TitleDocument = styled(Typography)(({ theme }) => ({

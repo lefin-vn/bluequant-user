@@ -27,7 +27,7 @@ export function AppCollapse({
   disableUnderline,
 }: {
   children: string;
-  text?: string;
+  text?: any;
   disableUnderline?: boolean;
 }) {
   const { open, handleToggle } = useVisible();
@@ -56,7 +56,10 @@ export function AppCollapse({
         <Box onClick={handleToggle}>{open ? <RemoveIcon /> : <AddIcon />}</Box>
       </Stack>
       <Collapse in={open}>
-        <Typography>{text || defaultText}</Typography>
+        <Typography
+          component='div'
+          dangerouslySetInnerHTML={{ __html: text || defaultText }}
+        />
       </Collapse>
     </Fragment>
   );

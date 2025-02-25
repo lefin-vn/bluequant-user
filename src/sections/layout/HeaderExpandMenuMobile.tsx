@@ -38,6 +38,7 @@ import { IThemeCustom } from '../theme/theme';
 import { UserAvatar } from '../user/styles/user-component-style';
 import { GenerateUtil } from '@/utils/generate';
 import { getUserSlice } from '@/redux/slices/user-slice';
+import { usePathname } from 'next/navigation';
 
 const BoxFour = styled('div')(({ theme }) => ({
   borderRadius: 16,
@@ -62,12 +63,7 @@ const Bnb = styled('span')(({ theme }) => ({
   fontSize: 14,
 }));
 const Number = styled('span')(({ theme }) => ({}));
-const Image2 = styled('img')(({ theme }) => ({
-  width: 40,
-  height: 40,
-  marginTop: 24,
-  marginLeft: 12,
-}));
+
 const ExpandMenuMobile = styled(Drawer)(({ theme }) => ({
   [`& .${drawerClasses.paper}`]: {
     width: `100%`,
@@ -100,6 +96,7 @@ export function HeaderExpandMenu({ visible, onClose }) {
   const { myProfile } = useAppSelector(getUserSlice);
   const { botTemporaries } = useAppSelector(getBotSlice);
   const t = useTranslations('index');
+  const pathname = usePathname();
 
   const {
     open: isOpenCreate,
@@ -202,7 +199,9 @@ export function HeaderExpandMenu({ visible, onClose }) {
             style={{ color: 'black', textDecoration: 'none', fontSize: 25 }}
             href='/author-list'
           >
-            <b>Author</b>
+            <b className={pathname === '/author-list' ? 'active' : ''}>
+              Author
+            </b>
           </NavigationLink>
           <NavigationLink
             style={{
@@ -212,13 +211,15 @@ export function HeaderExpandMenu({ visible, onClose }) {
             }}
             href='/bot-list'
           >
-            <b>Bot</b>
+            <b className={pathname === '/bot-list' ? 'active' : ''}>Bot</b>
           </NavigationLink>
           <NavigationLink
             style={{ color: 'black', textDecoration: 'none', fontSize: 25 }}
             href='/alpha-marketplace'
           >
-            <b> Alpha</b>
+            <b className={pathname === '/alpha-marketplace' ? 'active' : ''}>
+              Alpha
+            </b>
           </NavigationLink>
         </Stack>
         <Box

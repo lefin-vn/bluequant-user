@@ -5,7 +5,6 @@ import { AppContainer } from '@/components/card/Container';
 import { AppGrid } from '@/components/Grid';
 import { AppSvgIcon } from '@/components/icon/SvgIcon';
 import { NavigationLink } from '@/components/NavigationLink';
-
 import { HeaderMenuSvg } from '@/components/svgs/HeaderMenu';
 import { MetamaskLogoSvg } from '@/components/svgs/Metamask';
 import { ProfileSvg } from '@/components/svgs/Profile';
@@ -56,6 +55,7 @@ import { IThemeCustom } from '../theme/theme';
 import { UserAvatar } from '../user/styles/user-component-style';
 import { HeaderExpandMenu } from './HeaderExpandMenuMobile';
 import { ModalLayout, setModalFullLayout } from '@/redux/slices/layout-slice';
+import { usePathname } from 'next/navigation';
 
 const NavLinkTopTypography = styled(NavigationLink)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body,
@@ -145,7 +145,7 @@ export function Header({ height }) {
   const handleClose = () => {
     setOpenDrawer(null);
   };
-
+  const pathname = usePathname();
   const t = useTranslations('index');
   const { myProfile } = useAppSelector(getUserSlice);
   const { wallet, status } = useAppSelector(getWalletSlice);
@@ -188,13 +188,24 @@ export function Header({ height }) {
                 </NavigationLink>
                 <Hidden smDown>
                   <Stack justifyContent='space-between' spacing={5}>
-                    <NavLinkTopTypography href='/author-list'>
+                    <NavLinkTopTypography
+                      href='/author-list'
+                      className={pathname === '/author-list' ? 'active' : ''}
+                    >
                       {t('author')}
                     </NavLinkTopTypography>
-                    <NavLinkTopTypography href='/alpha-marketplace'>
+                    <NavLinkTopTypography
+                      href='/alpha-marketplace'
+                      className={
+                        pathname === '/alpha-marketplace' ? 'active' : ''
+                      }
+                    >
                       {t('alpha')}
                     </NavLinkTopTypography>
-                    <NavLinkTopTypography href='/bot-list'>
+                    <NavLinkTopTypography
+                      href='/bot-list'
+                      className={pathname === '/bot-list' ? 'active' : ''}
+                    >
                       {t('bot')}
                     </NavLinkTopTypography>
                   </Stack>
