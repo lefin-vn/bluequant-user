@@ -1,9 +1,12 @@
 'use client';
 
+import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
 import { UserAddress } from '@/common/user/UserAddress';
+import { EmailNotificationsAlphaBot } from '@/components/EmailNotificationsAlphaBot';
 import { AppGrid } from '@/components/Grid';
 import { NavigationLink } from '@/components/NavigationLink';
 import { DialogChangeAlphaAvatar } from '@/components/avatar/ChangeAlphaAvatar';
+import { CustomTooltip } from '@/components/card/AlphaCard/CustomTooltip';
 import { CardDarkGrey, CardWhiteShadow } from '@/components/card/Card';
 import {
   ChipAlphaStatus,
@@ -50,12 +53,8 @@ import { Box, Stack } from '@mui/system';
 import dayjs from 'dayjs';
 import { useTranslations } from 'next-intl';
 import { useContext, useMemo } from 'react';
-import { theme } from '../theme/theme';
-import { CustomTooltip } from '@/components/card/AlphaCard/CustomTooltip';
-import { EmailNotificationsAlphaBot } from '@/components/EmailNotificationsAlphaBot';
-import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
-import { ValueDirectionMonthLabelShare } from '@/common/value-direction/ValueDirectionMonthLabel';
 import { toast } from 'react-toastify';
+import { theme } from '../theme/theme';
 
 const AlphaImage = ({ alphaDetailData, openChangeAvatar, canEdit }) => {
   return canEdit ? (
@@ -394,8 +393,6 @@ export function AlphaDetailInfo() {
                     }
                   />
                 </CustomTooltip>
-
-                {/* TO DO show is Selling status */}
               </Stack>
             </AppGrid>
           </Hidden>
@@ -414,11 +411,6 @@ export function AlphaDetailInfo() {
               <Typography variant={'title1Semi' as any}>
                 {`${FormatUtil.formatCurrency(alphaStatistic?.aum, 0)} USDT`}
               </Typography>
-              {/* {!!alphaStatistic?.aumOneMonth && (
-                <ValueDirectionMonthLabelShare
-                  percentage={alphaStatistic?.aumOneMonth}
-                />
-              )} */}
             </Stack>
           </AppGrid>
           <AppGrid xs={6} sm={3.5}>
@@ -441,12 +433,6 @@ export function AlphaDetailInfo() {
                   variant='h7'
                 />
               </Typography>
-
-              {/* {!!alphaStatistic?.rOneMonth && (
-                <ValueDirectionMonthLabelShare
-                  percentage={alphaStatistic?.rOneMonth}
-                />
-              )} */}
             </Stack>
           </AppGrid>
           <Hidden smDown>

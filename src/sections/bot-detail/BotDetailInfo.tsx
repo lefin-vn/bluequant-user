@@ -1,5 +1,6 @@
 'use client';
 
+import { PercentageChangeDisplay } from '@/common/PercentageChangeDisplay';
 import { UserAvatarAddress } from '@/common/user/UserAvatarAddress';
 import { EmailNotificationsAlphaBot } from '@/components/EmailNotificationsAlphaBot';
 import { AppGrid } from '@/components/Grid';
@@ -316,11 +317,6 @@ export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
                 <Typography variant={'title1Semi' as any}>
                   {FormatUtil.formatCurrency(bot?.botStatistic?.aum, 0)} USDT
                 </Typography>
-                {/* {botStatisticData?.aumOneMonth && (
-                  <ValueDirectionMonthLabelShare
-                    percentage={bot?.botStatistic?.aumOneMonth as number}
-                  />
-                )} */}
               </Stack>
             </AppGrid>
             <AppGrid xs={6} sm={3.5}>
@@ -329,13 +325,11 @@ export const BotDetailInfo = ({ bot }: IBotDetailInfo) => {
                   {t('returns_since_dob')}
                 </Typography>
                 <Typography variant={'title1Semi' as any}>
-                  {`${FormatUtil.formatPercentage(bot?.botStatistic?.rSinceDOB)} %`}
-                </Typography>
-                {/* {bot?.botStatistic?.rOneMonth && (
-                  <ValueDirectionMonthLabelShare
-                    percentage={bot?.botStatistic?.rOneMonth}
+                  <PercentageChangeDisplay
+                    percentage={bot?.botStatistic?.rSinceDOB as number}
+                    variant='h7'
                   />
-                )} */}
+                </Typography>
               </Stack>
             </AppGrid>
             <Hidden smDown>

@@ -228,7 +228,7 @@ export function ModalCopyBot({
               style={{ height: '6px', color: '#E45F35' }}
             ></FiberManualRecordIcon>
             <Stack spacing={0.5}>
-              <div style={{ color: '#E45F35' }}> 16%</div>
+              <div style={{ color: '#E45F35' }}> 12%</div>
               <div>{t('for_the_alpha_owner')}</div>
             </Stack>
           </Stack>
@@ -237,7 +237,7 @@ export function ModalCopyBot({
               style={{ height: '6px', color: '#E45F35' }}
             ></FiberManualRecordIcon>
             <Stack spacing={1.3}>
-              <div style={{ color: '#E45F35' }}> 2%</div>
+              <div style={{ color: '#E45F35' }}> 6%</div>
               <div>{t('for_bluequant_platform')}</div>
             </Stack>
           </Stack>

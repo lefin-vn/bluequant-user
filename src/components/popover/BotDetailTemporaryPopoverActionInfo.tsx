@@ -53,10 +53,10 @@ export function BotDetailTemporaryMoreInfoPopover(props: BoxProps) {
       <DescriptionHL>2%</DescriptionHL> for the bot owner
     </Description>,
     <Description>
-      <DescriptionHL>16%</DescriptionHL> for the alpha owner
+      <DescriptionHL>12%</DescriptionHL> for the alpha owner
     </Description>,
     <Description>
-      <DescriptionHL>2%</DescriptionHL> for the BlueQuant platform
+      <DescriptionHL>6%</DescriptionHL> for the BlueQuant platform
     </Description>,
   ];
 

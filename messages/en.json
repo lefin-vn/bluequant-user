@@ -577,6 +577,7 @@
     "term_policy_alpha_marketplace": "4.2 Alpha Marketplace",
     "term_policy_fees": "4.3 Fees",
     "title_term_policy": "Term & Policy",
+    "title_about_us": "About Us",
     "term_policy_contact_information": "13. Contact Information",
     "faq_content_what_are_the_key_benefits": "<ul><li><strong>Access to unique trading strategies:</strong> Exclusive alpha signals not found on other platforms.</li><li><strong>Automation:</strong> Build bots to execute trades automatically based on optimized strategies.</li><li><strong>Ownership & security:</strong> Blockchain-backed NFT verification prevents unauthorized copying of strategies.</li><li><strong>Earning opportunities:</strong> Researchers can monetize their strategies, and investors can generate passive income through trading bots.</li><li><strong>Democratization of quantitative trading:</strong> Both technical and non-technical users can participate.</li></ul>",
     "faq_content_how_do_I_start": "<p>To get started, follow these steps:</p> <ol> <li><strong>Sign up</strong> on the platform to access all features.</li> <li><strong>Explore the Alpha Marketplace</strong> to find and analyze trading signals that suit your strategy.</li> <li><strong>Create a bot</strong> by combining different trading signals to automate your trades.</li> <li><strong>Invest in existing bots</strong> or develop your own automated trading strategy for better efficiency.</li> <li><strong>Monitor performance</strong> continuously and optimize your strategies over time to maximize returns.</li> </ol>",

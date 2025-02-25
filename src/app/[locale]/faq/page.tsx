@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: 'FAQ',
+    title: 'FAQ | Bluequant',
   };
 }
 

@@ -1,20 +1,9 @@
 'use client';
-import { Box, styled, Typography } from '@mui/material';
-import { DefaultLayout } from '../layout/DefaultLayout';
 import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
+import { TitleDocumentPage } from '@/components/typography';
+import { Box, styled } from '@mui/material';
 import { useTranslations } from 'next-intl';
-
-const TitleTermPolicy = styled(Typography)(({ theme }) => ({
-  textAlign: 'center',
-  marginTop: 60,
-  ...(theme as any).typography.h3,
-  color: (theme as any).palette.primary.main,
-  [theme.breakpoints.down('sm')]: {
-    fontSize: 24,
-    textAlign: 'center',
-    marginTop: 80,
-  },
-}));
+import { DefaultLayout } from '../layout/DefaultLayout';
 
 const Container = styled('div')(({ theme }) => ({
   margin: 'auto',
@@ -51,7 +40,7 @@ export const TermPolicyComponent = () => {
   return (
     <DefaultLayout background={'#FFFFFF'}>
       <BreadCrumbsNav />
-      <TitleTermPolicy>{t('title_term_policy')}</TitleTermPolicy>
+      <TitleDocumentPage>{t('title_term_policy')}</TitleDocumentPage>
       <Container>
         <p>
           <H2Styled>{t('term_policy_introduction')}</H2Styled>

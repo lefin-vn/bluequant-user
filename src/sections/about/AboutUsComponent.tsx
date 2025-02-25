@@ -27,7 +27,7 @@ export const AboutUsComponent = () => {
   return (
     <DefaultLayout background={'#FFFFFF'}>
       <BreadCrumbsNav />
-      <TitleAboutUs>{t('title_term_policy')}</TitleAboutUs>
+      <TitleAboutUs>{t('title_about_us')}</TitleAboutUs>
       <Container>
         <Box
           dangerouslySetInnerHTML={{

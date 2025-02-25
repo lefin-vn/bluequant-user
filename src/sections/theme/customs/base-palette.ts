@@ -39,7 +39,7 @@ const basePalette: IPaletteCustom = {
   },
   // info,
   // mode: 'light',
-  // primary: primary,
+  primary: { main: '#0137CB' },
   // success,
   // text: {
   //   primary: neutral[900],
