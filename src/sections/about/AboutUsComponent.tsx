@@ -3,21 +3,13 @@ import { Box, styled } from '@mui/material';
 import { DefaultLayout } from '../layout/DefaultLayout';
 import { BreadCrumbsNav } from '@/common/breadcrumb/BreadCrumbsNav';
 import { useTranslations } from 'next-intl';
+import { TitleDocumentPage } from '@/components/typography';
 
-const TitleAboutUs = styled('h1')(({ theme }) => ({
-  textAlign: 'center',
-  marginTop: 120,
-  [theme.breakpoints.down('sm')]: {
-    fontSize: 24,
-    textAlign: 'center',
-    marginTop: 80,
-  },
-}));
 const Container = styled('div')(({ theme }) => ({
   margin: 'auto',
-  maxWidth: 800,
+  maxWidth: '1110px',
   width: '100%',
-  padding: '0 16px',
+
   marginBottom: 120,
 }));
 
@@ -27,8 +19,8 @@ export const AboutUsComponent = () => {
   return (
     <DefaultLayout background={'#FFFFFF'}>
       <BreadCrumbsNav />
-      <TitleAboutUs>{t('title_about_us')}</TitleAboutUs>
-      <Container>
+      <TitleDocumentPage>{t('title_about_us')}</TitleDocumentPage>
+      <Container sx={{ marginTop: '40px' }}>
         <Box
           dangerouslySetInnerHTML={{
             __html: t.raw('about_us_content'),
