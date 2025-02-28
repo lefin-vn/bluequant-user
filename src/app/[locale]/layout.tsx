@@ -9,6 +9,10 @@ import { getMessages } from 'next-intl/server';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import '../globals.css';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+import 'swiper/css/scrollbar';
 import Providers from '@/request/base/query-client';
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -3,10 +3,6 @@ import { Box, SxProps, styled } from '@mui/material';
 
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Keyboard } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-import 'swiper/css/scrollbar';
 
 export const MainSlider = styled(Box)(({ theme }) => ({
   position: 'absolute',

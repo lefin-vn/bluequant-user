@@ -30,6 +30,9 @@ export const AboutUsComponent = () => {
       <TitleAboutUs>{t('title_about_us')}</TitleAboutUs>
       <Container>
         <Box
+          sx={{
+            textAlign: 'justify',
+          }}
           dangerouslySetInnerHTML={{
             __html: t.raw('about_us_content'),
           }}

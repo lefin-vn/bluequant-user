@@ -1,4 +1,4 @@
-import { HomePageComponent } from '@/sections/home-page/HomePageComponent';
+import { LandingComponent } from '@/sections/landing/LandingComponent';
 import { Metadata } from 'next';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -8,5 +8,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  return <HomePageComponent />;
+  return <LandingComponent />;
 }

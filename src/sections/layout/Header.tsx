@@ -189,10 +189,16 @@ export function Header({ height }) {
                 <Hidden smDown>
                   <Stack justifyContent='space-between' spacing={5}>
                     <NavLinkTopTypography
-                      href='/author-list'
+                      href='/'
                       className={pathname === '/author-list' ? 'active' : ''}
                     >
-                      {t('author')}
+                      {t('label_home')}
+                    </NavLinkTopTypography>
+                    <NavLinkTopTypography
+                      href='/bot-list'
+                      className={pathname === '/bot-list' ? 'active' : ''}
+                    >
+                      {GenerateUtil.PluralMsg(t, 'bot')}
                     </NavLinkTopTypography>
                     <NavLinkTopTypography
                       href='/alpha-marketplace'
@@ -200,13 +206,20 @@ export function Header({ height }) {
                         pathname === '/alpha-marketplace' ? 'active' : ''
                       }
                     >
-                      {t('alpha')}
+                      {GenerateUtil.PluralMsg(t, 'alpha')}
+                    </NavLinkTopTypography>
+
+                    <NavLinkTopTypography
+                      href='/author-list'
+                      className={pathname === '/author-list' ? 'active' : ''}
+                    >
+                      {GenerateUtil.PluralMsg(t, 'author')}
                     </NavLinkTopTypography>
                     <NavLinkTopTypography
-                      href='/bot-list'
-                      className={pathname === '/bot-list' ? 'active' : ''}
+                      href='/top-performers'
+                      className={pathname === '/author-list' ? 'active' : ''}
                     >
-                      {t('bot')}
+                      {t('top_performers')}
                     </NavLinkTopTypography>
                   </Stack>
                 </Hidden>
