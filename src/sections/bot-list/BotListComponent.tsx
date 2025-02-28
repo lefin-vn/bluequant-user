@@ -13,7 +13,14 @@ import { Sort } from '@/dto/common.dto';
 import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
 import { getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
-import { Hidden, LinearProgress, Theme, useMediaQuery } from '@mui/material';
+import {
+  Hidden,
+  LinearProgress,
+  styled,
+  Theme,
+  Typography,
+  useMediaQuery,
+} from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import { TextTitleListPage } from '../alpha-list/AlphaMarketplacesComponent';
@@ -22,6 +29,15 @@ import { BotListByStatistic } from './BotListByPerformanceStatistics';
 import { BotListMobileHeader } from './BotListMobileHeader';
 import { BotListTopWrap } from './BotListTopWrap';
 
+const ContentSimpleSteps = styled(Typography)(({ theme }) => ({
+  ...(theme as any).typography.body1,
+  color: theme.palette.primary.main,
+  textAlign: 'center',
+  fontSize: 18,
+  [theme.breakpoints.down('sm')]: {
+    fontSize: 14,
+  },
+}));
 export const BotListComponent = () => {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
@@ -40,12 +56,25 @@ export const BotListComponent = () => {
   return (
     <DefaultLayout>
       <BreadCrumbsNav />
-      <AppContainer sx={{ pt: 10, pb: 20 }} maxWidth='xl'>
+      <AppContainer sx={{ pt: 5, pb: 20 }} maxWidth='xl'>
         <ChildPaddingContainer>
-          <TextTitleListPage variant='h3' component='h1'>
-            {t('bot_list')}
+          <TextTitleListPage
+            variant='h3'
+            component='h1'
+            textAlign={'center'}
+            marginBottom={'8px !important'}
+          >
+            {t('three_simple_steps')}
           </TextTitleListPage>
-          <AppGrid container spacing={2.5}>
+          <ContentSimpleSteps>
+            {t('choose_a_bot')} <br />
+            {t('decide_bot')} <br />
+            {t('provide_binance_api_keys')} <br />
+            <span style={{ fontWeight: 'bold', color: '#000' }}>
+              {t('let_the_bot')}
+            </span>
+          </ContentSimpleSteps>
+          <AppGrid container spacing={2.5} mt={3}>
             {isSmDown ? (
               <BotListMobileHeader
                 orderBy={paramsGetBotList.orderBy as BotSort}

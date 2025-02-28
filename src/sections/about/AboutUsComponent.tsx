@@ -22,6 +22,9 @@ export const AboutUsComponent = () => {
       <TitleDocumentPage>{t('title_about_us')}</TitleDocumentPage>
       <Container sx={{ marginTop: '40px' }}>
         <Box
+          sx={{
+            textAlign: 'justify',
+          }}
           dangerouslySetInnerHTML={{
             __html: t.raw('about_us_content'),
           }}

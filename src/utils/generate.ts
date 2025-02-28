@@ -29,6 +29,9 @@ export class GenerateUtil {
   static highestMsg = (t: any, field: NestedKeyOf<IntlMessages['index']>) =>
     t('highest_common', { field: t(field) });
 
+  static PluralMsg = (t: any, field: NestedKeyOf<IntlMessages['index']>) =>
+    t('common_plural', { field: t(field) });
+
   static url = (path) => {
     if (!path || RegexUtils.testUrl(path || '')) return path;
     return `${process.env.NEXT_PUBLIC_STORAGE_URL}/${path}`;

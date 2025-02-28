@@ -19,15 +19,17 @@ import {
   Typography,
   styled,
   svgIconClasses,
+  Box,
 } from '@mui/material';
 import { IThemeCustom } from '../theme/theme';
+import { useTranslations } from 'next-intl';
 
 const NavLinkTypo = styled(NavigationLink)(({ theme }) => ({
   ...(theme as IThemeCustom).typography.body2,
   color: (theme as IThemeCustom).palette.body,
   display: 'block',
   textDecoration: 'unset',
-  marginTop: 12,
+  marginTop: 8,
 }));
 
 const LogoDescription = styled(Typography)(({ theme }) => ({
@@ -49,42 +51,47 @@ const TitleColumn = styled(Typography)(({ theme }) => ({
 })) as typeof Typography;
 
 export function Footer() {
+  const t = useTranslations('index');
   return (
     <footer style={{ background: '#F9F9F9' }}>
       <AppContainer maxWidth='xl'>
         <ChildPaddingContainer>
           <Grid pt={8} pb={10} container spacing={1.5}>
-            <Grid item xs={12} md={5}>
+            <Grid item xs={12} md={7}>
               <img
                 src='/images/logo-horizontal.png'
                 alt='logo-horizontal'
                 width={170}
                 height={40}
               />
-
               <LogoDescription component='p'>
-                Lorem Ipsum is simply dummy text of the printing and typesetting
-                industry. Lorem Ipsum has been the industry's standard dummy
-                text ever since the 1500s, when an unknown printer took a galley
-                of type and scrambled it to make a type specimen book (short
-                introduce). h1. Heading
+                {t('bluequant_in_footer')}
               </LogoDescription>
             </Grid>
-            <Grid item xs={12} md={2}>
+            {/* <Grid item xs={12} md={2}>
               <TitleColumn component='h4'>About us</TitleColumn>
-              <NavLinkTypo href='/about'>Our team</NavLinkTypo>
               <NavLinkTypo href='/'>Our advisor</NavLinkTypo>
               <NavLinkTypo href='/'>Our community</NavLinkTypo>
-            </Grid>
+            </Grid> */}
             <Grid item xs={12} md={3}>
-              <TitleColumn component='h4'>Help center</TitleColumn>
-              <NavLinkTypo href='/faq'>FAQ</NavLinkTypo>
-              <NavLinkTypo href='/'>Earn more with BlueQuant</NavLinkTypo>
-              <NavLinkTypo href='/term-policy'>Terms & policy</NavLinkTypo>
-              <NavLinkTypo href='/'>Risk notice</NavLinkTypo>
+              <TitleColumn component='h4'>{t('help_center')}</TitleColumn>
+              <NavLinkTypo
+                href='/about'
+                sx={{
+                  marginTop: '35px',
+                }}
+              >
+                {t('title_about_us')}
+              </NavLinkTypo>
+              <NavLinkTypo href='/faq'> {t('FAQ')}</NavLinkTypo>
+              {/* <NavLinkTypo href='/'>Earn more with BlueQuant</NavLinkTypo> */}
+              <NavLinkTypo href='/term-policy'>
+                {t('term_&_policy_highest')}
+              </NavLinkTypo>
+              <NavLinkTypo href='/risk-notice'>{t('risk_notice')}</NavLinkTypo>
             </Grid>
             <Grid item xs={12} md={2}>
-              <TitleColumn component='h4'>Follow us</TitleColumn>
+              <TitleColumn component='h4'>{t('follow_us')}</TitleColumn>
               <Stack spacing={3}>
                 <AppSvgIcon width={27} height={27} icon={<FacebookSvg />} />
                 <AppSvgIcon width={27} height={27} icon={<LinkedinSvg />} />

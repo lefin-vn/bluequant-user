@@ -197,10 +197,10 @@ export function HeaderExpandMenu({ visible, onClose }) {
         >
           <NavigationLink
             style={{ color: 'black', textDecoration: 'none', fontSize: 25 }}
-            href='/author-list'
+            href='/'
           >
-            <b className={pathname === '/author-list' ? 'active' : ''}>
-              Author
+            <b className={pathname === '/' ? 'active' : ''}>
+              {t('label_home')}
             </b>
           </NavigationLink>
           <NavigationLink
@@ -211,14 +211,33 @@ export function HeaderExpandMenu({ visible, onClose }) {
             }}
             href='/bot-list'
           >
-            <b className={pathname === '/bot-list' ? 'active' : ''}>Bot</b>
+            <b className={pathname === '/bot-list' ? 'active' : ''}>
+              {GenerateUtil.PluralMsg(t, 'bot')}
+            </b>
           </NavigationLink>
+
           <NavigationLink
             style={{ color: 'black', textDecoration: 'none', fontSize: 25 }}
             href='/alpha-marketplace'
           >
             <b className={pathname === '/alpha-marketplace' ? 'active' : ''}>
-              Alpha
+              {GenerateUtil.PluralMsg(t, 'alpha')}
+            </b>
+          </NavigationLink>
+          <NavigationLink
+            style={{ color: 'black', textDecoration: 'none', fontSize: 25 }}
+            href='/author-list'
+          >
+            <b className={pathname === '/author-list' ? 'active' : ''}>
+              {GenerateUtil.PluralMsg(t, 'author')}
+            </b>
+          </NavigationLink>
+          <NavigationLink
+            href='/top-performers'
+            style={{ color: 'black', textDecoration: 'none', fontSize: 25 }}
+          >
+            <b className={pathname === '/top-performers' ? 'active' : ''}>
+              {t('top_performers')}
             </b>
           </NavigationLink>
         </Stack>

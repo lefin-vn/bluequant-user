@@ -43,6 +43,7 @@ export function FaqComponent() {
               </SearchInputWrap>
             </TitleMainLeft> */}
             <Stack
+              marginTop={10}
               direction={{ sm: 'row', xs: 'column-reverse' }}
               justifyContent={{ sm: 'space-between' }}
               sx={{ marginTop: '40px' }}
