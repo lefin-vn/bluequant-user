@@ -14,6 +14,7 @@ import { useFetchBotList } from '@/hooks/fetch/use-fetch-bot-list';
 import { getBotSlice } from '@/redux/slices/bot-slice';
 import { useAppSelector } from '@/redux/store';
 import {
+  Alert,
   Hidden,
   LinearProgress,
   styled,
@@ -28,10 +29,9 @@ import { DefaultLayout } from '../layout/DefaultLayout';
 import { BotListByStatistic } from './BotListByPerformanceStatistics';
 import { BotListMobileHeader } from './BotListMobileHeader';
 import { BotListTopWrap } from './BotListTopWrap';
-
 const ContentSimpleSteps = styled(Typography)(({ theme }) => ({
   ...(theme as any).typography.body1,
-  color: theme.palette.primary.main,
+  // color: theme.palette.primary.main,
   textAlign: 'center',
   fontSize: 18,
   [theme.breakpoints.down('sm')]: {
@@ -66,14 +66,25 @@ export const BotListComponent = () => {
           >
             {t('three_simple_steps')}
           </TextTitleListPage>
-          <ContentSimpleSteps>
-            {t('choose_a_bot')} <br />
-            {t('decide_bot')} <br />
-            {t('provide_binance_api_keys')} <br />
-            <span style={{ fontWeight: 'bold', color: '#000' }}>
-              {t('let_the_bot')}
-            </span>
-          </ContentSimpleSteps>
+          <Alert
+            severity='info'
+            variant='filled'
+            sx={{
+              width: 'fit-content',
+              margin: '0 auto',
+              alignItems: 'center',
+            }}
+          >
+            <ContentSimpleSteps>
+              {t('choose_a_bot')} <br />
+              {t('decide_bot')} <br />
+              {t('provide_binance_api_keys')} <br />
+              <span style={{ fontWeight: 'bold', color: '#f85d5d' }}>
+                {t('let_the_bot')}
+              </span>
+            </ContentSimpleSteps>
+          </Alert>
+
           <AppGrid container spacing={2.5} mt={3}>
             {isSmDown ? (
               <BotListMobileHeader
