@@ -194,7 +194,11 @@ export function TopAuthorTable({
                 </TableCell>
                 <TableCell align={alginNumber}>
                   <ValueBalanceCurrency
-                    value={row.alphaGeneratedFee}
+                    value={
+                      Number(row?.alphaGeneratedFee) >= 0
+                        ? row?.alphaGeneratedFee
+                        : 0
+                    }
                     fontSize={16}
                     className='highlight-number'
                   />
