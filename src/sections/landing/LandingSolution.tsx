@@ -74,6 +74,7 @@ export const LandingSolution = () => {
                 justifyContent: 'center',
                 marginTop: 24,
                 marginBottom: 24,
+                textDecoration: 'none',
               }}
             >
               <Button className='custom' variant='contained'>

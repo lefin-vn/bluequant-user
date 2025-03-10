@@ -190,7 +190,7 @@ export function Header({ height }) {
                   <Stack justifyContent='space-between' spacing={5}>
                     <NavLinkTopTypography
                       href='/'
-                      className={pathname === '/author-list' ? 'active' : ''}
+                      className={pathname === '/' ? 'active' : ''}
                     >
                       {t('label_home')}
                     </NavLinkTopTypography>
@@ -217,7 +217,7 @@ export function Header({ height }) {
                     </NavLinkTopTypography>
                     <NavLinkTopTypography
                       href='/top-performers'
-                      className={pathname === '/author-list' ? 'active' : ''}
+                      className={pathname === '/top-performers' ? 'active' : ''}
                     >
                       {t('top_performers')}
                     </NavLinkTopTypography>
