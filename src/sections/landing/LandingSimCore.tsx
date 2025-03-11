@@ -36,11 +36,11 @@ export const LandingSimCore = () => {
           <ContentCard className='cm-hv-card'>
             <Stack gap={2} flexDirection={'column'} alignItems={'center'}>
               <TitleCard>
-                {t('simulation_system')}
                 <QueryStatsOutlinedIcon
                   color='primary'
-                  sx={{ marginLeft: 1, fontSize: '28px' }}
+                  sx={{ marginRight: 1, fontSize: '28px' }}
                 />
+                {t('simulation_system')}
               </TitleCard>
 
               {/* <ContainerDotted width={'100%'} height={'80px'}></ContainerDotted> */}
@@ -54,11 +54,11 @@ export const LandingSimCore = () => {
           <ContentCard className='cm-hv-card'>
             <Stack gap={2} flexDirection={'column'} alignItems={'center'}>
               <TitleCard>
-                {t('production_system')}
                 <GppGoodIcon
                   color='primary'
-                  sx={{ marginLeft: 1, fontSize: '28px' }}
+                  sx={{ marginRight: 1, fontSize: '28px' }}
                 />
+                {t('production_system')}
               </TitleCard>
               <TextJustify variant='body1'>
                 {t('production_system_paragraph')}
@@ -70,11 +70,11 @@ export const LandingSimCore = () => {
           <ContentCard className='cm-hv-card'>
             <Stack gap={2} flexDirection={'column'} alignItems={'center'}>
               <TitleCard>
-                {t('dual_marketplace')}
                 <TrendingUpIcon
                   color='primary'
-                  sx={{ marginLeft: 1, fontSize: '28px' }}
+                  sx={{ marginRight: 1, fontSize: '28px' }}
                 />
+                {t('dual_marketplace')}
               </TitleCard>
               <TextJustify variant='body1'>
                 {t('dual_marketplace_paragraph')}
