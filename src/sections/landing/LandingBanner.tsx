@@ -13,7 +13,7 @@ import {
 import { useTranslations } from 'next-intl';
 
 const Title = styled(Typography)(({ theme }) => ({
-  fontWeight: 500,
+  fontWeight: 700,
   fontSize: 32,
   background: `linear-gradient(95.04deg, #4198FF 0%, #4198FF 33%, #0033C7 67%, #000086 99%)`,
   WebkitBackgroundClip: 'text',
@@ -84,7 +84,7 @@ export const LandingBanner = () => {
           marginTop={isSmDown ? 5 : 10}
         >
           <NavigationLink href={'/bot-list'}>
-            <Button className='custom' variant='contained'>
+            <Button className='custom' variant='contained' sx={{ paddingX: 6 }}>
               {t('start_now')}
             </Button>
           </NavigationLink>
