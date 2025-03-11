@@ -16,6 +16,12 @@ import { useAppSelector } from '@/redux/store';
 import {
   Hidden,
   LinearProgress,
+  Step,
+  StepConnector,
+  stepConnectorClasses,
+  StepIconProps,
+  StepLabel,
+  Stepper,
   styled,
   Theme,
   Typography,
@@ -29,15 +35,47 @@ import { BotListByStatistic } from './BotListByPerformanceStatistics';
 import { BotListMobileHeader } from './BotListMobileHeader';
 import { BotListTopWrap } from './BotListTopWrap';
 
-const ContentSimpleSteps = styled(Typography)(({ theme }) => ({
-  ...(theme as any).typography.body1,
-  color: theme.palette.primary.main,
-  textAlign: 'center',
-  fontSize: 18,
-  [theme.breakpoints.down('sm')]: {
-    fontSize: 14,
+const ColorlibConnector = styled(StepConnector)(({ theme }) => ({
+  [`&.${stepConnectorClasses.alternativeLabel}`]: {
+    top: 22,
+  },
+  [`&.${stepConnectorClasses.active}`]: {
+    [`& .${stepConnectorClasses.line}`]: {
+      backgroundImage: 'linear-gradient(to right, #00B9FF, #0045DB, #0033C7)',
+    },
+  },
+  [`&.${stepConnectorClasses.completed}`]: {
+    [`& .${stepConnectorClasses.line}`]: {
+      backgroundImage: 'linear-gradient(to right, #00B9FF, #0045DB, #0033C7)',
+    },
+  },
+  [`& .${stepConnectorClasses.line}`]: {
+    height: 3,
+    border: 0,
+    backgroundColor: '#eaeaf0',
+    borderRadius: 1,
+    ...theme.applyStyles('dark', {
+      backgroundColor: theme.palette.grey[800],
+    }),
   },
 }));
+
+const ColorMainSteps = styled('div')(({ theme }) => ({
+  backgroundColor: '#ccc',
+  zIndex: 1,
+  color: '#fff',
+  width: 50,
+  height: 50,
+  display: 'flex',
+  borderRadius: '50%',
+  justifyContent: 'center',
+  alignItems: 'center',
+  ...theme.applyStyles('dark', {
+    backgroundColor: theme.palette.grey[700],
+  }),
+  backgroundImage: 'linear-gradient(to right, #00B9FF, #0045DB, #0033C7)',
+}));
+
 export const BotListComponent = () => {
   const isSmDown = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down('sm')
@@ -53,6 +91,19 @@ export const BotListComponent = () => {
     orderBy: searchParamsSortBy ? searchParamsSortBy : BotSort.topReturnMonth,
   });
 
+  function StepIconComponent(props: StepIconProps) {
+    return (
+      <ColorMainSteps
+        sx={{
+          fontWeight: 600,
+          fontSize: '28px',
+        }}
+      >
+        {String(props.icon)}
+      </ColorMainSteps>
+    );
+  }
+
   return (
     <DefaultLayout>
       <BreadCrumbsNav />
@@ -66,15 +117,34 @@ export const BotListComponent = () => {
           >
             {t('three_simple_steps')}
           </TextTitleListPage>
-          <ContentSimpleSteps>
-            {t('choose_a_bot')} <br />
-            {t('decide_bot')} <br />
-            {t('provide_binance_api_keys')} <br />
-            <span style={{ fontWeight: 'bold', color: '#000' }}>
-              {t('let_the_bot')}
-            </span>
-          </ContentSimpleSteps>
-          <AppGrid container spacing={2.5} mt={3}>
+
+          <Stepper
+            alternativeLabel
+            activeStep={3}
+            sx={{ mt: 1.5 }}
+            connector={<ColorlibConnector />}
+          >
+            <Step>
+              <StepLabel StepIconComponent={StepIconComponent}>
+                {t('choose_a_bot')}{' '}
+              </StepLabel>
+            </Step>
+            <Step>
+              <StepLabel StepIconComponent={StepIconComponent}>
+                {t('decide_bot')}
+              </StepLabel>
+            </Step>
+            <Step>
+              <StepLabel StepIconComponent={StepIconComponent}>
+                {t('provide_binance_api_keys')} <br />
+                <span style={{ fontWeight: 'bold', color: '#f85d5d' }}>
+                  {t('let_the_bot')}
+                </span>
+              </StepLabel>
+            </Step>
+          </Stepper>
+
+          <AppGrid container spacing={2.5} mt={isSmDown ? 1 : 3}>
             {isSmDown ? (
               <BotListMobileHeader
                 orderBy={paramsGetBotList.orderBy as BotSort}
